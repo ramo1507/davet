@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davetiyelerim</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root { --bg:#FFF8EE; --card:#FFFFFF; --ink:#2B1B14; --muted:#6B5B52; --line:#F3DFC8; --accent:#C93E16; --ok:#1F7A4D; --no:#9B2C2C; --soft:#FFE1D1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; font-size:15px; line-height:1.5; }
+  .wrap { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+  h1,h2 { font-family:Fraunces,Georgia,serif; font-weight:500; margin:0; }
+  h1 { font-size:32px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .who { color:var(--muted); font-size:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  button, .btn { font:inherit; cursor:pointer; border-radius:999px; padding:9px 16px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-weight:600; text-decoration:none; display:inline-block; font-size:14px; }
+  button.ghost, .btn.ghost { background:transparent; color:var(--accent); }
+  button:disabled { opacity:.6; cursor:default; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; margin-bottom:16px; }
+  input[type=email] { width:100%; height:46px; padding:0 14px; border:1px solid #EAD3B8; border-radius:12px; font:inherit; background:#fff; color:var(--ink); }
+  .msg { margin-top:10px; font-size:14px; color:var(--muted); }
+  .msg.err { color:var(--no); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:14px 0; }
+  .stat { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .stat b { display:block; font-family:Fraunces,Georgia,serif; font-size:28px; font-weight:500; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .linkbox { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .linkbox input { flex:1 1 240px; min-width:0; height:40px; padding:0 12px; border:1px solid #EAD3B8; border-radius:10px; font:inherit; font-size:13px; background:#fff; }
+  .tablewrap { overflow-x:auto; margin-top:12px; }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  .ok { color:var(--ok); font-weight:600; } .no { color:var(--no); font-weight:600; }
+  .empty { color:var(--muted); padding:8px 0; }
+  details > summary { cursor:pointer; font-weight:600; color:var(--accent); }
+  .hidden { display:none !important; }
+  .meta { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Davetiyelerim</h1>
+    <div id="who" class="who hidden"><span id="whoEmail"></span><button id="logoutBtn" class="ghost" type="button">Çıkış</button></div>
+  </header>
+
+  <section id="loginCard" class="card hidden">
+    <h2 style="font-size:24px">Giriş yap</h2>
+    <p class="meta">E-posta adresinizi yazın, size tek kullanımlık bir giriş linki gönderelim. Şifre gerekmez.</p>
+    <input id="email" type="email" autocomplete="email" placeholder="E-posta adresiniz">
+    <div class="row" style="margin-top:12px"><button id="sendBtn" type="button">Giriş linki gönder</button></div>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="row" style="margin-bottom:16px">
+      <a class="btn" href="index.html">Yeni davetiye hazırla</a>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <div id="setupMsg" class="card hidden"><b>Sistem henüz yapılandırılmamış.</b><p class="meta">config.js dosyasına Supabase proje adresi ve anahtarı yazılmalı.</p></div>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  const A = window.Auth;
+  const $ = (id) => document.getElementById(id);
+  function el(tag, props, children) {
+    const n = document.createElement(tag);
+    Object.keys(props || {}).forEach((k) => { if (k === 'text') n.textContent = props[k]; else if (k === 'class') n.className = props[k]; else n.setAttribute(k, props[k]); });
+    (children || []).forEach((c) => n.appendChild(c));
+    return n;
+  }
+  function fmtDate(s) { try { return new Date(s).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return s; } }
+
+  if (!A || !A.ready) { $('setupMsg').classList.remove('hidden'); return; }
+
+  function showLogin() { $('loginCard').classList.remove('hidden'); $('app').classList.add('hidden'); $('who').classList.add('hidden'); }
+
+  $('sendBtn').addEventListener('click', async () => {
+    const email = $('email').value.trim();
+    const msg = $('loginMsg');
+    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Geçerli bir e-posta adresi yazın.'; msg.className = 'msg err'; return; }
+    $('sendBtn').disabled = true;
+    try {
+      await A.sendLink(email, location.href.split('#')[0]);
+      msg.className = 'msg';
+      msg.textContent = 'Giriş linki gönderildi. Mailinizi (gerekirse spam klasörünü) kontrol edin ve linke tıklayın.';
+    } catch (e) {
+      msg.className = 'msg err';
+      msg.textContent = 'Gönderilemedi: ' + (e.message || e);
+    }
+    $('sendBtn').disabled = false;
+  });
+  $('logoutBtn').addEventListener('click', () => { A.signOut(); location.reload(); });
+  A.onChange(() => location.reload());
+
+  function csvEscape(v) { v = String(v == null ? '' : v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function downloadCsv(name, rows) {
+    const csv = '﻿' + rows.map((r) => r.map(csvEscape).join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function inviteCard(inv, rsvps) {
+    const f = (inv.config && inv.config.fields) || {};
+    const title = (f.inputBride || '') + ' & ' + (f.inputGroom || '');
+    const mine = rsvps.filter((r) => r.invite_id === inv.id);
+    const yes = mine.filter((r) => r.status === 'Katılıyorum');
+    const no = mine.filter((r) => r.status === 'Katılamıyorum');
+    const people = yes.reduce((t, r) => t + (r.guests || 0), 0);
+    const link = new URL('index.html?d=' + inv.id, location.href).href;
+    const editLink = new URL('index.html?edit=' + inv.id, location.href).href;
+
+    const card = el('div', { class: 'card' });
+    card.appendChild(el('h2', { text: title, style: 'font-size:24px' }));
+    card.appendChild(el('div', { class: 'meta', text: [f.inputDateText, f.inputVenue].filter(Boolean).join(' • ') }));
+
+    const lb = el('div', { class: 'linkbox' });
+    const inp = el('input', { type: 'text', readonly: 'readonly', 'aria-label': 'Davetiye linki' });
+    inp.value = link;
+    const copy = el('button', { type: 'button', text: 'Linki kopyala' });
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(link); copy.textContent = 'Kopyalandı'; }
+      catch (e) { inp.select(); copy.textContent = 'Seçildi, kopyalayın'; }
+      setTimeout(() => { copy.textContent = 'Linki kopyala'; }, 2000);
+    });
+    const open = el('a', { class: 'btn ghost', href: link, target: '_blank', rel: 'noopener', text: 'Aç' });
+    const edit = el('a', { class: 'btn ghost', href: editLink, text: 'Düzenle' });
+    lb.appendChild(inp); lb.appendChild(copy); lb.appendChild(open); lb.appendChild(edit);
+    card.appendChild(lb);
+
+    const stats = el('div', { class: 'stats' }, [
+      el('div', { class: 'stat' }, [el('b', { text: String(yes.length) }), el('span', { text: 'katılıyor (yanıt)' })]),
+      el('div', { class: 'stat' }, [el('b', { text: String(people) }), el('span', { text: 'toplam kişi' })]),
+      el('div', { class: 'stat' }, [el('b', { text: String(no.length) }), el('span', { text: 'katılamıyor' })]),
+      el('div', { class: 'stat' }, [el('b', { text: String(mine.length) }), el('span', { text: 'toplam yanıt' })])
+    ]);
+    card.appendChild(stats);
+
+    const det = el('details', {});
+    det.appendChild(el('summary', { text: 'Yanıtları göster (' + mine.length + ')' }));
+    if (!mine.length) {
+      det.appendChild(el('div', { class: 'empty', text: 'Henüz yanıt gelmedi.' }));
+    } else {
+      const tb = el('tbody');
+      mine.forEach((r) => {
+        tb.appendChild(el('tr', {}, [
+          el('td', { text: r.name }),
+          el('td', { class: r.status === 'Katılıyorum' ? 'ok' : 'no', text: r.status }),
+          el('td', { text: String(r.guests) }),
+          el('td', { text: r.wish || '' }),
+          el('td', { text: fmtDate(r.created_at) })
+        ]));
+      });
+      const table = el('table', {}, [
+        el('thead', {}, [el('tr', {}, ['Ad', 'Durum', 'Kişi', 'Mesaj', 'Tarih'].map((h) => el('th', { text: h })))]),
+        tb
+      ]);
+      det.appendChild(el('div', { class: 'tablewrap' }, [table]));
+      const dl = el('button', { type: 'button', class: 'ghost', text: 'Excel için indir (CSV)', style: 'margin-top:12px' });
+      dl.addEventListener('click', () => {
+        const rows = [['Ad', 'Durum', 'Kişi', 'Mesaj', 'Tarih']].concat(mine.map((r) => [r.name, r.status, r.guests, r.wish || '', fmtDate(r.created_at)]));
+        downloadCsv((title.replace(/[^\p{L}\p{N}]+/gu, '-') || 'yanitlar') + '-yanitlar.csv', rows);
+      });
+      det.appendChild(dl);
+    }
+    card.appendChild(det);
+    return card;
+  }
+
+  async function init() {
+    const s = await A.session();
+    if (!s) { showLogin(); return; }
+    $('whoEmail').textContent = s.email || '';
+    $('who').classList.remove('hidden');
+    $('app').classList.remove('hidden');
+    const list = $('list');
+    list.textContent = 'Yükleniyor...';
+    try {
+      const h = await A.headers();
+      const ri = await fetch(A.url + '/rest/v1/invitations?select=id,config,created_at&order=created_at.desc', { headers: h });
+      if (ri.status === 401) { A.signOut(); showLogin(); $('app').classList.add('hidden'); return; }
+      const invs = await ri.json();
+      const rr = await fetch(A.url + '/rest/v1/rsvps?select=invite_id,name,status,guests,wish,created_at&order=created_at.desc&limit=5000', { headers: h });
+      const rsvps = rr.ok ? await rr.json() : [];
+      list.textContent = '';
+      if (!invs.length) {
+        list.appendChild(el('div', { class: 'card' }, [el('div', { class: 'empty', text: 'Henüz davetiyeniz yok. “Yeni davetiye hazırla” ile başlayabilirsiniz.' })]));
+      } else {
+        invs.forEach((inv) => list.appendChild(inviteCard(inv, rsvps)));
+      }
+    } catch (e) {
+      list.textContent = 'Yüklenemedi, lütfen sayfayı yenileyin.';
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
