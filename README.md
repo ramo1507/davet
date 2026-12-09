@@ -4,13 +4,13 @@ Müşterinin kendi fotoğraf ve müziğiyle davetiye hazırlayıp **kendi linkin
 Sunucu kiralamaya gerek yok: sayfalar **GitHub Pages**'te, fotoğraf/müzik/veri/giriş **Supabase**'te (ücretsiz katman yeterli) durur.
 
 ## Dosyalar
-- `index.html` — davetiye + editör (aynı sayfa). `?d=KOD` ile açılırsa misafir görünümü, `?edit=KOD` ile açılırsa düzenleme.
+- `davetiye.html` — davetiye + editör (aynı sayfa). `?d=KOD` ile açılırsa misafir görünümü, `?edit=KOD` ile açılırsa düzenleme.
 - `panel.html` — "Davetiyelerim": e-posta ile giriş, davetiyeler, linkler, katılım yanıtları, CSV indirme.
 - `auth.js` — şifresiz e-posta girişi. `config.js` — Supabase bilgileriniz. `supabase.sql` — veritabanı kurulumu.
 
 ## Müşteri akışı
 1. Siz ödemeyi alınca müşteriye bir **yayın kodu** verirsiniz (ör. `PIRILTI-4821`).
-2. Müşteri `index.html`'i açar, **Özelleştir**'de fotoğraf yükler, hazır telifsiz melodilerden seçer (ya da kendi şarkısını yükler), bilgileri yazar.
+2. Müşteri `davetiye.html`'i açar, **Özelleştir**'de fotoğraf yükler, hazır telifsiz melodilerden seçer (ya da kendi şarkısını yükler), bilgileri yazar.
 3. **E-postasını yazıp giriş linki ister**, mailine gelen linke tıklar (şifre yok), yayın kodunu girip **Davetiyemi Yayınla**'ya basar. Kendine özel link üretilir.
 4. Müşteri linki WhatsApp'tan yollar. Misafirler yanıt formunu doldurur; yanıt panele düşer, mesajlar anı defterinde görünür.
 5. Müşteri istediği zaman `panel.html`'e girip yanıtları, toplam kişi sayısını görür, Excel için CSV indirir, davetiyesini **düzenler** (yeni kod gerekmez).
@@ -26,7 +26,7 @@ Kod her davetiyede **bir kez** geçerlidir. Giriş yapmadan ve geçerli kod olma
    - **Redirect URLs**: aynı adresin `panel.html` sayfası (ör. `https://ramo1507.github.io/pirilti-site/davetiye/panel.html`) ve `…/davetiye/*`
 5. **Authentication → Providers → Email**: açık olsun, "Confirm email" açık kalabilir (giriş linki zaten e-posta doğrular).
 6. **E-posta gönderimi (önemli):** Supabase'in kendi e-postası ücretsiz planda saatte çok az mesaj gönderir, gerçek müşteride yetmez. **Project Settings → Authentication → SMTP Settings**'ten kendi SMTP'nizi bağlayın. Ücretsiz seçenek: https://resend.com (alan adınızı doğrulayın; Host `smtp.resend.com`, Port `465`, kullanıcı `resend`, şifre = Resend API anahtarı, gönderen = ör. `davetiye@alanadiniz.com.tr`).
-7. Dosyaları (`index.html`, `panel.html`, `auth.js`, `config.js`) GitHub Pages deponuzdaki bir klasöre yükleyin.
+7. Dosyaları (`index.html` vitrin, `davetiye.html`, `panel.html`, `site.js`, `auth.js`, `config.js`) GitHub Pages deponuzdaki bir klasöre yükleyin.
 8. Test: SQL Editor'de `insert into public.codes (code) values ('DENEME-1');` çalıştırın. Siteyi açın, e-postanızla giriş yapın, fotoğraf yükleyip kodu girerek yayınlayın, çıkan linki başka telefonda açın, yanıt gönderin, `panel.html`'de görün.
 
 ## Yeni müşteri kodu eklemek
