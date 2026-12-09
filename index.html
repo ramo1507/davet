@@ -34,13 +34,29 @@ html{scroll-behavior:smooth}
 </header>
 
 <!-- Giriş -->
-<section style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
-<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: #C93E16">DİJİTAL DAVETİYE</div>
-<h1 style="margin: 0; max-width: 760px; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance">Davetiyeni kendin hazırla, tek linkle her telefona ulaşsın.</h1>
-<p style="margin: 0; max-width: 580px; font-size: 18px; color: #6B5B52">Fotoğraflarını yükle, müziğini seç, bilgilerini yaz. Linkini al, WhatsApp'tan paylaş. Katılım yanıtları sana panelde toplansın.</p>
+<section style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
+<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FFE1D1;color:#A82F0E;font-size:13px;font-weight:600">✦ Uygulama yok, şifre yok</div>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 56px; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance">Davetiyeni kendin hazırla, <em style="color:#C93E16;font-style:italic">tek linkle</em> her telefona ulaşsın.</h1>
+<p style="margin: 0; max-width: 540px; font-size: 18px; color: #6B5B52">Fotoğraflarını yükle, müziğini seç, bilgilerini yaz. Linkini al, WhatsApp'tan paylaş. Katılım yanıtları sana panelde toplansın.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="davetiye.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600">Davetiyeni hazırla</a>
-<a href="#temalar" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid #C93E16; color: #C93E16; text-decoration: none; font-weight: 600">Örneklere bak</a>
+<a href="davetiye.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600; box-shadow: 0 10px 24px rgba(201,62,22,0.28)">Davetiyeni hazırla</a>
+<a href="#temalar" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid #C93E16; color: #C93E16; text-decoration: none; font-weight: 600">Örneklere bak</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 22px;color:#6B5B52;font-size:14px"><span>✓ Telifsiz müzik</span><span>✓ Kendi fotoğrafların</span><span>✓ Katılım listesi</span></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; justify-content: center">
+<div style="position:relative;width:270px;max-width:100%;aspect-ratio:9/18.5;border-radius:42px;background:#1B1210;padding:10px;box-shadow:0 30px 60px rgba(43,27,20,0.28);transform:rotate(3deg)">
+<div style="position:absolute;top:18px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:#1B1210;z-index:2"></div>
+<div style="height:100%;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:radial-gradient(circle at 30% 24%, rgba(223,196,152,0.5), transparent 55%), linear-gradient(180deg,#586B4C,#2D3F2A);color:#F7F5EE;padding:20px">
+<span style="font-size:10px;font-weight:600;letter-spacing:0.16em;color:#DFC498">GELİN ARABASI</span>
+<span style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Selin</span>
+<span style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:#DFC498">&amp;</span>
+<span style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Mert</span>
+<span style="width:40px;height:1px;background:#DFC498;margin:6px 0"></span>
+<span style="font-size:13px">19 Haziran 2027 · Antalya</span>
+<span style="margin-top:14px;padding:10px 20px;border-radius:999px;background:#F7F5EE;color:#2D3F2A;font-size:13px;font-weight:600">Katılıyorum</span>
+</div></div>
 </div>
 </section>
 
@@ -108,7 +124,7 @@ html{scroll-behavior:smooth}
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; text-wrap: balance">Her özel gün için bir davetiye.</h2>
 <p style="margin: 0; color: #6B5B52">Bir türe dokun, siparişine ve davetiye metnine yazılır.</p>
 </div>
-<div id="types" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px"></div>
+<div id="types" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px"></div>
 </section>
 
 <!-- Örnek davetiyeler -->
@@ -116,7 +132,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.1; text-wrap: balance; max-width: 640px">Örnek davetiyeler</h2>
 <p style="margin: 0; color: #6B5B52; max-width: 640px">Birine dokun, telefonda nasıl açıldığını canlı gör. “Kuşbakışı Yolculuk” örneğinde kendi bilgilerini ve fotoğrafını deneyebilirsin.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
 <a href="ornek/yaprak.html" style="display: flex; flex-direction: column; gap: 14px; padding: 12px; background: #FFF8EE; border: 1px solid #F3DFC8; border-radius: 20px; text-decoration: none; color: #2B1B14">
 <span style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; aspect-ratio: 4 / 5; border-radius: 12px; padding: 16px; text-align: center; background: radial-gradient(circle at 30% 34%, rgba(223, 196, 152, 0.5), transparent 55%), linear-gradient(180deg, #2A3A2A, #1A291F); color: #F7F5EE">
 <span style="display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: #DFC498">DÜĞÜNE DAVETLİSİNİZ</span>
