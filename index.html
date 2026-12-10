@@ -13,6 +13,13 @@ button,input,select{font-family:inherit}
 a{color:#C93E16}a:hover{color:#A82F0E}
 summary{cursor:pointer}
 [hidden]{display:none !important}
+.fx .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fx .rv.in{opacity:1;transform:none}
+#temalar a{transition:transform .25s ease,box-shadow .25s ease,opacity .7s ease}
+#temalar a:hover{transform:translateY(-5px) !important;box-shadow:0 18px 36px rgba(43,27,20,.14)}
+a[href="davetiye.html"]{transition:transform .2s ease,box-shadow .2s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
 html{scroll-behavior:smooth}
 </style>
 </head>
@@ -48,15 +55,15 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 300px; min-width: 0; display: flex; justify-content: center">
 <div style="position:relative;width:270px;max-width:100%;aspect-ratio:9/18.5;border-radius:42px;background:#1B1210;padding:10px;box-shadow:0 30px 60px rgba(43,27,20,0.28);transform:rotate(3deg)">
 <div style="position:absolute;top:18px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:#1B1210;z-index:2"></div>
-<div style="height:100%;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:radial-gradient(circle at 30% 24%, rgba(223,196,152,0.5), transparent 55%), linear-gradient(180deg,#586B4C,#2D3F2A);color:#F7F5EE;padding:20px">
-<span style="font-size:10px;font-weight:600;letter-spacing:0.16em;color:#DFC498">GELİN ARABASI</span>
-<span style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Selin</span>
-<span style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:#DFC498">&amp;</span>
-<span style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Mert</span>
-<span style="width:40px;height:1px;background:#DFC498;margin:6px 0"></span>
-<span style="font-size:13px">19 Haziran 2027 · Antalya</span>
-<span style="margin-top:14px;padding:10px 20px;border-radius:999px;background:#F7F5EE;color:#2D3F2A;font-size:13px;font-weight:600">Katılıyorum</span>
-</div></div>
+<div id="heroScreen" style="height:100%;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 24%, rgba(223,196,152,0.5), transparent 55%), linear-gradient(180deg,#586B4C,#2D3F2A);color:#F7F5EE;transition:background .6s, color .6s"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px;transition:opacity .45s, transform .45s">
+<span data-k="l" style="font-size:10px;font-weight:600;letter-spacing:0.16em;color:#DFC498">GELİN ARABASI</span>
+<span data-k="x" style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Selin</span>
+<span data-k="amp" style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:#DFC498">&amp;</span>
+<span data-k="y" style="font-family:Fraunces,Georgia,serif;font-size:38px;line-height:1.1">Mert</span>
+<span data-k="line" style="width:40px;height:1px;background:#DFC498;margin:6px 0"></span>
+<span data-k="t" style="font-size:13px">19 Haziran 2027 · Antalya</span>
+<span data-k="btn" style="margin-top:14px;padding:10px 20px;border-radius:999px;background:#F7F5EE;color:#2D3F2A;font-size:13px;font-weight:600">Katılıyorum</span>
+</div></div></div>
 </div>
 </section>
 
@@ -599,5 +606,6 @@ html{scroll-behavior:smooth}
 })();
 
 </script>
+<script src="site-fx.js"></script>
 </body>
 </html>
