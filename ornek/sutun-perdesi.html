@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alara &amp; Mert — Sütun Perdesi | Düğün Davetiyesi</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'drape': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-drape: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Tema 1: Asteria Traverten & Mor Salkım (Varsayılan) */
+      --wall-top: #F2E2C9;
+      --wall-mid: #E6CEAA;
+      --wall-wash: rgba(193, 145, 92, 0.28);
+      --stone-light: #EAE0D1;
+      --stone-mid: #CDBBA3;
+      --stone-dark: #9D886E;
+      --stone-shadow: #6F5D47;
+      --curtain-light: #F3EAD9;
+      --curtain-mid: #E3D4BC;
+      --curtain-fold: #C8B598;
+      --blossom-deep: #7B5BA6;
+      --blossom-mid: #9D82C4;
+      --blossom-light: #C8B6E2;
+      --foliage-dark: #546347;
+      --foliage-light: #788867;
+      --page-bg: #F7F1E8;
+      --page-card: #FCF9F4;
+      --ink-main: #251F1A;
+      --ink-muted: #6C6055;
+      --accent-gold: #A8844C;
+      --hairline: rgba(145, 118, 84, 0.24);
+    }
+
+    /* Tema 2: Ege Kireçtaşı & Zeytin Dalı */
+    [data-courtyard-theme="olive"] {
+      --wall-top: #EFECE3;
+      --wall-mid: #DFD8C8;
+      --wall-wash: rgba(132, 148, 114, 0.24);
+      --stone-light: #EFECE5;
+      --stone-mid: #D5CFC2;
+      --stone-dark: #A59E8E;
+      --stone-shadow: #756F61;
+      --curtain-light: #F7F5EF;
+      --curtain-mid: #E6E1D5;
+      --curtain-fold: #C9C2B2;
+      --blossom-deep: #5C704E;
+      --blossom-mid: #7A916A;
+      --blossom-light: #B2C4A3;
+      --foliage-dark: #48593D;
+      --foliage-light: #6C805E;
+      --page-bg: #F6F5F0;
+      --page-card: #FCFBF8;
+      --ink-main: #1F261E;
+      --ink-muted: #5C665A;
+      --accent-gold: #788763;
+      --hairline: rgba(110, 125, 95, 0.24);
+    }
+
+    /* Tema 3: Gece Avlusu & Şampanya */
+    [data-courtyard-theme="nocturne"] {
+      --wall-top: #1E2533;
+      --wall-mid: #141924;
+      --wall-wash: rgba(196, 164, 108, 0.22);
+      --stone-light: #C8C1B6;
+      --stone-mid: #9A9185;
+      --stone-dark: #686056;
+      --stone-shadow: #3E3932;
+      --curtain-light: #EAE1D0;
+      --curtain-mid: #D4C5AC;
+      --curtain-fold: #B09F84;
+      --blossom-deep: #8D74A8;
+      --blossom-mid: #AD95C7;
+      --blossom-light: #D5C6E6;
+      --foliage-dark: #3B493E;
+      --foliage-light: #596B5D;
+      --page-bg: #F4EFE6;
+      --page-card: #FBF8F2;
+      --ink-main: #1F2229;
+      --ink-muted: #5E626E;
+      --accent-gold: #9E7E46;
+      --hairline: rgba(158, 126, 70, 0.24);
+    }
+
+    /* Tema 4: Gül Kurusu & Antik Mermer */
+    [data-courtyard-theme="rose"] {
+      --wall-top: #F4E2DC;
+      --wall-mid: #E6C9C0;
+      --wall-wash: rgba(186, 122, 114, 0.25);
+      --stone-light: #F2EAE6;
+      --stone-mid: #D8C7C1;
+      --stone-dark: #AA958E;
+      --stone-shadow: #7A6660;
+      --curtain-light: #F9F0EC;
+      --curtain-mid: #EAD8D1;
+      --curtain-fold: #CEB6AD;
+      --blossom-deep: #A65E6E;
+      --blossom-mid: #C47E8D;
+      --blossom-light: #E4B4BE;
+      --foliage-dark: #5B6652;
+      --foliage-light: #7E8A74;
+      --page-bg: #F9F3F0;
+      --page-card: #FDFAF8;
+      --ink-main: #2A1E20;
+      --ink-muted: #705D60;
+      --accent-gold: #A66E68;
+      --hairline: rgba(166, 110, 104, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.7s var(--ease-drape), color 0.7s var(--ease-drape);
+    }
+
+    /* Taş & Keten Mikro Doku Katmanı */
+    .travertine-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.11'/%3E%3C/svg%3E");
+    }
+
+    /* ===================================================================== */
+    /* BÖLÜM 1: KLASİK TRAVERTEN AVLU & KETEN PERDE KOREOGRAFİSİ             */
+    /* ===================================================================== */
+    .courtyard-hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      max-height: 980px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 42%, var(--wall-top) 0%, var(--wall-mid) 72%, var(--stone-mid) 100%);
+    }
+
+    /* Suluboya Kireç Badana Avlu Duvarı Lekeleri */
+    .limewash-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 26% 32%, var(--wall-wash) 0%, transparent 46%),
+        radial-gradient(circle at 74% 58%, var(--wall-wash) 0%, transparent 50%),
+        radial-gradient(circle at 48% 76%, rgba(168, 128, 82, 0.22) 0%, transparent 45%);
+      filter: blur(18px);
+    }
+
+    /* Sol ve Sağ Keten Perde Kanatları */
+    .linen-curtain-panel {
+      position: absolute;
+      top: 38px;
+      bottom: 24px;
+      width: 50.6%;
+      z-index: 16;
+      transition:
+        transform 1.65s var(--ease-drape),
+        width 1.65s var(--ease-drape),
+        border-radius 1.65s var(--ease-drape),
+        box-shadow 1.65s var(--ease-drape);
+      will-change: transform, width, border-radius;
+      background-image:
+        linear-gradient(125deg, rgba(255, 250, 240, 0.42) 0%, transparent 42%, rgba(82, 64, 44, 0.16) 75%, transparent 100%),
+        repeating-linear-gradient(90deg,
+          var(--curtain-light) 0px,
+          var(--curtain-mid) 18px,
+          var(--curtain-fold) 32px,
+          var(--curtain-light) 48px);
+      box-shadow: inset 0 -24px 36px rgba(96, 78, 56, 0.22);
+    }
+
+    .linen-curtain-left {
+      left: 0;
+      transform-origin: top left;
+      border-right: 1px solid rgba(111, 93, 71, 0.18);
+    }
+
+    .linen-curtain-right {
+      right: 0;
+      transform-origin: top right;
+      border-left: 1px solid rgba(111, 93, 71, 0.18);
+    }
+
+    /* Perde Aralandığında Sütunlara Doğru Toplanan Kumaş Kıvrımı */
+    .courtyard-hero-stage.is-parted .linen-curtain-left {
+      width: 24%;
+      transform: translateX(-14%) skewX(-2.2deg);
+      border-bottom-right-radius: 75% 42%;
+      border-top-right-radius: 18% 25%;
+      box-shadow: 16px 12px 32px rgba(64, 50, 34, 0.28), inset -14px -18px 28px rgba(82, 64, 44, 0.26);
+    }
+
+    .courtyard-hero-stage.is-parted .linen-curtain-right {
+      width: 24%;
+      transform: translateX(14%) skewX(2.2deg);
+      border-bottom-left-radius: 75% 42%;
+      border-top-left-radius: 18% 25%;
+      box-shadow: -16px 12px 32px rgba(64, 50, 34, 0.28), inset 14px -18px 28px rgba(82, 64, 44, 0.26);
+    }
+
+    @media (min-width: 768px) {
+      .courtyard-hero-stage.is-parted .linen-curtain-left {
+        width: 21%;
+      }
+      .courtyard-hero-stage.is-parted .linen-curtain-right {
+        width: 21%;
+      }
+    }
+
+    /* Perde Bağlama Kuşağı (Tie-Back) Efekti */
+    .curtain-tieback-shadow {
+      position: absolute;
+      top: 56%;
+      width: 100%;
+      height: 22px;
+      opacity: 0;
+      transition: opacity 1.1s ease 0.4s;
+      background: linear-gradient(180deg, transparent, rgba(84, 66, 44, 0.34), transparent);
+    }
+    .courtyard-hero-stage.is-parted .curtain-tieback-shadow {
+      opacity: 1;
+    }
+
+    /* Mor Salkım Esintisi */
+    @keyframes wisteriaBreeze {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(1.6deg) translateY(2px); }
+    }
+    .wisteria-sway-a {
+      transform-origin: top center;
+      animation: wisteriaBreeze 6.5s ease-in-out infinite;
+    }
+    .wisteria-sway-b {
+      transform-origin: top center;
+      animation: wisteriaBreeze 7.8s ease-in-out infinite 1.2s;
+    }
+
+    /* Süzülen Mor Salkım Yaprakları Animasyonu */
+    @keyframes petalDriftDown {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.8);
+      }
+      15% {
+        opacity: 0.92;
+      }
+      55% {
+        transform: translate3d(var(--drift-x, 24px), 44vh, 0) rotate(170deg) scale(1);
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--drift-x, 24px) * -0.7), 86vh, 0) rotate(330deg) scale(0.9);
+      }
+    }
+    .floating-wisteria-petal {
+      position: absolute;
+      top: 10%;
+      z-index: 18;
+      pointer-events: none;
+      opacity: 0;
+      animation: petalDriftDown var(--dur, 5.2s) cubic-bezier(0.35, 0.1, 0.45, 0.95) var(--delay, 0s) forwards;
+    }
+
+    /* Perde Ardından Ortaya Çıkan Davet Tipografisi */
+    .courtyard-revealed-copy {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      transition: opacity 1.15s var(--ease-drape) 0.55s, transform 1.25s var(--ease-drape) 0.55s;
+      pointer-events: none;
+    }
+    .courtyard-hero-stage.is-parted .courtyard-revealed-copy {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Gece Avlusu Temasında Açık Metin Kontrastı */
+    [data-courtyard-theme="nocturne"] .courtyard-revealed-copy {
+      color: #F7F2E9;
+    }
+
+    /* Açılış CTA Butonu & Üst Bar Geçişleri */
+    .pre-curtain-ui {
+      transition: opacity 0.65s var(--ease-drape), visibility 0.65s;
+    }
+    .courtyard-hero-stage.is-parted .pre-curtain-ui {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .post-curtain-header {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.9s var(--ease-drape) 0.75s, transform 0.9s var(--ease-drape) 0.75s;
+    }
+    .courtyard-hero-stage.is-parted .post-curtain-header {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Yatay Traverten Taş Ayırıcı Bant */
+    .travertine-divider-band {
+      height: 18px;
+      width: 100%;
+      border-radius: 2px;
+      background:
+        linear-gradient(90deg, var(--stone-mid) 0%, var(--stone-light) 35%, var(--stone-mid) 70%, var(--stone-dark) 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), inset 0 -1px 2px rgba(84, 68, 48, 0.22);
+    }
+
+    /* Baş Harf Büyütme (Drop Cap) */
+    .editorial-drop-cap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.7rem;
+      line-height: 0.82;
+      padding-right: 0.65rem;
+      padding-top: 0.15rem;
+      color: var(--accent-gold);
+      font-weight: 400;
+    }
+
+    /* Editoryal Kart & Fotoğraf Çerçeveleri */
+    .courtyard-paper-card {
+      background-color: var(--page-card);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 22px 52px -24px rgba(48, 38, 28, 0.18);
+    }
+
+    .archival-photo-frame {
+      background-color: #FFFFFF;
+      padding: 12px;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 24px 55px -20px rgba(45, 35, 24, 0.24);
+      transition: transform 0.6s var(--ease-drape), box-shadow 0.6s var(--ease-drape);
+    }
+    .archival-photo-frame:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Müzik Ekolayzer Çubukları */
+    @keyframes noteWaveA { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+    @keyframes noteWaveB { 0%, 100% { height: 12px; } 50% { height: 4px; } }
+    @keyframes noteWaveC { 0%, 100% { height: 6px; } 50% { height: 13px; } }
+    .music-bars-active span:nth-child(1) { animation: noteWaveA 1.1s ease-in-out infinite; }
+    .music-bars-active span:nth-child(2) { animation: noteWaveB 1.3s ease-in-out infinite 0.16s; }
+    .music-bars-active span:nth-child(3) { animation: noteWaveC 1.2s ease-in-out infinite 0.32s; }
+
+    /* Özelleştirme Çekmecesi */
+    .studio-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.38s var(--ease-drape), visibility 0.38s;
+    }
+    .studio-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .studio-panel {
+      transform: translateX(100%);
+      transition: transform 0.52s var(--ease-drape);
+    }
+    .studio-overlay.is-open .studio-panel {
+      transform: translateX(0);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease-drape), transform 0.9s var(--ease-drape);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body data-courtyard-theme="wisteria" class="travertine-grain antialiased selection:bg-amber-900/15">
+
+  <!-- GİZLİ DOSYA YÜKLEYİCİLER -->
+  <input type="file" id="storyPortraitUpload" accept="image/*" class="hidden" />
+  <input type="file" id="galleryUpload0" accept="image/*" class="hidden" />
+  <input type="file" id="galleryUpload1" accept="image/*" class="hidden" />
+  <input type="file" id="galleryUpload2" accept="image/*" class="hidden" />
+  <input type="file" id="customMusicUpload" accept="audio/mp3,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/*" class="hidden" />
+
+  <!-- YÜZEN SAĞ ALT MÜZİK BUTONU ("MÜZİĞİ ÇAL" / "MÜZİK ÇALIYOR") -->
+  <button id="floatingAudioBtn" type="button" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#FCF9F4]/95 text-[#251F1A] shadow-[0_14px_34px_rgba(37,31,26,0.22)] border border-stone-300/80 backdrop-blur-md transition transform hover:scale-105 active:scale-95">
+    <span id="audioEqBars" class="flex items-end gap-[2.5px] h-3.5">
+      <span class="w-[2px] h-1.5 bg-[#7B5BA6] rounded-full"></span>
+      <span class="w-[2px] h-3 bg-[#7B5BA6] rounded-full"></span>
+      <span class="w-[2px] h-2 bg-[#7B5BA6] rounded-full"></span>
+    </span>
+    <span id="floatingAudioLabel" data-i18n="playMusicBtn" class="text-[11px] font-medium tracking-[0.18em] uppercase">
+      MÜZİĞİ ÇAL
+    </span>
+  </button>
+
+  <!-- ======================================================================= -->
+  <!-- BÖLÜM 1: KLASİK TRAVERTEN SÜTUNLAR, MOR SALKIM VE KETEN PERDE SAHNESİ   -->
+  <!-- ======================================================================= -->
+  <section id="courtyardHero" class="courtyard-hero-stage travertine-grain select-none">
+    <!-- Suluboya Kireç Badana Avlu Duvarı -->
+    <div class="limewash-clouds"></div>
+
+    <!-- Süzülen Mor Salkım Yaprakları Katmanı -->
+    <div id="petalRainLayer" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+    <!-- ÜST TAŞ LENTO (ARCHITRAVE) -->
+    <div class="absolute top-0 left-0 right-0 h-11 sm:h-12 z-20 flex items-center justify-center border-b border-stone-600/20 shadow-md"
+         style="background: linear-gradient(180deg, var(--stone-light) 0%, var(--stone-mid) 75%, var(--stone-dark) 100%);">
+      <span data-i18n="lintelInviteTag" class="pre-curtain-ui font-display text-[10px] sm:text-xs tracking-[0.36em] uppercase text-stone-800/85">
+        SİZE ÖZEL BİR DAVET
+      </span>
+    </div>
+
+    <!-- ÜST KONTROL ÇUBUĞU (Açılış Öncesi: GEÇ | Açılış Sonrası: A|M SÜTUN PERDESİ + TR DE EN PL + Özelleştir) -->
+    <div class="absolute top-14 left-0 right-0 z-30 px-4 sm:px-8">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <!-- Açılış Sonrası Sol Marka -->
+        <div class="post-curtain-header flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FCF9F4]/80 backdrop-blur-md border border-stone-300/70 shadow-sm">
+          <span id="brandMonogram" class="font-serif text-sm tracking-widest font-medium text-stone-900">A | M</span>
+          <span data-i18n="brandName" class="hidden sm:inline font-display text-[10px] tracking-[0.28em] uppercase text-stone-600">
+            SÜTUN PERDESİ
+          </span>
+        </div>
+
+        <!-- Açılış Öncesi Sağ GEÇ Butonu -->
+        <button id="skipCurtainBtn" type="button" data-i18n="skipBtn" class="pre-curtain-ui ml-auto px-4 py-1.5 rounded-full bg-[#FCF9F4]/85 hover:bg-white text-stone-800 text-[10px] font-medium tracking-[0.22em] uppercase shadow-md backdrop-blur-md border border-stone-300/70 transition active:scale-95">
+          GEÇ
+        </button>
+
+        <!-- Açılış Sonrası Sağ Dil & Özelleştir -->
+        <div class="post-curtain-header flex items-center gap-2">
+          <div class="flex items-center rounded-full bg-[#FCF9F4]/85 backdrop-blur-md border border-stone-300/70 p-0.5 text-[10px] tracking-widest uppercase shadow-sm">
+            <button type="button" data-lang="tr" class="lang-pill px-2 py-1 rounded-full font-semibold bg-stone-900 text-amber-50 transition">TR</button>
+            <button type="button" data-lang="de" class="lang-pill px-2 py-1 rounded-full text-stone-600 hover:text-stone-950 transition">DE</button>
+            <button type="button" data-lang="en" class="lang-pill px-2 py-1 rounded-full text-stone-600 hover:text-stone-950 transition">EN</button>
+            <button type="button" data-lang="pl" class="lang-pill px-2 py-1 rounded-full text-stone-600 hover:text-stone-950 transition">PL</button>
+          </div>
+
+          <button id="openStudioPanelBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-50 text-[10px] sm:text-[11px] font-medium tracking-wider uppercase shadow-md transition active:scale-95">
+            ✎ <span data-i18n="customizeBtn">Özelleştir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOL & SAĞ YİVLİ TRAVERTEN İYON/KORİNT SÜTUNLAR (SVG MİMARİ İLLÜSTRASYON) -->
+    <!-- Sol Sütun -->
+    <div class="absolute top-10 bottom-6 left-0 w-16 sm:w-28 md:w-36 z-20 pointer-events-none">
+      <svg viewBox="0 0 140 800" preserveAspectRatio="none" class="w-full h-full drop-shadow-[10px_0_20px_rgba(58,46,32,0.28)]">
+        <defs>
+          <linearGradient id="colBodyGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--stone-dark)"/>
+            <stop offset="32%" stop-color="var(--stone-light)"/>
+            <stop offset="68%" stop-color="var(--stone-mid)"/>
+            <stop offset="100%" stop-color="var(--stone-shadow)"/>
+          </linearGradient>
+        </defs>
+        <!-- Başlık (Capital) -->
+        <rect x="0" y="0" width="136" height="22" rx="3" fill="url(#colBodyGradL)"/>
+        <path d="M4,22 Q22,52 16,66 L118,66 Q112,52 132,22 Z" fill="url(#colBodyGradL)"/>
+        <circle cx="118" cy="34" r="14" fill="var(--stone-light)" stroke="var(--stone-shadow)" stroke-width="2"/>
+        <circle cx="118" cy="34" r="6" fill="var(--stone-mid)"/>
+        <!-- Yivli Sütun Gövdesi (Fluted Shaft) -->
+        <rect x="12" y="66" width="104" height="684" fill="url(#colBodyGradL)"/>
+        <!-- Yiv Kanalları -->
+        <g stroke="var(--stone-shadow)" stroke-opacity="0.35" stroke-width="2.2">
+          <line x1="28" y1="76" x2="28" y2="740"/>
+          <line x1="46" y1="76" x2="46" y2="740"/>
+          <line x1="64" y1="76" x2="64" y2="740"/>
+          <line x1="82" y1="76" x2="82" y2="740"/>
+          <line x1="100" y1="76" x2="100" y2="740"/>
+        </g>
+        <!-- Sütun Kaidesi (Base) -->
+        <rect x="6" y="750" width="118" height="22" rx="4" fill="url(#colBodyGradL)"/>
+        <rect x="0" y="772" width="134" height="28" rx="2" fill="url(#colBodyGradL)"/>
+      </svg>
+    </div>
+
+    <!-- Sağ Sütun -->
+    <div class="absolute top-10 bottom-6 right-0 w-16 sm:w-28 md:w-36 z-20 pointer-events-none">
+      <svg viewBox="0 0 140 800" preserveAspectRatio="none" class="w-full h-full drop-shadow-[-10px_0_20px_rgba(58,46,32,0.28)]">
+        <defs>
+          <linearGradient id="colBodyGradR" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="var(--stone-dark)"/>
+            <stop offset="32%" stop-color="var(--stone-light)"/>
+            <stop offset="68%" stop-color="var(--stone-mid)"/>
+            <stop offset="100%" stop-color="var(--stone-shadow)"/>
+          </linearGradient>
+        </defs>
+        <!-- Başlık -->
+        <rect x="4" y="0" width="136" height="22" rx="3" fill="url(#colBodyGradR)"/>
+        <path d="M8,22 Q28,52 22,66 L124,66 Q118,52 136,22 Z" fill="url(#colBodyGradR)"/>
+        <circle cx="22" cy="34" r="14" fill="var(--stone-light)" stroke="var(--stone-shadow)" stroke-width="2"/>
+        <circle cx="22" cy="34" r="6" fill="var(--stone-mid)"/>
+        <!-- Yivli Gövde -->
+        <rect x="24" y="66" width="104" height="684" fill="url(#colBodyGradR)"/>
+        <g stroke="var(--stone-shadow)" stroke-opacity="0.35" stroke-width="2.2">
+          <line x1="40" y1="76" x2="40" y2="740"/>
+          <line x1="58" y1="76" x2="58" y2="740"/>
+          <line x1="76" y1="76" x2="76" y2="740"/>
+          <line x1="94" y1="76" x2="94" y2="740"/>
+          <line x1="112" y1="76" x2="112" y2="740"/>
+        </g>
+        <!-- Kaide -->
+        <rect x="16" y="750" width="118" height="22" rx="4" fill="url(#colBodyGradR)"/>
+        <rect x="6" y="772" width="134" height="28" rx="2" fill="url(#colBodyGradR)"/>
+      </svg>
+    </div>
+
+    <!-- ÜSTTEN SARKAN MOR SALKIM (WISTERIA) ÇİÇEK KÜMELERİ VE ZEYTİN YAPRAKLARI -->
+    <svg aria-hidden="true" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMin slice" class="w-full h-56 sm:h-72 absolute top-9 left-0 right-0 z-20 pointer-events-none overflow-visible">
+      <defs>
+        <filter id="botanicalShadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="3" dy="8" stdDeviation="5" flood-color="#3C2D1E" flood-opacity="0.22"/>
+        </filter>
+      </defs>
+
+      <g filter="url(#botanicalShadow)">
+        <!-- Yaprak Dalları -->
+        <path d="M-10,12 Q180,45 360,8" stroke="var(--foliage-dark)" stroke-width="3" fill="none"/>
+        <path d="M1010,10 Q810,48 610,6" stroke="var(--foliage-dark)" stroke-width="3" fill="none"/>
+
+        <!-- Sol Mor Salkım Kümesi 1 -->
+        <g class="wisteria-sway-a">
+          <ellipse cx="145" cy="48" rx="18" ry="11" fill="var(--blossom-deep)"/>
+          <ellipse cx="164" cy="54" rx="17" ry="10" fill="var(--blossom-mid)"/>
+          <ellipse cx="142" cy="74" rx="19" ry="11" fill="var(--blossom-mid)"/>
+          <ellipse cx="162" cy="82" rx="16" ry="10" fill="var(--blossom-light)"/>
+          <ellipse cx="148" cy="102" rx="17" ry="10" fill="var(--blossom-deep)"/>
+          <ellipse cx="158" cy="124" rx="14" ry="9" fill="var(--blossom-mid)"/>
+          <ellipse cx="151" cy="146" rx="11" ry="8" fill="var(--blossom-light)"/>
+          <ellipse cx="154" cy="166" rx="8" ry="7" fill="var(--blossom-mid)"/>
+        </g>
+
+        <!-- Sol İnce Salkım Kümesi 2 -->
+        <g class="wisteria-sway-b">
+          <ellipse cx="228" cy="36" rx="15" ry="9" fill="var(--blossom-mid)"/>
+          <ellipse cx="236" cy="56" rx="14" ry="9" fill="var(--blossom-light)"/>
+          <ellipse cx="229" cy="78" rx="12" ry="8" fill="var(--blossom-deep)"/>
+          <ellipse cx="233" cy="98" rx="9" ry="7" fill="var(--blossom-mid)"/>
+        </g>
+
+        <!-- Sağ Büyük Mor Salkım Kümesi 1 -->
+        <g class="wisteria-sway-b">
+          <ellipse cx="845" cy="44" rx="20" ry="12" fill="var(--blossom-deep)"/>
+          <ellipse cx="822" cy="52" rx="18" ry="11" fill="var(--blossom-mid)"/>
+          <ellipse cx="848" cy="74" rx="21" ry="12" fill="var(--blossom-mid)"/>
+          <ellipse cx="825" cy="84" rx="17" ry="10" fill="var(--blossom-light)"/>
+          <ellipse cx="842" cy="106" rx="18" ry="11" fill="var(--blossom-deep)"/>
+          <ellipse cx="830" cy="130" rx="15" ry="9" fill="var(--blossom-mid)"/>
+          <ellipse cx="840" cy="154" rx="12" ry="8" fill="var(--blossom-light)"/>
+          <ellipse cx="835" cy="176" rx="9" ry="7" fill="var(--blossom-deep)"/>
+        </g>
+
+        <!-- Sağ Orta Salkım Kümesi 2 -->
+        <g class="wisteria-sway-a">
+          <ellipse cx="755" cy="34" rx="17" ry="10" fill="var(--blossom-mid)"/>
+          <ellipse cx="766" cy="56" rx="16" ry="10" fill="var(--blossom-deep)"/>
+          <ellipse cx="754" cy="78" rx="14" ry="9" fill="var(--blossom-light)"/>
+          <ellipse cx="762" cy="100" rx="11" ry="8" fill="var(--blossom-mid)"/>
+          <ellipse cx="758" cy="120" rx="8" ry="6" fill="var(--blossom-light)"/>
+        </g>
+
+        <!-- Zeytin / Yeşil Yaprak Vurguları -->
+        <g fill="var(--foliage-light)" opacity="0.88">
+          <ellipse cx="110" cy="24" rx="16" ry="6" transform="rotate(-18 110 24)"/>
+          <ellipse cx="185" cy="26" rx="15" ry="5.5" transform="rotate(14 185 26)"/>
+          <ellipse cx="268" cy="20" rx="14" ry="5" transform="rotate(-12 268 20)"/>
+          <ellipse cx="722" cy="20" rx="15" ry="5.5" transform="rotate(15 722 20)"/>
+          <ellipse cx="798" cy="25" rx="16" ry="6" transform="rotate(-16 798 25)"/>
+          <ellipse cx="888" cy="22" rx="15" ry="5.5" transform="rotate(20 888 22)"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- SOL & SAĞ KETEN PERDE KANATLARI -->
+    <div id="curtainLeftPanel" class="linen-curtain-panel linen-curtain-left">
+      <div class="curtain-tieback-shadow"></div>
+    </div>
+    <div id="curtainRightPanel" class="linen-curtain-panel linen-curtain-right">
+      <div class="curtain-tieback-shadow"></div>
+    </div>
+
+    <!-- Çapraz Pencere Güneş Işığı Hüzmesi -->
+    <div class="pointer-events-none absolute inset-0 z-17 opacity-45"
+         style="background: linear-gradient(122deg, rgba(255,252,244,0.52) 0%, transparent 44%, rgba(255,248,232,0.34) 68%, transparent 100%);"></div>
+
+    <!-- PERDE ARALANDIKTAN SONRA ORTADA GÖRÜNEN DAVET YAZISI -->
+    <div class="relative z-15 h-full flex flex-col items-center justify-center px-16 sm:px-32 text-center">
+      <div class="courtyard-revealed-copy max-w-md mx-auto space-y-4">
+        <span data-i18n="curtainPartedTag" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase opacity-75 block">
+          PERDE SİZİN İÇİN ARALANDI
+        </span>
+
+        <h1 class="font-serif font-light text-5xl sm:text-7xl tracking-tight leading-[0.96]">
+          <span id="heroBrideDisplay" class="block">Alara</span>
+          <span class="font-serif italic text-2xl sm:text-3xl my-1 block" style="color: var(--accent-gold);">&amp;</span>
+          <span id="heroGroomDisplay" class="block">Mert</span>
+        </h1>
+
+        <p id="heroCourtyardNote" class="font-serif italic text-base sm:text-xl leading-relaxed opacity-85 pt-2">
+          Keten perdenin aralandığı bu akşam, taş avluda başlayacak yeni hayatımıza sizi de bekliyoruz.
+        </p>
+
+        <div class="pt-2 font-display text-[10px] sm:text-xs tracking-[0.24em] uppercase opacity-90">
+          <span id="heroDateTimeLine">9 MART 2027 SALI  19:00</span>
+          <span class="mx-1.5" style="color: var(--accent-gold);">•</span>
+          <span id="heroVenueShortLine">ASTERİA TAŞ AVLU</span>
+        </div>
+
+        <div class="pt-3">
+          <a href="#countdownSection" class="inline-flex items-center gap-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.28em] uppercase opacity-80 hover:opacity-100 transition">
+            <span data-i18n="enterCourtyardCta">AVLUYA GEÇİN</span>
+            <span>↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- AÇILIŞ BUTONU ("DAVETİ AÇ" / "PERDEYİ ARALAYIN") -->
+    <div class="pre-curtain-ui absolute bottom-10 left-0 right-0 z-30 text-center px-6">
+      <button id="openCurtainCtaBtn" type="button" class="px-11 py-4 rounded-full bg-[#FAF6EF]/90 hover:bg-white text-stone-900 text-xs font-medium tracking-[0.26em] uppercase shadow-[0_18px_38px_rgba(48,38,24,0.26)] backdrop-blur-md border border-stone-300/80 transition duration-500 active:scale-95">
+        <span data-i18n="openInviteBtn">DAVETİ AÇ</span>
+      </button>
+      <span data-i18n="partCurtainHint" class="block text-[10px] tracking-[0.24em] uppercase text-stone-800/75 mt-3">
+        PERDEYİ ARALAYIN
+      </span>
+    </div>
+
+    <!-- ALT TRAVERTEN EŞİK ZEMİNİ -->
+    <div class="absolute bottom-0 left-0 right-0 h-7 z-20 border-t border-stone-600/20"
+         style="background: linear-gradient(180deg, var(--stone-light) 0%, var(--stone-mid) 100%);"></div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- EDİTORYAL İÇERİK AKIŞI (SICAK KİREÇTAŞI #F7F1E8 & TRAVERTEN BANTLAR)     -->
+  <!-- ======================================================================= -->
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 pt-6 pb-28 space-y-20 sm:space-y-28">
+
+    <!-- Üst Traverten Taş Bant -->
+    <div class="travertine-divider-band"></div>
+
+    <!-- BÖLÜM 2: GERİ SAYIM SAYACI ("AVLUDA BULUŞMAMIZA") -->
+    <section id="countdownSection" class="reveal-on-scroll space-y-8">
+      <div class="space-y-3">
+        <span data-i18n="countdownTag" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase block" style="color: var(--accent-gold);">
+          AVLUDA BULUŞMAMIZA
+        </span>
+        <h2 data-i18n="countdownHeadline" class="font-serif font-light text-4xl sm:text-6xl leading-[1.06] tracking-tight">
+          Işık traverten duvarlarda ilerliyor; aynı avluda buluşmamıza az kaldı.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-4 pt-4 pb-2 text-center">
+        <div class="px-2">
+          <span id="cntDays" class="font-serif text-4xl sm:text-6xl font-light tabular-nums block">00</span>
+          <span data-i18n="unitDays" class="font-display text-[9px] sm:text-[10px] tracking-[0.26em] uppercase opacity-65 mt-1.5 block">GÜN</span>
+        </div>
+        <div class="px-2 border-l" style="border-color: var(--hairline);">
+          <span id="cntHours" class="font-serif text-4xl sm:text-6xl font-light tabular-nums block">00</span>
+          <span data-i18n="unitHours" class="font-display text-[9px] sm:text-[10px] tracking-[0.26em] uppercase opacity-65 mt-1.5 block">SAAT</span>
+        </div>
+        <div class="px-2 border-l" style="border-color: var(--hairline);">
+          <span id="cntMinutes" class="font-serif text-4xl sm:text-6xl font-light tabular-nums block">00</span>
+          <span data-i18n="unitMinutes" class="font-display text-[9px] sm:text-[10px] tracking-[0.26em] uppercase opacity-65 mt-1.5 block">DAKİKA</span>
+        </div>
+        <div class="px-2 border-l" style="border-color: var(--hairline);">
+          <span id="cntSeconds" class="font-serif text-4xl sm:text-6xl font-light tabular-nums block" style="color: var(--accent-gold);">00</span>
+          <span data-i18n="unitSeconds" class="font-display text-[9px] sm:text-[10px] tracking-[0.26em] uppercase opacity-65 mt-1.5 block">SANİYE</span>
+        </div>
+      </div>
+
+      <!-- Alt Traverten Taş Bant -->
+      <div class="travertine-divider-band"></div>
+    </section>
+
+    <!-- BÖLÜM 3: 01 • AVLU DEFTERİ (HİKAYEMİZ & EDİTORYAL PORTRE) -->
+    <section id="storySection" class="reveal-on-scroll space-y-8">
+      <div class="flex items-start gap-4 sm:gap-5">
+        <span class="w-10 h-10 rounded-full border flex items-center justify-center font-display text-xs tracking-widest shrink-0 mt-1" style="border-color: var(--hairline); color: var(--accent-gold);">
+          01
+        </span>
+        <div class="space-y-2">
+          <span data-i18n="storyTag" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase block" style="color: var(--accent-gold);">
+            AVLU DEFTERİ
+          </span>
+          <h2 id="storyHeadlineDisplay" class="font-serif font-light text-4xl sm:text-6xl leading-[1.04]">
+            Aynı taş yolda büyüyen hikayemiz
+          </h2>
+        </div>
+      </div>
+
+      <!-- Dikey Editoryal Çift Portresi Çerçevesi -->
+      <div class="max-w-md mx-auto pt-2">
+        <div class="archival-photo-frame relative group">
+          <div class="aspect-[4/5] overflow-hidden bg-stone-200 relative">
+            <img id="storyCoupleImg" alt="Alara ve Mert" class="w-full h-full object-cover" />
+          </div>
+          <button type="button" onclick="triggerPhotoSlot('story')" class="mt-3 w-full py-2 text-[10px] font-display tracking-[0.24em] uppercase border hover:bg-stone-900/5 transition" style="border-color: var(--hairline);">
+            📷 <span data-i18n="uploadPhotoLabel">Fotoğraf Yükle</span>
+          </button>
+        </div>
+        <p id="storyDateCaption" class="text-center font-display text-xs tracking-[0.28em] uppercase opacity-75 mt-4">
+          28.10.2021
+        </p>
+      </div>
+
+      <!-- Drop-Cap Hikaye Paragrafı -->
+      <div class="max-w-xl mx-auto pt-2">
+        <p id="storyNarrativeBody" class="editorial-drop-cap text-sm sm:text-base font-light leading-relaxed opacity-90">
+          Hikayemiz Urla’da küçük bir kitapçıda başladı, taş avlularda uzayan sohbetler ve Ege yollarında biriktirdiğimiz anılarla büyüdü. Şimdi aynı sütunların arasında en sevdiğimiz insanlarla yeni hayatımıza başlıyoruz.
+        </p>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: 02 • GÜNÜN AKIŞI & MEKAN -->
+    <section id="venueSection" class="reveal-on-scroll courtyard-paper-card rounded-sm p-6 sm:p-12 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b" style="border-color: var(--hairline);">
+        <div class="flex items-start gap-4">
+          <span class="w-10 h-10 rounded-full border flex items-center justify-center font-display text-xs tracking-widest shrink-0 mt-1" style="border-color: var(--hairline); color: var(--accent-gold);">
+            02
+          </span>
+          <div>
+            <span data-i18n="ceremonyTag" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase block" style="color: var(--accent-gold);">
+              GÜNÜN AKIŞI &amp; MEKAN
+            </span>
+            <h2 id="venueNameDisplay" class="font-serif text-3xl sm:text-5xl font-light mt-1">
+              Asteria Taş Avlu
+            </h2>
+            <p id="venueAddressDisplay" class="text-xs sm:text-sm font-light mt-1.5" style="color: var(--ink-muted);">
+              İskele Mah. 2140 Sok. No:8 Urla / İzmir
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a id="venueMapsLink" href="https://www.google.com/maps/search/?api=1&query=Urla+Izmir" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase bg-stone-900 text-amber-50 hover:bg-stone-800 transition">
+            <span data-i18n="openMapsLabel">Haritada Aç</span> ↗
+          </a>
+          <button id="copyAddressBtn" type="button" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-black/5 transition" style="border-color: var(--hairline);">
+            <span data-i18n="copyAddressLabel">Adresi Kopyala</span>
+          </button>
+          <button id="downloadIcsBtn" type="button" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-black/5 transition" style="border-color: var(--hairline);">
+            <span data-i18n="addCalendarLabel">Takvime Ekle (.ics)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Program Akışı -->
+      <div id="scheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- BÖLÜM 5: 03 • ANILAR & AVLU DİLEK DEFTERİ -->
+    <section id="galleryAndRsvp" class="reveal-on-scroll space-y-12">
+      <!-- 3 Kartlık Editoryal Galeri -->
+      <div class="space-y-6">
+        <div class="flex items-center gap-4">
+          <span class="w-10 h-10 rounded-full border flex items-center justify-center font-display text-xs tracking-widest shrink-0" style="border-color: var(--hairline); color: var(--accent-gold);">
+            03
+          </span>
+          <div>
+            <span data-i18n="galleryTag" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase block" style="color: var(--accent-gold);">
+              ANILAR &amp; DİLEK DEFTERİ
+            </span>
+            <h2 data-i18n="galleryHeading" class="font-serif text-3xl sm:text-5xl font-light">
+              Avludan Kareler
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="archival-photo-frame">
+            <div class="aspect-[3/4] overflow-hidden bg-stone-200">
+              <img id="galImg0" alt="Avlu Karesi 1" class="w-full h-full object-cover" />
+            </div>
+            <button type="button" onclick="triggerPhotoSlot(0)" class="mt-2.5 w-full py-1.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-stone-900/5 transition" style="border-color: var(--hairline);">
+              📷 <span data-i18n="uploadPhotoLabel">Fotoğraf Yükle</span>
+            </button>
+          </div>
+
+          <div class="archival-photo-frame sm:mt-6">
+            <div class="aspect-[3/4] overflow-hidden bg-stone-200">
+              <img id="galImg1" alt="Avlu Karesi 2" class="w-full h-full object-cover" />
+            </div>
+            <button type="button" onclick="triggerPhotoSlot(1)" class="mt-2.5 w-full py-1.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-stone-900/5 transition" style="border-color: var(--hairline);">
+              📷 <span data-i18n="uploadPhotoLabel">Fotoğraf Yükle</span>
+            </button>
+          </div>
+
+          <div class="archival-photo-frame">
+            <div class="aspect-[3/4] overflow-hidden bg-stone-200">
+              <img id="galImg2" alt="Avlu Karesi 3" class="w-full h-full object-cover" />
+            </div>
+            <button type="button" onclick="triggerPhotoSlot(2)" class="mt-2.5 w-full py-1.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-stone-900/5 transition" style="border-color: var(--hairline);">
+              📷 <span data-i18n="uploadPhotoLabel">Fotoğraf Yükle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LCV Formu & Canlı Avlu Defteri -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-6 courtyard-paper-card rounded-sm p-6 sm:p-9 space-y-5">
+          <div>
+            <span data-i18n="rsvpEyebrow" class="font-display text-[10px] tracking-[0.3em] uppercase" style="color: var(--accent-gold);">
+              KATILIM BİLDİRİMİ
+            </span>
+            <h3 data-i18n="rsvpTitle" class="font-serif text-3xl sm:text-4xl font-normal mt-1">LCV &amp; Tebrik</h3>
+          </div>
+
+          <form id="courtyardRsvpForm" class="space-y-4">
+            <input id="rsvpGuestName" type="text" required placeholder="Adınız Soyadınız" class="w-full px-3 py-3 text-xs sm:text-sm bg-transparent border-b focus:outline-none" style="border-color: var(--hairline);" />
+
+            <div class="grid grid-cols-2 gap-3">
+              <select id="rsvpAttendStatus" class="px-2.5 py-3 text-xs bg-transparent border-b focus:outline-none" style="border-color: var(--hairline);">
+                <option value="Memnuniyetle Katılıyorum">Memnuniyetle Katılıyorum</option>
+                <option value="Maalesef Katılamıyorum">Maalesef Katılamıyorum</option>
+              </select>
+              <select id="rsvpPartySize" class="px-2.5 py-3 text-xs bg-transparent border-b focus:outline-none" style="border-color: var(--hairline);">
+                <option value="1 Kişi">1 Kişi</option>
+                <option value="2 Kişi" selected>2 Kişi</option>
+                <option value="3 Kişi">3 Kişi</option>
+                <option value="4 Kişi">4 Kişi</option>
+              </select>
+            </div>
+
+            <textarea id="rsvpGuestWish" rows="3" placeholder="Avlu defterine tebrik mesajınız..." class="w-full px-3 py-3 text-xs sm:text-sm bg-transparent border focus:outline-none resize-none" style="border-color: var(--hairline);"></textarea>
+
+            <button type="submit" class="w-full py-3.5 text-[10px] font-display tracking-[0.26em] uppercase bg-stone-900 text-amber-50 hover:bg-stone-800 transition">
+              <span data-i18n="sendRsvpLabel">Yanıtı Gönder &amp; Deftere Ekle</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="md:col-span-6 courtyard-paper-card rounded-sm p-6 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span data-i18n="guestbookEyebrow" class="font-display text-[10px] tracking-[0.3em] uppercase" style="color: var(--accent-gold);">
+                  MİSAFİR NOTLARI
+                </span>
+                <h3 data-i18n="guestbookTitle" class="font-serif text-3xl sm:text-4xl font-normal mt-1">Avlu Defteri</h3>
+              </div>
+              <span id="wishBadgeCount" class="px-3 py-1 border font-display text-[10px] tracking-widest" style="border-color: var(--hairline); color: var(--accent-gold);">
+                2 NOT
+              </span>
+            </div>
+
+            <div id="guestbookEntries" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+              <article class="pl-4 border-l-2 py-1" style="border-color: var(--accent-gold);">
+                <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--ink-muted);">
+                  <strong class="font-medium text-stone-900">İrem &amp; Caner Özkan</strong>
+                  <span>Memnuniyetle Katılıyorum • 2 Kişi</span>
+                </div>
+                <p class="font-serif italic text-lg leading-snug">
+                  “Urla’daki o küçük kitapçıdan bugüne uzanan yolculuğunuz ömür boyu sevgiyle sürsün!”
+                </p>
+              </article>
+
+              <article class="pl-4 border-l-2 py-1" style="border-color: var(--accent-gold);">
+                <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--ink-muted);">
+                  <strong class="font-medium text-stone-900">Selin Arslan</strong>
+                  <span>Memnuniyetle Katılıyorum • 1 Kişi</span>
+                </div>
+                <p class="font-serif italic text-lg leading-snug">
+                  “Mor salkımların altında bu masalsı akşamda yanınızda olmak büyük mutluluk.”
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MÜŞTERİ ÖZELLEŞTİRME STÜDYOSU ÇEKMECESİ ("Özelleştir")                  -->
+  <!-- ======================================================================= -->
+  <aside id="studioDrawerWrap" class="studio-overlay fixed inset-0 z-50">
+    <div id="studioOverlayClose" class="absolute inset-0 bg-stone-950/65 backdrop-blur-sm"></div>
+    <div class="studio-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#1D1916] text-stone-100 border-l border-white/10 p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="font-display text-[10px] tracking-[0.28em] text-amber-200/80 uppercase">Sütun Perdesi Stüdyosu</span>
+            <h3 class="font-serif text-2xl font-light">Davetiyeyi Özelleştir</h3>
+          </div>
+          <button id="closeStudioPanelBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+        </div>
+
+        <!-- 1. 4 Avlu & Botanik Teması -->
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-stone-400 mb-2">Tema &amp; Atmosfer</span>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-theme-opt="wisteria" class="theme-opt-btn p-2.5 rounded-xl border border-amber-200/50 bg-white/10 flex items-center justify-between text-xs text-left">
+              <span>1. Asteria Traverten &amp; Mor Salkım</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#F2E2C9] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#7B5BA6] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-opt="olive" class="theme-opt-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>2. Ege Kireçtaşı &amp; Zeytin Dalı</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#EFECE3] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#5C704E] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-opt="nocturne" class="theme-opt-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>3. Gece Avlusu &amp; Şampanya</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#1E2533] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#EAE1D0] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-opt="rose" class="theme-opt-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>4. Gül Kurusu &amp; Antik Mermer</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#F4E2DC] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#A65E6E] border border-white/30"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Oda Müziği & MP3/WAV Yükleme -->
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-amber-200/80 block">Avlu Müziği</span>
+              <strong id="studioTrackLabel" class="text-xs text-white block truncate max-w-[185px]">Yaylılar &amp; Arp Oda Müziği</strong>
+            </div>
+            <button type="button" onclick="document.getElementById('customMusicUpload').click()" class="px-3 py-1.5 rounded-lg bg-amber-200 text-stone-950 text-[11px] font-medium shrink-0">
+              MP3 / WAV Yükle
+            </button>
+          </div>
+          <div>
+            <label class="block text-[10px] text-stone-400 mb-1">Ses Seviyesi</label>
+            <input id="studioVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.72" class="w-full accent-amber-200" />
+          </div>
+        </div>
+
+        <!-- 3. İsimler, Tarih, Mekan & Hikaye Düzenleme -->
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Gelin Adı</label>
+              <input id="inpBride" type="text" value="Alara" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Damat Adı</label>
+              <input id="inpGroom" type="text" value="Mert" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Tarih &amp; Saat Satırı</label>
+              <input id="inpDateTimeLine" type="text" value="9 MART 2027 SALI  19:00" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Geri Sayım Tarihi</label>
+              <input id="inpIsoCountdown" type="datetime-local" value="2027-03-09T19:00" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Mekan Adı</label>
+            <input id="inpVenueName" type="text" value="Asteria Taş Avlu" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Mekan Adresi</label>
+            <input id="inpVenueAddress" type="text" value="İskele Mah. 2140 Sok. No:8 Urla / İzmir" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Perde Altı Davet Notu</label>
+            <textarea id="inpCourtyardNote" rows="2" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white resize-none">Keten perdenin aralandığı bu akşam, taş avluda başlayacak yeni hayatımıza sizi de bekliyoruz.</textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">01 Bölüm Başlığı</label>
+              <input id="inpStoryTitle" type="text" value="Aynı taş yolda büyüyen hikayemiz" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Portre Altı Tarihi</label>
+              <input id="inpStoryDate" type="text" value="28.10.2021" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Hikayemiz Paragrafı</label>
+            <textarea id="inpStoryParagraph" rows="3" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white resize-none">Hikayemiz Urla’da küçük bir kitapçıda başladı, taş avlularda uzayan sohbetler ve Ege yollarında biriktirdiğimiz anılarla büyüdü. Şimdi aynı sütunların arasında en sevdiğimiz insanlarla yeni hayatımıza başlıyoruz.</textarea>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <span class="block text-[11px] text-amber-200/80 uppercase tracking-wider">Günün Akışı</span>
+            <input id="inpSch0" type="text" value="18:30 | Avluda Karşılama" class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="inpSch1" type="text" value="19:30 | Nikah Töreni" class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="inpSch2" type="text" value="20:30 | Akşam Yemeği & Müzik" class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="inpSch3" type="text" value="22:30 | İlk Dans & Kutlama" class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5 border-t border-white/10 space-y-2">
+        <button id="replayCurtainBtn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs tracking-wider uppercase text-amber-200">
+          Perdeyi Yeniden Kapat / İzle
+        </button>
+        <button id="applyStudioChangesBtn" type="button" class="w-full py-3 rounded-xl text-xs font-semibold tracking-wider uppercase bg-amber-200 text-stone-950">
+          Uygula &amp; Kapat
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div id="courtyardToast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-xs bg-stone-900/95 text-amber-50 border border-white/15 shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED FINE-ART EDITORIAL PORTRAITS (ZERO BROKEN EXTERNAL URLS)
+    // =========================================================================
+    function createEditorialArtworkDataUri(variant) {
+      const palettes = {
+        story: { bg1: '#E8DEC8', bg2: '#CBB89D', accent: '#7B5BA6', figure: '#3C322A', label: 'Alara & Mert' },
+        gal0:  { bg1: '#EFE6D5', bg2: '#D5C3A8', accent: '#8E73B0', figure: '#463A30', label: 'Taş Avlu' },
+        gal1:  { bg1: '#EAE0CE', bg2: '#C7B497', accent: '#6F8260', figure: '#3A3129', label: 'Mor Salkım' },
+        gal2:  { bg1: '#F1E8D8', bg2: '#D6C4A9', accent: '#A8844C', figure: '#42372D', label: 'Ege Akşamı' }
+      };
+      const p = palettes[variant] || palettes.story;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${p.bg1}"/>
+              <stop offset="100%" stop-color="${p.bg2}"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="35%" cy="28%" r="65%">
+              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="${p.bg1}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#bg)"/>
+          <rect width="600" height="750" fill="url(#sun)"/>
+          <!-- Klasik Kemer & Sütun Silüeti -->
+          <path d="M90,750 L90,260 C90,130 510,130 510,260 L510,750" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3"/>
+          <path d="M120,750 L120,275 C120,165 480,165 480,275 L480,750" fill="none" stroke="${p.figure}" stroke-opacity="0.14" stroke-width="1.5"/>
+          <!-- Editoryal Çift Silüeti (Fine-Art Line & Wash) -->
+          <g fill="${p.figure}" opacity="0.82">
+            <!-- Gelin -->
+            <circle cx="252" cy="342" r="32"/>
+            <path d="M196,595 C198,465 218,396 252,396 C286,396 304,465 308,595 Z" fill="#FAF6EE"/>
+            <path d="M196,595 C198,465 218,396 252,396 C286,396 304,465 308,595 Z" fill="none" stroke="${p.figure}" stroke-width="1.5" stroke-opacity="0.35"/>
+            <!-- Damat -->
+            <circle cx="348" cy="316" r="34"/>
+            <path d="M292,595 C296,445 316,374 348,374 C382,374 402,445 406,595 Z"/>
+          </g>
+          <!-- Sarkan Mor Salkım & Zeytin Dalları -->
+          <g fill="${p.accent}" opacity="0.55">
+            <ellipse cx="165" cy="175" rx="14" ry="8"/>
+            <ellipse cx="176" cy="194" rx="12" ry="7"/>
+            <ellipse cx="168" cy="212" rx="10" ry="6"/>
+            <ellipse cx="435" cy="178" rx="14" ry="8"/>
+            <ellipse cx="424" cy="198" rx="12" ry="7"/>
+            <ellipse cx="432" cy="216" rx="10" ry="6"/>
+          </g>
+          <text x="300" y="675" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="${p.figure}" opacity="0.65">${p.label}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    document.getElementById('storyCoupleImg').src = createEditorialArtworkDataUri('story');
+    document.getElementById('galImg0').src = createEditorialArtworkDataUri('gal0');
+    document.getElementById('galImg1').src = createEditorialArtworkDataUri('gal1');
+    document.getElementById('galImg2').src = createEditorialArtworkDataUri('gal2');
+
+    // =========================================================================
+    // 2. ÇOKLU DİL DESTEĞİ (TR / DE / EN / PL)
+    // =========================================================================
+    const DICT = {
+      tr: {
+        lintelInviteTag: 'SİZE ÖZEL BİR DAVET',
+        brandName: 'SÜTUN PERDESİ',
+        skipBtn: 'GEÇ',
+        customizeBtn: 'Özelleştir',
+        playMusicBtn: 'MÜZİĞİ ÇAL',
+        playingMusicBtn: 'MÜZİK ÇALIYOR',
+        curtainPartedTag: 'PERDE SİZİN İÇİN ARALANDI',
+        enterCourtyardCta: 'AVLUYA GEÇİN',
+        openInviteBtn: 'DAVETİ AÇ',
+        partCurtainHint: 'PERDEYİ ARALAYIN',
+        countdownTag: 'AVLUDA BULUŞMAMIZA',
+        countdownHeadline: 'Işık traverten duvarlarda ilerliyor; aynı avluda buluşmamıza az kaldı.',
+        unitDays: 'GÜN',
+        unitHours: 'SAAT',
+        unitMinutes: 'DAKİKA',
+        unitSeconds: 'SANİYE',
+        storyTag: 'AVLU DEFTERİ',
+        uploadPhotoLabel: 'Fotoğraf Yükle',
+        ceremonyTag: 'GÜNÜN AKIŞI & MEKAN',
+        openMapsLabel: 'Haritada Aç',
+        copyAddressLabel: 'Adresi Kopyala',
+        addCalendarLabel: 'Takvime Ekle (.ics)',
+        galleryTag: 'ANILAR & DİLEK DEFTERİ',
+        galleryHeading: 'Avludan Kareler',
+        rsvpEyebrow: 'KATILIM BİLDİRİMİ',
+        rsvpTitle: 'LCV & Tebrik',
+        sendRsvpLabel: 'Yanıtı Gönder & Deftere Ekle',
+        guestbookEyebrow: 'MİSAFİR NOTLARI',
+        guestbookTitle: 'Avlu Defteri'
+      },
+      de: {
+        lintelInviteTag: 'EINE BESONDERE EINLADUNG',
+        brandName: 'SÄULENVORHANG',
+        skipBtn: 'ÜBERSPRINGEN',
+        customizeBtn: 'Anpassen',
+        playMusicBtn: 'MUSIK SPIELEN',
+        playingMusicBtn: 'MUSIK LÄUFT',
+        curtainPartedTag: 'DER VORHANG HAT SICH GEÖFFNET',
+        enterCourtyardCta: 'ZUM INNENHOF',
+        openInviteBtn: 'EINLADUNG ÖFFNEN',
+        partCurtainHint: 'VORHANG ÖFFNEN',
+        countdownTag: 'BIS ZUM WIEDERSEHEN IM HOF',
+        countdownHeadline: 'Das Licht wandert über Travertinmauern; bald treffen wir uns im selben Hof.',
+        unitDays: 'TAGE',
+        unitHours: 'STUNDEN',
+        unitMinutes: 'MINUTEN',
+        unitSeconds: 'SEKUNDEN',
+        storyTag: 'HOFBUCH',
+        uploadPhotoLabel: 'Foto hochladen',
+        ceremonyTag: 'ABLAUF & ORT',
+        openMapsLabel: 'Auf Karte öffnen',
+        copyAddressLabel: 'Adresse kopieren',
+        addCalendarLabel: 'Kalender (.ics)',
+        galleryTag: 'ERINNERUNGEN & GÄSTEBUCH',
+        galleryHeading: 'Momente im Hof',
+        rsvpEyebrow: 'RÜCKMELDUNG',
+        rsvpTitle: 'Zusage & Wünsche',
+        sendRsvpLabel: 'Senden & Eintragen',
+        guestbookEyebrow: 'GÄSTENOTIZEN',
+        guestbookTitle: 'Hofbuch'
+      },
+      en: {
+        lintelInviteTag: 'A PRIVATE INVITATION FOR YOU',
+        brandName: 'COLONNADE DRAPE',
+        skipBtn: 'SKIP',
+        customizeBtn: 'Customize',
+        playMusicBtn: 'PLAY MUSIC',
+        playingMusicBtn: 'MUSIC PLAYING',
+        curtainPartedTag: 'THE CURTAIN HAS PARTED FOR YOU',
+        enterCourtyardCta: 'ENTER COURTYARD',
+        openInviteBtn: 'OPEN INVITATION',
+        partCurtainHint: 'PART THE CURTAIN',
+        countdownTag: 'UNTIL WE GATHER IN THE COURTYARD',
+        countdownHeadline: 'Light drifts across travertine walls; we gather in the courtyard soon.',
+        unitDays: 'DAYS',
+        unitHours: 'HOURS',
+        unitMinutes: 'MINUTES',
+        unitSeconds: 'SECONDS',
+        storyTag: 'COURTYARD JOURNAL',
+        uploadPhotoLabel: 'Upload Photo',
+        ceremonyTag: 'SCHEDULE & VENUE',
+        openMapsLabel: 'Open in Maps',
+        copyAddressLabel: 'Copy Address',
+        addCalendarLabel: 'Add to Calendar (.ics)',
+        galleryTag: 'MEMORIES & GUESTBOOK',
+        galleryHeading: 'Courtyard Frames',
+        rsvpEyebrow: 'ATTENDANCE',
+        rsvpTitle: 'RSVP & Blessings',
+        sendRsvpLabel: 'Send & Sign Journal',
+        guestbookEyebrow: 'GUEST NOTES',
+        guestbookTitle: 'Courtyard Guestbook'
+      },
+      pl: {
+        lintelInviteTag: 'WYJĄTKOWE ZAPROSZENIE',
+        brandName: 'ZASŁONA KOLUMN',
+        skipBtn: 'POMIŃ',
+        customizeBtn: 'Dostosuj',
+        playMusicBtn: 'WŁĄCZ MUZYKĘ',
+        playingMusicBtn: 'MUZYKA GRA',
+        curtainPartedTag: 'ZASŁONA ROZSUNĘŁA SIĘ DLA CIEBIE',
+        enterCourtyardCta: 'WEJDŹ NA DZIEDZINIEC',
+        openInviteBtn: 'OTWÓRZ ZAPROSZENIE',
+        partCurtainHint: 'ROZSUŃ ZASŁONĘ',
+        countdownTag: 'DO SPOTKANIA NA DZIEDZIŃCU',
+        countdownHeadline: 'Światło przesuwa się po trawertynie; wkrótce spotkamy się na dziedzińcu.',
+        unitDays: 'DNI',
+        unitHours: 'GODZ.',
+        unitMinutes: 'MIN.',
+        unitSeconds: 'SEK.',
+        storyTag: 'KRONIKA DZIEDZIŃCA',
+        uploadPhotoLabel: 'Dodaj zdjęcie',
+        ceremonyTag: 'HARMONOGRAM I MIEJSCE',
+        openMapsLabel: 'Otwórz mapę',
+        copyAddressLabel: 'Kopiuj adres',
+        addCalendarLabel: 'Kalendarz (.ics)',
+        galleryTag: 'WSPOMNIENIA I KSIĘGA GOŚCI',
+        galleryHeading: 'Kadry z Dziedzińca',
+        rsvpEyebrow: 'POTWIERDZENIE',
+        rsvpTitle: 'RSVP i Życzenia',
+        sendRsvpLabel: 'Wyślij i Zapisz',
+        guestbookEyebrow: 'WPISY GOŚCI',
+        guestbookTitle: 'Księga Dziedzińca'
+      }
+    };
+
+    let currentLocale = 'tr';
+
+    function applyLocale(lang) {
+      if (!DICT[lang]) return;
+      currentLocale = lang;
+      const d = DICT[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) {
+          if (k === 'playMusicBtn' || k === 'playingMusicBtn') {
+            el.textContent = CourtyardAudio.isPlaying() ? d.playingMusicBtn : d.playMusicBtn;
+          } else {
+            el.textContent = d[k];
+          }
+        }
+      });
+
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('bg-stone-900', active);
+        btn.classList.toggle('text-amber-50', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-stone-600', !active);
+      });
+    }
+
+    document.querySelectorAll('.lang-pill').forEach(btn => {
+      btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-lang')));
+    });
+
+    // =========================================================================
+    // 3. PERDE AÇILIŞ KOREOGRAFİSİ, SÜZÜLEN MOR SALKIM YAPRAKLARI & DOKUNMA KAYDIRMA
+    // =========================================================================
+    const courtyardHero = document.getElementById('courtyardHero');
+    const petalRainLayer = document.getElementById('petalRainLayer');
+
+    function spawnWisteriaPetals() {
+      petalRainLayer.innerHTML = '';
+      const count = 13;
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'floating-wisteria-petal';
+        const leftPct = 18 + Math.random() * 64;
+        const driftX = (Math.random() - 0.5) * 95;
+        const dur = 4.4 + Math.random() * 2.4;
+        const delay = Math.random() * 0.85;
+        const size = 10 + Math.random() * 7;
+
+        petal.style.left = `${leftPct}%`;
+        petal.style.setProperty('--drift-x', `${driftX.toFixed(0)}px`);
+        petal.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+        petal.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+        petal.innerHTML = `
+          <svg width="${size}" height="${size * 1.35}" viewBox="0 0 16 22" fill="none">
+            <path d="M8,1 C14,6 15,14 8,21 C1,14 2,6 8,1 Z" fill="var(--blossom-mid)" opacity="0.88"/>
+          </svg>
+        `;
+        petalRainLayer.appendChild(petal);
+      }
+    }
+
+    function openCourtyardCurtain() {
+      if (courtyardHero.classList.contains('is-parted')) return;
+      courtyardHero.classList.add('is-parted');
+      spawnWisteriaPetals();
+      CourtyardAudio.start();
+    }
+
+    function closeCourtyardCurtain() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      courtyardHero.classList.remove('is-parted');
+      petalRainLayer.innerHTML = '';
+    }
+
+    document.getElementById('openCurtainCtaBtn').addEventListener('click', openCourtyardCurtain);
+    document.getElementById('skipCurtainBtn').addEventListener('click', () => {
+      openCourtyardCurtain();
+      setTimeout(() => {
+        document.getElementById('countdownSection').scrollIntoView({ behavior: 'smooth' });
+      }, 450);
+    });
+
+    // Dokunmatik veya fareyle yatay perde aralama desteği
+    let touchStartX = 0;
+    courtyardHero.addEventListener('touchstart', e => {
+      if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    courtyardHero.addEventListener('touchend', e => {
+      if (!courtyardHero.classList.contains('is-parted') && e.changedTouches && e.changedTouches[0]) {
+        const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
+        if (dx > 45) openCourtyardCurtain();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 4. AVLU ODA MÜZİĞİ (YAYLILAR & ARP) + ÖZEL MP3 / WAV ÇALAR
+    // =========================================================================
+    const CourtyardAudio = (() => {
+      let ctx = null, master = null, verb = null;
+      let playing = false, timer = null, step = 0, vol = 0.72;
+      let customAudio = null;
+
+      function buildImpulse(audioCtx) {
+        const len = Math.floor(audioCtx.sampleRate * 2.5);
+        const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+        for (let c = 0; c < 2; c++) {
+          const data = buf.getChannelData(c);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
+          }
+        }
+        return buf;
+      }
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.setValueAtTime(vol, ctx.currentTime);
+          master.connect(ctx.destination);
+
+          verb = ctx.createConvolver();
+          verb.buffer = buildImpulse(ctx);
+          const wet = ctx.createGain();
+          wet.gain.setValueAtTime(0.45, ctx.currentTime);
+          verb.connect(wet);
+          wet.connect(master);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playHarpAndStrings(freq, dur = 2.4, peak = 0.08) {
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.02;
+        const harp = ctx.createOscillator();
+        const strings = ctx.createOscillator();
+        harp.type = 'triangle';
+        strings.type = 'sine';
+        harp.frequency.setValueAtTime(freq, now);
+        strings.frequency.setValueAtTime(freq * 0.5, now);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(1500, freq * 3), now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        harp.connect(filter);
+        strings.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        gain.connect(verb);
+
+        harp.start(now);
+        strings.start(now);
+        harp.stop(now + dur + 0.06);
+        strings.stop(now + dur + 0.06);
+      }
+
+      const arpeggio = [
+        261.63, 329.63, 392.00, 523.25,
+        220.00, 261.63, 329.63, 440.00,
+        174.61, 220.00, 261.63, 349.23,
+        196.00, 246.94, 293.66, 392.00
+      ];
+
+      function loopNotes() {
+        if (!playing || customAudio) return;
+        init();
+        const f = arpeggio[step % arpeggio.length];
+        const root = step % 4 === 0;
+        playHarpAndStrings(f, root ? 2.7 : 2.1, root ? 0.09 : 0.065);
+        step++;
+        timer = setTimeout(loopNotes, 580);
+      }
+
+      function fadeCustomIn(el) {
+        el.volume = 0;
+        el.play().then(() => {
+          let v = 0;
+          const iv = setInterval(() => {
+            if (!el || !playing) { clearInterval(iv); return; }
+            v = Math.min(vol, v + 0.06);
+            el.volume = v;
+            if (v >= vol) clearInterval(iv);
+          }, 70);
+        }).catch(() => {});
+      }
+
+      function start() {
+        if (playing) return;
+        playing = true;
+        refreshAudioPill();
+        if (customAudio) {
+          fadeCustomIn(customAudio);
+        } else {
+          try {
+            init();
+            step = 0;
+            loopNotes();
+          } catch (e) {
+            playing = false;
+            refreshAudioPill();
+          }
+        }
+      }
+
+      function stop() {
+        playing = false;
+        clearTimeout(timer);
+        if (customAudio) customAudio.pause();
+        refreshAudioPill();
+      }
+
+      function toggle() {
+        if (playing) stop();
+        else start();
+      }
+
+      function loadCustomTrack(file) {
+        const url = URL.createObjectURL(file);
+        clearTimeout(timer);
+        if (customAudio) customAudio.pause();
+        customAudio = new Audio(url);
+        customAudio.loop = true;
+        const name = file.name.replace(/\.[^/.]+$/, '');
+        document.getElementById('studioTrackLabel').textContent = name;
+        playing = true;
+        refreshAudioPill();
+        fadeCustomIn(customAudio);
+        showCourtyardToast(`Müzik yüklendi: ${name}`);
+      }
+
+      function setVolume(v) {
+        vol = Number(v);
+        if (master && ctx) master.gain.setTargetAtTime(vol, ctx.currentTime, 0.05);
+        if (customAudio) customAudio.volume = vol;
+      }
+
+      return {
+        start,
+        stop,
+        toggle,
+        loadCustomTrack,
+        setVolume,
+        isPlaying: () => playing
+      };
+    })();
+
+    function refreshAudioPill() {
+      const d = DICT[currentLocale] || DICT.tr;
+      const active = CourtyardAudio.isPlaying();
+      document.getElementById('floatingAudioLabel').textContent = active ? d.playingMusicBtn : d.playMusicBtn;
+      document.getElementById('audioEqBars').classList.toggle('music-bars-active', active);
+    }
+
+    document.getElementById('floatingAudioBtn').addEventListener('click', () => CourtyardAudio.toggle());
+    document.getElementById('studioVolumeSlider').addEventListener('input', e => CourtyardAudio.setVolume(e.target.value));
+    document.getElementById('customMusicUpload').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) CourtyardAudio.loadCustomTrack(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // =========================================================================
+    // 5. FOTOĞRAF YÜKLEME ALANLARI (01 HİKAYE PORTRE + 3 GALERİ KARESİ)
+    // =========================================================================
+    const uploadMap = {
+      story: document.getElementById('storyPortraitUpload'),
+      0: document.getElementById('galleryUpload0'),
+      1: document.getElementById('galleryUpload1'),
+      2: document.getElementById('galleryUpload2')
+    };
+
+    function triggerPhotoSlot(slot) {
+      if (uploadMap[slot]) uploadMap[slot].click();
+    }
+
+    Object.entries(uploadMap).forEach(([slot, input]) => {
+      input.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            if (slot === 'story') {
+              document.getElementById('storyCoupleImg').src = ev.target.result;
+            } else {
+              document.getElementById(`galImg${slot}`).src = ev.target.result;
+            }
+            showCourtyardToast('Fotoğraf güncellendi');
+          };
+          reader.readAsDataURL(file);
+        }
+        e.target.value = '';
+      });
+    });
+
+    // =========================================================================
+    // 6. ÖZELLEŞTİRME PANELİ, GERİ SAYIM, .ICS TAKVİM & AVLU DEFTERİ
+    // =========================================================================
+    const studioDrawerWrap = document.getElementById('studioDrawerWrap');
+    function openStudioDrawer() { studioDrawerWrap.classList.add('is-open'); }
+    function closeStudioDrawer() { studioDrawerWrap.classList.remove('is-open'); }
+
+    document.getElementById('openStudioPanelBtn').addEventListener('click', openStudioDrawer);
+    document.getElementById('closeStudioPanelBtn').addEventListener('click', closeStudioDrawer);
+    document.getElementById('studioOverlayClose').addEventListener('click', closeStudioDrawer);
+    document.getElementById('applyStudioChangesBtn').addEventListener('click', () => {
+      closeStudioDrawer();
+      showCourtyardToast('Tüm değişiklikler uygulandı');
+    });
+    document.getElementById('replayCurtainBtn').addEventListener('click', () => {
+      closeStudioDrawer();
+      closeCourtyardCurtain();
+    });
+
+    // 4 Avlu & Botanik Teması
+    document.querySelectorAll('.theme-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const th = btn.getAttribute('data-theme-opt');
+        document.body.setAttribute('data-courtyard-theme', th);
+        document.querySelectorAll('.theme-opt-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-amber-200/50', active);
+          b.classList.toggle('bg-white/10', active);
+          b.classList.toggle('border-white/10', !active);
+          b.classList.toggle('bg-white/5', !active);
+        });
+        showCourtyardToast('Avlu atmosferi güncellendi');
+      });
+    });
+
+    function renderScheduleRows() {
+      const grid = document.getElementById('scheduleGrid');
+      const items = [0, 1, 2, 3].map(i => {
+        const raw = document.getElementById(`inpSch${i}`).value.trim();
+        const parts = raw.split('|');
+        return {
+          time: parts[0] ? parts[0].trim() : '19:00',
+          title: parts.length > 1 ? parts.slice(1).join('|').trim() : raw
+        };
+      });
+
+      grid.innerHTML = items.map(it => `
+        <div class="p-4 border flex items-baseline justify-between gap-4" style="border-color: var(--hairline);">
+          <span class="font-serif text-xl sm:text-2xl font-normal">${it.title}</span>
+          <span class="font-display text-xs tracking-widest shrink-0" style="color: var(--accent-gold);">${it.time}</span>
+        </div>
+      `).join('');
+    }
+    renderScheduleRows();
+
+    let targetWeddingMs = new Date('2027-03-09T19:00:00').getTime();
+
+    function syncCourtyardFields() {
+      const bride = document.getElementById('inpBride').value.trim() || 'Alara';
+      const groom = document.getElementById('inpGroom').value.trim() || 'Mert';
+      const dtLine = document.getElementById('inpDateTimeLine').value.trim() || '9 MART 2027 SALI  19:00';
+      const isoDt = document.getElementById('inpIsoCountdown').value;
+      const venue = document.getElementById('inpVenueName').value.trim() || 'Asteria Taş Avlu';
+      const addr = document.getElementById('inpVenueAddress').value.trim() || venue;
+      const note = document.getElementById('inpCourtyardNote').value.trim();
+      const sTitle = document.getElementById('inpStoryTitle').value.trim();
+      const sDate = document.getElementById('inpStoryDate').value.trim();
+      const sBody = document.getElementById('inpStoryParagraph').value.trim();
+
+      document.getElementById('brandMonogram').textContent = `${bride[0].toUpperCase()} | ${groom[0].toUpperCase()}`;
+      document.getElementById('heroBrideDisplay').textContent = bride;
+      document.getElementById('heroGroomDisplay').textContent = groom;
+      document.getElementById('heroDateTimeLine').textContent = dtLine;
+      document.getElementById('heroVenueShortLine').textContent = venue.toUpperCase();
+
+      if (note) document.getElementById('heroCourtyardNote').textContent = note;
+      if (sTitle) document.getElementById('storyHeadlineDisplay').textContent = sTitle;
+      if (sDate) document.getElementById('storyDateCaption').textContent = sDate;
+      if (sBody) document.getElementById('storyNarrativeBody').textContent = sBody;
+
+      document.getElementById('venueNameDisplay').textContent = venue;
+      document.getElementById('venueAddressDisplay').textContent = addr;
+      document.getElementById('venueMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue + ' ' + addr)}`;
+
+      if (isoDt) {
+        targetWeddingMs = new Date(isoDt).getTime();
+        refreshCountdown();
+      }
+      renderScheduleRows();
+    }
+
+    ['inpBride', 'inpGroom', 'inpDateTimeLine', 'inpIsoCountdown', 'inpVenueName', 'inpVenueAddress', 'inpCourtyardNote', 'inpStoryTitle', 'inpStoryDate', 'inpStoryParagraph', 'inpSch0', 'inpSch1', 'inpSch2', 'inpSch3'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncCourtyardFields);
+    });
+
+    function refreshCountdown() {
+      const diff = Math.max(0, targetWeddingMs - Date.now());
+      document.getElementById('cntDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cntHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cntMinutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cntSeconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(refreshCountdown, 1000);
+    refreshCountdown();
+
+    // Adres Kopyala
+    document.getElementById('copyAddressBtn').addEventListener('click', () => {
+      const txt = `${document.getElementById('venueNameDisplay').textContent} — ${document.getElementById('venueAddressDisplay').textContent}`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCourtyardToast('Mekan adresi panoya kopyalandı');
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const bride = document.getElementById('inpBride').value.trim() || 'Alara';
+      const groom = document.getElementById('inpGroom').value.trim() || 'Mert';
+      const venue = document.getElementById('inpVenueName').value.trim() || 'Asteria Taş Avlu';
+      const addr = document.getElementById('inpVenueAddress').value.trim() || venue;
+      const iso = document.getElementById('inpIsoCountdown').value || '2027-03-09T19:00';
+
+      const s = new Date(iso);
+      const e = new Date(s.getTime() + 5 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(s)}`,
+        `DTEND:${fmt(e)}`,
+        `SUMMARY:${bride} & ${groom} Düğün Davetiyesi`,
+        `LOCATION:${venue} - ${addr}`,
+        'DESCRIPTION:Sütun Perdesi Düğün Davetiyesi.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${bride}-${groom}-Sutun-Perdesi.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showCourtyardToast('Takvim dosyası (.ics) indirildi');
+    });
+
+    // LCV & Canlı Avlu Defteri
+    let guestNoteCount = 2;
+    document.getElementById('courtyardRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestName').value.trim();
+      const status = document.getElementById('rsvpAttendStatus').value;
+      const size = document.getElementById('rsvpPartySize').value;
+      const wish = document.getElementById('rsvpGuestWish').value.trim() || 'Bir ömür boyu mutluluklar dileriz!';
+      if (!name) return;
+
+      const item = document.createElement('article');
+      item.className = 'pl-4 border-l-2 py-1';
+      item.style.borderColor = 'var(--accent-gold)';
+      item.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--ink-muted);">
+          <strong class="font-medium text-stone-900">${name.replace(/</g, '&lt;')}</strong>
+          <span>${status.replace(/</g, '&lt;')} • ${size.replace(/</g, '&lt;')}</span>
+        </div>
+        <p class="font-serif italic text-lg leading-snug">“${wish.replace(/</g, '&lt;')}”</p>
+      `;
+      document.getElementById('guestbookEntries').prepend(item);
+      guestNoteCount++;
+      document.getElementById('wishBadgeCount').textContent = `${guestNoteCount} NOT`;
+      e.target.reset();
+      showCourtyardToast('Yanıtınız avlu defterine eklendi');
+    });
+
+    // Kaydırma Görünüm Gözlemcisi
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) ent.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObs.observe(el));
+
+    let toastTimer = null;
+    function showCourtyardToast(msg) {
+      const el = document.getElementById('courtyardToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
