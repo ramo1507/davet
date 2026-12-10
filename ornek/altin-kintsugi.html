@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zeynep &amp; Kerem — Altın Kintsugi | Editoryal Düğün Davetiyesi</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'atelier': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Tema 1: Kintsugi Zümrüt & 24K Altın (Varsayılan) */
+      --sanctuary-top: #0C261F;
+      --sanctuary-mid: #081A15;
+      --sanctuary-deep: #040E0B;
+      --sanctuary-glow: rgba(44, 128, 102, 0.28);
+      --slab-light: #F3EDE3;
+      --slab-mid: #E4DACB;
+      --slab-dark: #CFC1AD;
+      --gold-bright: #F9E7B2;
+      --gold-core: #CFA44C;
+      --gold-deep: #85601E;
+      --gold-text: #DFBC6E;
+      --paper-bg: #F6F0E6;
+      --paper-card: #FCF9F4;
+      --paper-ink: #1C2420;
+      --paper-muted: #5C6660;
+      --paper-hairline: rgba(133, 96, 30, 0.22);
+    }
+
+    /* Tema 2: Gece Laciverti & Şampanya Altın */
+    [data-couture-theme="navy"] {
+      --sanctuary-top: #0F1D3A;
+      --sanctuary-mid: #091326;
+      --sanctuary-deep: #050A14;
+      --sanctuary-glow: rgba(54, 92, 168, 0.28);
+      --slab-light: #F2F4F8;
+      --slab-mid: #E2E6EF;
+      --slab-dark: #CBD2E0;
+      --gold-bright: #FAF0D7;
+      --gold-core: #CEB072;
+      --gold-deep: #826937;
+      --gold-text: #E2C78E;
+      --paper-bg: #F4F5F8;
+      --paper-card: #FBFCFE;
+      --paper-ink: #151E30;
+      --paper-muted: #566278;
+      --paper-hairline: rgba(130, 105, 55, 0.22);
+    }
+
+    /* Tema 3: Bordo Kadife & Antik Pirinç */
+    [data-couture-theme="burgundy"] {
+      --sanctuary-top: #320B11;
+      --sanctuary-mid: #21060A;
+      --sanctuary-deep: #130305;
+      --sanctuary-glow: rgba(145, 36, 52, 0.28);
+      --slab-light: #F5EDE6;
+      --slab-mid: #E7DBD0;
+      --slab-dark: #D4C3B4;
+      --gold-bright: #F6E2B3;
+      --gold-core: #C79B4B;
+      --gold-deep: #7B581D;
+      --gold-text: #DCB56B;
+      --paper-bg: #F7F0E8;
+      --paper-card: #FDF9F5;
+      --paper-ink: #26181A;
+      --paper-muted: #6C595C;
+      --paper-hairline: rgba(123, 88, 29, 0.22);
+    }
+
+    /* Tema 4: Kireçtaşı & Yanık Bronz */
+    [data-couture-theme="limestone"] {
+      --sanctuary-top: #382E26;
+      --sanctuary-mid: #271F19;
+      --sanctuary-deep: #17120E;
+      --sanctuary-glow: rgba(164, 126, 92, 0.25);
+      --slab-light: #F6F1EA;
+      --slab-mid: #EAE0D3;
+      --slab-dark: #D6C7B5;
+      --gold-bright: #F7E3C6;
+      --gold-core: #BE8755;
+      --gold-deep: #784D28;
+      --gold-text: #D9A474;
+      --paper-bg: #F5EFE7;
+      --paper-card: #FCF8F3;
+      --paper-ink: #29211B;
+      --paper-muted: #6E6156;
+      --paper-hairline: rgba(120, 77, 40, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--sanctuary-mid);
+      color: #F8F3EC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.8s var(--ease-atelier);
+    }
+
+    /* Derin Kadife & Pencere Işığı Gölgeli Arka Plan */
+    .sanctuary-backdrop {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 34%, var(--sanctuary-glow) 0%, transparent 68%),
+        linear-gradient(170deg, var(--sanctuary-top) 0%, var(--sanctuary-mid) 54%, var(--sanctuary-deep) 100%);
+      position: relative;
+    }
+
+    .sanctuary-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image:
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 5px),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+    }
+
+    /* ===================================================================== */
+    /* AÇILIŞ: İKİ PARÇALI PORSELEN MONOLİT & 24K KİNTSUGİ ALTIN MÜHRÜ        */
+    /* ===================================================================== */
+    .kintsugi-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: visibility 1.45s ease;
+    }
+    .kintsugi-gate-overlay.is-unlocked {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Sol ve Sağ Porselen/Kireçtaşı Kanatlar */
+    .porcelain-wing {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        radial-gradient(circle at 50% 45%, var(--slab-light) 0%, var(--slab-mid) 62%, var(--slab-dark) 100%);
+      transition: transform 1.45s var(--ease-atelier), opacity 1.1s ease 0.35s;
+      will-change: transform;
+    }
+
+    .porcelain-wing::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.14'/%3E%3C/svg%3E");
+    }
+
+    .porcelain-wing-left {
+      left: 0;
+      box-shadow: inset -12px 0 28px rgba(32, 24, 16, 0.12);
+    }
+    .porcelain-wing-right {
+      right: 0;
+      box-shadow: inset 12px 0 28px rgba(32, 24, 16, 0.12);
+    }
+
+    .kintsugi-gate-overlay.is-unlocked .porcelain-wing-left {
+      transform: translateX(-103%);
+    }
+    .kintsugi-gate-overlay.is-unlocked .porcelain-wing-right {
+      transform: translateX(103%);
+    }
+
+    /* Merkezdeki 24K Altın Kintsugi Kırık Damarı (SVG) */
+    .kintsugi-seam-svg {
+      position: relative;
+      z-index: 12;
+      height: 100vh;
+      width: 140px;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 1.1s var(--ease-atelier);
+    }
+    .kintsugi-gate-overlay.is-unlocked .kintsugi-seam-svg {
+      opacity: 0;
+      transform: scaleY(1.06);
+    }
+
+    /* 3B Kabartmalı 24K Altın Kintsugi Mührü */
+    @keyframes sealPulseGlow {
+      0%, 100% { box-shadow: 0 22px 48px rgba(28, 20, 10, 0.35), 0 0 0 0 rgba(207, 164, 76, 0.45); }
+      50% { box-shadow: 0 26px 56px rgba(28, 20, 10, 0.42), 0 0 0 14px rgba(207, 164, 76, 0); }
+    }
+
+    .kintsugi-gold-seal {
+      width: 132px;
+      height: 132px;
+      border-radius: 9999px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 34% 30%, var(--gold-bright) 0%, var(--gold-core) 54%, var(--gold-deep) 100%);
+      border: 2px solid rgba(255, 249, 230, 0.72);
+      animation: sealPulseGlow 3.2s ease-in-out infinite;
+      transition: transform 0.65s var(--ease-atelier), opacity 0.55s ease;
+      cursor: pointer;
+    }
+    .kintsugi-gold-seal:hover {
+      transform: scale(1.05);
+    }
+    .kintsugi-gold-seal:active {
+      transform: scale(0.96);
+    }
+
+    .kintsugi-gate-overlay.is-unlocked .gate-center-ui {
+      opacity: 0;
+      transform: scale(1.16);
+      pointer-events: none;
+    }
+
+    .gate-center-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 1.5rem 3.25rem;
+      transition: opacity 0.65s var(--ease-atelier), transform 0.85s var(--ease-atelier);
+    }
+
+    /* İç Sığınak Kamera Giriş Efekti */
+    .inner-sanctuary-stage {
+      transform: scale(0.95);
+      opacity: 0.35;
+      transition: transform 1.45s var(--ease-atelier), opacity 1.2s var(--ease-atelier);
+    }
+    .inner-sanctuary-stage.is-revealed {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* ===================================================================== */
+    /* BÖLÜM 2: KAYDIRMAYLA FORM DEĞİŞTİREN KEMERLİ PORTRE ÇERÇEVESİ        */
+    /* ===================================================================== */
+    .arch-morph-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 240px 240px 24px 24px;
+      border: 1px solid rgba(223, 188, 110, 0.35);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+      will-change: border-radius, max-width, transform;
+      transition: border-radius 0.12s linear, transform 0.12s linear;
+    }
+
+    /* ===================================================================== */
+    /* BÖLÜM 3: PAMUK KETEN KAĞIT & MERKEZ KİNTSUGİ ALTIN ZAMAN ÇİZELGESİ    */
+    /* ===================================================================== */
+    .cotton-linen-sheet {
+      background-color: var(--paper-bg);
+      color: var(--paper-ink);
+      position: relative;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.65) 0%, transparent 52%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.09'/%3E%3C/svg%3E");
+    }
+
+    .editorial-paper-card {
+      background-color: var(--paper-card);
+      border: 1px solid var(--paper-hairline);
+      box-shadow: 0 20px 50px -22px rgba(24, 20, 16, 0.16);
+    }
+
+    /* Müzik Dalga Çubukları */
+    @keyframes eqPulse1 { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+    @keyframes eqPulse2 { 0%, 100% { height: 12px; } 50% { height: 4px; } }
+    @keyframes eqPulse3 { 0%, 100% { height: 6px; } 50% { height: 14px; } }
+    .is-playing-bars span:nth-child(1) { animation: eqPulse1 1.15s ease-in-out infinite; }
+    .is-playing-bars span:nth-child(2) { animation: eqPulse2 1.3s ease-in-out infinite 0.18s; }
+    .is-playing-bars span:nth-child(3) { animation: eqPulse3 1.2s ease-in-out infinite 0.32s; }
+
+    /* Özelleştirme Çekmecesi */
+    .atelier-drawer-wrap {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.38s var(--ease-atelier), visibility 0.38s;
+    }
+    .atelier-drawer-wrap.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .atelier-drawer-body {
+      transform: translateX(100%);
+      transition: transform 0.52s var(--ease-atelier);
+    }
+    .atelier-drawer-wrap.open .atelier-drawer-body {
+      transform: translateX(0);
+    }
+
+    .scroll-fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease-atelier), transform 0.9s var(--ease-atelier);
+    }
+    .scroll-fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body data-couture-theme="emerald" class="antialiased selection:bg-amber-400/25">
+
+  <!-- GİZLİ DOSYA YÜKLEYİCİLER -->
+  <input type="file" id="uploadMainPortrait" accept="image/*" class="hidden" />
+  <input type="file" id="uploadMsPhoto0" accept="image/*" class="hidden" />
+  <input type="file" id="uploadMsPhoto1" accept="image/*" class="hidden" />
+  <input type="file" id="uploadMsPhoto2" accept="image/*" class="hidden" />
+  <input type="file" id="uploadMsPhoto3" accept="image/*" class="hidden" />
+  <input type="file" id="uploadAudioTrack" accept="audio/mp3,audio/wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/*" class="hidden" />
+
+  <!-- ======================================================================= -->
+  <!-- ÜST YÜZEN GLASSMORPHIC ARAÇ ÇUBUĞU                                      -->
+  <!-- ======================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-30 px-4 sm:px-8 py-3.5 backdrop-blur-md bg-black/25 border-b border-white/10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Sol: Monogram & Konsept Adı -->
+      <div class="flex items-center gap-2.5">
+        <span id="topBarMonogram" class="w-8 h-8 rounded-full border border-amber-200/35 flex items-center justify-center font-serif italic text-sm" style="color: var(--gold-text);">
+          Z&amp;K
+        </span>
+        <span data-i18n="atelierTitle" class="hidden sm:inline font-display text-[10px] tracking-[0.32em] uppercase text-stone-200/80">
+          ALTIN KİNTSUGİ
+        </span>
+      </div>
+
+      <!-- Sağ: Dil (TR/EN/DE/FR), Müzik, Tekrar İzle & Özelleştir -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="flex items-center rounded-full bg-white/10 border border-white/10 p-0.5 text-[10px] tracking-widest uppercase">
+          <button type="button" data-lang="tr" class="i18n-btn px-2 py-1 rounded-full font-semibold bg-amber-200 text-stone-950 transition">TR</button>
+          <button type="button" data-lang="en" class="i18n-btn px-2 py-1 rounded-full text-stone-200/80 hover:text-white transition">EN</button>
+          <button type="button" data-lang="de" class="i18n-btn px-2 py-1 rounded-full text-stone-200/80 hover:text-white transition">DE</button>
+          <button type="button" data-lang="fr" class="i18n-btn px-2 py-1 rounded-full text-stone-200/80 hover:text-white transition">FR</button>
+        </div>
+
+        <button id="musicControlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] text-stone-100 transition active:scale-95">
+          <span id="musicEqBars" class="flex items-end gap-[2px] h-3">
+            <span class="w-[1.5px] h-1.5 bg-amber-200 rounded-full"></span>
+            <span class="w-[1.5px] h-2.5 bg-amber-200 rounded-full"></span>
+            <span class="w-[1.5px] h-2 bg-amber-200 rounded-full"></span>
+          </span>
+          <span id="musicStatusText" data-i18n="musicOff" class="hidden md:inline">Sessiz</span>
+        </button>
+
+        <button id="replaySealBtn" type="button" title="Kapağı Tekrar İzle" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] text-stone-200 transition active:scale-95">
+          ↺ <span data-i18n="replayShort" class="hidden lg:inline">Kapağı Tekrar İzle</span>
+        </button>
+
+        <button id="openAtelierBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase bg-amber-200 text-stone-950 shadow-md hover:bg-amber-100 transition active:scale-95">
+          <span>✎</span>
+          <span data-i18n="customizeBtn">Özelleştir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- AÇILIŞ SAHNESİ: PORSELEN MONOLİT & 24K KİNTSUGİ ALTIN MÜHRÜ             -->
+  <!-- ======================================================================= -->
+  <section id="kintsugiGate" class="kintsugi-gate-overlay" aria-label="Davetiye Kapağı">
+    <!-- Sol & Sağ Dokulu Porselen/Taş Kanatlar -->
+    <div class="porcelain-wing porcelain-wing-left"></div>
+    <div class="porcelain-wing porcelain-wing-right"></div>
+
+    <!-- Ortadaki 24K Altın Kintsugi Kırık Çizgisi -->
+    <svg class="kintsugi-seam-svg" viewBox="0 0 140 1000" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="kintsugiGoldVein" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#85601E"/>
+          <stop offset="30%" stop-color="#F9E7B2"/>
+          <stop offset="55%" stop-color="#CFA44C"/>
+          <stop offset="80%" stop-color="#FFF2CC"/>
+          <stop offset="100%" stop-color="#85601E"/>
+        </linearGradient>
+        <filter id="goldVeinGlow" x="-40%" y="-10%" width="180%" height="120%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#CFA44C" flood-opacity="0.55"/>
+        </filter>
+      </defs>
+      <path d="M70,0 L66,140 L74,270 L68,410 L70,500 L73,610 L65,750 L72,880 L70,1000"
+            stroke="url(#kintsugiGoldVein)" stroke-width="3.2" stroke-linecap="round" filter="url(#goldVeinGlow)"/>
+      <path d="M70,220 L52,255 M70,690 L89,732"
+            stroke="url(#kintsugiGoldVein)" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    </svg>
+
+    <!-- Kapak Üstü Müşteri Etkileşim Katmanı -->
+    <div class="gate-center-ui text-center select-none">
+      <div class="pt-4">
+        <span data-i18n="gateTopTag" class="font-display text-[10px] sm:text-xs tracking-[0.36em] uppercase text-stone-700">
+          İKİ RUH • TEK ALTIN ÇİZGİ
+        </span>
+      </div>
+
+      <div class="my-auto flex flex-col items-center space-y-6">
+        <!-- 3B Kabartmalı 24K Altın Kintsugi Mührü -->
+        <button id="goldSealTrigger" type="button" class="kintsugi-gold-seal group" aria-label="Altın Mührü Aç">
+          <svg viewBox="0 0 140 140" class="w-full h-full p-2" fill="none">
+            <circle cx="70" cy="70" r="61" stroke="rgba(92, 62, 16, 0.55)" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <circle cx="70" cy="70" r="53" stroke="rgba(255, 250, 232, 0.72)" stroke-width="1.2"/>
+            <path d="M34,70 C34,50 50,34 70,34 M106,70 C106,90 90,106 70,106" stroke="rgba(92, 62, 16, 0.45)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span id="sealMonogramDisplay" class="absolute font-serif italic text-3xl sm:text-4xl font-medium text-[#3C280A] drop-shadow-[0_1px_0_rgba(255,250,230,0.8)]">
+            Z &amp; K
+          </span>
+        </button>
+
+        <div>
+          <h2 id="gateCoupleNames" class="font-serif italic text-4xl sm:text-5xl font-normal text-stone-900">
+            Zeynep &amp; Kerem
+          </h2>
+          <p id="gateDateLabel" class="font-display text-[11px] tracking-[0.28em] uppercase text-stone-600 mt-2">
+            19 HAZİRAN 2027 • İSTANBUL
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="openGateBtn" type="button" class="px-10 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-amber-100 text-xs font-medium tracking-[0.26em] uppercase shadow-xl transition active:scale-95">
+          <span data-i18n="openInviteCta">DAVETİ AÇ</span>
+        </button>
+        <span data-i18n="tapSealHint" class="block text-[10px] tracking-[0.24em] uppercase text-stone-500">
+          MÜHRE VEYA BUTONA DOKUNUN
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- BÖLÜM 1 & 2: İÇ SIĞINAK HERO + KAYDIRMAYLA FORM DEĞİŞTİREN PORTRE        -->
+  <!-- ======================================================================= -->
+  <main id="innerSanctuary" class="inner-sanctuary-stage">
+    <section class="sanctuary-backdrop min-h-screen pt-28 pb-20 px-5 sm:px-8 flex flex-col justify-between text-center relative overflow-hidden">
+      <!-- Yumuşak Paralaks Altın Işık Halesi & Botanik Gölge -->
+      <div id="parallaxAura" class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full blur-3xl opacity-35" style="background: radial-gradient(circle, var(--gold-core) 0%, transparent 70%);"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto my-auto space-y-6">
+        <div class="w-16 h-16 mx-auto rounded-full border border-amber-200/35 flex items-center justify-center bg-white/5 backdrop-blur-sm">
+          <span id="heroCircleMonogram" class="font-serif italic text-2xl" style="color: var(--gold-text);">Z &amp; K</span>
+        </div>
+
+        <span data-i18n="heroSubtitleTag" class="block font-display text-[10px] sm:text-xs tracking-[0.36em] uppercase" style="color: var(--gold-text);">
+          SONSUZLUĞA MÜHÜRLENEN BİR HİKAYE
+        </span>
+
+        <h1 class="font-serif font-light text-5xl sm:text-8xl tracking-tight text-[#FAF5EE] leading-[0.96]">
+          <span id="heroBrideText" class="block">Zeynep</span>
+          <span class="font-serif italic text-2xl sm:text-4xl my-1.5 block" style="color: var(--gold-text);">&amp;</span>
+          <span id="heroGroomText" class="block">Kerem</span>
+        </h1>
+
+        <p id="heroVowQuote" class="font-serif italic text-lg sm:text-2xl text-stone-200/85 max-w-xl mx-auto pt-3 leading-relaxed">
+          “Zamanın incelikle birleştirdiği iki ayrı yol, şimdi tek bir altın çizgide sonsuzluğa uzanıyor.”
+        </p>
+
+        <div class="pt-4 inline-flex flex-wrap items-center justify-center gap-3 font-display text-xs tracking-[0.28em] uppercase" style="color: var(--gold-text);">
+          <span id="heroDateMain">19 HAZİRAN 2027 CUMARTESİ</span>
+          <span>•</span>
+          <span id="heroCityMain">BOĞAZİÇİ / İSTANBUL</span>
+        </div>
+      </div>
+
+      <div class="relative z-10 pt-10">
+        <a href="#portraitMorphStage" class="inline-flex flex-col items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-stone-300/70 hover:text-white transition">
+          <span data-i18n="scrollToExplore">HİKAYEYİ KEŞFEDİN</span>
+          <span class="text-sm">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: KAYDIRMAYLA KEMERDEN SİNEMA ÇERÇEVESİNE DÖNÜŞEN PORTRE -->
+    <section id="portraitMorphStage" class="sanctuary-backdrop py-20 sm:py-28 px-5 sm:px-8 text-center border-t border-white/10">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <span data-i18n="chapterZeroTag" class="block font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase" style="color: var(--gold-text);">
+          BİRLEŞEN İKİ DÜNYA
+        </span>
+        <h2 data-i18n="chapterZeroTitle" class="font-serif font-light text-3xl sm:text-5xl text-[#FAF5EE]">
+          Her anı altınla işlenmiş bir hatıra.
+        </h2>
+
+        <div class="pt-4">
+          <div id="archMorphFrame" class="arch-morph-frame relative group">
+            <img id="mainCoupleImage" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85" alt="Zeynep ve Kerem" onerror="this.src='https://placehold.co/900x700/0C261F/DFBC6E?text=Zeynep+%26+Kerem'" class="w-full h-full object-cover" />
+            <button type="button" onclick="document.getElementById('uploadMainPortrait').click()" class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition duration-300 absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-black/75 text-amber-100 text-[10px] font-display tracking-[0.22em] uppercase border border-amber-200/35 backdrop-blur-md">
+              📷 <span data-i18n="uploadPhotoBtn">Fotoğraf Yükle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BÖLÜM 3, 4 & 5: PAMUK KETEN KAĞIT & MERKEZ KİNTSUGİ ZAMAN ÇİZELGESİ   -->
+    <!-- ===================================================================== -->
+    <div class="cotton-linen-sheet py-20 sm:py-28 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto space-y-24 sm:space-y-32">
+
+        <!-- BÖLÜM 3: NUMARALI EDİTORYAL ZAMAN ÇİZELGESİ (01 — 04) & KİNTSUGİ HATTI -->
+        <section id="timelineSection" class="space-y-12">
+          <div class="text-center max-w-xl mx-auto space-y-3">
+            <span data-i18n="timelineEyebrow" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase" style="color: var(--gold-deep);">
+              ZAMAN KAPSÜLÜMÜZ
+            </span>
+            <h2 data-i18n="timelineHeading" class="font-serif font-light text-4xl sm:text-5xl">
+              Dört Durak, Tek Sonsuzluk
+            </h2>
+          </div>
+
+          <div id="timelineWrapper" class="relative py-4">
+            <!-- Arka Plan İnce Rehber Çizgi -->
+            <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2" style="background-color: var(--paper-hairline);"></div>
+            <!-- Kaydırmayla Uzayan 24K Altın Kintsugi Çizgisi -->
+            <div id="kintsugiScrollLine" class="hidden md:block absolute left-1/2 top-0 w-[2.5px] -translate-x-1/2 rounded-full transition-all duration-100" style="height: 0%; background: linear-gradient(180deg, var(--gold-deep), var(--gold-core), var(--gold-bright)); box-shadow: 0 0 12px rgba(207, 164, 76, 0.5);"></div>
+
+            <div id="timelineCardsContainer" class="space-y-10 sm:space-y-14 relative z-10">
+              <!-- JS ile 4 editoryal durak oluşturulur -->
+            </div>
+          </div>
+        </section>
+
+        <!-- BÖLÜM 4: CANLI GERİ SAYIM & TÖREN PROGRAMI -->
+        <section id="ceremonySection" class="scroll-fade-in editorial-paper-card rounded-sm p-6 sm:p-12 space-y-10">
+          <!-- Canlı Geri Sayım -->
+          <div class="text-center space-y-5 pb-8 border-b" style="border-color: var(--paper-hairline);">
+            <span data-i18n="countdownEyebrow" class="font-display text-[10px] sm:text-xs tracking-[0.34em] uppercase" style="color: var(--gold-deep);">
+              BÜYÜK GÜNE KALAN SÜRE
+            </span>
+            <div class="grid grid-cols-4 max-w-xl mx-auto gap-2 sm:gap-4">
+              <div class="py-3 px-2 border" style="border-color: var(--paper-hairline);">
+                <span id="timerDays" class="font-serif text-3xl sm:text-5xl font-normal tabular-nums block">00</span>
+                <span data-i18n="unitDays" class="font-display text-[9px] tracking-[0.26em] uppercase opacity-70 mt-1 block">GÜN</span>
+              </div>
+              <div class="py-3 px-2 border" style="border-color: var(--paper-hairline);">
+                <span id="timerHours" class="font-serif text-3xl sm:text-5xl font-normal tabular-nums block">00</span>
+                <span data-i18n="unitHours" class="font-display text-[9px] tracking-[0.26em] uppercase opacity-70 mt-1 block">SAAT</span>
+              </div>
+              <div class="py-3 px-2 border" style="border-color: var(--paper-hairline);">
+                <span id="timerMinutes" class="font-serif text-3xl sm:text-5xl font-normal tabular-nums block">00</span>
+                <span data-i18n="unitMinutes" class="font-display text-[9px] tracking-[0.26em] uppercase opacity-70 mt-1 block">DAKİKA</span>
+              </div>
+              <div class="py-3 px-2 border" style="border-color: var(--paper-hairline);">
+                <span id="timerSeconds" class="font-serif text-3xl sm:text-5xl font-normal tabular-nums block" style="color: var(--gold-deep);">00</span>
+                <span data-i18n="unitSeconds" class="font-display text-[9px] tracking-[0.26em] uppercase opacity-70 mt-1 block">SANİYE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mekan & Aile Bilgileri -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="space-y-2">
+              <span data-i18n="venueEyebrow" class="font-display text-[10px] tracking-[0.3em] uppercase" style="color: var(--gold-deep);">
+                TÖREN &amp; DAVET MEKANI
+              </span>
+              <h3 id="dispVenueTitle" class="font-serif text-3xl sm:text-4xl font-normal">
+                Sait Halim Paşa Yalısı
+              </h3>
+              <p id="dispVenueAddr" class="text-xs sm:text-sm font-light" style="color: var(--paper-muted);">
+                Köybaşı Cad. No:83 Yeniköy, Sarıyer / İstanbul
+              </p>
+              <p class="text-xs pt-1" style="color: var(--paper-muted);">
+                <strong id="dispFamiliesText" class="font-medium text-stone-800">Ayşe &amp; Hakan Aydın — Selma &amp; Murat Karahan</strong>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <a id="mapsLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Sait+Halim+Pasa+Yalisi+Istanbul" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase bg-stone-900 text-amber-100 hover:bg-stone-800 transition">
+                <span data-i18n="openMapBtn">Haritada Aç</span> ↗
+              </a>
+              <button id="copyVenueBtn" type="button" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-black/5 transition" style="border-color: var(--paper-hairline);">
+                <span data-i18n="copyAddressBtn">Adresi Kopyala</span>
+              </button>
+              <button id="downloadCalendarBtn" type="button" class="px-4 py-2.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-black/5 transition" style="border-color: var(--paper-hairline);">
+                <span data-i18n="addCalendarBtn">Takvime Ekle (.ics)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Saatlik Akış -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t" style="border-color: var(--paper-hairline);">
+            <div class="p-3.5 border" style="border-color: var(--paper-hairline);">
+              <span class="font-display text-xs tracking-widest block" style="color: var(--gold-deep);">18:30</span>
+              <strong data-i18n="schWelcome" class="font-serif text-lg font-medium block mt-1">Karşılama &amp; Kokteyl</strong>
+            </div>
+            <div class="p-3.5 border" style="border-color: var(--paper-hairline);">
+              <span class="font-display text-xs tracking-widest block" style="color: var(--gold-deep);">19:30</span>
+              <strong data-i18n="schCeremony" class="font-serif text-lg font-medium block mt-1">Nikah Töreni</strong>
+            </div>
+            <div class="p-3.5 border" style="border-color: var(--paper-hairline);">
+              <span class="font-display text-xs tracking-widest block" style="color: var(--gold-deep);">20:45</span>
+              <strong data-i18n="schDinner" class="font-serif text-lg font-medium block mt-1">Akşam Yemeği &amp; İlk Dans</strong>
+            </div>
+            <div class="p-3.5 border" style="border-color: var(--paper-hairline);">
+              <span class="font-display text-xs tracking-widest block" style="color: var(--gold-deep);">23:30</span>
+              <strong data-i18n="schAfter" class="font-serif text-lg font-medium block mt-1">Boğaz’da Kutlama</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- BÖLÜM 5: LCV KATILIM FORMU & CANLI HATIRA DEFTERİ -->
+        <section id="rsvpAndGuestbook" class="scroll-fade-in grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-6 editorial-paper-card rounded-sm p-6 sm:p-9 space-y-5">
+            <div>
+              <span data-i18n="rsvpTag" class="font-display text-[10px] tracking-[0.3em] uppercase" style="color: var(--gold-deep);">
+                KATILIM BİLDİRİMİ
+              </span>
+              <h3 data-i18n="rsvpTitle" class="font-serif text-3xl sm:text-4xl font-normal mt-1">LCV &amp; Tebrik</h3>
+            </div>
+
+            <form id="kintsugiRsvpForm" class="space-y-4">
+              <input id="rsvpNameField" type="text" required placeholder="Adınız Soyadınız" class="w-full px-3 py-3 text-xs sm:text-sm bg-transparent border-b focus:outline-none" style="border-color: var(--paper-hairline);" />
+
+              <div class="grid grid-cols-2 gap-3">
+                <select id="rsvpStatusField" class="px-2.5 py-3 text-xs bg-transparent border-b focus:outline-none" style="border-color: var(--paper-hairline);">
+                  <option value="Memnuniyetle Katılıyorum">Memnuniyetle Katılıyorum</option>
+                  <option value="Maalesef Katılamıyorum">Maalesef Katılamıyorum</option>
+                </select>
+                <select id="rsvpGuestsField" class="px-2.5 py-3 text-xs bg-transparent border-b focus:outline-none" style="border-color: var(--paper-hairline);">
+                  <option value="1 Kişi">1 Kişi</option>
+                  <option value="2 Kişi" selected>2 Kişi</option>
+                  <option value="3 Kişi">3 Kişi</option>
+                  <option value="4 Kişi">4 Kişi</option>
+                </select>
+              </div>
+
+              <textarea id="rsvpWishField" rows="3" placeholder="Çiftimize altın hatıra defteri notunuz..." class="w-full px-3 py-3 text-xs sm:text-sm bg-transparent border focus:outline-none resize-none" style="border-color: var(--paper-hairline);"></textarea>
+
+              <button type="submit" class="w-full py-3.5 text-[10px] font-display tracking-[0.26em] uppercase bg-stone-900 text-amber-100 hover:bg-stone-800 transition">
+                <span data-i18n="submitRsvpBtn">Yanıtı Gönder &amp; Deftere Ekle</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="md:col-span-6 editorial-paper-card rounded-sm p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <span data-i18n="guestbookTag" class="font-display text-[10px] tracking-[0.3em] uppercase" style="color: var(--gold-deep);">
+                    ALTIN HATIRA DEFTERİ
+                  </span>
+                  <h3 data-i18n="guestbookHeading" class="font-serif text-3xl sm:text-4xl font-normal mt-1">Misafir Notları</h3>
+                </div>
+                <span id="guestbookCounter" class="px-3 py-1 border font-display text-[10px] tracking-widest" style="border-color: var(--paper-hairline); color: var(--gold-deep);">
+                  2 NOT
+                </span>
+              </div>
+
+              <div id="guestbookWall" class="space-y-4 max-h-80 overflow-y-auto pr-1">
+                <article class="p-4 border-l-2 bg-white/60" style="border-color: var(--gold-core);">
+                  <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--paper-muted);">
+                    <strong class="font-medium text-stone-900">Defne &amp; Emre Şahin</strong>
+                    <span>Memnuniyetle Katılıyorum • 2 Kişi</span>
+                  </div>
+                  <p class="font-serif italic text-lg leading-snug">
+                    “Altın Kintsugi çizgisi gibi birbirinizi her zaman incelikle ve sevgiyle tamamlayın. Boğaz’da görüşmek üzere!”
+                  </p>
+                </article>
+
+                <article class="p-4 border-l-2 bg-white/60" style="border-color: var(--gold-core);">
+                  <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--paper-muted);">
+                    <strong class="font-medium text-stone-900">Beren Kılıç</strong>
+                    <span>Memnuniyetle Katılıyorum • 1 Kişi</span>
+                  </div>
+                  <p class="font-serif italic text-lg leading-snug">
+                    “Bu zarif gecede mutluluğunuza tanıklık etmek benim için büyük onur.”
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MÜŞTERİ ÖZELLEŞTİRME STÜDYOSU ÇEKMECESİ ("Özelleştir")                  -->
+  <!-- ======================================================================= -->
+  <aside id="atelierDrawer" class="atelier-drawer-wrap fixed inset-0 z-50">
+    <div id="atelierOverlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="atelier-drawer-body absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#141716] text-stone-100 border-l border-white/10 p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="font-display text-[10px] tracking-[0.28em] text-amber-200/80 uppercase">Couture Davetiye Stüdyosu</span>
+            <h3 class="font-serif text-2xl font-light">Davetiyeyi Özelleştir</h3>
+          </div>
+          <button id="closeAtelierBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+        </div>
+
+        <!-- 1. 4 Lüks Tema Paleti -->
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-stone-400 mb-2">Couture Renk &amp; Metal Teması</span>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-theme-choice="emerald" class="theme-choice-btn p-2.5 rounded-xl border border-amber-200/50 bg-white/10 flex items-center justify-between text-xs text-left">
+              <span>1. Kintsugi Zümrüt &amp; 24K Altın</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#0C261F] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#CFA44C] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="navy" class="theme-choice-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>2. Gece Laciverti &amp; Şampanya Altın</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#0F1D3A] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#CEB072] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="burgundy" class="theme-choice-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>3. Bordo Kadife &amp; Antik Pirinç</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#320B11] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#C79B4B] border border-white/30"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="limestone" class="theme-choice-btn p-2.5 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between text-xs text-left">
+              <span>4. Kireçtaşı &amp; Yanık Bronz</span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#382E26] border border-white/30"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-[#BE8755] border border-white/30"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Müzik Modu & Özel MP3/WAV Yükleme -->
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-amber-200/80 block">Oda Müziği &amp; Şarkı</span>
+              <strong id="activeAudioTitle" class="text-xs text-white block truncate max-w-[190px]">Romantik Piyano &amp; Yaylı</strong>
+            </div>
+            <button type="button" onclick="document.getElementById('uploadAudioTrack').click()" class="px-3 py-1.5 rounded-lg bg-amber-200 text-stone-950 text-[11px] font-medium shrink-0">
+              MP3 / WAV Yükle
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button type="button" data-synth-mode="piano" class="synth-mode-btn py-2 px-2.5 rounded-lg border border-amber-200/45 bg-white/10 text-amber-100">
+              Piyano &amp; Yaylı
+            </button>
+            <button type="button" data-synth-mode="harp" class="synth-mode-btn py-2 px-2.5 rounded-lg border border-white/10 bg-white/5 text-stone-300">
+              Akustik Arp &amp; Çello
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-[10px] text-stone-400 mb-1">Ses Seviyesi</label>
+            <input id="audioVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.72" class="w-full accent-amber-200" />
+          </div>
+        </div>
+
+        <!-- 3. Çift Bilgileri, Fotoğraf & Zaman Çizelgesi -->
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Gelin Adı</label>
+              <input id="cfgBride" type="text" value="Zeynep" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Damat Adı</label>
+              <input id="cfgGroom" type="text" value="Kerem" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Tarih Başlığı</label>
+              <input id="cfgDateLabel" type="text" value="19 HAZİRAN 2027 CUMARTESİ" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Şehir / Bölge</label>
+              <input id="cfgCityLabel" type="text" value="BOĞAZİÇİ / İSTANBUL" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Geri Sayım Tarihi</label>
+            <input id="cfgCountdownDate" type="datetime-local" value="2027-06-19T18:30" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Aile İsimleri</label>
+            <input id="cfgFamilies" type="text" value="Ayşe & Hakan Aydın — Selma & Murat Karahan" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Mekan Adı</label>
+            <input id="cfgVenueTitle" type="text" value="Sait Halim Paşa Yalısı" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Açık Adres</label>
+            <input id="cfgVenueAddress" type="text" value="Köybaşı Cad. No:83 Yeniköy, Sarıyer / İstanbul" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Karşılama Alıntısı</label>
+            <textarea id="cfgVowQuote" rows="2" class="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-white resize-none">“Zamanın incelikle birleştirdiği iki ayrı yol, şimdi tek bir altın çizgide sonsuzluğa uzanıyor.”</textarea>
+          </div>
+
+          <button type="button" onclick="document.getElementById('uploadMainPortrait').click()" class="w-full py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs text-amber-100">
+            📷 Ana Çift Fotoğrafını Değiştir
+          </button>
+
+          <div class="space-y-2 pt-1">
+            <span class="block text-[11px] text-amber-200/80 uppercase tracking-wider">Zaman Kapsülü Durakları (01 - 04)</span>
+            <input id="cfgStep0" type="text" value="İlk Bakış | Ekim 2021 — Galata'da yağmurlu bir akşamüstü başlayan ilk sohbet." class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="cfgStep1" type="text" value="İlk Yolculuk | Temmuz 2022 — Ege kıyılarında birlikte izlediğimiz ilk gün doğumu." class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="cfgStep2" type="text" value="Sonsuz Evet | Eylül 2025 — Yıldızların altında verilen en kıymetli söz." class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+            <input id="cfgStep3" type="text" value="Düğün Günü | 19 Haziran 2027 — Sevdiklerimizin tanıklığında yeni hayatımıza ilk adım." class="w-full px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5 border-t border-white/10">
+        <button id="saveAtelierBtn" type="button" class="w-full py-3 rounded-xl text-xs font-semibold tracking-wider uppercase bg-amber-200 text-stone-950">
+          Uygula &amp; Kapat
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div id="atelierToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-xs bg-stone-950/95 text-amber-100 border border-amber-200/30 shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ÇOKLU DİL SÖZLÜĞÜ (TR / EN / DE / FR)
+    // =========================================================================
+    const LOCALES = {
+      tr: {
+        atelierTitle: 'ALTIN KİNTSUGİ',
+        musicOff: 'Sessiz',
+        musicOn: 'Çalıyor',
+        replayShort: 'Kapağı Tekrar İzle',
+        customizeBtn: 'Özelleştir',
+        gateTopTag: 'İKİ RUH • TEK ALTIN ÇİZGİ',
+        openInviteCta: 'DAVETİ AÇ',
+        tapSealHint: 'MÜHRE VEYA BUTONA DOKUNUN',
+        heroSubtitleTag: 'SONSUZLUĞA MÜHÜRLENEN BİR HİKAYE',
+        scrollToExplore: 'HİKAYEYİ KEŞFEDİN',
+        chapterZeroTag: 'BİRLEŞEN İKİ DÜNYA',
+        chapterZeroTitle: 'Her anı altınla işlenmiş bir hatıra.',
+        uploadPhotoBtn: 'Fotoğraf Yükle',
+        timelineEyebrow: 'ZAMAN KAPSÜLÜMÜZ',
+        timelineHeading: 'Dört Durak, Tek Sonsuzluk',
+        countdownEyebrow: 'BÜYÜK GÜNE KALAN SÜRE',
+        unitDays: 'GÜN',
+        unitHours: 'SAAT',
+        unitMinutes: 'DAKİKA',
+        unitSeconds: 'SANİYE',
+        venueEyebrow: 'TÖREN & DAVET MEKANI',
+        openMapBtn: 'Haritada Aç',
+        copyAddressBtn: 'Adresi Kopyala',
+        addCalendarBtn: 'Takvime Ekle (.ics)',
+        schWelcome: 'Karşılama & Kokteyl',
+        schCeremony: 'Nikah Töreni',
+        schDinner: 'Akşam Yemeği & İlk Dans',
+        schAfter: 'Boğaz’da Kutlama',
+        rsvpTag: 'KATILIM BİLDİRİMİ',
+        rsvpTitle: 'LCV & Tebrik',
+        submitRsvpBtn: 'Yanıtı Gönder & Deftere Ekle',
+        guestbookTag: 'ALTIN HATIRA DEFTERİ',
+        guestbookHeading: 'Misafir Notları'
+      },
+      en: {
+        atelierTitle: 'GOLDEN KINTSUGI',
+        musicOff: 'Muted',
+        musicOn: 'Playing',
+        replayShort: 'Replay Cover',
+        customizeBtn: 'Customize',
+        gateTopTag: 'TWO SOULS • ONE GOLDEN SEAM',
+        openInviteCta: 'OPEN INVITATION',
+        tapSealHint: 'TAP THE SEAL OR BUTTON',
+        heroSubtitleTag: 'A STORY SEALED IN ETERNITY',
+        scrollToExplore: 'EXPLORE OUR STORY',
+        chapterZeroTag: 'TWO WORLDS UNITED',
+        chapterZeroTitle: 'Every moment inlaid with gold.',
+        uploadPhotoBtn: 'Upload Photo',
+        timelineEyebrow: 'OUR TIME CAPSULE',
+        timelineHeading: 'Four Chapters, One Forever',
+        countdownEyebrow: 'COUNTDOWN TO THE CELEBRATION',
+        unitDays: 'DAYS',
+        unitHours: 'HOURS',
+        unitMinutes: 'MINUTES',
+        unitSeconds: 'SECONDS',
+        venueEyebrow: 'CEREMONY & RECEPTION',
+        openMapBtn: 'Open in Maps',
+        copyAddressBtn: 'Copy Address',
+        addCalendarBtn: 'Add to Calendar (.ics)',
+        schWelcome: 'Welcome & Cocktail',
+        schCeremony: 'Wedding Ceremony',
+        schDinner: 'Dinner & First Dance',
+        schAfter: 'Bosphorus After-Party',
+        rsvpTag: 'KINDLY RESPOND',
+        rsvpTitle: 'RSVP & Wishes',
+        submitRsvpBtn: 'Send RSVP & Sign Book',
+        guestbookTag: 'GOLDEN GUESTBOOK',
+        guestbookHeading: 'Guest Notes'
+      },
+      de: {
+        atelierTitle: 'GOLDENES KINTSUGI',
+        musicOff: 'Stumm',
+        musicOn: 'Musik läuft',
+        replayShort: 'Siegel wiederholen',
+        customizeBtn: 'Anpassen',
+        gateTopTag: 'ZWEI SEELEN • EINE GOLDENE LINIE',
+        openInviteCta: 'EINLADUNG ÖFFNEN',
+        tapSealHint: 'SIEGEL ODER BUTTON BERÜHREN',
+        heroSubtitleTag: 'EINE IN EWIGKEIT BESIEGELTE GESCHICHTE',
+        scrollToExplore: 'GESCHICHTE ENTDECKEN',
+        chapterZeroTag: 'ZWEI WELTEN VEREINT',
+        chapterZeroTitle: 'Jeder Moment mit Gold veredelt.',
+        uploadPhotoBtn: 'Foto hochladen',
+        timelineEyebrow: 'UNSERE ZEITKAPSEL',
+        timelineHeading: 'Vier Stationen, Eine Ewigkeit',
+        countdownEyebrow: 'COUNTDOWN BIS ZUR FEIER',
+        unitDays: 'TAGE',
+        unitHours: 'STUNDEN',
+        unitMinutes: 'MINUTEN',
+        unitSeconds: 'SEKUNDEN',
+        venueEyebrow: 'ZEREMONIE & EMPFANG',
+        openMapBtn: 'Auf Karte öffnen',
+        copyAddressBtn: 'Adresse kopieren',
+        addCalendarBtn: 'Kalender (.ics)',
+        schWelcome: 'Empfang & Cocktail',
+        schCeremony: 'Trauungszeremonie',
+        schDinner: 'Abendessen & Erster Tanz',
+        schAfter: 'Feier am Bosporus',
+        rsvpTag: 'RÜCKMELDUNG',
+        rsvpTitle: 'Zusage & Wünsche',
+        submitRsvpBtn: 'Senden & Eintragen',
+        guestbookTag: 'GOLDENES GÄSTEBUCH',
+        guestbookHeading: 'Gästenoten'
+      },
+      fr: {
+        atelierTitle: 'KINTSUGI D’OR',
+        musicOff: 'Muet',
+        musicOn: 'En lecture',
+        replayShort: 'Revoir le sceau',
+        customizeBtn: 'Personnaliser',
+        gateTopTag: 'DEUX ÂMES • UN FIL D’OR',
+        openInviteCta: 'OUVRIR L’INVITATION',
+        tapSealHint: 'TOUCHEZ LE SCEAU OU LE BOUTON',
+        heroSubtitleTag: 'UNE HISTOIRE SCELLÉE POUR L’ÉTERNITÉ',
+        scrollToExplore: 'DÉCOUVRIR L’HISTOIRE',
+        chapterZeroTag: 'DEUX MONDES UNIS',
+        chapterZeroTitle: 'Chaque instant incrusté d’or.',
+        uploadPhotoBtn: 'Importer une photo',
+        timelineEyebrow: 'NOTRE CAPSULE TEMPORELLE',
+        timelineHeading: 'Quatre Étapes, Une Éternité',
+        countdownEyebrow: 'COMPTE À REBOURS',
+        unitDays: 'JOURS',
+        unitHours: 'HEURES',
+        unitMinutes: 'MINUTES',
+        unitSeconds: 'SECONDES',
+        venueEyebrow: 'CÉRÉMONIE & RÉCEPTION',
+        openMapBtn: 'Voir sur la carte',
+        copyAddressBtn: 'Copier l’adresse',
+        addCalendarBtn: 'Calendrier (.ics)',
+        schWelcome: 'Accueil & Cocktail',
+        schCeremony: 'Cérémonie de Mariage',
+        schDinner: 'Dîner & Première Danse',
+        schAfter: 'Soirée sur le Bosphore',
+        rsvpTag: 'CONFIRMATION',
+        rsvpTitle: 'RSVP & Vœux',
+        submitRsvpBtn: 'Envoyer & Signer',
+        guestbookTag: 'LIVRE D’OR',
+        guestbookHeading: 'Mots des Invités'
+      }
+    };
+
+    let activeLang = 'tr';
+
+    function switchLocale(lang) {
+      if (!LOCALES[lang]) return;
+      activeLang = lang;
+      const dict = LOCALES[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'musicOff' || key === 'musicOn') {
+            el.textContent = SanctuaryAudio.isPlaying() ? dict.musicOn : dict.musicOff;
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      document.querySelectorAll('.i18n-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('bg-amber-200', isCurrent);
+        btn.classList.toggle('text-stone-950', isCurrent);
+        btn.classList.toggle('font-semibold', isCurrent);
+        btn.classList.toggle('text-stone-200/80', !isCurrent);
+      });
+    }
+
+    document.querySelectorAll('.i18n-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchLocale(btn.getAttribute('data-lang')));
+    });
+
+    // =========================================================================
+    // 2. ODA MÜZİĞİ (PİYANO & YAYLI / AKUSTİK ARP & ÇELLO) + ÖZEL MP3/WAV
+    // =========================================================================
+    const SanctuaryAudio = (() => {
+      let ctx = null, master = null, reverb = null;
+      let playing = false, timer = null, idx = 0, vol = 0.72;
+      let mode = 'piano'; // 'piano' | 'harp'
+      let customAudio = null;
+
+      function createImpulse(audioCtx) {
+        const len = Math.floor(audioCtx.sampleRate * 2.5);
+        const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+        for (let c = 0; c < 2; c++) {
+          const ch = buf.getChannelData(c);
+          for (let i = 0; i < len; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+          }
+        }
+        return buf;
+      }
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.setValueAtTime(vol, ctx.currentTime);
+          master.connect(ctx.destination);
+
+          reverb = ctx.createConvolver();
+          reverb.buffer = createImpulse(ctx);
+          const wet = ctx.createGain();
+          wet.gain.setValueAtTime(0.46, ctx.currentTime);
+          reverb.connect(wet);
+          wet.connect(master);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function triggerNote(freq, dur = 2.4, peak = 0.08) {
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.02;
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+
+        if (mode === 'harp') {
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+        } else {
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 0.5, now);
+        }
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(1650, freq * 3.1), now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + (mode === 'harp' ? 0.018 : 0.05));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        gain.connect(reverb);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + dur + 0.06);
+        osc2.stop(now + dur + 0.06);
+      }
+
+      const progression = [
+        261.63, 329.63, 392.00, 493.88,
+        220.00, 261.63, 329.63, 440.00,
+        174.61, 220.00, 261.63, 349.23,
+        196.00, 246.94, 293.66, 392.00
+      ];
+
+      function step() {
+        if (!playing || customAudio) return;
+        init();
+        const f = progression[idx % progression.length];
+        const accent = idx % 4 === 0;
+        triggerNote(f, accent ? 2.7 : 2.0, accent ? 0.09 : 0.065);
+        idx++;
+        timer = setTimeout(step, mode === 'harp' ? 480 : 600);
+      }
+
+      function fadeInCustom(el) {
+        el.volume = 0;
+        el.play().then(() => {
+          let v = 0;
+          const iv = setInterval(() => {
+            if (!el || !playing) { clearInterval(iv); return; }
+            v = Math.min(vol, v + 0.06);
+            el.volume = v;
+            if (v >= vol) clearInterval(iv);
+          }, 70);
+        }).catch(() => {});
+      }
+
+      function start() {
+        if (playing) return;
+        playing = true;
+        updateMusicUI();
+        if (customAudio) {
+          fadeInCustom(customAudio);
+        } else {
+          try {
+            init();
+            idx = 0;
+            step();
+          } catch (e) {
+            playing = false;
+            updateMusicUI();
+          }
+        }
+      }
+
+      function stop() {
+        playing = false;
+        clearTimeout(timer);
+        if (customAudio) customAudio.pause();
+        updateMusicUI();
+      }
+
+      function toggle() {
+        if (playing) stop();
+        else start();
+      }
+
+      function setMode(newMode) {
+        mode = newMode;
+        if (customAudio) {
+          customAudio.pause();
+          customAudio = null;
+        }
+        document.getElementById('activeAudioTitle').textContent =
+          newMode === 'harp' ? 'Akustik Arp & Çello' : 'Romantik Piyano & Yaylı';
+        if (playing) {
+          clearTimeout(timer);
+          step();
+        }
+      }
+
+      function loadFile(file) {
+        const url = URL.createObjectURL(file);
+        clearTimeout(timer);
+        if (customAudio) customAudio.pause();
+        customAudio = new Audio(url);
+        customAudio.loop = true;
+        const label = file.name.replace(/\.[^/.]+$/, '');
+        document.getElementById('activeAudioTitle').textContent = label;
+        playing = true;
+        updateMusicUI();
+        fadeInCustom(customAudio);
+        showAtelierToast(`Müzik yüklendi: ${label}`);
+      }
+
+      function setVolume(v) {
+        vol = Number(v);
+        if (master && ctx) master.gain.setTargetAtTime(vol, ctx.currentTime, 0.05);
+        if (customAudio) customAudio.volume = vol;
+      }
+
+      return {
+        start,
+        stop,
+        toggle,
+        setMode,
+        loadFile,
+        setVolume,
+        isPlaying: () => playing
+      };
+    })();
+
+    function updateMusicUI() {
+      const dict = LOCALES[activeLang] || LOCALES.tr;
+      const active = SanctuaryAudio.isPlaying();
+      document.getElementById('musicStatusText').textContent = active ? dict.musicOn : dict.musicOff;
+      document.getElementById('musicEqBars').classList.toggle('is-playing-bars', active);
+    }
+
+    document.getElementById('musicControlBtn').addEventListener('click', () => SanctuaryAudio.toggle());
+    document.getElementById('audioVolumeSlider').addEventListener('input', e => SanctuaryAudio.setVolume(e.target.value));
+    document.getElementById('uploadAudioTrack').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) SanctuaryAudio.loadFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    document.querySelectorAll('.synth-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-synth-mode');
+        SanctuaryAudio.setMode(m);
+        document.querySelectorAll('.synth-mode-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-amber-200/45', active);
+          b.classList.toggle('bg-white/10', active);
+          b.classList.toggle('text-amber-100', active);
+          b.classList.toggle('border-white/10', !active);
+          b.classList.toggle('bg-white/5', !active);
+          b.classList.toggle('text-stone-300', !active);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 3. KİNTSUGİ MÜHÜR AÇILIŞI & İÇ SIĞINAK KAMERA GEÇİŞİ
+    // =========================================================================
+    const kintsugiGate = document.getElementById('kintsugiGate');
+    const innerSanctuary = document.getElementById('innerSanctuary');
+
+    function unlockKintsugiGate() {
+      kintsugiGate.classList.add('is-unlocked');
+      innerSanctuary.classList.add('is-revealed');
+      SanctuaryAudio.start();
+    }
+
+    function replayKintsugiGate() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      innerSanctuary.classList.remove('is-revealed');
+      kintsugiGate.classList.remove('is-unlocked');
+    }
+
+    document.getElementById('goldSealTrigger').addEventListener('click', unlockKintsugiGate);
+    document.getElementById('openGateBtn').addEventListener('click', unlockKintsugiGate);
+    document.getElementById('replaySealBtn').addEventListener('click', replayKintsugiGate);
+
+    // =========================================================================
+    // 4. KAYDIRMAYA DUYARLI KOREOGRAFİ (KEMER PORTRE + KİNTSUGİ ZAMAN ÇİZGİSİ)
+    // =========================================================================
+    const archMorphFrame = document.getElementById('archMorphFrame');
+    const portraitMorphStage = document.getElementById('portraitMorphStage');
+    const timelineWrapper = document.getElementById('timelineWrapper');
+    const kintsugiScrollLine = document.getElementById('kintsugiScrollLine');
+    const parallaxAura = document.getElementById('parallaxAura');
+
+    function handleEditorialScroll() {
+      const vh = window.innerHeight || 800;
+      const scrollY = window.scrollY || window.pageYOffset;
+
+      // 1. Hero Paralaks Işık Halesi
+      if (parallaxAura && scrollY < vh * 1.2) {
+        parallaxAura.style.transform = `translate3d(-50%, calc(-50% + ${scrollY * 0.22}px), 0)`;
+      }
+
+      // 2. Bölüm 2: Kemerli Portreden Geniş Sinema Çerçevesine Dönüşüm
+      if (archMorphFrame && portraitMorphStage) {
+        const rect = portraitMorphStage.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (vh * 0.8 - rect.top) / (vh * 0.55)));
+        const topRadius = Math.round(240 * (1 - progress) + 12 * progress);
+        const maxW = Math.round(440 + progress * 340);
+        archMorphFrame.style.borderRadius = `${topRadius}px ${topRadius}px 16px 16px`;
+        archMorphFrame.style.maxWidth = `${maxW}px`;
+      }
+
+      // 3. Bölüm 3: Merkezdeki 24K Altın Kintsugi Çizgisinin Kaydırmayla Uzaması
+      if (timelineWrapper && kintsugiScrollLine) {
+        const tRect = timelineWrapper.getBoundingClientRect();
+        const lineProgress = Math.max(0, Math.min(1, (vh * 0.68 - tRect.top) / Math.max(1, tRect.height)));
+        kintsugiScrollLine.style.height = `${(lineProgress * 100).toFixed(1)}%`;
+      }
+    }
+
+    window.addEventListener('scroll', handleEditorialScroll, { passive: true });
+    window.addEventListener('resize', handleEditorialScroll);
+    handleEditorialScroll();
+
+    // =========================================================================
+    // 5. ZAMAN KAPSÜLÜ DURAKLARI (01 - 04) & FOTOĞRAF YÜKLEME
+    // =========================================================================
+    const milestonePhotos = [
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=85',
+      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85',
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=85'
+    ];
+
+    function triggerMilestoneUpload(index) {
+      const inp = document.getElementById(`uploadMsPhoto${index}`);
+      if (inp) inp.click();
+    }
+
+    [0, 1, 2, 3].forEach(idx => {
+      document.getElementById(`uploadMsPhoto${idx}`).addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            milestonePhotos[idx] = ev.target.result;
+            renderTimelineSteps();
+            showAtelierToast(`0${idx + 1} numaralı hatıra fotoğrafı güncellendi`);
+          };
+          reader.readAsDataURL(file);
+        }
+        e.target.value = '';
+      });
+    });
+
+    document.getElementById('uploadMainPortrait').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('mainCoupleImage').src = ev.target.result;
+          showAtelierToast('Ana portre fotoğrafı güncellendi');
+        };
+        reader.readAsDataURL(file);
+      }
+      e.target.value = '';
+    });
+
+    function renderTimelineSteps() {
+      const container = document.getElementById('timelineCardsContainer');
+      const steps = [0, 1, 2, 3].map(i => {
+        const raw = document.getElementById(`cfgStep${i}`).value.trim();
+        const parts = raw.split('|');
+        return {
+          num: `0${i + 1}`,
+          title: parts[0] ? parts[0].trim() : `Durak 0${i + 1}`,
+          desc: parts.length > 1 ? parts.slice(1).join('|').trim() : '',
+          photo: milestonePhotos[i],
+          reverse: i % 2 === 1
+        };
+      });
+
+      container.innerHTML = steps.map(s => `
+        <article class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5 ${s.reverse ? 'md:order-2' : ''}">
+            <div class="editorial-paper-card p-2.5 rounded-sm group relative">
+              <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+                <img src="${s.photo}" alt="${s.title}" onerror="this.src='https://placehold.co/600x450/EAE0D3/85601E?text=${s.num}'" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <button type="button" onclick="triggerMilestoneUpload(${Number(s.num) - 1})" class="mt-2 w-full py-1.5 text-[10px] font-display tracking-[0.22em] uppercase border hover:bg-black/5 transition" style="border-color: var(--paper-hairline);">
+                📷 Fotoğraf Yükle
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden md:flex md:col-span-2 justify-center ${s.reverse ? 'md:order-1' : ''}">
+            <span class="w-10 h-10 rounded-full border flex items-center justify-center font-display text-xs tracking-widest shadow-sm" style="background-color: var(--paper-card); border-color: var(--gold-core); color: var(--gold-deep);">
+              ${s.num}
+            </span>
+          </div>
+
+          <div class="md:col-span-5 ${s.reverse ? 'md:order-0 md:text-right' : ''}">
+            <div class="editorial-paper-card p-6 rounded-sm space-y-2">
+              <span class="md:hidden font-display text-xs tracking-widest block" style="color: var(--gold-deep);">${s.num}</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-normal">${s.title}</h3>
+              <p class="text-xs sm:text-sm font-light leading-relaxed" style="color: var(--paper-muted);">${s.desc}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderTimelineSteps();
+
+    // =========================================================================
+    // 6. ÖZELLEŞTİRME PANELİ, GERİ SAYIM, .ICS TAKVİM & HATIRA DEFTERİ
+    // =========================================================================
+    const atelierDrawer = document.getElementById('atelierDrawer');
+    function openAtelierDrawer() { atelierDrawer.classList.add('open'); }
+    function closeAtelierDrawer() { atelierDrawer.classList.remove('open'); }
+
+    document.getElementById('openAtelierBtn').addEventListener('click', openAtelierDrawer);
+    document.getElementById('closeAtelierBtn').addEventListener('click', closeAtelierDrawer);
+    document.getElementById('atelierOverlay').addEventListener('click', closeAtelierDrawer);
+    document.getElementById('saveAtelierBtn').addEventListener('click', () => {
+      closeAtelierDrawer();
+      showAtelierToast('Tüm değişiklikler uygulandı');
+    });
+
+    // 4 Couture Tema Seçimi
+    document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-theme-choice');
+        document.body.setAttribute('data-couture-theme', theme);
+        document.querySelectorAll('.theme-choice-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('border-amber-200/50', active);
+          b.classList.toggle('bg-white/10', active);
+          b.classList.toggle('border-white/10', !active);
+          b.classList.toggle('bg-white/5', !active);
+        });
+        showAtelierToast('Couture tema güncellendi');
+      });
+    });
+
+    let weddingTimestamp = new Date('2027-06-19T18:30:00').getTime();
+
+    function syncAllInvitationFields() {
+      const bride = document.getElementById('cfgBride').value.trim() || 'Zeynep';
+      const groom = document.getElementById('cfgGroom').value.trim() || 'Kerem';
+      const dateLabel = document.getElementById('cfgDateLabel').value.trim() || '19 HAZİRAN 2027 CUMARTESİ';
+      const cityLabel = document.getElementById('cfgCityLabel').value.trim() || 'BOĞAZİÇİ / İSTANBUL';
+      const isoDate = document.getElementById('cfgCountdownDate').value;
+      const families = document.getElementById('cfgFamilies').value.trim();
+      const venue = document.getElementById('cfgVenueTitle').value.trim() || 'Sait Halim Paşa Yalısı';
+      const addr = document.getElementById('cfgVenueAddress').value.trim() || venue;
+      const quote = document.getElementById('cfgVowQuote').value.trim();
+
+      const initials = `${bride[0].toUpperCase()} & ${groom[0].toUpperCase()}`;
+      document.getElementById('topBarMonogram').textContent = `${bride[0].toUpperCase()}&${groom[0].toUpperCase()}`;
+      document.getElementById('sealMonogramDisplay').textContent = initials;
+      document.getElementById('heroCircleMonogram').textContent = initials;
+
+      document.getElementById('gateCoupleNames').textContent = `${bride} & ${groom}`;
+      document.getElementById('gateDateLabel').textContent = `${dateLabel} • ${cityLabel}`;
+      document.getElementById('heroBrideText').textContent = bride;
+      document.getElementById('heroGroomText').textContent = groom;
+      document.getElementById('heroDateMain').textContent = dateLabel;
+      document.getElementById('heroCityMain').textContent = cityLabel;
+
+      if (quote) document.getElementById('heroVowQuote').textContent = quote;
+      if (families) document.getElementById('dispFamiliesText').textContent = families;
+      document.getElementById('dispVenueTitle').textContent = venue;
+      document.getElementById('dispVenueAddr').textContent = addr;
+      document.getElementById('mapsLinkBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue + ' ' + addr)}`;
+
+      if (isoDate) {
+        weddingTimestamp = new Date(isoDate).getTime();
+        tickWeddingCountdown();
+      }
+      renderTimelineSteps();
+    }
+
+    ['cfgBride', 'cfgGroom', 'cfgDateLabel', 'cfgCityLabel', 'cfgCountdownDate', 'cfgFamilies', 'cfgVenueTitle', 'cfgVenueAddress', 'cfgVowQuote', 'cfgStep0', 'cfgStep1', 'cfgStep2', 'cfgStep3'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncAllInvitationFields);
+    });
+
+    function tickWeddingCountdown() {
+      const diff = Math.max(0, weddingTimestamp - Date.now());
+      document.getElementById('timerDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('timerHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('timerMinutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('timerSeconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(tickWeddingCountdown, 1000);
+    tickWeddingCountdown();
+
+    // Adres Kopyala
+    document.getElementById('copyVenueBtn').addEventListener('click', () => {
+      const txt = `${document.getElementById('dispVenueTitle').textContent} — ${document.getElementById('dispVenueAddr').textContent}`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showAtelierToast('Mekan adresi panoya kopyalandı');
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('downloadCalendarBtn').addEventListener('click', () => {
+      const bride = document.getElementById('cfgBride').value.trim() || 'Zeynep';
+      const groom = document.getElementById('cfgGroom').value.trim() || 'Kerem';
+      const venue = document.getElementById('cfgVenueTitle').value.trim() || 'Sait Halim Paşa Yalısı';
+      const addr = document.getElementById('cfgVenueAddress').value.trim() || venue;
+      const iso = document.getElementById('cfgCountdownDate').value || '2027-06-19T18:30';
+
+      const s = new Date(iso);
+      const e = new Date(s.getTime() + 5 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(s)}`,
+        `DTEND:${fmt(e)}`,
+        `SUMMARY:${bride} & ${groom} Düğün Davetiyesi`,
+        `LOCATION:${venue} - ${addr}`,
+        'DESCRIPTION:Altın Kintsugi Dijital Düğün Davetiyesi.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${bride}-${groom}-Altin-Kintsugi.ics`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showAtelierToast('Takvim dosyası (.ics) indirildi');
+    });
+
+    // LCV & Altın Hatıra Defteri
+    let totalNotes = 2;
+    document.getElementById('kintsugiRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpNameField').value.trim();
+      const status = document.getElementById('rsvpStatusField').value;
+      const guests = document.getElementById('rsvpGuestsField').value;
+      const wish = document.getElementById('rsvpWishField').value.trim() || 'Sonsuz mutluluklar dileriz!';
+      if (!name) return;
+
+      const card = document.createElement('article');
+      card.className = 'p-4 border-l-2 bg-white/60';
+      card.style.borderColor = 'var(--gold-core)';
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--paper-muted);">
+          <strong class="font-medium text-stone-900">${name.replace(/</g, '&lt;')}</strong>
+          <span>${status.replace(/</g, '&lt;')} • ${guests.replace(/</g, '&lt;')}</span>
+        </div>
+        <p class="font-serif italic text-lg leading-snug">“${wish.replace(/</g, '&lt;')}”</p>
+      `;
+      document.getElementById('guestbookWall').prepend(card);
+      totalNotes++;
+      document.getElementById('guestbookCounter').textContent = `${totalNotes} NOT`;
+      e.target.reset();
+      showAtelierToast('Yanıtınız ve mesajınız altın deftere eklendi');
+    });
+
+    // Kaydırma Görünüm Gözlemcisi
+    const fadeInObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-fade-in').forEach(el => fadeInObserver.observe(el));
+
+    let toastHandle = null;
+    function showAtelierToast(msg) {
+      const el = document.getElementById('atelierToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastHandle);
+      toastHandle = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
