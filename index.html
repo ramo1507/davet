@@ -36,7 +36,7 @@ html{scroll-behavior:smooth}
 <a href="#rehber" style="color: #6B5B52; text-decoration: none; font-size: 15px">Rehber</a>
 <a href="#sss" style="color: #6B5B52; text-decoration: none; font-size: 15px">Sık sorulanlar</a>
 </nav>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><a href="panel.html" style="color:#6B5B52;text-decoration:none;font-size:15px">Giriş yap</a><a href="davetiye.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Davetiyeni hazırla</a></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="display:inline-flex;border:1px solid #EAD3B8;border-radius:999px;overflow:hidden"><button type="button" data-lang-btn="tr" onclick="I18N.set('tr')" style="border:0;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#6B5B52">TR</button><button type="button" data-lang-btn="en" onclick="I18N.set('en')" style="border:0;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:#6B5B52">EN</button></span><a href="panel.html" style="color:#6B5B52;text-decoration:none;font-size:15px">Giriş yap</a><a href="davetiye.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Davetiyeni hazırla</a></div>
 </div>
 </header>
 
@@ -458,154 +458,9 @@ html{scroll-behavior:smooth}
 
 </div>
 <script src="site.js"></script>
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var S = window.SITE || {};
-  document.querySelectorAll('[data-site]').forEach(function (el) {
-    var v = S[el.getAttribute('data-site')];
-    if (v != null && v !== '') el.textContent = v;
-  });
-  if (S.brand) document.title = S.brand + ' | Dijital Davetiye';
-
-  var TYPES = [
-    { id: 'dugun', name: 'Düğün', ev: 'düğünümüzde', solo: false, desc: 'İki isim, program akışı, aile bölümü, harita ve geri sayım.' },
-    { id: 'nisan', name: 'Nişan', ev: 'nişanımızda', solo: false, desc: 'Çiftin iki ismi, tören saati ve mekân.' },
-    { id: 'kina', name: 'Kına', ev: 'kına gecemizde', solo: true, desc: 'Gelinin adı, gecenin saati ve mekânı.' },
-    { id: 'sunnet', name: 'Sünnet', ev: 'sünnet şölenimizde', solo: true, desc: 'Çocuğun adı, tören ve yemek bilgisi.' },
-    { id: 'dogum', name: 'Doğum günü', ev: 'doğum günü kutlamamızda', solo: true, desc: 'Kutlanan kişinin adı, saat ve mekân.' },
-    { id: 'baby', name: 'Baby shower', ev: "baby shower'ımızda", solo: true, desc: 'Bebeğin gelişini kutlamak için sıcak bir davet.' }
-  ];
-  var state = { type: 'dugun', tool: 'masa', tone: 'klasik' };
-  var TOOLS = [{ id: 'masa', name: 'Masa düzeni' }, { id: 'zaman', name: 'Gönderim zamanı' }, { id: 'metin', name: 'Davetiye metni' }, { id: 'maliyet', name: 'Baskı ve dijital maliyet' }];
-  var TONES = [{ id: 'klasik', name: 'Klasik' }, { id: 'samimi', name: 'Samimi' }, { id: 'kisa', name: 'Kısa' }];
-
-  function curType() { return TYPES.filter(function (t) { return t.id === state.type; })[0] || TYPES[0]; }
-  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : NaN; }
-  function fmt(n) { return Math.round(n).toLocaleString('tr-TR'); }
-  function pill(label, on, fn, h) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = label;
-    b.style.cssText = 'height:' + h + 'px;padding:0 ' + (h > 40 ? 18 : 14) + 'px;border-radius:999px;font-size:' + (h > 40 ? 15 : 14) + 'px;font-weight:600;cursor:pointer;border:1px solid ' + (on ? '#C93E16' : '#EAD3B8') + ';background:' + (on ? '#C93E16' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2B1B14');
-    b.addEventListener('click', fn);
-    return b;
-  }
-
-  function renderTypes() {
-    var box = $('types'); box.textContent = '';
-    TYPES.forEach(function (t) {
-      var on = t.id === state.type;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.style.cssText = 'display:flex;flex-direction:column;gap:8px;padding:22px;background:#FFFFFF;border:1px solid #F3DFC8;border-radius:18px;cursor:pointer;text-align:left;color:#2B1B14;box-shadow:' + (on ? '0 0 0 2px #C93E16' : 'none');
-      var n = document.createElement('span'); n.style.cssText = 'display:block;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:500'; n.textContent = t.name;
-      var d = document.createElement('span'); d.style.cssText = 'display:block;color:#6B5B52;font-size:15px'; d.textContent = t.desc;
-      var c = document.createElement('span'); c.style.cssText = 'display:block;color:#C93E16;font-size:14px;font-weight:600;margin-top:4px'; c.textContent = on ? 'Seçili tür' : 'Bu türü seç';
-      b.appendChild(n); b.appendChild(d); b.appendChild(c);
-      b.addEventListener('click', function () { state.type = t.id; renderAll(); });
-      box.appendChild(b);
-    });
-  }
-  function renderTabs() {
-    var box = $('toolTabs'); box.textContent = '';
-    TOOLS.forEach(function (t) { box.appendChild(pill(t.name, t.id === state.tool, function () { state.tool = t.id; renderAll(); }, 44)); });
-    TOOLS.forEach(function (t) { $('tool-' + t.id).hidden = t.id !== state.tool; });
-  }
-  function renderMasa() {
-    var g = Math.floor(num($('tGuests').value)), pt = Math.floor(num($('tPer').value));
-    var title = '—', detail = 'Davetli sayısını ve masa başına kişi sayısını yaz.';
-    if (g > 0 && pt > 0) {
-      var tables = Math.ceil(g / pt), empty = tables * pt - g;
-      title = tables + ' masa';
-      detail = g + ' kişi, masa başına ' + pt + ' kişi. Boş koltuk: ' + empty + '. Son dakika eklemeler için bir yedek masa düşünebilirsin.';
-    }
-    $('masaTitle').textContent = title; $('masaDetail').textContent = detail;
-  }
-  function renderZaman() {
-    var list = $('zamanList'); list.textContent = '';
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('tDate').value || '');
-    $('zamanEmpty').hidden = !!m;
-    if (!m) return;
-    var ev = new Date(+m[1], +m[2] - 1, +m[3], 12);
-    function fd(days) { var d = new Date(ev); d.setDate(d.getDate() - days); return d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
-    [['İlk gönderim (4-6 hafta önce)', fd(42) + ' ile ' + fd(28) + ' arası'], ['Hatırlatma (1 hafta önce)', fd(7)], ['Son hatırlatma (1 gün önce)', fd(1)]].forEach(function (z) {
-      var c = document.createElement('div'); c.style.cssText = 'background:#FFF8EE;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0';
-      var a = document.createElement('div'); a.style.cssText = 'font-size:13px;font-weight:600;color:#C93E16'; a.textContent = z[0];
-      var b = document.createElement('div'); b.style.cssText = 'font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2'; b.textContent = z[1];
-      c.appendChild(a); c.appendChild(b); list.appendChild(c);
-    });
-  }
-  function metinText() {
-    var t = curType();
-    var a = ($('mA').value || '').trim() || 'Ad', b = ($('mB').value || '').trim() || 'Eş';
-    var date = ($('mDate').value || '').trim() || 'Tarih ve saat', venue = ($('mVenue').value || '').trim() || 'Mekân';
-    var who = t.solo ? a : a + ' & ' + b;
-    var cap = t.ev.charAt(0).toLocaleUpperCase('tr-TR') + t.ev.slice(1);
-    if (state.tone === 'samimi') return 'Küçük bir davetimiz var! ' + cap + ' yanımızda olmanızı çok isteriz.\n\n' + who + '\n' + date + '\n' + venue + '\n\nSizi bekliyoruz.';
-    if (state.tone === 'kisa') return who + '\n' + date + ' · ' + venue + '\nSizi bekleriz.';
-    return 'Mutluluğumuzu paylaşmak için sizi ' + t.ev + ' aramızda görmek isteriz.\n\n' + who + '\n' + date + '\n' + venue + '\n\nKatılımınız bizi çok mutlu edecektir.';
-  }
-  function renderMetin() {
-    var t = curType();
-    $('wrapB').hidden = t.solo;
-    var chips = $('metinTypes'); chips.textContent = '';
-    TYPES.forEach(function (x) { chips.appendChild(pill(x.name, x.id === state.type, function () { state.type = x.id; renderAll(); }, 40)); });
-    var tn = $('toneTabs'); tn.textContent = '';
-    TONES.forEach(function (x) { tn.appendChild(pill(x.name, x.id === state.tone, function () { state.tone = x.id; renderMetin(); }, 40)); });
-    $('metinOut').textContent = metinText();
-  }
-  function renderMaliyet() {
-    var inv = Math.floor(num($('tInv').value)), pc = num($('tPrint').value);
-    var printTotal = inv > 0 && pc >= 0 ? inv * pc : NaN;
-    var dig = num(String(S.price == null ? '' : S.price).replace(/\./g, ''));
-    $('printTotal').textContent = isFinite(printTotal) ? fmt(printTotal) + ' TL' : '—';
-    $('digitalTotal').textContent = isFinite(dig) ? fmt(dig) + ' TL' : 'Fiyat eklenince görünür';
-    var diff = '—';
-    if (isFinite(printTotal) && isFinite(dig)) { var d = printTotal - dig; diff = d >= 0 ? fmt(d) + ' TL tasarruf' : fmt(-d) + ' TL daha pahalı'; }
-    $('diffTotal').textContent = diff;
-  }
-  function copy(text, btn, okLabel, label, failEl) {
-    function ok() { btn.textContent = okLabel; if (failEl) failEl.hidden = true; setTimeout(function () { btn.textContent = label; }, 2000); }
-    function fail() { if (failEl) failEl.hidden = false; }
-    try { navigator.clipboard.writeText(text).then(ok, fail); } catch (e) { fail(); }
-  }
-  var QUOTES = [
-    'İki yol bir yola çıkıyor. Bu yolun en güzel anında yanımızda olmanızı isteriz.',
-    'Sevgiyle büyüyen bir hikâyenin yeni sayfasını sizinle açmak istiyoruz.',
-    'Mutluluk paylaştıkça çoğalır. Bu özel günümüzde sizi de aramızda görmek isteriz.',
-    'Hayatımızın en güzel gününde sofranın başköşesi sizin.',
-    'Bir ömür sürecek yolculuğun ilk adımında bize eşlik etmeniz dileğiyle.',
-    'Küçük bir kutlama, büyük bir sevinç. Gelin birlikte güzel bir akşam geçirelim.'
-  ];
-  function renderQuotes() {
-    var box = $('quotes'); box.textContent = '';
-    QUOTES.forEach(function (q) {
-      var row = document.createElement('div'); row.style.cssText = 'background:#FFF8EE;border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px';
-      var t = document.createElement('div'); t.style.cssText = 'flex:1 1 260px;min-width:0;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.4'; t.textContent = q;
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Kopyala';
-      b.style.cssText = 'height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#C93E16;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #C93E16';
-      b.addEventListener('click', function () { copy(q, b, 'Kopyalandı', 'Kopyala'); });
-      row.appendChild(t); row.appendChild(b); box.appendChild(row);
-    });
-  }
-  function renderOrder() {
-    var t = curType();
-    $('orderSummary').textContent = t.name;
-    var wa = String(S.whatsapp == null ? '90XXXXXXXXXX' : S.whatsapp).replace(/[^0-9Xx]/g, '');
-    $('waLink').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Merhaba, dijital davetiye için yayın kodu almak istiyorum.\nEtkinlik: ' + t.name);
-  }
-  function renderAll() { renderTypes(); renderTabs(); renderMasa(); renderZaman(); renderMetin(); renderMaliyet(); renderOrder(); }
-
-  ['tGuests', 'tPer'].forEach(function (id) { $(id).addEventListener('input', renderMasa); });
-  $('tDate').addEventListener('input', renderZaman); $('tDate').addEventListener('change', renderZaman);
-  ['mA', 'mB', 'mDate', 'mVenue'].forEach(function (id) { $(id).addEventListener('input', function () { $('metinOut').textContent = metinText(); }); });
-  ['tInv', 'tPrint'].forEach(function (id) { $(id).addEventListener('input', renderMaliyet); });
-  $('copyMetin').addEventListener('click', function () { copy(metinText(), $('copyMetin'), 'Kopyalandı', 'Metni kopyala', $('copyFail')); });
-  renderQuotes();
-  renderAll();
-})();
-
-</script>
+<script src="i18n.js"></script>
+<script src="site-logic.js"></script>
+<script>window.I18N.apply();</script>
 <script src="site-fx.js"></script>
 </body>
 </html>
