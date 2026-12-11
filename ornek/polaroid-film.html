@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vintage Polaroid &amp; 35mm Film Şeridi — Dijital Davetiye | Mühür &amp; İz</title>
+
+  <!-- Google Fonts: Playfair Display, Caveat (El Yazısı), Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-wood: #1C1613;
+      --paper-bg: #F6EFE4;
+      --paper-card: #FFFDF9;
+      --text-ink: #241C18;
+      --text-muted: #6C5D53;
+      --accent-rust: #C86D3B;
+      --accent-brass: #D4A857;
+      --border-vintage: rgba(200, 109, 59, 0.28);
+      --film-strip-bg: #141110;
+      --film-edge-text: #E59B42;
+      --polaroid-shadow: 0 22px 45px -12px rgba(18, 12, 8, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-wood);
+      color: var(--text-ink);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.55s ease, color 0.55s ease;
+    }
+
+    /* Sabit Analog Film Gren & Işık Sızıntısı Katmanı */
+    #filmGrainOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+    }
+
+    /* ===================================================================== */
+    /* 1. 35MM SİNEMA MAKARASI & POLAROID İPİ AÇILIŞ SAHNESİ                  */
+    /* ===================================================================== */
+    #cinemaOpeningCurtain {
+      background: radial-gradient(circle at 50% 25%, rgba(212, 168, 87, 0.16) 0%, var(--bg-wood) 72%);
+      transition: opacity 1.15s var(--ease-cinema), transform 1.2s var(--ease-cinema), visibility 1.2s;
+      will-change: opacity, transform;
+    }
+
+    #cinemaOpeningCurtain.film-started {
+      opacity: 0;
+      transform: scale(1.04) translateY(-18px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Dönen 35mm Pirinç Sinema Makarası */
+    @keyframes spinBrassReel {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .brass-reel-idle {
+      animation: spinBrassReel 18s linear infinite;
+      transform-origin: center;
+    }
+    .brass-reel-fast {
+      animation: spinBrassReel 1.2s linear infinite !important;
+    }
+
+    /* Projektör Işık Hüzmesi Titreşimi */
+    @keyframes projectorBeamFlicker {
+      0%, 100% { opacity: 0.24; }
+      25% { opacity: 0.30; }
+      50% { opacity: 0.21; }
+      75% { opacity: 0.28; }
+    }
+    .projector-beam {
+      background: conic-gradient(from 155deg at 50% 0%, transparent 0deg, rgba(255, 232, 180, 0.32) 22deg, rgba(255, 224, 155, 0.12) 45deg, transparent 55deg);
+      animation: projectorBeamFlicker 0.28s infinite;
+    }
+
+    /* Akan 35mm Selüloit Film Şeridi */
+    @keyframes filmStripMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .film-strip-track {
+      display: flex;
+      width: max-content;
+      animation: filmStripMarquee 22s linear infinite;
+    }
+    .film-strip-track.fast-advance {
+      animation-duration: 2.2s;
+    }
+
+    /* İpte Sallanan Polaroid Kartları */
+    @keyframes polaroidGentleSway {
+      0%, 100% { transform: rotate(var(--tilt, -3deg)) translateY(0px); }
+      50% { transform: rotate(calc(var(--tilt, -3deg) * -0.7)) translateY(3px); }
+    }
+    .hanging-polaroid {
+      animation: polaroidGentleSway 4.8s ease-in-out infinite;
+      transform-origin: top center;
+      box-shadow: var(--polaroid-shadow);
+    }
+
+    /* ===================================================================== */
+    /* 2. 35MM SPROCKET FILM ÇERÇEVESİ & DAVETİYE KARTLARI                   */
+    /* ===================================================================== */
+    .sprocket-film-wrapper {
+      background-color: var(--film-strip-bg);
+      border-radius: 1.5rem;
+      padding: 0.85rem 0;
+      box-shadow: 0 28px 65px -16px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sprocket-holes-row {
+      height: 16px;
+      margin: 0 12px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 10px,
+        var(--bg-wood) 10px,
+        var(--bg-wood) 22px,
+        transparent 22px,
+        transparent 32px
+      );
+      opacity: 0.92;
+    }
+
+    .vintage-paper-sheet {
+      background-color: var(--paper-bg);
+      color: var(--text-ink);
+      background-image: radial-gradient(rgba(120, 95, 70, 0.06) 1px, transparent 0);
+      background-size: 18px 18px;
+      transition: background-color 0.55s ease, color 0.55s ease;
+    }
+
+    /* Karanlık Oda Fotoğraf Banyo (Developing) Animasyonu */
+    @keyframes darkroomDevelop {
+      0% {
+        opacity: 0;
+        filter: sepia(1) contrast(1.6) brightness(0.35) blur(4px);
+        transform: translateY(14px) scale(0.96);
+      }
+      55% {
+        opacity: 0.88;
+        filter: sepia(0.55) contrast(1.2) brightness(0.82) blur(1px);
+      }
+      100% {
+        opacity: 1;
+        filter: sepia(0) contrast(1) brightness(1) blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+    .develop-card-anim {
+      animation: darkroomDevelop 1.35s var(--ease-cinema) forwards;
+    }
+
+    /* Sahne Girişi */
+    @keyframes reelFadeUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .cinema-reveal {
+      opacity: 0;
+    }
+    .cinema-unlocked .cinema-reveal {
+      animation: reelFadeUp 0.95s var(--ease-cinema) forwards;
+    }
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.44s; }
+    .delay-4 { animation-delay: 0.6s; }
+
+    /* Sinema Bileti Koparma Çizgisi */
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed var(--border-vintage);
+    }
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: var(--bg-wood);
+    }
+    .ticket-perforation::before { left: -26px; }
+    .ticket-perforation::after { right: -26px; }
+
+    /* Özelleştirme Çekmecesi */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-cinema);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Polaroid Zoom Modal */
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 168, 87, 0.4); border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-amber-500/25">
+
+  <!-- Gizli Dosya Seçiciler (Ana Kapak, 3 Hikaye Polaroidi & Özel Müzik) -->
+  <input type="file" id="mainCoverPhotoInput" accept="image/*" class="hidden" />
+  <input type="file" id="storyPhoto0Input" accept="image/*" class="hidden" />
+  <input type="file" id="storyPhoto1Input" accept="image/*" class="hidden" />
+  <input type="file" id="storyPhoto2Input" accept="image/*" class="hidden" />
+  <input type="file" id="customAudioFileInput" accept="audio/*" class="hidden" />
+
+  <!-- Canlı 35mm Analog Film Gren Katmanı -->
+  <canvas id="filmGrainOverlay"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. YÜZEN ÜST KONTROL ÇUBUĞU (FLOATING STUDIO PILL BAR)                -->
+  <!-- ===================================================================== -->
+  <header id="floatingStudioBar" class="fixed top-3.5 left-3.5 right-3.5 z-40 max-w-2xl mx-auto flex items-center justify-between pointer-events-none">
+    <!-- Sol Marka & Temiz Görünüm Geri Dönüş -->
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div id="brandStudioBadge" class="px-3.5 py-1.5 rounded-full bg-[#141110]/90 backdrop-blur-md border border-amber-200/25 text-[10px] sm:text-[11px] font-mono tracking-[0.14em] text-[#E8C57B] shadow-lg flex items-center gap-1.5">
+        <span>🎞️</span>
+        <span>Örnek · 35mm Polaroid</span>
+      </div>
+
+      <button type="button" id="exitCleanGuestModeBtn"
+              class="hidden px-3.5 py-1.5 rounded-full bg-[#141110]/95 backdrop-blur-md border border-amber-200/35 text-[11px] font-semibold text-[#E8C57B] shadow-lg">
+        ✎ Düzenlemeye Dön
+      </button>
+    </div>
+
+    <!-- Sağ Stüdyo & Etkileşim Düğmeleri -->
+    <div id="studioRightPillGroup" class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button type="button" id="replayOpeningBtn" title="Açılışı Tekrar İzle"
+              class="hidden px-3 py-2 rounded-full bg-[#141110]/90 hover:bg-[#231D1A] backdrop-blur-md border border-amber-200/25 text-[11px] font-semibold text-[#E8C57B] shadow-lg transition active:scale-95">
+        ↺ Açılışı Tekrar İzle
+      </button>
+
+      <button type="button" id="soundTogglePillBtn" aria-label="Sesi Aç veya Kapat"
+              class="px-3 py-2 rounded-full bg-[#141110]/90 hover:bg-[#231D1A] backdrop-blur-md border border-amber-200/25 text-[11px] font-medium text-amber-100/90 shadow-lg flex items-center gap-1.5 transition active:scale-95">
+        <span id="soundStatusEmoji">🔇</span>
+        <span id="soundStatusLabel" class="hidden sm:inline">Ses Kapalı</span>
+      </button>
+
+      <button type="button" id="openCustomizeDrawerBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#DFB76B] to-[#C86D3B] hover:from-[#E9C680] hover:to-[#D67A48] text-[#14100E] text-xs font-bold shadow-lg transition active:scale-95">
+        <span>✦</span>
+        <span>Özelleştir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. 35MM SİNEMA MAKARASI & POLAROID İPİ AÇILIŞ SAHNESİ                  -->
+  <!-- ===================================================================== -->
+  <section id="cinemaOpeningCurtain" class="fixed inset-0 z-30 flex flex-col justify-between overflow-hidden select-none">
+    <!-- Projektör Işık Hüzmesi -->
+    <div class="projector-beam absolute inset-0 pointer-events-none"></div>
+
+    <!-- Üst Bölüm: Dönen 35mm Pirinç Sinema Makarası & Akan Film Şeridi -->
+    <div class="relative z-10 pt-16 sm:pt-18 flex flex-col items-center">
+      <!-- Pirinç Sinema Makarası SVG -->
+      <button type="button" id="brassReelTriggerBtn" aria-label="35mm Sinema Makarasını Çevir"
+              class="group relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center cursor-pointer focus:outline-none">
+        <svg id="brassReelSvg" viewBox="0 0 160 160" class="brass-reel-idle w-full h-full drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)] transition-transform group-hover:scale-105">
+          <defs>
+            <radialGradient id="brassMetalGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#F7DF9E" />
+              <stop offset="50%" stop-color="#C89B46" />
+              <stop offset="100%" stop-color="#7D591B" />
+            </radialGradient>
+          </defs>
+          <!-- Dış Pirinç Halka -->
+          <circle cx="80" cy="80" r="74" fill="url(#brassMetalGrad)" stroke="#FFF0C4" stroke-width="2" />
+          <circle cx="80" cy="80" r="64" fill="#181311" />
+          <!-- İç Makara Kolları -->
+          <circle cx="80" cy="80" r="60" fill="url(#brassMetalGrad)" />
+          <!-- 6 Delikli Sinema Makarası Kesikleri -->
+          <circle cx="80" cy="40" r="14" fill="#181311" />
+          <circle cx="115" cy="60" r="14" fill="#181311" />
+          <circle cx="115" cy="100" r="14" fill="#181311" />
+          <circle cx="80" cy="120" r="14" fill="#181311" />
+          <circle cx="45" cy="100" r="14" fill="#181311" />
+          <circle cx="45" cy="60" r="14" fill="#181311" />
+          <!-- Merkez Mil -->
+          <circle cx="80" cy="80" r="16" fill="#231B17" stroke="#F7DF9E" stroke-width="2.5" />
+          <circle cx="80" cy="80" r="5" fill="#F7DF9E" />
+        </svg>
+      </button>
+
+      <!-- Akan 35mm Selüloit Film Şeridi (01A · 02A · 03A) -->
+      <div class="w-full bg-[#110E0D] border-y border-amber-200/20 py-1.5 mt-2 overflow-hidden shadow-xl">
+        <div id="openingFilmTrack" class="film-strip-track font-mono text-[10px] tracking-[0.22em] text-[#E59B42] uppercase">
+          <div class="flex items-center gap-8 px-4">
+            <span>▪ 01A KODAK PORTRA 400</span>
+            <span>▪ MÜHÜR &amp; İZ STUDIO</span>
+            <span>▪ 02A 35MM SAFETY FILM</span>
+            <span>▪ SİNEMA ARŞİVİ</span>
+            <span>▪ 03A FRAME 24FPS</span>
+            <span>▪ ANALOG HATIRA</span>
+          </div>
+          <div class="flex items-center gap-8 px-4">
+            <span>▪ 01A KODAK PORTRA 400</span>
+            <span>▪ MÜHÜR &amp; İZ STUDIO</span>
+            <span>▪ 02A 35MM SAFETY FILM</span>
+            <span>▪ SİNEMA ARŞİVİ</span>
+            <span>▪ 03A FRAME 24FPS</span>
+            <span>▪ ANALOG HATIRA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orta Bölüm: Jüt İp Üzerinde Ahşap Mandallarla Sallanan 3 Polaroid Kartı -->
+    <div class="relative z-10 max-w-xl mx-auto w-full px-4 my-auto">
+      <!-- Gergin Jüt İp SVG -->
+      <svg viewBox="0 0 600 40" class="w-full h-8 overflow-visible pointer-events-none">
+        <path d="M-20,6 Q300,32 620,6" fill="none" stroke="#C5A375" stroke-width="2.5" stroke-dasharray="3 1" />
+      </svg>
+
+      <!-- 3 Sallanan Polaroid Kartı -->
+      <div id="openingHangingPolaroids" class="grid grid-cols-3 gap-2.5 sm:gap-5 -mt-4 px-1"></div>
+    </div>
+
+    <!-- Alt Bölüm: Çift Adı & "Makarayı Çevir & Filmi Başlat" Eylemi -->
+    <div class="relative z-10 pb-8 sm:pb-10 px-4 text-center space-y-3">
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-black/45 border border-amber-200/25 font-mono text-[10px] tracking-[0.24em] uppercase text-[#E8C57B]">
+          REEL NO. 01 · 35MM EDITION
+        </span>
+        <h1 id="openingCoupleHeading" class="font-serif italic font-semibold text-4xl sm:text-5xl text-[#FAF3E8] drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
+          Defne &amp; Kerem
+        </h1>
+      </div>
+
+      <button type="button" id="startFilmCurtainBtn"
+              class="group inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-[#F6EFE4] via-[#FFFDF9] to-[#EADBC4] text-[#1C1613] border-2 border-[#D4A857] text-xs sm:text-sm font-bold tracking-[0.12em] uppercase shadow-[0_16px_40px_rgba(0,0,0,0.6)] hover:scale-105 active:scale-95 transition">
+        <span class="text-base">🎞️</span>
+        <span>Makarayı Çevir &amp; Filmi Başlat</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ANA EDİTORYAL DAVETİYE DENEYİMİ (35MM FİLM & POLAROID GALERİSİ)     -->
+  <!-- ===================================================================== -->
+  <main id="mainAnalogInvitation" class="relative z-10 max-w-xl mx-auto px-3.5 sm:px-5 pt-22 pb-28 space-y-11">
+
+    <!-- BÖLÜM 1: HERO 35MM FİLM KARESİ & ANA POLAROID -->
+    <section class="cinema-reveal delay-1 sprocket-film-wrapper">
+      <!-- Üst 35mm Film Delikleri & Edge Code -->
+      <div class="sprocket-holes-row mb-1.5"></div>
+      <div class="px-4 pb-2 flex items-center justify-between font-mono text-[9px] sm:text-[10px] tracking-[0.18em] text-[var(--film-edge-text)] uppercase">
+        <span>KODAK PORTRA 400 • 35MM</span>
+        <span>SCENE 01 • 24FPS</span>
+      </div>
+
+      <!-- İç Vintage Kağıt Sahnesi -->
+      <div class="vintage-paper-sheet mx-2.5 sm:mx-3.5 rounded-2xl p-5 sm:p-8 text-center space-y-6 shadow-inner">
+        <!-- Etkinlik Türü Rozeti -->
+        <div class="flex items-center justify-center gap-2.5 text-[var(--accent-rust)]">
+          <span class="w-7 h-[1px] bg-current opacity-45"></span>
+          <span id="heroEventTypeLabel" class="font-mono text-[10px] font-bold tracking-[0.26em] uppercase">DÜĞÜN DAVETİYESİ</span>
+          <span class="w-7 h-[1px] bg-current opacity-45"></span>
+        </div>
+
+        <!-- Ana Kapak Fotoğrafı (3 Çerçeve Stili: Klasik Polaroid, 35mm Sinema Karesi, Çift Pozlama Madalyon) -->
+        <div id="heroCoverFrameRender" class="mx-auto"></div>
+
+        <!-- Kabartmalı Çift / Ev Sahibi İsimleri & Aile Satırları -->
+        <div class="space-y-1.5">
+          <h2 id="heroCoupleTitle" class="font-serif italic font-bold text-5xl sm:text-6xl tracking-tight leading-[1.05]">
+            Defne &amp; Kerem
+          </h2>
+
+          <div id="heroFamilyNamesRow" class="hidden pt-2 grid grid-cols-2 gap-4 max-w-xs mx-auto text-xs font-serif text-[var(--text-muted)]"></div>
+        </div>
+
+        <!-- Şiirsel Davet Metni -->
+        <blockquote id="heroPoeticQuote" class="font-serif italic text-xl sm:text-2xl leading-relaxed max-w-md mx-auto opacity-90">
+          “Birlikte çektiğimiz her kare ömrümüzün en güzel filmine dönüşsün... Bu özel gecemizde bizimle olun.”
+        </blockquote>
+
+        <!-- Analog Tarih & Mekân Ayırıcı ("18 • EKİM • 2026") -->
+        <div class="pt-4 border-t border-[var(--border-vintage)] space-y-1">
+          <p id="heroAnalogDateStamp" class="font-mono text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-[var(--accent-rust)]">
+            18 • EKİM • 2026
+          </p>
+          <p id="heroTimeVenueSub" class="text-xs text-[var(--text-muted)]">
+            Saat 19:00 · Beykoz Kundura — Tarihi Kazan Dairesi, İstanbul
+          </p>
+        </div>
+      </div>
+
+      <!-- Alt 35mm Film Edge Code & Delikler -->
+      <div class="px-4 pt-2 flex items-center justify-between font-mono text-[9px] tracking-[0.2em] text-[var(--film-edge-text)] uppercase">
+        <span>→ 01A</span>
+        <span>MÜHÜR &amp; İZ ANALOG LAB</span>
+        <span>02A →</span>
+      </div>
+      <div class="sprocket-holes-row mt-1.5"></div>
+    </section>
+
+    <!-- BÖLÜM 2: İNTERAKTİF 3 KARTLI ASILI POLAROID HİKAYE ŞERİDİ -->
+    <section class="cinema-reveal delay-2 vintage-paper-sheet rounded-3xl p-5 sm:p-8 border border-[var(--border-vintage)] shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-[var(--border-vintage)] pb-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--accent-rust)]">REEL 02 · HİKAYEMİZ</span>
+          <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mt-0.5">Kare Kare Biz</h3>
+        </div>
+        <span class="font-hand text-xl text-[var(--text-muted)]">Büyütmek için karta dokunun</span>
+      </div>
+
+      <!-- İp & 3 Asılı Polaroid Kartı -->
+      <div class="relative pt-2">
+        <svg viewBox="0 0 600 28" class="w-full h-6 overflow-visible pointer-events-none">
+          <path d="M-10,4 Q300,24 610,4" fill="none" stroke="#9C7A54" stroke-width="2" />
+        </svg>
+        <div id="storyPolaroidsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5 -mt-2"></div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: ANALOG MAKİNE POZLAMA SAYACI (CANLI 4 KUTULU GERİ SAYIM) -->
+    <section class="cinema-reveal delay-3 sprocket-film-wrapper p-5 sm:p-7 text-center space-y-4">
+      <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[var(--film-edge-text)] uppercase px-1">
+        <span>EXPOSURE COUNTER</span>
+        <span>ISO 400 · AUTO</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2.5">
+        <div class="rounded-xl bg-[#0B0908] border border-amber-200/20 p-3 shadow-inner">
+          <span id="cdDays" class="block font-mono text-2xl sm:text-3xl font-bold text-[#FAF2E4] tabular-nums">45</span>
+          <span class="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--film-edge-text)]">GÜN</span>
+        </div>
+        <div class="rounded-xl bg-[#0B0908] border border-amber-200/20 p-3 shadow-inner">
+          <span id="cdHours" class="block font-mono text-2xl sm:text-3xl font-bold text-[#FAF2E4] tabular-nums">14</span>
+          <span class="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--film-edge-text)]">SAAT</span>
+        </div>
+        <div class="rounded-xl bg-[#0B0908] border border-amber-200/20 p-3 shadow-inner">
+          <span id="cdMinutes" class="block font-mono text-2xl sm:text-3xl font-bold text-[#FAF2E4] tabular-nums">30</span>
+          <span class="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--film-edge-text)]">DAKİKA</span>
+        </div>
+        <div class="rounded-xl bg-[#0B0908] border border-amber-200/20 p-3 shadow-inner">
+          <span id="cdSeconds" class="block font-mono text-2xl sm:text-3xl font-bold text-[var(--accent-rust)] tabular-nums">00</span>
+          <span class="font-mono text-[9px] tracking-[0.2em] uppercase text-[var(--film-edge-text)]">SANİYE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: "GÜNÜN SENARYOSU" (SİNEMA BİLETİ & ÇEKİM AKIŞI + MEKÂN) -->
+    <section class="cinema-reveal delay-3 vintage-paper-sheet rounded-3xl p-6 sm:p-8 border border-[var(--border-vintage)] shadow-2xl space-y-6 overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[var(--border-vintage)] pb-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--accent-rust)]">SHOOTING SCHEDULE · REEL 03</span>
+          <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mt-0.5">Günün Senaryosu</h3>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-black/5 font-mono text-[10px] font-bold">ADMIT TWO</span>
+      </div>
+
+      <!-- Sahne Zaman Çizelgesi -->
+      <div id="shootingScheduleList" class="space-y-3.5"></div>
+
+      <!-- Sinema Bileti Koparma Çizgisi & Mekân Koçanı -->
+      <div class="ticket-perforation pt-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--accent-rust)]">SET LOKASYONU</span>
+            <h4 id="venueTitleHeading" class="font-serif text-2xl font-bold mt-0.5">Beykoz Kundura — Tarihi Kazan Dairesi</h4>
+            <p id="venueAddressLine" class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Yalıköy Mah. Süreyya İlmen Cad. No:1, Beykoz / İstanbul</p>
+          </div>
+          <span class="text-2xl">🎬</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="venueGoogleMapsBtn" href="https://www.google.com/maps/search/?api=1&query=Beykoz+Kundura+Istanbul" target="_blank" rel="noopener noreferrer"
+             class="py-3.5 px-4 rounded-xl bg-[var(--accent-rust)] text-white text-center text-xs font-bold tracking-[0.14em] uppercase shadow-md hover:opacity-90 transition">
+            📍 Google Haritalar’da Aç
+          </a>
+          <button type="button" id="downloadIcsCalendarBtn"
+                  class="py-3.5 px-4 rounded-xl border-2 border-[var(--text-ink)] text-[var(--text-ink)] text-center text-xs font-bold tracking-[0.14em] uppercase hover:bg-black/5 transition">
+            📅 Takvime Ekle (.ics)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 5: İNTERAKTİF LCV & "MİSAFİR POLAROID DEFTERİ" (KARANLIK ODA BANYO) -->
+    <section class="cinema-reveal delay-4 vintage-paper-sheet rounded-3xl p-6 sm:p-8 border border-[var(--border-vintage)] shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-[var(--border-vintage)] pb-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--accent-rust)]">DARKROOM GUESTBOOK · REEL 04</span>
+          <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mt-0.5">Misafir Polaroid Defteri</h3>
+        </div>
+        <span class="text-xl">📸</span>
+      </div>
+
+      <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+        Katılım durumunuzu bildirin ve çiftimize bir anı notu bırakın; gönderdiğiniz anda karanlık odada adınıza özel bir <strong>Polaroid Hatıra Kartı</strong> banyo edilerek panoya asılacaktır.
+      </p>
+
+      <form id="polaroidRsvpForm" class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Adınız Soyadınız</label>
+            <input type="text" id="rsvpGuestName" required placeholder="Örn: Selin & Arda Kaya"
+                   class="w-full px-3.5 py-3 rounded-xl bg-white border border-[var(--border-vintage)] focus:outline-none focus:border-[var(--accent-rust)]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Katılım</label>
+              <select id="rsvpAttendance" class="w-full px-2.5 py-3 rounded-xl bg-white border border-[var(--border-vintage)] focus:outline-none">
+                <option value="Katılıyorum">Katılıyorum</option>
+                <option value="Katılamıyorum">Katılamıyorum</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Kişi Sayısı</label>
+              <select id="rsvpCount" class="w-full px-2.5 py-3 rounded-xl bg-white border border-[var(--border-vintage)] focus:outline-none">
+                <option value="1 Kişi">1 Kişi</option>
+                <option value="2 Kişi" selected>2 Kişi</option>
+                <option value="3 Kişi">3 Kişi</option>
+                <option value="4 Kişi">4 Kişi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold mb-1">Polaroid Altı El Yazısı Notunuz</label>
+          <textarea id="rsvpNoteText" rows="2" required placeholder="Filminiz hiç bitmesin, ömür boyu mutluluklar dileriz!"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--border-vintage)] focus:outline-none focus:border-[var(--accent-rust)] resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3.5 rounded-full bg-[var(--text-ink)] text-[#FAF4E8] text-xs font-bold tracking-[0.14em] uppercase shadow-lg hover:opacity-90 transition active:scale-[0.98]">
+          📸 Yanıtı Gönder &amp; Polaroid Kartı Banyo Et
+        </button>
+      </form>
+
+      <!-- Misafir Polaroid Panosu -->
+      <div class="pt-3 border-t border-[var(--border-vintage)] space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--accent-rust)]">MİSAFİR HATIRA PANOSU</span>
+          <span id="polaroidCountBadge" class="font-mono text-[10px] text-[var(--text-muted)]">2 Kare</span>
+        </div>
+        <div id="guestPolaroidWall" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-[#E8D8C3]/75 pt-2 pb-6 space-y-1">
+      <p class="font-serif italic text-base text-[#E8C57B]">Mühür &amp; İz — Dijital Davetiye Stüdyosu</p>
+      <p class="font-mono text-[10px] tracking-widest uppercase">35MM ANALOG &amp; POLAROID ARCHIVE</p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. POLAROID YAKINLAŞTIRMA (LIGHTBOX) MODALI                            -->
+  <!-- ===================================================================== -->
+  <div id="polaroidLightboxModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="lightboxPolaroidCard" class="bg-[#FFFDF9] text-[#241C18] p-4 pb-6 rounded-sm max-w-sm w-full shadow-2xl space-y-3 transform transition-transform">
+      <div class="aspect-[4/5] bg-stone-900 overflow-hidden">
+        <img id="lightboxImg" src="" alt="Polaroid Kare" class="w-full h-full object-cover" />
+      </div>
+      <div class="text-center space-y-1 pt-1">
+        <p id="lightboxCaption" class="font-hand text-3xl font-bold text-[#241C18]"></p>
+        <p id="lightboxDateCode" class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#C86D3B]"></p>
+      </div>
+      <button type="button" id="closeLightboxBtn"
+              class="w-full py-2.5 rounded-full bg-[#1C1613] text-[#FAF4E8] text-xs font-bold tracking-wider uppercase">
+        Kapat ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CANLI ÖZELLEŞTİRME STÜDYO ÇEKMECESİ ("ÖZELLEŞTİR")                  -->
+  <!-- ===================================================================== -->
+  <div id="customizeDrawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex justify-end">
+    <aside class="drawer-panel w-full max-w-md h-full bg-[#181310] border-l border-amber-200/25 text-[#F6EFE4] flex flex-col shadow-2xl">
+      <!-- Çekmece Başlığı -->
+      <div class="p-5 border-b border-amber-200/15 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[9px] font-bold tracking-[0.24em] uppercase text-[#D4A857]">MÜHÜR &amp; İZ · DARKROOM STUDIO</span>
+          <h3 class="font-serif italic text-2xl text-white">35mm &amp; Polaroid Özelleştir</h3>
+        </div>
+        <button type="button" id="closeCustomizeDrawerBtn"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Kaydırılabilir Stüdyo Ayarları -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+
+        <!-- Hızlı Önizleme & Taslak Sıfırlama -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="drawerCleanGuestBtn"
+                  class="py-2.5 px-3 rounded-xl bg-amber-200/15 border border-amber-200/35 text-[#F5DFB0] font-semibold hover:bg-amber-200/25 transition">
+            👁 Misafir Gibi Temiz Görünüm
+          </button>
+          <button type="button" id="resetDraftStudioBtn"
+                  class="py-2.5 px-3 rounded-xl bg-white/10 border border-white/15 text-white/90 font-semibold hover:bg-white/15 transition">
+            ↺ Taslağı Sıfırla
+          </button>
+        </div>
+
+        <!-- 1. 3 Küratör Analog Renk Paleti -->
+        <div class="space-y-2">
+          <label class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4A857]">1. Analog Film &amp; Karanlık Oda Paleti</label>
+          <div id="analogPalettesGrid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- 2. Çift / Ev Sahibi İsimleri, Etkinlik Türü, Tarih & Mekân -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4A857]">2. Çift, Tarih &amp; Mekân Bilgileri</label>
+
+          <div class="grid grid-cols-3 gap-1.5" id="eventTypeSelectorGrid"></div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">1. İsim (Gelin / Ev Sahibi)</span>
+              <input type="text" id="editBrideInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">2. İsim (Damat / Eş)</span>
+              <input type="text" id="editGroomInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">Gelin Ailesi (İsteğe bağlı)</span>
+              <input type="text" id="editBrideFamInput" placeholder="Örn: Yılmaz Ailesi" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">Damat Ailesi (İsteğe bağlı)</span>
+              <input type="text" id="editGroomFamInput" placeholder="Örn: Demir Ailesi" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/70 mb-1">Şiirsel Davet Metni</span>
+            <textarea id="editQuoteInput" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">Tarih</span>
+              <input type="date" id="editDateInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-amber-100/70 mb-1">Saat</span>
+              <input type="time" id="editTimeInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/70 mb-1">Mekân Adı</span>
+            <input type="text" id="editVenueNameInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/70 mb-1">Açık Adres / Google Harita Sorgusu</span>
+            <input type="text" id="editVenueAddrInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+          </div>
+        </div>
+
+        <!-- 3. Ana Kapak Polaroid Fotoğrafı, Çerçeve & Odak -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <div class="flex items-center justify-between">
+            <label class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4A857]">3. Ana Kapak Fotoğrafı &amp; Çerçeve</label>
+            <button type="button" id="uploadMainCoverBtn" class="px-2.5 py-1 rounded-full bg-[#D4A857] text-[#14100E] text-[10px] font-bold">
+              📷 Fotoğraf Yükle
+            </button>
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/70 mb-1">Ana Polaroid El Yazısı Notu</span>
+            <input type="text" id="editMainCaptionInput" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs" />
+          </div>
+
+          <!-- 6 Küratör Analog Sahne Presetleri -->
+          <div id="analogArtPresetsGrid" class="grid grid-cols-3 gap-2"></div>
+
+          <!-- 3 Çerçeve Stili & Odak -->
+          <div id="coverFrameStyleGrid" class="grid grid-cols-3 gap-1.5 pt-1"></div>
+          <div id="coverFocalGrid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- 4. 3 Hikaye Polaroid Kartı Fotoğraf & Başlık Düzenleyici -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4A857]">4. Asılı 3 Hikaye Polaroidi</label>
+          <div id="storyPolaroidEditorsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 5. Nostaljik Projektör & Piyano Ses Ayarları -->
+        <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <div class="flex items-center justify-between">
+            <label class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4A857]">5. Projektör &amp; Nostaljik Müzik</label>
+            <button type="button" id="uploadCustomMusicBtn" class="text-[10px] text-[#E8C57B] underline">MP3/WAV Yükle</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-audio-pref="synth" class="audio-pref-btn py-2 px-2.5 rounded-xl bg-[#D4A857] text-[#14100E] font-bold">
+              🎹 Nostaljik Piyano &amp; 35mm
+            </button>
+            <button type="button" data-audio-pref="mute" class="audio-pref-btn py-2 px-2.5 rounded-xl bg-black/50 border border-amber-200/25 text-amber-100 font-semibold">
+              🔇 Sessiz Mod
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Kaydet & Uygula -->
+      <div class="p-4 border-t border-amber-200/15 bg-[#120E0C]">
+        <button type="button" id="saveAndCloseDrawerBtn"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-[#DFB76B] to-[#C86D3B] text-[#14100E] text-xs font-bold tracking-[0.14em] uppercase shadow-lg">
+          ✓ Değişiklikleri Uygula
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="analogToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#141110]/95 border border-amber-200/40 text-[#E8C57B] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 3 ANALOG PALET & 6 KÜRATÖR VİNTAGE / EDİTORYAL SVG SANAT PRESETLERİ
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_polaroid_35mm_v1';
+
+    const ANALOG_PALETTES = {
+      kodachrome: {
+        id: 'kodachrome',
+        name: 'Kodachrome Sıcak (1974)',
+        desc: 'Koyu espresso ahşap, sıcak krem kağıt, Kodachrome amber ve antik pirinç',
+        bgWood: '#1C1613',
+        paperBg: '#F6EFE4',
+        paperCard: '#FFFDF9',
+        textInk: '#241C18',
+        textMuted: '#6C5D53',
+        accentRust: '#C86D3B',
+        accentBrass: '#D4A857',
+        borderVintage: 'rgba(200, 109, 59, 0.28)',
+        filmStripBg: '#141110',
+        filmEdgeText: '#E59B42'
+      },
+      sepia: {
+        id: 'sepia',
+        name: 'Karanlık Oda Sepia',
+        desc: 'Sıcak antrasit, eskitme parşömen kağıdı, sepya bronz ve yumuşak altın',
+        bgWood: '#231D1A',
+        paperBg: '#EFE5D5',
+        paperCard: '#FBF6ED',
+        textInk: '#2B211A',
+        textMuted: '#736153',
+        accentRust: '#9E6B43',
+        accentBrass: '#C9A25B',
+        borderVintage: 'rgba(158, 107, 67, 0.30)',
+        filmStripBg: '#191411',
+        filmEdgeText: '#D9AE6C'
+      },
+      noir: {
+        id: 'noir',
+        name: '35mm Siyah-Beyaz Gala',
+        desc: 'Sinema obsidyeni, gümüş jelatin beyazı, krom ve karanlık oda kırmızı ışığı',
+        bgWood: '#121214',
+        paperBg: '#F4F4F2',
+        paperCard: '#FFFFFF',
+        textInk: '#161618',
+        textMuted: '#5C5E64',
+        accentRust: '#B83232',
+        accentBrass: '#A8AEB5',
+        borderVintage: 'rgba(22, 22, 24, 0.22)',
+        filmStripBg: '#0B0B0D',
+        filmEdgeText: '#E05A5A'
+      }
+    };
+
+    function vintageArtDataUri(innerSvg) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="320" height="360">${innerSvg}</svg>`)}`;
+    }
+
+    const VINTAGE_PRESETS = [
+      {
+        id: 'sunset-embrace',
+        title: '1974 Günbatımı Silüeti',
+        uri: vintageArtDataUri(`
+          <defs><linearGradient id="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3B231E"/><stop offset="48%" stop-color="#C86D3B"/><stop offset="82%" stop-color="#F2B86B"/><stop offset="100%" stop-color="#261A16"/></linearGradient></defs>
+          <rect width="320" height="360" fill="url(#v1)"/>
+          <circle cx="160" cy="185" r="54" fill="#FFF0C4" opacity="0.82"/>
+          <circle cx="144" cy="168" r="14" fill="#1C1412"/><path d="M122,275 C125,212 132,188 144,188 C156,188 163,212 167,275 Z" fill="#1C1412"/>
+          <circle cx="176" cy="160" r="15" fill="#140E0C"/><path d="M155,275 C159,206 165,182 176,182 C187,182 194,206 198,275 Z" fill="#140E0C"/>
+          <rect y="272" width="320" height="88" fill="#140E0C"/>
+        `)
+      },
+      {
+        id: 'vintage-coupe',
+        title: 'Klasik Roadster & Yol',
+        uri: vintageArtDataUri(`
+          <rect width="320" height="360" fill="#EBDAC0"/>
+          <circle cx="235" cy="85" r="32" fill="#D98A4E" opacity="0.75"/>
+          <path d="M0,235 Q160,205 320,235 L320,360 L0,360 Z" fill="#5A4638"/>
+          <rect x="75" y="195" width="170" height="34" rx="12" fill="#9E3B2B"/>
+          <path d="M105,195 L125,168 L195,168 L215,195 Z" fill="#FFF6E8" opacity="0.75"/>
+          <circle cx="112" cy="232" r="18" fill="#1C1613"/><circle cx="112" cy="232" r="8" fill="#E6D5BC"/>
+          <circle cx="208" cy="232" r="18" fill="#1C1613"/><circle cx="208" cy="232" r="8" fill="#E6D5BC"/>
+        `)
+      },
+      {
+        id: 'analog-camera',
+        title: '35mm Rangefinder & Gül',
+        uri: vintageArtDataUri(`
+          <rect width="320" height="360" fill="#2A211C"/>
+          <rect x="65" y="135" width="190" height="115" rx="14" fill="#161312" stroke="#D4A857" stroke-width="2"/>
+          <rect x="65" y="135" width="190" height="32" rx="8" fill="#D6CEC2"/>
+          <circle cx="165" cy="198" r="36" fill="#24201E" stroke="#D4A857" stroke-width="4"/>
+          <circle cx="165" cy="198" r="22" fill="#111924"/>
+          <circle cx="157" cy="190" r="6" fill="#FFFFFF" opacity="0.5"/>
+          <circle cx="222" cy="151" r="9" fill="#C86D3B"/>
+        `)
+      },
+      {
+        id: 'super8-cinema',
+        title: 'Eski İstanbul Sinema Balkonu',
+        uri: vintageArtDataUri(`
+          <rect width="320" height="360" fill="#DFD1BC"/>
+          <path d="M40,360 L40,120 Q40,45 160,45 Q280,45 280,120 L280,360 Z" fill="#F7EFE2" stroke="#8C6D46" stroke-width="2"/>
+          <line x1="160" y1="45" x2="160" y2="360" stroke="#8C6D46" stroke-width="1.5"/>
+          <line x1="40" y1="185" x2="280" y2="185" stroke="#8C6D46" stroke-width="1.5"/>
+          <circle cx="215" cy="115" r="22" fill="#E59B42" opacity="0.75"/>
+          <path d="M40,265 Q160,235 280,265 L280,360 L40,360 Z" fill="#465866"/>
+        `)
+      },
+      {
+        id: 'vinyl-gramophone',
+        title: 'Plak Çalar & Kuru Çiçekler',
+        uri: vintageArtDataUri(`
+          <rect width="320" height="360" fill="#F2E6D4"/>
+          <rect x="55" y="165" width="210" height="115" rx="10" fill="#78482B"/>
+          <ellipse cx="155" cy="165" rx="76" ry="22" fill="#181514"/>
+          <ellipse cx="155" cy="165" rx="24" ry="7" fill="#C86D3B"/>
+          <path d="M225,135 L185,165" stroke="#D4A857" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="225" cy="135" r="10" fill="#D4A857"/>
+        `)
+      },
+      {
+        id: 'noir-waltz',
+        title: '35mm Gümüş Jelatin Dans',
+        uri: vintageArtDataUri(`
+          <rect width="320" height="360" fill="#18181B"/>
+          <circle cx="160" cy="165" r="95" fill="#F4F4F2" opacity="0.92"/>
+          <circle cx="145" cy="145" r="12" fill="#18181B"/><path d="M126,245 C128,188 135,165 145,165 C155,165 162,188 165,245 Z" fill="#18181B"/>
+          <circle cx="176" cy="140" r="13" fill="#27272A"/><path d="M158,245 C160,182 166,160 176,160 C186,160 192,182 195,245 Z" fill="#27272A"/>
+          <rect y="242" width="320" height="118" fill="#0F0F12"/>
+        `)
+      }
+    ];
+
+    const EVENT_TYPES = ['Düğün Davetiyesi', 'Nişan Töreni', 'Nikâh Daveti'];
+    const FRAME_STYLES = [
+      { id: 'polaroid', label: 'Klasik Polaroid' },
+      { id: 'cinema35', label: '35mm Sinema Karesi' },
+      { id: 'double-exposure', label: 'Çift Pozlama Madalyon' }
+    ];
+    const FOCAL_OPTIONS = [
+      { id: 'top', label: 'Üst Odak' },
+      { id: 'center', label: 'Merkez' },
+      { id: 'bottom', label: 'Alt Odak' }
+    ];
+
+    const DEFAULT_STATE = {
+      paletteKey: 'kodachrome',
+      eventType: 'Düğün Davetiyesi',
+      brideName: 'Defne',
+      groomName: 'Kerem',
+      brideFamily: '',
+      groomFamily: '',
+      quote: 'Birlikte çektiğimiz her kare ömrümüzün en güzel filmine dönüşsün... Bu özel gecemizde bizimle olun.',
+      date: '2026-10-18',
+      time: '19:00',
+      venueName: 'Beykoz Kundura — Tarihi Kazan Dairesi',
+      venueAddress: 'Yalıköy Mah. Süreyya İlmen Cad. No:1, Beykoz / İstanbul',
+      mainPhotoUrl: '',
+      mainPresetId: 'sunset-embrace',
+      mainCaption: '18.10.2026 — İlk karemiz...',
+      frameStyle: 'polaroid',
+      focalPoint: 'center',
+      audioPref: 'synth',
+      storyCards: [
+        { title: 'İlk Tanışma • 2021', caption: 'Moda sahilinde yağmurlu bir akşamüstü', dateCode: 'FRAME 04A', presetId: 'vintage-coupe', customUrl: '', tilt: '-3deg' },
+        { title: 'Evet Dediği An • 2025', caption: 'Eski bir sinema balkonunda sonsuz söz', dateCode: 'FRAME 17A', presetId: 'super8-cinema', customUrl: '', tilt: '2.5deg' },
+        { title: 'Büyük Gün • 2026', caption: 'En sevdiklerimizle aynı sahnede', dateCode: 'FRAME 36A', presetId: 'analog-camera', customUrl: '', tilt: '-2deg' }
+      ],
+      schedule: [
+        { time: '19:00', title: 'Karşılama & Plak Dinletisi' },
+        { time: '19:45', title: 'Nikâh Seremonisi' },
+        { time: '20:30', title: 'Akşam Yemeği & İlk Dans' },
+        { time: '23:00', title: 'Gece Yarısı Sineması & Kutlama' }
+      ],
+      guestbook: [
+        { name: 'Selin & Arda Kaya', status: 'Katılıyorum', count: '2 Kişi', note: 'Filminiz hiç bitmesin, her karesi sevgiyle dolsun!', date: '11.12.2026', presetId: 'vinyl-gramophone' },
+        { name: 'Ece & Mert Yılmaz', status: 'Katılıyorum', count: '2 Kişi', note: 'Bu nostaljik gecede sizinle olmak için sabırsızlanıyoruz.', date: '11.12.2026', presetId: 'noir-waltz' }
+      ]
+    };
+
+    let state = { ...DEFAULT_STATE };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+
+    // =========================================================================
+    // 2. ANALOG FİLM GRENİ CANVAS MOTORU (60FPS SUBTLE GRAIN & SCRATCHES)
+    // =========================================================================
+    const grainCanvas = document.getElementById('filmGrainOverlay');
+    const gCtx = grainCanvas.getContext('2d');
+    let gw = 220;
+    let gh = 220;
+    grainCanvas.width = gw;
+    grainCanvas.height = gh;
+
+    let grainTick = 0;
+    function renderFilmGrain() {
+      grainTick++;
+      if (grainTick % 3 === 0) {
+        const imgData = gCtx.createImageData(gw, gh);
+        const buf = new Uint32Array(imgData.data.buffer);
+        for (let i = 0; i < buf.length; i++) {
+          if (Math.random() > 0.72) {
+            const val = Math.random() > 0.5 ? 255 : 0;
+            buf[i] = (32 << 24) | (val << 16) | (val << 8) | val;
+          }
+        }
+        gCtx.putImageData(imgData, 0, 0);
+      }
+      requestAnimationFrame(renderFilmGrain);
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO API: VİNYL İĞNE SESİ, 35MM PROJEKTÖR TIRTIRI & NOSTALJİK PİYANO
+    // =========================================================================
+    const AnalogCinemaAudio = (() => {
+      let ctx = null, isPlaying = false, noteTimer = null, step = 0, customAudio = null, projectorInterval = null;
+      // Nostaljik Fmaj7 -> Em7 -> Dm7 -> Cmaj7 Rhodes / Music-Box Akor Dizisi
+      const CHORDS = [
+        [349.23, 440.00, 523.25],
+        [329.63, 392.00, 493.88],
+        [293.66, 349.23, 440.00],
+        [261.63, 329.63, 392.00]
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playVinylDropAndProjector() {
+        try {
+          ensureCtx();
+          const now = ctx.currentTime;
+          // Vinil İğne Teması (Kısa sıcak çıtırtı)
+          const bufLen = Math.floor(ctx.sampleRate * 0.35);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.1));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1400;
+          const gain = ctx.createGain();
+          gain.gain.value = 0.08;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now);
+
+          // 35mm Projektör Mekanik Tırtırı (24fps shutter pulse)
+          let count = 0;
+          clearInterval(projectorInterval);
+          projectorInterval = setInterval(() => {
+            count++;
+            if (count > 16) {
+              clearInterval(projectorInterval);
+              return;
+            }
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(145, t);
+            osc.frequency.exponentialRampToValueAtTime(55, t + 0.035);
+            g.gain.setValueAtTime(0.03, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.045);
+          }, 55);
+        } catch (e) {}
+      }
+
+      function playNostalgicChord(freqs) {
+        ensureCtx();
+        const now = ctx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.07);
+
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.07);
+          gain.gain.linearRampToValueAtTime(0.032, now + idx * 0.07 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 2.3);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 2.4);
+        });
+      }
+
+      function scheduleMusicLoop() {
+        if (!isPlaying || customAudio || state.audioPref === 'mute') return;
+        playNostalgicChord(CHORDS[step % CHORDS.length]);
+        step++;
+        noteTimer = setTimeout(scheduleMusicLoop, 2100);
+      }
+
+      function updateSoundBadges() {
+        const active = isPlaying && state.audioPref !== 'mute';
+        document.getElementById('soundStatusEmoji').textContent = active ? '🔊' : '🔇';
+        document.getElementById('soundStatusLabel').textContent = active ? 'Ses Açık' : 'Ses Kapalı';
+        document.querySelectorAll('.audio-pref-btn').forEach(btn => {
+          const sel = btn.dataset.audioPref === state.audioPref;
+          btn.className = sel
+            ? 'audio-pref-btn py-2 px-2.5 rounded-xl bg-[#D4A857] text-[#14100E] font-bold'
+            : 'audio-pref-btn py-2 px-2.5 rounded-xl bg-black/50 border border-amber-200/25 text-amber-100 font-semibold';
+        });
+      }
+
+      return {
+        start(withProjectorFx = false) {
+          if (state.audioPref === 'mute') { updateSoundBadges(); return; }
+          if (withProjectorFx) playVinylDropAndProjector();
+          if (isPlaying) return;
+          isPlaying = true;
+          updateSoundBadges();
+          if (customAudio) {
+            customAudio.play().catch(() => {});
+          } else {
+            try { scheduleMusicLoop(); } catch (e) { isPlaying = false; updateSoundBadges(); }
+          }
+        },
+        stop() {
+          isPlaying = false;
+          clearTimeout(noteTimer);
+          clearInterval(projectorInterval);
+          if (customAudio) customAudio.pause();
+          updateSoundBadges();
+        },
+        toggle() {
+          if (isPlaying) {
+            state.audioPref = 'mute';
+            this.stop();
+          } else {
+            state.audioPref = 'synth';
+            this.start(false);
+          }
+          saveState();
+        },
+        playShutterClick() {
+          if (state.audioPref === 'mute') return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
+            g.gain.setValueAtTime(0.04, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          } catch (e) {}
+        },
+        loadCustomAudio(file) {
+          clearTimeout(noteTimer);
+          if (customAudio) customAudio.pause();
+          customAudio = new Audio(URL.createObjectURL(file));
+          customAudio.loop = true;
+          state.audioPref = 'synth';
+          this.start(false);
+          saveState();
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. UI SENKRONİZASYON, AÇILIŞ MAKARA GEÇİŞİ & LIGHTBOX
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyAnalogPalette() {
+      const pal = ANALOG_PALETTES[state.paletteKey] || ANALOG_PALETTES.kodachrome;
+      const root = document.documentElement.style;
+      root.setProperty('--bg-wood', pal.bgWood);
+      root.setProperty('--paper-bg', pal.paperBg);
+      root.setProperty('--paper-card', pal.paperCard);
+      root.setProperty('--text-ink', pal.textInk);
+      root.setProperty('--text-muted', pal.textMuted);
+      root.setProperty('--accent-rust', pal.accentRust);
+      root.setProperty('--accent-brass', pal.accentBrass);
+      root.setProperty('--border-vintage', pal.borderVintage);
+      root.setProperty('--film-strip-bg', pal.filmStripBg);
+      root.setProperty('--film-edge-text', pal.filmEdgeText);
+    }
+
+    function getPhotoSource(customUrl, presetId) {
+      if (customUrl) return customUrl;
+      const found = VINTAGE_PRESETS.find(p => p.id === presetId) || VINTAGE_PRESETS[0];
+      return found.uri;
+    }
+
+    function getAnalogDateStamp() {
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(d.getTime())) return '18 • EKİM • 2026';
+      return `${String(d.getDate()).padStart(2, '0')} • ${TR_MONTHS[d.getMonth()]} • ${d.getFullYear()}`;
+    }
+
+    // Açılış Ekranındaki İpte Sallanan 3 Polaroid Kartını Çiz
+    function renderOpeningHangingPolaroids() {
+      const box = document.getElementById('openingHangingPolaroids');
+      box.innerHTML = state.storyCards.map((card, idx) => {
+        const src = getPhotoSource(card.customUrl, card.presetId);
+        return `
+          <div style="--tilt: ${card.tilt || '-2deg'}; animation-delay: ${idx * 0.4}s;"
+               class="hanging-polaroid cursor-pointer bg-[#FFFDF9] text-[#241C18] p-1.5 sm:p-2.5 pb-3 sm:pb-4 rounded-[3px] relative transition-transform hover:scale-105">
+            <!-- Ahşap Mandal SVG -->
+            <div class="w-3 h-6 mx-auto -mt-4 sm:-mt-5 mb-1 rounded-xs bg-gradient-to-b from-[#D2A773] to-[#9B6E3E] border border-[#6E4A24] shadow-sm"></div>
+            <div class="aspect-[4/4] bg-stone-900 overflow-hidden">
+              <img src="${src}" alt="${card.title}" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-hand text-sm sm:text-lg font-bold text-center leading-tight mt-1.5 truncate">${card.title}</p>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.hanging-polaroid').forEach(el => {
+        el.addEventListener('click', launchCinemaOpening);
+      });
+    }
+
+    // Ana Hero Kapak Fotoğrafını 3 Çerçeve Stiline Göre Çiz
+    function renderHeroCoverFrame() {
+      const container = document.getElementById('heroCoverFrameRender');
+      const src = getPhotoSource(state.mainPhotoUrl, state.mainPresetId);
+      const objPos = state.focalPoint === 'top' ? 'center 15%' : state.focalPoint === 'bottom' ? 'center 85%' : 'center center';
+
+      if (state.frameStyle === 'cinema35') {
+        container.className = 'w-full max-w-sm mx-auto bg-[#141110] p-2.5 rounded-xl border border-amber-200/20 shadow-2xl space-y-1.5';
+        container.innerHTML = `
+          <div class="aspect-[16/11] overflow-hidden rounded-lg">
+            <img src="${src}" alt="35mm Kare" style="object-position:${objPos};" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-hand text-xl text-[#E8C57B]">${state.mainCaption}</p>
+        `;
+      } else if (state.frameStyle === 'double-exposure') {
+        container.className = 'w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full p-2 bg-[#FFFDF9] border-2 border-[var(--accent-brass)] shadow-2xl overflow-hidden';
+        container.innerHTML = `<img src="${src}" alt="Çift Pozlama" style="object-position:${objPos};" class="w-full h-full object-cover rounded-full" />`;
+      } else {
+        // Klasik Polaroid Kartı
+        container.className = 'w-56 sm:w-64 mx-auto bg-[#FFFDF9] text-[#241C18] p-3 pb-4 rounded-[3px] shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] border border-stone-200 -rotate-1';
+        container.innerHTML = `
+          <div class="aspect-[4/4] bg-stone-900 overflow-hidden">
+            <img src="${src}" alt="Ana Polaroid" style="object-position:${objPos};" class="w-full h-full object-cover" />
+          </div>
+          <p class="font-hand text-2xl font-bold text-[#241C18] mt-2.5 leading-none">${state.mainCaption}</p>
+        `;
+      }
+    }
+
+    // Asılı 3 Hikaye Polaroidini Ana Sayfada Çiz (Tıklayınca Lightbox Açılır)
+    function renderStoryPolaroidsGrid() {
+      const grid = document.getElementById('storyPolaroidsGrid');
+      grid.innerHTML = state.storyCards.map((card, idx) => {
+        const src = getPhotoSource(card.customUrl, card.presetId);
+        return `
+          <button type="button" data-story-idx="${idx}"
+                  class="story-polaroid-btn group text-left bg-[#FFFDF9] text-[#241C18] p-2.5 pb-4 rounded-[3px] shadow-xl border border-stone-200 transition-transform duration-300 hover:scale-105 hover:rotate-0 focus:outline-none"
+                  style="transform: rotate(${card.tilt || '-2deg'});">
+            <!-- Ahşap Mandal -->
+            <div class="w-3.5 h-6 mx-auto -mt-5 mb-1.5 rounded-xs bg-gradient-to-b from-[#D2A773] to-[#9B6E3E] border border-[#6E4A24] shadow-sm"></div>
+            <div class="aspect-[4/4] bg-stone-900 overflow-hidden">
+              <img src="${src}" alt="${card.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="pt-2 text-center">
+              <span class="block font-hand text-xl font-bold text-[#241C18] leading-tight">${card.title}</span>
+              <span class="block font-mono text-[9px] tracking-widest uppercase text-[#C86D3B] mt-0.5">${card.dateCode}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.story-polaroid-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.storyIdx);
+          const card = state.storyCards[idx];
+          AnalogCinemaAudio.playShutterClick();
+          document.getElementById('lightboxImg').src = getPhotoSource(card.customUrl, card.presetId);
+          document.getElementById('lightboxCaption').textContent = `${card.title} — ${card.caption}`;
+          document.getElementById('lightboxDateCode').textContent = card.dateCode;
+          document.getElementById('polaroidLightboxModal').classList.add('is-open');
+        });
+      });
+    }
+
+    function syncAllUI() {
+      saveState();
+      applyAnalogPalette();
+
+      const bName = state.brideName.trim() || 'Defne';
+      const gName = state.groomName.trim() || 'Kerem';
+      const fullNames = `${bName} & ${gName}`;
+
+      document.getElementById('openingCoupleHeading').textContent = fullNames;
+      document.getElementById('heroCoupleTitle').textContent = fullNames;
+      document.getElementById('heroEventTypeLabel').textContent = state.eventType.toUpperCase();
+      document.getElementById('heroPoeticQuote').textContent = `“${state.quote}”`;
+      document.getElementById('heroAnalogDateStamp').textContent = getAnalogDateStamp();
+      document.getElementById('heroTimeVenueSub').textContent = `Saat ${state.time} · ${state.venueName}`;
+
+      // Aile İsimleri
+      const famRow = document.getElementById('heroFamilyNamesRow');
+      if (state.brideFamily.trim() || state.groomFamily.trim()) {
+        famRow.classList.remove('hidden');
+        famRow.innerHTML = `
+          <div><span class="block text-[9px] font-mono uppercase tracking-widest opacity-65">Gelin Ailesi</span><span>${state.brideFamily || '-'}</span></div>
+          <div><span class="block text-[9px] font-mono uppercase tracking-widest opacity-65">Damat Ailesi</span><span>${state.groomFamily || '-'}</span></div>
+        `;
+      } else {
+        famRow.classList.add('hidden');
+      }
+
+      renderOpeningHangingPolaroids();
+      renderHeroCoverFrame();
+      renderStoryPolaroidsGrid();
+
+      // Günün Senaryosu (Çekim Programı)
+      document.getElementById('shootingScheduleList').innerHTML = state.schedule.map((item, i) => `
+        <div class="flex items-center justify-between gap-3 py-1.5 border-b border-black/5 last:border-none">
+          <div class="flex items-center gap-2.5">
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/5 text-[var(--accent-rust)] font-bold">0${i + 1}</span>
+            <span class="font-serif text-lg sm:text-xl font-medium">${item.title}</span>
+          </div>
+          <span class="font-mono text-xs font-bold text-[var(--accent-rust)] shrink-0">${item.time}</span>
+        </div>
+      `).join('');
+
+      // Mekân & Harita
+      document.getElementById('venueTitleHeading').textContent = state.venueName;
+      document.getElementById('venueAddressLine').textContent = state.venueAddress;
+      document.getElementById('venueGoogleMapsBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venueName + ' ' + state.venueAddress)}`;
+
+      // Misafir Polaroid Hatıra Panosu
+      document.getElementById('polaroidCountBadge').textContent = `${state.guestbook.length} Kare`;
+      document.getElementById('guestPolaroidWall').innerHTML = state.guestbook.map((g, idx) => {
+        const thumb = VINTAGE_PRESETS[(idx + 2) % VINTAGE_PRESETS.length].uri;
+        return `
+          <div class="${g.isNew ? 'develop-card-anim' : ''} bg-[#FFFDF9] text-[#241C18] p-2.5 pb-3.5 rounded-[3px] shadow-md border border-stone-200 space-y-2">
+            <div class="flex items-center justify-between font-mono text-[9px] text-[#C86D3B] uppercase">
+              <span>${g.status} · ${g.count}</span>
+              <span>${g.date || '2026'}</span>
+            </div>
+            <div class="h-20 bg-stone-900 overflow-hidden rounded-[2px]">
+              <img src="${thumb}" alt="Hatıra" class="w-full h-full object-cover opacity-90" />
+            </div>
+            <div>
+              <p class="font-hand text-xl font-bold leading-snug text-[#241C18]">“${g.note}”</p>
+              <p class="font-mono text-[10px] font-bold text-[#6C5D53] mt-1">— ${g.name}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 35mm Makarayı Çevir & Filmi Başlat Geçişi
+    function launchCinemaOpening() {
+      const curtain = document.getElementById('cinemaOpeningCurtain');
+      const main = document.getElementById('mainAnalogInvitation');
+      const reel = document.getElementById('brassReelSvg');
+      const track = document.getElementById('openingFilmTrack');
+
+      reel.classList.add('brass-reel-fast');
+      track.classList.add('fast-advance');
+      AnalogCinemaAudio.start(true);
+
+      setTimeout(() => {
+        curtain.classList.add('film-started');
+        main.classList.add('cinema-unlocked');
+        document.getElementById('replayOpeningBtn').classList.remove('hidden');
+        reel.classList.remove('brass-reel-fast');
+        track.classList.remove('fast-advance');
+      }, 550);
+    }
+
+    function replayCinemaOpening() {
+      const curtain = document.getElementById('cinemaOpeningCurtain');
+      const main = document.getElementById('mainAnalogInvitation');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      curtain.classList.remove('film-started');
+      main.classList.remove('cinema-unlocked');
+      document.getElementById('replayOpeningBtn').classList.add('hidden');
+    }
+
+    function updateExposureCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 5. ÖZELLEŞTİRME STÜDYO ÇEKMECESİ KONTROLLERİ & OLAY BAĞLANTILARI
+    // =========================================================================
+    function renderDrawerStudioControls() {
+      // 1. 3 Analog Renk Paleti
+      const palGrid = document.getElementById('analogPalettesGrid');
+      palGrid.innerHTML = Object.values(ANALOG_PALETTES).map(p => {
+        const active = p.id === state.paletteKey;
+        return `
+          <button type="button" data-pal-key="${p.id}" class="p-3 rounded-2xl text-left border transition flex items-center gap-3 ${active ? 'bg-amber-200/20 border-[#D4A857]' : 'bg-black/45 border-white/10 hover:border-amber-200/40'}">
+            <span class="w-8 h-8 rounded-full border border-white/30 shrink-0" style="background:linear-gradient(135deg, ${p.bgWood} 50%, ${p.accentRust} 50%);"></span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-white">${p.name}</span>
+              <span class="block text-[10px] text-amber-100/70 truncate">${p.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      palGrid.querySelectorAll('[data-pal-key]').forEach(btn => btn.addEventListener('click', () => {
+        state.paletteKey = btn.dataset.palKey;
+        renderDrawerStudioControls();
+        syncAllUI();
+      }));
+
+      // Etkinlik Türleri
+      const evBox = document.getElementById('eventTypeSelectorGrid');
+      evBox.innerHTML = EVENT_TYPES.map(ev => {
+        const active = ev === state.eventType;
+        return `<button type="button" data-ev-type="${ev}" class="py-2 px-2 rounded-xl text-[10px] font-bold transition ${active ? 'bg-[#D4A857] text-[#14100E]' : 'bg-black/50 border border-white/10 text-amber-100/80'}">${ev}</button>`;
+      }).join('');
+      evBox.querySelectorAll('[data-ev-type]').forEach(btn => btn.addEventListener('click', () => {
+        state.eventType = btn.dataset.evType;
+        renderDrawerStudioControls();
+        syncAllUI();
+      }));
+
+      // 6 Küratör Analog Sahne Presetleri
+      const presetsBox = document.getElementById('analogArtPresetsGrid');
+      presetsBox.innerHTML = VINTAGE_PRESETS.map(p => {
+        const active = !state.mainPhotoUrl && state.mainPresetId === p.id;
+        return `
+          <button type="button" data-art-preset="${p.id}" class="text-left group space-y-1">
+            <div class="aspect-[4/4] rounded-xl overflow-hidden border ${active ? 'ring-2 ring-[#D4A857] border-[#D4A857]' : 'border-white/15 opacity-80 group-hover:opacity-100'}">
+              <img src="${p.uri}" alt="${p.title}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[9px] text-amber-100/75 truncate">${p.title}</span>
+          </button>`;
+      }).join('');
+      presetsBox.querySelectorAll('[data-art-preset]').forEach(btn => btn.addEventListener('click', () => {
+        state.mainPhotoUrl = '';
+        state.mainPresetId = btn.dataset.artPreset;
+        renderDrawerStudioControls();
+        syncAllUI();
+      }));
+
+      // 3 Çerçeve Stili
+      const frameBox = document.getElementById('coverFrameStyleGrid');
+      frameBox.innerHTML = FRAME_STYLES.map(fs => {
+        const active = fs.id === state.frameStyle;
+        return `<button type="button" data-fstyle="${fs.id}" class="py-2 px-1.5 rounded-xl text-[10px] font-bold transition ${active ? 'bg-[#D4A857] text-[#14100E]' : 'bg-black/50 border border-white/10 text-amber-100/80'}">${fs.label}</button>`;
+      }).join('');
+      frameBox.querySelectorAll('[data-fstyle]').forEach(btn => btn.addEventListener('click', () => {
+        state.frameStyle = btn.dataset.fstyle;
+        renderDrawerStudioControls();
+        syncAllUI();
+      }));
+
+      // 3 Odak Noktası
+      const focalBox = document.getElementById('coverFocalGrid');
+      focalBox.innerHTML = FOCAL_OPTIONS.map(fp => {
+        const active = fp.id === state.focalPoint;
+        return `<button type="button" data-focal="${fp.id}" class="py-1.5 px-2 rounded-xl text-[10px] font-semibold transition ${active ? 'bg-amber-200/25 border border-[#D4A857] text-[#F5DFB0]' : 'bg-black/50 border border-white/10 text-amber-100/70'}">${fp.label}</button>`;
+      }).join('');
+      focalBox.querySelectorAll('[data-focal]').forEach(btn => btn.addEventListener('click', () => {
+        state.focalPoint = btn.dataset.focal;
+        renderDrawerStudioControls();
+        syncAllUI();
+      }));
+
+      // 3 Hikaye Polaroidi Düzenleyicileri
+      const storyBox = document.getElementById('storyPolaroidEditorsList');
+      storyBox.innerHTML = state.storyCards.map((sc, idx) => `
+        <div class="p-2.5 rounded-xl bg-black/40 border border-amber-200/15 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold text-[#D4A857]">KARE 0${idx + 1} (${sc.dateCode})</span>
+            <button type="button" data-upload-story="${idx}" class="px-2.5 py-1 rounded bg-amber-200/15 text-[#F5DFB0] text-[10px] font-semibold">
+              📷 Fotoğraf Değiştir
+            </button>
+          </div>
+          <input type="text" data-story-title="${idx}" value="${sc.title}" class="w-full px-2.5 py-1.5 rounded-lg bg-[#141110] border border-amber-200/20 text-xs" />
+        </div>
+      `).join('');
+
+      storyBox.querySelectorAll('[data-upload-story]').forEach(btn => btn.addEventListener('click', () => {
+        const idx = btn.dataset.uploadStory;
+        document.getElementById(`storyPhoto${idx}Input`).click();
+      }));
+      storyBox.querySelectorAll('[data-story-title]').forEach(inp => inp.addEventListener('input', e => {
+        const idx = Number(e.target.dataset.storyTitle);
+        state.storyCards[idx].title = e.target.value;
+        syncAllUI();
+      }));
+    }
+
+    function hydrateStudioInputs() {
+      document.getElementById('editBrideInput').value = state.brideName;
+      document.getElementById('editGroomInput').value = state.groomName;
+      document.getElementById('editBrideFamInput').value = state.brideFamily;
+      document.getElementById('editGroomFamInput').value = state.groomFamily;
+      document.getElementById('editQuoteInput').value = state.quote;
+      document.getElementById('editDateInput').value = state.date;
+      document.getElementById('editTimeInput').value = state.time;
+      document.getElementById('editVenueNameInput').value = state.venueName;
+      document.getElementById('editVenueAddrInput').value = state.venueAddress;
+      document.getElementById('editMainCaptionInput').value = state.mainCaption;
+    }
+
+    // Event Listeners
+    document.getElementById('brassReelTriggerBtn').addEventListener('click', launchCinemaOpening);
+    document.getElementById('startFilmCurtainBtn').addEventListener('click', launchCinemaOpening);
+    document.getElementById('replayOpeningBtn').addEventListener('click', replayCinemaOpening);
+    document.getElementById('soundTogglePillBtn').addEventListener('click', () => AnalogCinemaAudio.toggle());
+
+    // Lightbox Kapatma
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => document.getElementById('polaroidLightboxModal').classList.remove('is-open'));
+    document.getElementById('polaroidLightboxModal').addEventListener('click', e => {
+      if (e.target.id === 'polaroidLightboxModal') document.getElementById('polaroidLightboxModal').classList.remove('is-open');
+    });
+
+    // Misafir Gibi Temiz Görünüm
+    document.getElementById('drawerCleanGuestBtn').addEventListener('click', () => {
+      document.getElementById('customizeDrawerBackdrop').classList.remove('is-open');
+      document.getElementById('studioRightPillGroup').classList.add('hidden');
+      document.getElementById('brandStudioBadge').classList.add('hidden');
+      document.getElementById('exitCleanGuestModeBtn').classList.remove('hidden');
+      showToast('Misafir gibi temiz görünüm aktif');
+    });
+    document.getElementById('exitCleanGuestModeBtn').addEventListener('click', () => {
+      document.getElementById('studioRightPillGroup').classList.remove('hidden');
+      document.getElementById('brandStudioBadge').classList.remove('hidden');
+      document.getElementById('exitCleanGuestModeBtn').classList.add('hidden');
+    });
+
+    // Taslağı Sıfırla
+    document.getElementById('resetDraftStudioBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      hydrateStudioInputs();
+      renderDrawerStudioControls();
+      syncAllUI();
+      showToast('Varsayılan 35mm taslağa dönüldü ↺');
+    });
+
+    // Çekmece Aç/Kapa
+    const drawerBackdrop = document.getElementById('customizeDrawerBackdrop');
+    document.getElementById('openCustomizeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeCustomizeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveAndCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Davetiye güncellendi ✓');
+    });
+
+    // Input Bağlantıları
+    document.getElementById('editBrideInput').addEventListener('input', e => { state.brideName = e.target.value; syncAllUI(); });
+    document.getElementById('editGroomInput').addEventListener('input', e => { state.groomName = e.target.value; syncAllUI(); });
+    document.getElementById('editBrideFamInput').addEventListener('input', e => { state.brideFamily = e.target.value; syncAllUI(); });
+    document.getElementById('editGroomFamInput').addEventListener('input', e => { state.groomFamily = e.target.value; syncAllUI(); });
+    document.getElementById('editQuoteInput').addEventListener('input', e => { state.quote = e.target.value; syncAllUI(); });
+    document.getElementById('editDateInput').addEventListener('change', e => { state.date = e.target.value; syncAllUI(); });
+    document.getElementById('editTimeInput').addEventListener('change', e => { state.time = e.target.value; syncAllUI(); });
+    document.getElementById('editVenueNameInput').addEventListener('input', e => { state.venueName = e.target.value; syncAllUI(); });
+    document.getElementById('editVenueAddrInput').addEventListener('input', e => { state.venueAddress = e.target.value; syncAllUI(); });
+    document.getElementById('editMainCaptionInput').addEventListener('input', e => { state.mainCaption = e.target.value; syncAllUI(); });
+
+    // Ana Kapak & 3 Hikaye Polaroidi Fotoğraf Yükleme
+    document.getElementById('uploadMainCoverBtn').addEventListener('click', () => document.getElementById('mainCoverPhotoInput').click());
+    document.getElementById('mainCoverPhotoInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.mainPhotoUrl = ev.target.result;
+          renderDrawerStudioControls();
+          syncAllUI();
+          showToast('Ana Polaroid fotoğrafı yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    [0, 1, 2].forEach(idx => {
+      document.getElementById(`storyPhoto${idx}Input`).addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f && f.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            state.storyCards[idx].customUrl = ev.target.result;
+            syncAllUI();
+            showToast(`Kare 0${idx + 1} fotoğrafı güncellendi 📷`);
+          };
+          reader.readAsDataURL(f);
+        }
+        e.target.value = '';
+      });
+    });
+
+    // Ses Ayarları & Özel Müzik
+    document.querySelectorAll('.audio-pref-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.audioPref = btn.dataset.audioPref;
+      if (state.audioPref === 'synth') AnalogCinemaAudio.start(false);
+      else AnalogCinemaAudio.stop();
+      saveState();
+    }));
+    document.getElementById('uploadCustomMusicBtn').addEventListener('click', () => document.getElementById('customAudioFileInput').click());
+    document.getElementById('customAudioFileInput').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) {
+        AnalogCinemaAudio.loadCustomAudio(e.target.files[0]);
+        showToast('Özel müzik dosyası çalınıyor 🎶');
+      }
+      e.target.value = '';
+    });
+
+    // .ICS Takvim Dosyası İndirme
+    document.getElementById('downloadIcsCalendarBtn').addEventListener('click', () => {
+      const names = `${state.brideName} & ${state.groomName}`;
+      const start = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//35mm Polaroid//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${names} - ${state.eventType}`,
+        `LOCATION:${state.venueName}, ${state.venueAddress}`,
+        `DESCRIPTION:${state.quote}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${names.replace(/\s+/g, '-')}-35mm-Polaroid-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    });
+
+    // LCV & Misafir Polaroid Kartı Banyo Etme
+    document.getElementById('polaroidRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestName').value.trim();
+      const status = document.getElementById('rsvpAttendance').value;
+      const count = document.getElementById('rsvpCount').value;
+      const note = document.getElementById('rsvpNoteText').value.trim();
+      if (!name || !note) return;
+
+      const today = new Date().toLocaleDateString('tr-TR');
+      state.guestbook.forEach(item => { item.isNew = false; });
+      state.guestbook.unshift({ name, status, count, note, date: today, isNew: true });
+      syncAllUI();
+      e.target.reset();
+      AnalogCinemaAudio.playShutterClick();
+      showToast(`📸 "${name}" adına Polaroid hatıra kartı karanlık odada banyo edildi!`);
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('analogToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // Başlangıç
+    renderFilmGrain();
+    hydrateStudioInputs();
+    renderDrawerStudioControls();
+    syncAllUI();
+    updateExposureCountdown();
+    setInterval(updateExposureCountdown, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizeDrawerBackdrop", "applyBtn": "saveAndCloseDrawerBtn", "openBtn": "openCustomizeDrawerBtn", "themeAttrs": ["data-pal-key", "data-fstyle", "data-focal", "data-ev-type", "data-art-preset", "data-audio-pref"], "music": "customAudioFileInput", "coverSlot": "cover", "files": {"cover": "mainCoverPhotoInput", "s0": "storyPhoto0Input", "s1": "storyPhoto1Input", "s2": "storyPhoto2Input"}, "rsvp": {"form": "polaroidRsvpForm", "name": "rsvpGuestName", "status": "rsvpAttendance", "count": "rsvpCount", "note": "rsvpNoteText", "wall": "guestPolaroidWall", "counter": "polaroidCountBadge"}, "hide": ["openCustomizeDrawerBtn"], "titleIds": ["editBrideInput", "editGroomInput"], "metaIds": ["editDateInput", "editVenueNameInput"], "id": "polaroid-film"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

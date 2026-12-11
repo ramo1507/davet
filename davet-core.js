@@ -18,7 +18,8 @@
   var files = {};          // slot -> File | {server:true}
   var song = null;         // File | {server:true} | null
   var songRemoved = false;
-  var theme = null;
+  var themes = {};
+  var ATTRS = A.themeAttrs || (A.themeAttr ? [A.themeAttr] : []);
   var applying = false;
   var existing = null;     // düzenlemede mevcut photos bilgisi
   var publishId = null;
@@ -64,7 +65,7 @@
     var d = $(A.drawer), out = [];
     if (!d) return out;
     d.querySelectorAll('input, textarea, select').forEach(function (el) {
-      if (!el.id || el.type === 'file' || el.type === 'range' || el.type === 'button' || el.type === 'submit') return;
+      if (!el.id || el.type === 'file' || el.type === 'button' || el.type === 'submit') return;
       out.push(el);
     });
     return out;
@@ -81,11 +82,13 @@
     if (slotByInput[e.target.id]) files[slotByInput[e.target.id]] = f;
     else if (e.target.id === A.music) { song = f; songRemoved = false; }
   }, true);
-  if (A.themeAttr) {
+  if (ATTRS.length) {
     document.addEventListener('click', function (e) {
-      if (applying) return;
-      var b = e.target.closest && e.target.closest('[' + A.themeAttr + ']');
-      if (b) theme = b.getAttribute(A.themeAttr);
+      if (applying || !e.target.closest) return;
+      ATTRS.forEach(function (a) {
+        var b = e.target.closest('[' + a + ']');
+        if (b) themes[a] = b.getAttribute(a);
+      });
     }, true);
   }
 
@@ -116,10 +119,11 @@
         var el = $(fid); if (!el) return;
         el.value = F[fid]; fire(el, 'input'); fire(el, 'change');
       });
-      if (cfg.theme && A.themeAttr) {
-        var b = document.querySelector('[' + A.themeAttr + '="' + cfg.theme + '"]');
+      var TH = cfg.themes || (cfg.theme && ATTRS[0] ? (function () { var o = {}; o[ATTRS[0]] = cfg.theme; return o; })() : {});
+      Object.keys(TH).forEach(function (a) {
+        var b = document.querySelector('[' + a + '="' + String(TH[a]).replace(/"/g, '') + '"]');
         if (b) b.click();
-      }
+      });
       if (A.applyBtn && $(A.applyBtn)) $(A.applyBtn).click();
       var p = cfg.photos || {}, q = p.v ? '?v=' + p.v : '';
       var jobs = [];
@@ -132,7 +136,7 @@
         jobs.push(urlToFile(base + p.song + q, p.song).then(function (f) { setFile(A.music, f); if (MODE === 'edit') song = { server: true }; }).catch(function () {}));
       }
       await Promise.all(jobs);
-      if (MODE === 'edit') theme = cfg.theme || null;
+      if (MODE === 'edit') themes = JSON.parse(JSON.stringify(TH));
       return p;
     } finally { applying = false; }
   }
@@ -152,15 +156,23 @@
     var el = A.rsvp && $(A.rsvp.counter); if (!el) return;
     el.textContent = /\d/.test(el.textContent) ? el.textContent.replace(/\d+/, n) : String(n);
   }
-  var wishTotal = 0;
-  async function loadWishes(id) {
+  var wishes = [], wallObs = null;
+  function renderWall() {
     var wall = A.rsvp && $(A.rsvp.wall); if (!wall) return;
-    wall.textContent = ''; wishTotal = 0; setCounter(0);
+    if (wallObs) wallObs.disconnect();
+    wall.textContent = '';
+    wishes.forEach(function (w) { wall.appendChild(wishCard(w.name, '', w.wish)); });
+    setCounter(wishes.length);
+    // Şablon kendi örnek notlarını yeniden çizerse, bizim listeyi geri koy
+    wallObs = new MutationObserver(function () { renderWall(); });
+    wallObs.observe(wall, { childList: true });
+  }
+  async function loadWishes(id) {
     try {
       var list = await rpc('public_wishes', { p_id: id }, true);
-      (list || []).forEach(function (w) { wall.appendChild(wishCard(w.name, '', w.wish)); });
-      wishTotal = (list || []).length; setCounter(wishTotal);
-    } catch (e) {}
+      wishes = (list || []).map(function (w) { return { name: w.name, wish: w.wish }; });
+    } catch (e) { wishes = []; }
+    renderWall();
   }
   function isDecline(el) {
     var v = (el.value || '') + ' ' + ((el.selectedOptions && el.selectedOptions[0] && el.selectedOptions[0].textContent) || '');
@@ -183,8 +195,7 @@
         body: JSON.stringify({ invite_id: VIEW_ID, name: name.slice(0, 80), status: declined ? 'Katılamıyorum' : 'Katılıyorum', guests: Math.min(guests, 20), wish: wish })
       });
       if (!r.ok) throw new Error('rsvp:' + r.status);
-      var wall = $(R.wall);
-      if (wall && wish) { wall.insertBefore(wishCard(name, '', wish), wall.firstChild); wishTotal++; setCounter(wishTotal); }
+      if (wish) { wishes.unshift({ name: name, wish: wish }); renderWall(); }
       form.reset();
       toast(declined ? 'Yanıtınız iletildi, teşekkür ederiz' : 'Yanıtınız iletildi, sizi aramızda görmek için sabırsızlanıyoruz');
     } catch (err) { toast('Yanıtınız kaydedilemedi, lütfen tekrar deneyin'); }
@@ -274,7 +285,7 @@
         var fields = {};
         drawerFields().forEach(function (el) { fields[el.id] = el.value; });
         var gv = function (id) { var e = $(id); return e ? (e.value || '').trim() : ''; };
-        var cfg = { v: 2, template: A.id, fields: fields, theme: theme, photos: photos, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
+        var cfg = { v: 2, template: A.id, fields: fields, theme: themes[ATTRS[0]] || null, themes: themes, photos: photos, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
         st('Davetiye kaydediliyor...');
         if (EDIT_ID) await rpc('update_invite', { p_id: publishId, p_config: cfg });
         else await rpc('publish_invite', { p_code: code, p_id: publishId, p_config: cfg });
@@ -296,7 +307,7 @@
   async function init() {
     if (MODE === 'view') {
       hideForGuests();
-      if (A.rsvp && $(A.rsvp.wall)) { $(A.rsvp.wall).textContent = ''; setCounter(0); }
+      renderWall();
       if (!sbReady) { toast('Davetiye sistemi yapılandırılmamış'); return; }
       try {
         var cfg = await rpc('get_invite', { p_id: VIEW_ID }, true);

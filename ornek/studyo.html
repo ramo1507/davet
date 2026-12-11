@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mühür &amp; İz — Dijital Davetiye Stüdyosu</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            linen: '#F6F1EB',
+            paper: '#FAF7F3',
+            stone: '#E6DDD2',
+            charcoal: '#221A1B',
+            gold: {
+              DEFAULT: '#B89352',
+              light: '#DFC38D',
+              dark: '#8C6B32'
+            },
+            burgundy: {
+              DEFAULT: '#3E161E',
+              light: '#5A212C',
+              soft: '#F4EAEB'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --linen: #F6F1EB;
+      --burgundy: #3E161E;
+      --gold: #B89352;
+      --stone: #E6DDD2;
+      --charcoal: #221A1B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--linen);
+      color: var(--charcoal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Dokunsal Pamuklu Kağıt Dokusu */
+    .linen-texture {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 74%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===================================================================== */
+    /* 10 BENZERSİZ 3B / SVG FİZİKSEL AÇILIŞ MEKANİZMASI ANİMASYONLARI        */
+    /* ===================================================================== */
+    .cover-stage-3d {
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    .door-left, .door-right,
+    .shutter-left, .shutter-right,
+    .slab-left, .slab-right,
+    .curtain-left, .curtain-right,
+    .deco-left, .deco-right {
+      transition: transform 1.45s var(--ease-luxury), opacity 1.1s ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .door-left { transform-origin: left center; }
+    .door-right { transform-origin: right center; }
+    .shutter-left { transform-origin: left center; }
+    .shutter-right { transform-origin: right center; }
+
+    .cover-opened .door-left { transform: rotateY(-108deg); opacity: 0.1; }
+    .cover-opened .door-right { transform: rotateY(108deg); opacity: 0.1; }
+    .cover-opened .shutter-left { transform: rotateY(-118deg); opacity: 0.08; }
+    .cover-opened .shutter-right { transform: rotateY(118deg); opacity: 0.08; }
+    .cover-opened .slab-left { transform: translateX(-105%) rotateZ(-2deg); opacity: 0; }
+    .cover-opened .slab-right { transform: translateX(105%) rotateZ(2deg); opacity: 0; }
+    .cover-opened .curtain-left { transform: translateX(-96%) scaleX(0.32); opacity: 0; }
+    .cover-opened .curtain-right { transform: translateX(96%) scaleX(0.32); opacity: 0; }
+    .cover-opened .deco-left { transform: translateX(-105%) skewX(-6deg); opacity: 0; }
+    .cover-opened .deco-right { transform: translateX(105%) skewX(6deg); opacity: 0; }
+
+    .astro-ring-outer, .astro-ring-inner {
+      transition: transform 1.6s var(--ease-luxury), opacity 1.1s ease;
+      transform-origin: center;
+    }
+    .cover-opened .astro-ring-outer { transform: rotate(150deg) scale(1.65); opacity: 0; }
+    .cover-opened .astro-ring-inner { transform: rotate(-190deg) scale(1.4); opacity: 0; }
+
+    .locket-lid-3d {
+      transform-origin: left center;
+      transition: transform 1.45s var(--ease-luxury), opacity 1.05s ease;
+      transform-style: preserve-3d;
+    }
+    .cover-opened .locket-lid-3d {
+      transform: rotateY(-155deg) scale(1.25);
+      opacity: 0;
+    }
+
+    .scroll-roll-top { transition: transform 1.3s var(--ease-luxury), opacity 1s ease; }
+    .scroll-roll-bottom { transition: transform 1.3s var(--ease-luxury), opacity 1s ease; }
+    .cover-opened .scroll-roll-top { transform: translateY(-120%); opacity: 0; }
+    .cover-opened .scroll-roll-bottom { transform: translateY(120%); opacity: 0; }
+
+    .cinema-clap-arm {
+      transform-origin: 18% 85%;
+      transition: transform 0.6s var(--ease-luxury);
+    }
+    .cover-opened .cinema-clap-arm { transform: rotate(-28deg); }
+    .cover-opened .cinema-cover-curtain { transform: translateY(-105%); opacity: 0; }
+    .cinema-cover-curtain { transition: transform 1.35s var(--ease-luxury) 0.25s, opacity 1s ease 0.25s; }
+
+    .wax-seal-center { transition: transform 0.95s var(--ease-luxury), opacity 0.85s ease; }
+    .cover-opened .wax-seal-center { transform: scale(1.35) rotate(18deg); opacity: 0; }
+
+    @keyframes petalDrift {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateY(220px) rotate(140deg); opacity: 0; }
+    }
+    .wisteria-petal { animation: petalDrift 4.8s ease-in-out infinite; }
+
+    @keyframes editorialFadeUp {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .guest-section-reveal { opacity: 0; }
+    .guest-content-visible .guest-section-reveal {
+      animation: editorialFadeUp 0.95s var(--ease-luxury) forwards;
+    }
+    .guest-content-visible .stagger-1 { animation-delay: 0.1s; }
+    .guest-content-visible .stagger-2 { animation-delay: 0.28s; }
+    .guest-content-visible .stagger-3 { animation-delay: 0.45s; }
+    .guest-content-visible .stagger-4 { animation-delay: 0.62s; }
+
+    .modal-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s;
+    }
+    .modal-backdrop.is-open { opacity: 1; visibility: visible; }
+    .modal-panel {
+      transform: translateY(18px);
+      transition: transform 0.35s var(--ease-luxury);
+    }
+    .modal-backdrop.is-open .modal-panel { transform: translateY(0); }
+
+    /* Özel Range Slider Stili */
+    input[type="range"] {
+      accent-color: #3E161E;
+    }
+  </style>
+</head>
+<body class="linen-texture min-h-screen flex flex-col selection:bg-burgundy/15">
+
+  <!-- Gizli Dosya Yükleyiciler -->
+  <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+  <input type="file" id="audioFileInput" accept="audio/*" class="hidden" />
+  <input type="file" id="jsonImportInput" accept="application/json,.json" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. ÜST STÜDYO ÇUBUĞU (PERSISTENT HEADER)                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#F6F1EB]/95 backdrop-blur-md border-b border-[#E6DDD2]">
+    <div class="max-w-[720px] mx-auto px-4 h-14 flex items-center justify-between">
+      <button type="button" id="brandHomeBtn" class="flex items-baseline gap-2 text-left">
+        <span class="font-display italic font-bold text-xl sm:text-2xl tracking-tight text-[#3E161E]">Mühür &amp; İz</span>
+        <span class="text-[9px] font-bold tracking-[0.26em] uppercase text-[#8C6B32]">DİJİTAL STÜDYO</span>
+      </button>
+
+      <div id="landingHeaderActions" class="flex items-center gap-2">
+        <button type="button" id="openSavedDraftBtn" class="hidden px-3 py-1.5 rounded-full border border-[#D4C7B8] bg-white/85 text-xs font-semibold text-[#3E161E] hover:bg-white transition">
+          Kayıtlı Taslak
+        </button>
+        <button type="button" id="landingDemoPreviewBtn" class="px-3.5 py-1.5 rounded-full bg-[#3E161E] text-white text-xs font-semibold hover:bg-[#5A212C] transition">
+          ▸ Örnek Davet
+        </button>
+      </div>
+
+      <div id="wizardHeaderActions" class="hidden flex items-center gap-2.5">
+        <button type="button" id="topGuestPreviewBtn" class="px-3 py-1.5 rounded-full bg-[#3E161E]/10 text-[#3E161E] text-xs font-semibold hover:bg-[#3E161E]/15 transition">
+          ▸ Misafir gibi aç
+        </button>
+        <button type="button" id="saveAndExitBtn" class="text-xs font-medium text-[#3E161E] underline underline-offset-4 hover:opacity-75">
+          Kaydet ve çık
+        </button>
+      </div>
+    </div>
+
+    <!-- KALICI CANLI MİNİ ÖNİZLEME KARTI & 4 ADIMLI İLERLEME ÇUBUĞU -->
+    <div id="wizardStickySubheader" class="hidden max-w-[720px] mx-auto px-4 pb-3 space-y-2.5">
+      <div id="miniPreviewCard" class="flex items-center gap-3 p-2.5 rounded-2xl bg-[#FAF7F3] border border-[#E6DDD2] shadow-xs">
+        <div id="miniThemeThumb" class="w-12 h-16 rounded-xl overflow-hidden shrink-0 border border-[#D6C9B8] relative bg-white"></div>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span id="miniEventBadge" class="text-[9px] font-bold tracking-[0.22em] uppercase text-[#8C6B32]">DÜĞÜN</span>
+            <span class="text-[#C7B9A8]">·</span>
+            <span id="miniThemeNameTag" class="text-[10px] font-semibold text-[#3E161E] truncate">Gök Kubbe &amp; Yıldız Haritası</span>
+          </div>
+          <p id="miniNamesDisplay" class="font-serif font-semibold text-lg sm:text-xl leading-tight text-[#221A1B] truncate">
+            Selin &amp; Arda
+          </p>
+          <p id="miniDateTimeDisplay" class="text-[11px] text-[#665859] truncate">
+            19 Ocak Salı · 19:00 · Çırağan Palace Kempinski
+          </p>
+        </div>
+
+        <button type="button" id="miniQuickPreviewBtn"
+                class="px-3.5 py-2 rounded-full bg-[#3E161E] hover:bg-[#5A212C] text-[11px] font-semibold text-white shrink-0 shadow-xs transition active:scale-95">
+          ▸ Önizle
+        </button>
+      </div>
+
+      <nav aria-label="Sihirbaz Adımları" class="grid grid-cols-4 border-b border-[#E6DDD2]">
+        <button type="button" data-step-nav="1" class="step-tab-btn pb-2 text-center text-xs font-bold border-b-2 border-[#3E161E] text-[#3E161E] transition">
+          Davet
+        </button>
+        <button type="button" data-step-nav="2" class="step-tab-btn pb-2 text-center text-xs font-medium border-b-2 border-transparent text-[#786A6B] transition">
+          Zaman, yer
+        </button>
+        <button type="button" data-step-nav="3" class="step-tab-btn pb-2 text-center text-xs font-medium border-b-2 border-transparent text-[#786A6B] transition">
+          Görünüm
+        </button>
+        <button type="button" data-step-nav="4" class="step-tab-btn pb-2 text-center text-xs font-medium border-b-2 border-transparent text-[#786A6B] transition">
+          Son bakış
+        </button>
+      </nav>
+
+      <div class="flex items-center justify-between text-[11px] text-[#786A6B] px-0.5">
+        <span id="autosaveStatusLabel">✓ Taslak otomatik kaydedildi</span>
+        <span id="stepCounterLabel" class="font-semibold text-[#3E161E]">Adım 1 / 4</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ANA STÜDYO ALANI                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[720px] w-full mx-auto px-4 pb-28">
+
+    <!-- =================================================================== -->
+    <!-- EKRAN 0: EDİTORYAL VİTRİN (LANDING)                                 -->
+    <!-- =================================================================== -->
+    <section id="landingScreen" class="pt-5 space-y-6">
+      <p class="text-center text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">
+        10 FİZİKSEL AÇILIŞ SAHNESİ · 16 EDİTORYAL KAPAK FOTOĞRAFI · 4 ÇERÇEVE STİLİ
+      </p>
+
+      <div class="rounded-3xl bg-gradient-to-b from-[#3E161E] via-[#2F1016] to-[#1F090D] text-[#FAF7F3] p-6 sm:p-9 shadow-2xl border border-[#B89352]/30 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#B89352]/15 blur-3xl pointer-events-none"></div>
+
+        <div class="text-center space-y-4 relative z-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-[#DFC38D]/30 text-[10px] font-semibold tracking-[0.24em] uppercase text-[#DFC38D]">
+            MÜHÜR &amp; İZ ATELIER KOLEKSİYONU
+          </span>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-medium leading-[1.1] tracking-tight">
+            Her davet, kendi fiziksel sahnesiyle açılır.
+          </h1>
+
+          <p class="text-xs sm:text-sm text-[#E5D7D2] leading-relaxed max-w-md mx-auto">
+            10 benzersiz 3B kapak mekanizması, 16 özel editoryal kapak sahnesi ve kendi fotoğrafınızla kişiselleştirebileceğiniz 4 zarif çerçeve stili.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" id="startStudioWizardBtn"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#FAF7F3] hover:bg-white text-[#3E161E] text-sm font-bold shadow-lg transition active:scale-95">
+              Tasarlamaya Başla →
+            </button>
+          </div>
+        </div>
+
+        <!-- İnteraktif 3 Mini Sahne Önizleme Kartı -->
+        <div class="mt-8 grid grid-cols-3 gap-2.5 sm:gap-4 relative z-10">
+          <button type="button" data-hero-launch-theme="gok-kubbe" class="group text-left rounded-2xl overflow-hidden border border-[#DFC38D]/35 bg-[#121C33] p-2 transition hover:-translate-y-1">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden relative bg-[#0D1528] flex items-center justify-center">
+              <svg viewBox="0 0 120 160" class="w-full h-full">
+                <circle cx="60" cy="80" r="44" fill="none" stroke="#DFC38D" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <circle cx="60" cy="80" r="30" fill="none" stroke="#B89352" stroke-width="1.5"/>
+                <circle cx="60" cy="80" r="3" fill="#DFC38D"/>
+                <path d="M35,55 L52,68 L74,52 L86,78" fill="none" stroke="#DFC38D" stroke-width="0.9" opacity="0.75"/>
+              </svg>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#DFC38D] mt-2 truncate">Gök Kubbe</span>
+            <span class="block text-[9px] text-[#CDBBB6] truncate">Astrolab Halkaları</span>
+          </button>
+
+          <button type="button" data-hero-launch-theme="sakli-hatira" class="group text-left rounded-2xl overflow-hidden border border-[#DFC38D]/35 bg-[#2A0D13] p-2 transition hover:-translate-y-1">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden relative bg-[#38121A] flex items-center justify-center">
+              <svg viewBox="0 0 120 160" class="w-full h-full">
+                <line x1="60" y1="0" x2="60" y2="48" stroke="#DFC38D" stroke-width="1.2"/>
+                <circle cx="60" cy="82" r="32" fill="#B89352" stroke="#FAF2E4" stroke-width="1.5"/>
+                <circle cx="60" cy="82" r="24" fill="#FAF7F3"/>
+                <text x="60" y="87" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#3E161E">S&amp;A</text>
+              </svg>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#DFC38D] mt-2 truncate">Saklı Hatıra</span>
+            <span class="block text-[9px] text-[#CDBBB6] truncate">3B Altın Madalyon</span>
+          </button>
+
+          <button type="button" data-hero-launch-theme="kapadokya" class="group text-left rounded-2xl overflow-hidden border border-[#DFC38D]/35 bg-[#EBD4BC] p-2 transition hover:-translate-y-1">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden relative bg-[#F5E6D3] flex items-center justify-center">
+              <svg viewBox="0 0 120 160" class="w-full h-full">
+                <path d="M16,160 L16,58 Q16,20 60,12 Q104,20 104,58 L104,160" fill="none" stroke="#B87E5B" stroke-width="2"/>
+                <ellipse cx="42" cy="48" rx="9" ry="12" fill="#C85A3B"/>
+                <ellipse cx="80" cy="40" rx="7" ry="9" fill="#D98242"/>
+                <path d="M0,128 Q35,112 60,128 T120,124 L120,160 L0,160 Z" fill="#C99876"/>
+              </svg>
+            </div>
+            <span class="block text-[10px] font-semibold text-[#DFC38D] mt-2 truncate">Kapadokya</span>
+            <span class="block text-[9px] text-[#CDBBB6] truncate">Şafak Panjurları</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10 Tasarım Dünyası Hızlı Göz Atma -->
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#221A1B]">10 Benzersiz Tasarım Dünyası</span>
+          <button type="button" id="triggerSavedDraftModalBtn" class="text-[11px] font-semibold text-[#3E161E] underline underline-offset-4">
+            Kayıtlı Taslağa Dön
+          </button>
+        </div>
+        <div id="landingThemesChipList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADIM 1: DAVET (ETKİNLİK TÜRÜ, İSİMLER, AİLELER & ŞİİRSEL SÖZ)      -->
+    <!-- =================================================================== -->
+    <section id="step1View" class="hidden pt-5 space-y-6">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#221A1B]">Davet Kimliği</h2>
+        <p class="text-xs text-[#665859] mt-1">Etkinlik türünü seçin, isimleri ve davet metninizi belirleyin.</p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase tracking-wider text-[#665859]">Etkinlik Türü</label>
+        <div id="eventTypeGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <div id="coupleNamesFields" class="space-y-4 p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Gelin Adı</label>
+            <input type="text" id="inputBrideName" placeholder="Örn: Selin"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Damat Adı</label>
+            <input type="text" id="inputGroomName" placeholder="Örn: Arda"
+                   class="w-full px-4 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <button type="button" id="toggleFamilyNamesBtn" class="text-xs font-semibold text-[#3E161E] underline underline-offset-4">
+            + Aile adlarını ekle (İsteğe bağlı)
+          </button>
+          <div id="familyNamesContainer" class="hidden mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#E6DDD2]">
+            <div>
+              <label class="block text-[11px] font-medium text-[#665859] mb-1">Gelin Ailesi</label>
+              <input type="text" id="inputBrideFamily" placeholder="Örn: Ayşe & Kemal Yılmaz"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#665859] mb-1">Damat Ailesi</label>
+              <input type="text" id="inputGroomFamily" placeholder="Örn: Fatma & Mehmet Demir"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="singleHostFields" class="hidden space-y-3 p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2]">
+        <div>
+          <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Kutlanan Kişi / Etkinlik Başlığı</label>
+          <input type="text" id="inputSingleHostName" placeholder="Örn: Kerem’in 1. Yaş Günü"
+                 class="w-full px-4 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Ev Sahibi / Aile / Kurum Adı</label>
+          <input type="text" id="inputSingleHostSub" placeholder="Örn: Elif & Caner Aydın"
+                 class="w-full px-4 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-sm" />
+        </div>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-[#221A1B]">Davet Sözü</label>
+          <div class="flex gap-1.5">
+            <button type="button" data-quote-preset="Hayatımızın en güzel gününde sizi de aramızda görmek isteriz." class="quote-preset-btn px-2.5 py-1 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold text-[#3E161E]">Zarif</button>
+            <button type="button" data-quote-preset="Bir ömür boyu sürecek mutluluğumuza ilk adımı atarken sizleri de yanımızda görmekten onur duyarız." class="quote-preset-btn px-2.5 py-1 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold text-[#3E161E]">Resmi</button>
+            <button type="button" data-quote-preset="Yıldızların altında başlayan hikayemizi sevgiyle kutlamak için bekliyoruz." class="quote-preset-btn px-2.5 py-1 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold text-[#3E161E]">Şiirsel</button>
+          </div>
+        </div>
+        <textarea id="inputInviteQuote" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#D8CEC2] text-xs leading-relaxed resize-none focus:border-[#3E161E] focus:outline-none"></textarea>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADIM 2: ZAMAN & YER                                                 -->
+    <!-- =================================================================== -->
+    <section id="step2View" class="hidden pt-5 space-y-6">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#221A1B]">Zaman ve Mekân</h2>
+        <p class="text-xs text-[#665859] mt-1">Tören tarihini ve mekân bilgilerini belirleyin; geri sayım otomatik hesaplanır.</p>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Tören Tarihi</label>
+            <input type="date" id="inputEventDate" value="2027-01-19"
+                   class="w-full px-3.5 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-xs sm:text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Başlangıç Saati</label>
+            <input type="time" id="inputEventTime" value="19:00"
+                   class="w-full px-3.5 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-xs sm:text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#E6DDD2]">
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-[#786A6B]">Seçilen Gün</span>
+            <p id="dateSummaryText" class="text-xs sm:text-sm font-bold text-[#221A1B]">19 Ocak 2027, Salı</p>
+          </div>
+          <span id="daysRemainingBadge" class="px-3 py-1.5 rounded-full bg-[#3E161E] text-white text-[11px] font-semibold">
+            Salı · 39 gün kaldı
+          </span>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">Mekân Adı</label>
+            <input type="text" id="inputVenueTitle" value="Çırağan Palace Kempinski" placeholder="Örn: Çırağan Sarayı Bahçesi"
+                   class="w-full px-3.5 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#221A1B] mb-1.5">İlçe / Şehir</label>
+            <input type="text" id="inputVenueCity" value="Beşiktaş / İstanbul" placeholder="Örn: Beşiktaş / İstanbul"
+                   class="w-full px-3.5 py-3 rounded-2xl bg-white border border-[#D8CEC2] focus:border-[#3E161E] focus:outline-none text-xs sm:text-sm" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#786A6B]">Seçkin Mekân Önerileri</span>
+          <div id="presetVenuesContainer" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#E6DDD2]">
+          <a id="venueGoogleMapsLink" href="https://www.google.com/maps/search/?api=1&query=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3E161E] underline underline-offset-4">
+            <span>📍 Google Haritalar’da Konumu Doğrula</span>
+          </a>
+          <button type="button" id="toggleSecondaryVenueBtn" class="text-xs font-semibold text-[#8C6B32] underline underline-offset-4">
+            + İkinci Mekân (After Party / Nikâh)
+          </button>
+        </div>
+
+        <div>
+          <input type="text" id="inputVenueNotes" placeholder="Ulaşım / Vale Notu (Örn: Sahil kapısından vale hizmeti mevcuttur)"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+        </div>
+
+        <div id="secondaryVenueBox" class="hidden pt-3 border-t border-[#E6DDD2] space-y-2.5">
+          <span class="block text-[11px] font-bold text-[#3E161E]">İkincil Tören / After-Party Mekânı</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" id="inputSecVenueTime" placeholder="Saat (23:30)" class="px-3 py-2 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+            <input type="text" id="inputSecVenueName" placeholder="Mekân Adı (Örn: Boğaz Teras)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADIM 3: GÖRÜNÜM (10 TASARIM DÜNYASI + 16 KAPAK FOTOĞRAFI STÜDYOSU)  -->
+    <!-- =================================================================== -->
+    <section id="step3View" class="hidden pt-5 space-y-6">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#221A1B]">Tasarım Dünyası</h2>
+          <p class="text-xs text-[#665859] mt-0.5">10 fiziksel kapak sahnesi ve 16 editoryal kapak fotoğrafını birleştirin.</p>
+        </div>
+        <button type="button" id="toggleThemesLayoutBtn" class="text-xs font-semibold text-[#3E161E] underline underline-offset-4">
+          Izgara Görünümü (10)
+        </button>
+      </div>
+
+      <!-- 10 Tasarım Kartı Karuseli / Izgarası -->
+      <div id="themesGalleryContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4"></div>
+
+      <!-- Seçili Tasarımın Fiziksel Açılış Özeti & Atmosfer Tonu -->
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="inline-block text-[9px] font-bold tracking-[0.2em] uppercase text-[#8C6B32]">SEÇİLİ FİZİKSEL SAHNE</span>
+            <h3 id="selectedThemeTitle" class="font-serif text-xl font-bold text-[#221A1B]">Gök Kubbe &amp; Yıldız Haritası</h3>
+            <p id="selectedThemeMechanismDesc" class="text-xs text-[#665859] mt-0.5 leading-relaxed">
+              Gece safiri ve pirinç astrolab halkaları dönerek açılır ve çiftin yıldız haritasını ortaya çıkarır.
+            </p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-[#786A6B]">Ton Ayarı</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-tone="original" class="tone-btn w-5 h-5 rounded-full bg-[#FAF7F3] border-2 border-[#3E161E]" title="Orijinal"></button>
+              <button type="button" data-tone="amber" class="tone-btn w-5 h-5 rounded-full bg-[#E5C185] border border-black/20" title="Sıcak Kehribar"></button>
+              <button type="button" data-tone="velvet" class="tone-btn w-5 h-5 rounded-full bg-[#B56E7A] border border-black/20" title="Gül Kadife"></button>
+              <button type="button" data-tone="sage" class="tone-btn w-5 h-5 rounded-full bg-[#8FA898] border border-black/20" title="Adaçayı"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- GENİŞLETİLMİŞ KAPAK FOTOĞRAFI STÜDYOSU (16 SAHNE & 4 ÇERÇEVE)      -->
+      <!-- ================================================================= -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="block text-[9px] font-bold tracking-[0.22em] uppercase text-[#8C6B32]">KAPAK FOTOĞRAFI STÜDYOSU</span>
+            <h3 class="font-serif text-xl font-bold text-[#221A1B]">16 Editoryal Kapak Sahnesi &amp; Çerçeve</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="uploadPhotoTriggerBtn"
+                    class="px-3.5 py-2 rounded-full bg-[#3E161E] hover:bg-[#5A212C] text-white text-[11px] font-bold shadow-xs transition">
+              + Kendi Fotoğrafını Yükle
+            </button>
+            <button type="button" id="clearPhotoBtn"
+                    class="px-2.5 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold text-[#665859] hover:text-[#221A1B]">
+              Fotoğrafsız
+            </button>
+          </div>
+        </div>
+
+        <!-- Kategori Sekmeleri -->
+        <div id="coverPhotoCategoryTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- 16 Yüksek Sanatlı Editoryal Kapak Sahnesi Galerisi -->
+        <div id="presetCoverPhotosGrid" class="grid grid-cols-4 sm:grid-cols-4 gap-2.5 max-h-[290px] overflow-y-auto pr-1"></div>
+
+        <!-- Aktif Kapak Fotoğrafı Bilgi Şeridi & Hikayeye Uygula -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6DDD2]">
+          <span id="activeCoverPhotoLabel" class="text-[11px] font-semibold text-[#3E161E]">
+            Aktif Kapak: Gün Batımı Sahil Silüeti
+          </span>
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5A4C4D] cursor-pointer">
+            <input type="checkbox" id="chkApplyPhotoToStory" checked class="accent-[#3E161E] w-3.5 h-3.5" />
+            <span>Hikaye Fotoğrafına da Uygula</span>
+          </label>
+        </div>
+
+        <!-- 4 Seçilebilir Kapak Çerçeve Stili -->
+        <div class="space-y-1.5">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-[#786A6B]">Kapak Çerçeve Stili</span>
+          <div id="coverFrameStylesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Odak Noktası, Yakınlaştırma & Atmosfer Işık/Karartma Kontrolleri -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#E6DDD2]">
+          <!-- Odak Noktası -->
+          <div class="space-y-1">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#786A6B]">Odak Noktası</span>
+            <div class="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border border-[#D8CEC2]">
+              <button type="button" data-focal="top" class="focal-btn py-1 rounded-lg text-[10px] font-semibold">Üst</button>
+              <button type="button" data-focal="center" class="focal-btn py-1 rounded-lg text-[10px] font-semibold bg-[#3E161E] text-white">Merkez</button>
+              <button type="button" data-focal="bottom" class="focal-btn py-1 rounded-lg text-[10px] font-semibold">Alt</button>
+            </div>
+          </div>
+
+          <!-- Yakınlaştırma Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-[#786A6B]">
+              <span>Yakınlaştırma</span>
+              <span id="photoZoomValueLabel" class="text-[#3E161E]">100%</span>
+            </div>
+            <input type="range" id="inputPhotoZoom" min="100" max="155" step="5" value="100" class="w-full h-1.5 bg-[#E6DDD2] rounded-lg cursor-pointer" />
+          </div>
+
+          <!-- Atmosfer Işık / Karartma Slider -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-[#786A6B]">
+              <span>Atmosfer Karartma</span>
+              <span id="photoDimValueLabel" class="text-[#3E161E]">30%</span>
+            </div>
+            <input type="range" id="inputPhotoDim" min="0" max="70" step="5" value="30" class="w-full h-1.5 bg-[#E6DDD2] rounded-lg cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Audio Oda Müziği Sentezleyici -->
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#221A1B]">Oda Müziği Atmosferi</span>
+          <button type="button" id="uploadAudioTriggerBtn" class="text-[10px] font-semibold text-[#3E161E] underline">
+            MP3/WAV Yükle
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-music-mood="Oda Piyanosu & Çello" class="music-mood-btn px-3 py-1.5 rounded-full bg-[#3E161E] text-white text-[10px] font-semibold">Piyano &amp; Çello</button>
+          <button type="button" data-music-mood="Gece Yıldız Arpi" class="music-mood-btn px-3 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold">Yıldız Arpi</button>
+          <button type="button" data-music-mood="Akdeniz Esintisi" class="music-mood-btn px-3 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold">Akdeniz</button>
+          <button type="button" data-music-mood="Sessiz" class="music-mood-btn px-3 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold">Sessiz</button>
+        </div>
+      </div>
+
+      <!-- Açılır / Kapanır İçerik Modülleri -->
+      <div class="space-y-2.5">
+        <h3 class="font-serif text-2xl font-semibold text-[#221A1B]">İçerik Modülleri</h3>
+
+        <!-- Modül 1: Günün Programı -->
+        <div class="rounded-2xl bg-[#FAF7F3] border border-[#E6DDD2] overflow-hidden">
+          <button type="button" data-acc="modProgram" class="acc-btn w-full p-3.5 flex items-center justify-between text-left">
+            <div>
+              <span class="block text-xs font-bold text-[#221A1B]">🕒 Günün Programı</span>
+              <span id="accProgramDesc" class="block text-[11px] text-[#786A6B]">5 zaman dilimi aktif</span>
+            </div>
+            <span class="text-xs text-[#786A6B]">⌄</span>
+          </button>
+          <div id="modProgram" class="hidden px-4 pb-4 pt-2 border-t border-[#E6DDD2] space-y-2.5">
+            <label class="flex items-center justify-between text-xs">
+              <span>Davetiyede programı göster</span>
+              <input type="checkbox" id="chkShowProgram" checked class="accent-[#3E161E] w-4 h-4" />
+            </label>
+            <div id="programRowsContainer" class="space-y-2"></div>
+            <button type="button" id="addProgramRowBtn" class="text-xs font-semibold text-[#3E161E] underline">+ Yeni satır ekle</button>
+          </div>
+        </div>
+
+        <!-- Modül 2: Hikayemiz Zaman Çizelgesi -->
+        <div class="rounded-2xl bg-[#FAF7F3] border border-[#E6DDD2] overflow-hidden">
+          <button type="button" data-acc="modStory" class="acc-btn w-full p-3.5 flex items-center justify-between text-left">
+            <div>
+              <span class="block text-xs font-bold text-[#221A1B]">✨ Hikayemiz Zaman Çizelgesi</span>
+              <span class="block text-[11px] text-[#786A6B]">Tanışma, nişan ve düğün dönüm noktaları</span>
+            </div>
+            <span class="text-xs text-[#786A6B]">⌄</span>
+          </button>
+          <div id="modStory" class="hidden px-4 pb-4 pt-2 border-t border-[#E6DDD2] space-y-2.5">
+            <label class="flex items-center justify-between text-xs">
+              <span>Hikayemiz bölümünü göster</span>
+              <input type="checkbox" id="chkShowStory" checked class="accent-[#3E161E] w-4 h-4" />
+            </label>
+            <div id="storyRowsContainer" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Modül 3: IBAN / Takı Kartı -->
+        <div class="rounded-2xl bg-[#FAF7F3] border border-[#E6DDD2] overflow-hidden">
+          <button type="button" data-acc="modIban" class="acc-btn w-full p-3.5 flex items-center justify-between text-left">
+            <div>
+              <span class="block text-xs font-bold text-[#221A1B]">🎁 IBAN / Takı &amp; Hediye Kartı</span>
+              <span class="block text-[11px] text-[#786A6B]">Tek dokunuşla kopyalanabilir hesap bilgisi</span>
+            </div>
+            <span class="text-xs text-[#786A6B]">⌄</span>
+          </button>
+          <div id="modIban" class="hidden px-4 pb-4 pt-2 border-t border-[#E6DDD2] space-y-2">
+            <input type="text" id="inputGiftHolder" placeholder="Hesap Sahibi Adı Soyadı" class="w-full px-3 py-2 rounded-xl bg-white border border-[#D8CEC2] text-xs" />
+            <input type="text" id="inputGiftIban" placeholder="TR00 0000 0000 0000 0000 0000 00" class="w-full px-3 py-2 rounded-xl bg-white border border-[#D8CEC2] text-xs font-mono" />
+          </div>
+        </div>
+
+        <!-- Modül 4: LCV & Anı Defteri -->
+        <div class="rounded-2xl bg-[#FAF7F3] border border-[#E6DDD2] overflow-hidden">
+          <button type="button" data-acc="modRsvp" class="acc-btn w-full p-3.5 flex items-center justify-between text-left">
+            <div>
+              <span class="block text-xs font-bold text-[#221A1B]">💌 LCV Katılım Formu &amp; Anı Defteri</span>
+              <span class="block text-[11px] text-[#786A6B]">Misafir yanıtları ve tebrik mesajları</span>
+            </div>
+            <span class="text-xs text-[#786A6B]">⌄</span>
+          </button>
+          <div id="modRsvp" class="hidden px-4 pb-4 pt-2 border-t border-[#E6DDD2] space-y-2 text-xs">
+            <label class="flex items-center justify-between">
+              <span>Katılım Bildirimi (LCV) Formu</span>
+              <input type="checkbox" id="chkEnableRsvp" checked class="accent-[#3E161E] w-4 h-4" />
+            </label>
+            <label class="flex items-center justify-between">
+              <span>Misafir Anı Defteri</span>
+              <input type="checkbox" id="chkEnableGuestbook" checked class="accent-[#3E161E] w-4 h-4" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ADIM 4: SON BAKIŞ (KONTROL LİSTESİ, WHATSAPP, QR KOD & JSON)       -->
+    <!-- =================================================================== -->
+    <section id="step4View" class="hidden pt-5 space-y-6">
+      <div class="text-center space-y-4">
+        <div class="max-w-[235px] mx-auto">
+          <div id="finalReviewCardStage" class="aspect-[3/4.3] rounded-2xl overflow-hidden shadow-xl border border-[#D6C9B8] bg-white relative"></div>
+        </div>
+
+        <div class="space-y-1">
+          <span id="finalEventSummaryBadge" class="block text-[10px] font-bold tracking-[0.24em] uppercase text-[#8C6B32]">
+            DÜĞÜN · SELİN &amp; ARDA
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#221A1B]">Davetiyeniz Hazır</h2>
+          <p id="finalDateTimeSummary" class="text-xs text-[#665859]">19 Ocak Salı · 19:00 · Çırağan Palace Kempinski</p>
+        </div>
+
+        <div>
+          <button type="button" id="openGuestLikePreviewBtn"
+                  class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#3E161E] hover:bg-[#5A212C] text-white text-xs sm:text-sm font-bold shadow-lg transition active:scale-95">
+            <span class="w-5 h-5 rounded-full bg-[#DFC38D] text-[#3E161E] flex items-center justify-center text-[10px]">▸</span>
+            <span>Misafir gibi aç</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#665859]">Hazırlık Kontrol Listesi</h3>
+        <div id="finalChecklistItems" class="space-y-1.5 text-xs text-[#221A1B]"></div>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-[#221A1B]">WhatsApp Davet Mesajı</h3>
+          <button type="button" id="copyWhatsappMsgBtn" class="px-3.5 py-1.5 rounded-full bg-[#25804A] text-white text-[11px] font-semibold">
+            Mesajı Kopyala
+          </button>
+        </div>
+        <textarea id="inputWhatsappMsg" rows="3" class="w-full p-3 rounded-2xl bg-white border border-[#D8CEC2] text-xs resize-none leading-relaxed"></textarea>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#FAF7F3] border border-[#E6DDD2] flex items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold text-[#221A1B]">Davetiye QR Kodu</h3>
+          <p class="text-[11px] text-[#665859]">Masa kartı ve basılı zarflar için yüksek çözünürlüklü QR kod indirin.</p>
+          <button type="button" id="downloadQrPngBtn" class="px-3.5 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[11px] font-semibold text-[#3E161E] hover:bg-[#F6F1EB]">
+            ↓ QR Kodu İndir (PNG)
+          </button>
+        </div>
+        <canvas id="qrPreviewCanvas" width="104" height="104" class="w-24 h-24 rounded-xl border border-[#D8CEC2] bg-white p-1.5 shrink-0"></canvas>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="exportJsonBtn" class="py-3 px-3 rounded-2xl bg-[#FAF7F3] border border-[#D8CEC2] text-xs font-semibold text-[#221A1B] hover:bg-white transition">
+          ↓ Projeyi Dışa Aktar (.json)
+        </button>
+        <button type="button" id="importJsonBtn" class="py-3 px-3 rounded-2xl bg-[#FAF7F3] border border-[#D8CEC2] text-xs font-semibold text-[#3E161E] hover:bg-white transition">
+          ↑ Taslak Yükle (.json)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SABİT ALT SİHİRBAZ ÇUBUĞU (STICKY BOTTOM FOOTER)                   -->
+  <!-- ===================================================================== -->
+  <footer id="wizardStickyFooter" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-[#F6F1EB]/95 backdrop-blur-md border-t border-[#E6DDD2]">
+    <div class="max-w-[720px] mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 shrink-0">
+        <button type="button" id="wizardBackBtn" class="text-xs font-semibold text-[#3E161E] hover:opacity-75">
+          Geri
+        </button>
+        <button type="button" id="wizardFooterPreviewLink" class="text-xs font-semibold text-[#3E161E] underline underline-offset-4 hover:opacity-75">
+          Önizle
+        </button>
+      </div>
+
+      <button type="button" id="wizardNextBtn"
+              class="flex-1 py-3.5 px-6 rounded-full bg-[#3E161E] hover:bg-[#5A212C] text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-[0.98]">
+        Devam →
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 4. KAYITLI TASLAK MODALI                                              -->
+  <!-- ===================================================================== -->
+  <div id="savedDraftModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="modal-panel w-full max-w-sm rounded-3xl bg-[#FAF7F3] p-6 shadow-2xl border border-[#E6DDD2] space-y-5">
+      <div class="space-y-1">
+        <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-[#8C6B32]">KAYITLI TASLAK</span>
+        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#221A1B] leading-tight">
+          Kaldığınız yerden devam edin
+        </h3>
+      </div>
+
+      <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-[#E6DDD2]">
+        <div id="savedDraftThumb" class="w-12 h-16 rounded-xl overflow-hidden border border-[#E6DDD2] shrink-0"></div>
+        <div class="min-w-0">
+          <p id="savedDraftTitle" class="text-xs font-bold text-[#221A1B] truncate">Selin &amp; Arda · Düğün</p>
+          <p id="savedDraftDate" class="text-[11px] text-[#665859] mt-0.5">19 Ocak 2027, Salı</p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button type="button" id="resumeSavedDraftBtn"
+                class="w-full py-3.5 rounded-full bg-[#3E161E] hover:bg-[#5A212C] text-white text-xs font-bold transition">
+          Kaldığım yerden devam et
+        </button>
+        <button type="button" id="startFreshDraftBtn"
+                class="w-full py-3.5 rounded-full bg-white hover:bg-[#F6F1EB] border border-[#D8CEC2] text-xs font-semibold text-[#221A1B] transition">
+          Yeni davet başlat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. TAM EKRAN "MİSAFİR GİBİ AÇ" ETKİLEŞİMLİ DAVETİYE DENEYİMİ          -->
+  <!-- ===================================================================== -->
+  <div id="guestFullPreviewModal" class="hidden fixed inset-0 z-50 bg-[#1B1314] overflow-y-auto">
+    <div class="fixed top-4 left-4 right-4 z-50 max-w-[540px] mx-auto flex items-center justify-between pointer-events-none">
+      <button type="button" id="replayCoverBtn"
+              class="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/75 text-[#DFC38D] border border-[#DFC38D]/30 text-[11px] font-semibold backdrop-blur-md shadow-lg transition active:scale-95">
+        <span>↺</span>
+        <span>Kapağı Tekrar İzle</span>
+      </button>
+
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button type="button" id="guestAudioToggleBtn" aria-label="Müziği Aç veya Kapat"
+                class="w-8 h-8 rounded-full bg-black/75 text-white border border-white/15 flex items-center justify-center text-xs backdrop-blur-md shadow-lg">
+          <span id="guestAudioIcon">🔊</span>
+        </button>
+        <button type="button" id="closeGuestPreviewBtn"
+                class="px-4 py-1.5 rounded-full bg-black/80 text-white border border-white/15 text-xs font-semibold backdrop-blur-md shadow-lg">
+          Kapat
+        </button>
+      </div>
+    </div>
+
+    <div id="guestInvitationFlow" class="max-w-[540px] mx-auto min-h-screen bg-[#FAF5EA] shadow-2xl relative">
+
+      <!-- 1. FİZİKSEL AÇILIŞ KAPAĞI + HERO SAHNESİ -->
+      <div class="relative min-h-[90vh] overflow-hidden flex flex-col">
+        <div id="guestHeroRenderArea" class="flex-1 flex flex-col items-center justify-center"></div>
+
+        <!-- Üstteki Etkileşimli 3B/SVG Fiziksel Kapak Katmanı -->
+        <div id="interactiveCoverOverlay" class="cover-stage-3d absolute inset-0 z-30 flex flex-col items-center justify-center">
+          <div id="coverMechanismVisual" class="absolute inset-0"></div>
+
+          <div id="coverTriggerActionBox" class="relative z-40 mt-auto mb-14 px-4 text-center">
+            <button type="button" id="openPhysicalCoverBtn"
+                    class="px-7 py-3.5 rounded-full bg-[#FAF7F3]/95 hover:bg-white text-[#3E161E] border border-[#B89352] text-xs font-bold tracking-[0.14em] uppercase shadow-2xl backdrop-blur-md transition transform hover:scale-105 active:scale-95">
+              ✦ Kapağı Aç / Daveti Görüntüle
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. DAVET SÖZÜ & AİLELER -->
+      <section class="guest-section-reveal stagger-1 px-6 py-12 text-center space-y-4 border-t border-[#E6DDD2]">
+        <span class="block text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">DAVET</span>
+        <p id="guestQuoteDisplay" class="font-serif italic text-2xl sm:text-3xl text-[#221A1B] leading-relaxed max-w-sm mx-auto"></p>
+        <div id="guestFamiliesDisplay" class="hidden pt-3 grid grid-cols-2 gap-4 max-w-xs mx-auto text-xs text-[#665859] font-serif"></div>
+      </section>
+
+      <!-- 3. O GÜN & 4 KUTULU CANLI GERİ SAYIM -->
+      <section class="guest-section-reveal stagger-2 px-6 py-12 text-center space-y-5 border-t border-[#E6DDD2] bg-[#F5EFE3]">
+        <span class="block text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">O GÜN</span>
+        <p id="guestBigDayNumber" class="font-display text-5xl sm:text-6xl font-normal text-[#221A1B]">19</p>
+        <div class="space-y-0.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#5A4C4D]">
+          <p id="guestMonthYearDay">OCAK 2027 · SALI</p>
+          <p id="guestTimeLine">SAAT 19:00</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto pt-2">
+          <div class="p-2.5 rounded-2xl bg-white/90 border border-[#E6DDD2]">
+            <span id="gCdDays" class="font-serif text-2xl sm:text-3xl text-[#221A1B] tabular-nums block">39</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-[#786A6B]">GÜN</span>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-white/90 border border-[#E6DDD2]">
+            <span id="gCdHours" class="font-serif text-2xl sm:text-3xl text-[#221A1B] tabular-nums block">20</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-[#786A6B]">SAAT</span>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-white/90 border border-[#E6DDD2]">
+            <span id="gCdMinutes" class="font-serif text-2xl sm:text-3xl text-[#221A1B] tabular-nums block">26</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-[#786A6B]">DAKİKA</span>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-white/90 border border-[#E6DDD2]">
+            <span id="gCdSeconds" class="font-serif text-2xl sm:text-3xl text-[#3E161E] tabular-nums block">00</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-[#786A6B]">SANİYE</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" id="guestDownloadIcsBtn"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#D4C7B8] bg-white text-[11px] font-bold tracking-[0.15em] uppercase text-[#221A1B] hover:bg-[#FAF7F3] transition">
+            📅 TAKVİME EKLE (.ICS)
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. GÜNÜN PROGRAMI & HİKAYEMİZ -->
+      <section id="guestProgramSection" class="guest-section-reveal stagger-3 px-6 py-12 text-center space-y-5 border-t border-[#E6DDD2]">
+        <span class="block text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">GÜNÜN PROGRAMI</span>
+        <div id="guestProgramRenderList" class="max-w-xs mx-auto space-y-2.5 text-sm font-serif"></div>
+      </section>
+
+      <section id="guestStorySection" class="px-6 py-10 text-center space-y-5 border-t border-[#E6DDD2] bg-[#F5EFE3]">
+        <span class="block text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">HİKAYEMİZ</span>
+        <div id="guestStoryBannerBox" class="hidden max-w-xs mx-auto h-36 rounded-2xl overflow-hidden border border-[#E6DDD2] shadow-xs"></div>
+        <div id="guestStoryRenderList" class="max-w-xs mx-auto space-y-3 text-left"></div>
+      </section>
+
+      <!-- 5. MEKÂN, İKİNCİL ALAN & IBAN KARTI -->
+      <section class="guest-section-reveal stagger-4 px-6 py-10 text-center space-y-3 border-t border-[#E6DDD2]">
+        <span class="block text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">MEKÂN</span>
+        <h4 id="guestVenueNameDisplay" class="font-serif text-2xl font-bold text-[#221A1B]">Çırağan Palace Kempinski</h4>
+        <p id="guestVenueCityDisplay" class="text-xs text-[#665859]">Beşiktaş / İstanbul</p>
+        <p id="guestVenueNotesDisplay" class="text-xs italic text-[#786A6B] max-w-xs mx-auto"></p>
+
+        <div id="guestSecVenueDisplay" class="hidden max-w-xs mx-auto mt-3 p-3 rounded-2xl bg-[#F5EFE3] border border-[#E6DDD2] text-xs"></div>
+
+        <div id="guestGiftCard" class="hidden max-w-xs mx-auto mt-4 p-3.5 rounded-2xl bg-white border border-[#E6DDD2] text-left space-y-1">
+          <span class="block text-[9px] font-bold tracking-[0.2em] uppercase text-[#8C6B32]">HEDİYE / IBAN BİLGİSİ</span>
+          <p id="guestGiftHolderDisplay" class="text-xs font-bold text-[#221A1B]"></p>
+          <div class="flex items-center justify-between gap-2">
+            <span id="guestGiftIbanDisplay" class="text-[11px] font-mono text-[#3E161E] truncate"></span>
+            <button type="button" id="copyGuestIbanBtn" class="px-2.5 py-1 rounded-lg bg-[#3E161E] text-white text-[10px] font-semibold shrink-0">Kopyala</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MİSAFİR ANI DEFTERİ -->
+      <section id="guestGuestbookSection" class="px-6 py-10 space-y-4 border-t border-[#E6DDD2] bg-[#F5EFE3] pb-28">
+        <h4 class="text-center text-[10px] font-bold tracking-[0.28em] uppercase text-[#8C6B32]">MİSAFİR ANI DEFTERİ</h4>
+        <div id="guestGuestbookList" class="space-y-2.5 max-w-sm mx-auto"></div>
+      </section>
+
+      <!-- Sabit Alt Misafir Eylem Çubuğu -->
+      <div class="sticky bottom-0 left-0 right-0 p-3.5 bg-[#FAF5EA]/95 backdrop-blur-md border-t border-[#E6DDD2] flex items-center gap-2.5">
+        <a id="guestDirectionsBtn" href="https://www.google.com/maps/search/?api=1&query=Ciragan+Palace+Kempinski" target="_blank" rel="noopener noreferrer"
+           class="flex-1 py-3 rounded-xl border border-[#3E161E] text-center text-[11px] font-bold tracking-[0.14em] uppercase text-[#3E161E] hover:bg-[#3E161E]/5 transition">
+          YOL TARİFİ
+        </a>
+        <button type="button" id="openGuestRsvpModalBtn"
+                class="flex-[1.35] py-3 rounded-xl bg-[#3E161E] text-white text-[11px] font-bold tracking-[0.14em] uppercase shadow-md hover:bg-[#5A212C] transition">
+          KATILIMINIZI BİLDİRİN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misafir LCV Form Modali -->
+  <div id="guestRsvpModal" class="modal-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="modal-panel w-full max-w-sm rounded-3xl bg-[#FAF7F3] p-6 shadow-2xl border border-[#E6DDD2] space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-display text-2xl font-semibold text-[#221A1B]">Katılım Bildirimi (LCV)</h4>
+        <button type="button" id="closeGuestRsvpModalBtn" class="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-xs">✕</button>
+      </div>
+      <form id="guestRsvpForm" class="space-y-3 text-xs">
+        <input type="text" id="gRsvpName" required placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D8CEC2]" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="gRsvpStatus" class="px-3 py-2.5 rounded-xl bg-white border border-[#D8CEC2]">
+            <option value="Katılıyorum">Katılıyorum</option>
+            <option value="Katılamıyorum">Katılamıyorum</option>
+          </select>
+          <select id="gRsvpCount" class="px-3 py-2.5 rounded-xl bg-white border border-[#D8CEC2]">
+            <option value="1 Kişi">1 Kişi</option>
+            <option value="2 Kişi" selected>2 Kişi</option>
+            <option value="3 Kişi">3 Kişi</option>
+            <option value="4 Kişi">4 Kişi</option>
+          </select>
+        </div>
+        <textarea id="gRsvpNote" rows="2" placeholder="Çifte tebrik ve anı defteri notunuz..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D8CEC2] resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full bg-[#3E161E] text-white font-bold">
+          Gönder ve Anı Defterine Ekle
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#221A1B]/95 text-[#DFC38D] text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Kaydedildi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 16 YÜKSEK SANATLI EDİTORYAL KAPAK SAHNESİ ÜRETİCİSİ (HIGH-DPI DATA-URI)
+    // =========================================================================
+    const COVER_CATEGORIES = [
+      'Tümü (16)',
+      'Düğün & Gelin-Damat',
+      'Mekan & Doğa',
+      'Detay & Minimal',
+      'Nişan & Kutlama'
+    ];
+
+    const COVER_FRAME_STYLES = [
+      { id: 'full-bleed', name: 'Tam Ekran Atmosfer', desc: 'Tam kadraj arka plan' },
+      { id: 'gold-arch', name: 'Altın Kemer', desc: 'Klasik kemerli çerçeve' },
+      { id: 'medallion-oval', name: 'Madalyon Oval', desc: 'Yüzen oval madalyon' },
+      { id: 'editorial-card', name: 'Editoryal Kart', desc: 'Fildişi paspartu kart' }
+    ];
+
+    // Her biri 300x400 yüksek çözünürlüklü, zengin ışık, derinlik, bokeh ve sanat katmanlı SVG Data-URI üretici
+    function svgToDataUri(svgInner) {
+      const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">${svgInner}</svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(full)}`;
+    }
+
+    const PRESET_COVER_SCENES = [
+      {
+        id: 'sunset-beach',
+        title: 'Gün Batımı Sahil Silüeti',
+        category: 'Düğün & Gelin-Damat',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2D1B36"/><stop offset="45%" stop-color="#B8564B"/><stop offset="72%" stop-color="#F4B266"/><stop offset="100%" stop-color="#3B252C"/>
+            </linearGradient>
+            <radialGradient id="sun1" cx="50%" cy="62%" r="35%">
+              <stop offset="0%" stop-color="#FFF4D2" stop-opacity="0.95"/><stop offset="100%" stop-color="#F4B266" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#g1)"/>
+          <circle cx="150" cy="245" r="95" fill="url(#sun1)"/>
+          <rect y="275" width="300" height="125" fill="#2A1A22" opacity="0.72"/>
+          <path d="M0,280 Q80,272 150,282 T300,278" stroke="#F8D290" stroke-width="1.5" fill="none" opacity="0.65"/>
+          <path d="M40,295 Q150,288 260,296" stroke="#F8D290" stroke-width="1" fill="none" opacity="0.45"/>
+          <!-- Gelin & Damat Silüeti -->
+          <circle cx="132" cy="212" r="13" fill="#1D1116"/>
+          <path d="M108,325 C112,258 120,232 132,232 C144,232 152,258 158,325 Z" fill="#1D1116"/>
+          <circle cx="164" cy="204" r="14" fill="#160D11"/>
+          <path d="M144,325 C148,252 154,225 164,225 C176,225 182,252 186,325 Z" fill="#160D11"/>
+        `)
+      },
+      {
+        id: 'stone-courtyard',
+        title: 'Tarihi Taş Avlu & Kemer',
+        category: 'Mekan & Doğa',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="st1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E7D8C3"/><stop offset="100%" stop-color="#A89074"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#st1)"/>
+          <path d="M35,400 L35,160 Q35,55 150,35 Q265,55 265,160 L265,400 Z" fill="#F9EFE0"/>
+          <path d="M35,400 L35,160 Q35,55 150,35 Q265,55 265,160 L265,400" fill="none" stroke="#8C7355" stroke-width="6"/>
+          <ellipse cx="150" cy="365" rx="95" ry="18" fill="#D5C1A5" opacity="0.65"/>
+          <path d="M55,95 Q85,130 65,175" stroke="#5A7254" stroke-width="3" fill="none"/>
+          <circle cx="65" cy="120" r="7" fill="#6F8A68"/><circle cx="75" cy="145" r="6" fill="#5A7254"/>
+          <circle cx="235" cy="115" r="8" fill="#6F8A68"/><circle cx="225" cy="142" r="6" fill="#5A7254"/>
+        `)
+      },
+      {
+        id: 'cappadocia-balloons',
+        title: 'Kapadokya Şafak Balonları',
+        category: 'Mekan & Doğa',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="cap1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F7DFC2"/><stop offset="55%" stop-color="#E8B792"/><stop offset="100%" stop-color="#9E6248"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#cap1)"/>
+          <circle cx="215" cy="110" r="45" fill="#FFF2D6" opacity="0.6"/>
+          <ellipse cx="92" cy="118" rx="22" ry="28" fill="#C85A3B"/><rect x="88" y="149" width="8" height="7" fill="#5C3222"/>
+          <ellipse cx="178" cy="86" rx="15" ry="19" fill="#D98242"/><rect x="175" y="107" width="6" height="5" fill="#5C3222"/>
+          <ellipse cx="235" cy="148" rx="12" ry="15" fill="#8C4838"/><rect x="233" y="165" width="4" height="4" fill="#5C3222"/>
+          <path d="M0,310 Q75,275 145,312 T300,298 L300,400 L0,400 Z" fill="#B57B5B"/>
+          <path d="M35,310 L48,255 Q56,242 64,255 L77,310 Z" fill="#9E6248"/>
+          <path d="M210,305 L222,258 Q229,246 236,258 L248,305 Z" fill="#9E6248"/>
+        `)
+      },
+      {
+        id: 'white-rose-arch',
+        title: 'Beyaz Gül & İpek Kemer',
+        category: 'Düğün & Gelin-Damat',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#F4EDE6"/>
+          <path d="M55,390 L55,155 Q55,65 150,65 Q245,65 245,155 L245,390" fill="none" stroke="#C6A468" stroke-width="3"/>
+          <path d="M62,165 Q45,275 35,390" fill="none" stroke="#FFFFFF" stroke-width="18" opacity="0.82"/>
+          <path d="M238,165 Q255,275 265,390" fill="none" stroke="#FFFFFF" stroke-width="18" opacity="0.82"/>
+          <g fill="#738A76">
+            <ellipse cx="75" cy="115" rx="18" ry="8" transform="rotate(-30 75 115)"/>
+            <ellipse cx="225" cy="115" rx="18" ry="8" transform="rotate(30 225 115)"/>
+            <ellipse cx="150" cy="64" rx="22" ry="9"/>
+          </g>
+          <g fill="#FFFDF9" stroke="#E2D3C5" stroke-width="1">
+            <circle cx="88" cy="102" r="14"/><circle cx="115" cy="76" r="16"/><circle cx="150" cy="68" r="18"/>
+            <circle cx="185" cy="76" r="16"/><circle cx="212" cy="102" r="14"/>
+          </g>
+        `)
+      },
+      {
+        id: 'palace-staircase',
+        title: 'Saray Merdiveni & Avize',
+        category: 'Mekan & Doğa',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="pal1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2B1C1E"/><stop offset="100%" stop-color="#6E564B"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#pal1)"/>
+          <!-- Kristal Avize Işığı -->
+          <circle cx="150" cy="75" r="55" fill="#FBE8B8" opacity="0.22"/>
+          <path d="M120,45 L180,45 L168,85 L132,85 Z" fill="#F7E1A6" opacity="0.85"/>
+          <!-- Mermer Merdiven Basamakları -->
+          <rect x="40" y="250" width="220" height="22" fill="#EAE0D5"/>
+          <rect x="28" y="272" width="244" height="24" fill="#DFD2C4"/>
+          <rect x="16" y="296" width="268" height="26" fill="#D4C4B4"/>
+          <rect x="0" y="322" width="300" height="78" fill="#C7B5A3"/>
+          <path d="M40,250 L15,322 M260,250 L285,322" stroke="#B89352" stroke-width="3"/>
+        `)
+      },
+      {
+        id: 'olive-grove',
+        title: 'Zeytinlik & Akdeniz Işığı',
+        category: 'Mekan & Doğa',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="ol1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7F1DF"/><stop offset="100%" stop-color="#C9D2BA"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#ol1)"/>
+          <circle cx="240" cy="65" r="75" fill="#FFF9E2" opacity="0.7"/>
+          <path d="M35,340 Q120,210 250,95" fill="none" stroke="#5A664C" stroke-width="3.5"/>
+          <g fill="#738564" opacity="0.85">
+            <ellipse cx="95" cy="245" rx="22" ry="8" transform="rotate(-38 95 245)"/>
+            <ellipse cx="132" cy="205" rx="24" ry="8" transform="rotate(-42 132 205)"/>
+            <ellipse cx="172" cy="165" rx="22" ry="8" transform="rotate(-45 172 165)"/>
+            <ellipse cx="212" cy="128" rx="20" ry="7" transform="rotate(-48 212 128)"/>
+            <ellipse cx="145" cy="245" rx="20" ry="7" transform="rotate(15 145 245)"/>
+            <ellipse cx="188" cy="202" rx="20" ry="7" transform="rotate(12 188 202)"/>
+          </g>
+          <ellipse cx="155" cy="225" rx="6" ry="9" fill="#3B4532"/>
+        `)
+      },
+      {
+        id: 'candlelit-gala',
+        title: 'Mum Işığı Gece Galası',
+        category: 'Nişan & Kutlama',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#1A1113"/>
+          <circle cx="80" cy="120" r="24" fill="#F4C77B" opacity="0.16"/>
+          <circle cx="220" cy="95" r="30" fill="#F4C77B" opacity="0.14"/>
+          <circle cx="150" cy="150" r="36" fill="#F4C77B" opacity="0.2"/>
+          <!-- Şamdanlar & Mumlar -->
+          <rect x="92" y="215" width="12" height="75" rx="2" fill="#FAF2E4"/>
+          <ellipse cx="98" cy="204" rx="5" ry="10" fill="#FFD479"/>
+          <rect x="144" y="190" width="12" height="100" rx="2" fill="#FAF2E4"/>
+          <ellipse cx="150" cy="178" rx="6" ry="12" fill="#FFD479"/>
+          <rect x="196" y="220" width="12" height="70" rx="2" fill="#FAF2E4"/>
+          <ellipse cx="202" cy="209" rx="5" ry="10" fill="#FFD479"/>
+          <rect x="75" y="290" width="150" height="10" rx="4" fill="#B89352"/>
+        `)
+      },
+      {
+        id: 'bosphorus-pier',
+        title: 'Boğaz Yalı İskelesi',
+        category: 'Mekan & Doğa',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="bos1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D7E2EA"/><stop offset="55%" stop-color="#F2DEC9"/><stop offset="100%" stop-color="#3A586E"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bos1)"/>
+          <!-- Boğaz Köprüsü Silüeti -->
+          <path d="M0,210 Q150,155 300,210" fill="none" stroke="#7A8A99" stroke-width="1.5"/>
+          <line x1="75" y1="145" x2="75" y2="235" stroke="#7A8A99" stroke-width="2.5"/>
+          <line x1="225" y1="145" x2="225" y2="235" stroke="#7A8A99" stroke-width="2.5"/>
+          <rect y="235" width="300" height="165" fill="#2F4C61"/>
+          <!-- Mermer Yalı İskelesi -->
+          <polygon points="45,400 95,280 205,280 255,400" fill="#EFE7DC"/>
+          <line x1="95" y1="280" x2="205" y2="280" stroke="#B89352" stroke-width="3"/>
+        `)
+      },
+      {
+        id: 'minimal-rings',
+        title: 'Minimalist Alyans & Keten',
+        category: 'Detay & Minimal',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#EFE8DC"/>
+          <polygon points="0,0 190,0 110,400 0,400" fill="#FAF6F0" opacity="0.65"/>
+          <circle cx="136" cy="195" r="36" fill="none" stroke="#C59B4E" stroke-width="5"/>
+          <circle cx="168" cy="208" r="36" fill="none" stroke="#A87E34" stroke-width="5"/>
+          <circle cx="168" cy="172" r="5" fill="#FFFFFF" stroke="#C59B4E" stroke-width="1.2"/>
+        `)
+      },
+      {
+        id: 'peony-bouquet',
+        title: 'Gelin Buketi & Şakayık',
+        category: 'Düğün & Gelin-Damat',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#F5ECE9"/>
+          <path d="M135,235 L120,340 M150,235 L150,350 M165,235 L180,340" stroke="#6E826B" stroke-width="4"/>
+          <path d="M115,285 Q150,295 185,285" stroke="#DFC38D" stroke-width="10" fill="none"/>
+          <circle cx="115" cy="185" r="34" fill="#F7D6DA"/>
+          <circle cx="185" cy="185" r="34" fill="#F2C4CA"/>
+          <circle cx="150" cy="155" r="40" fill="#FFF7F8"/>
+          <circle cx="150" cy="205" r="36" fill="#FADCE0"/>
+          <circle cx="150" cy="155" r="22" fill="#F5C9D0" opacity="0.6"/>
+        `)
+      },
+      {
+        id: 'wax-seal-calligraphy',
+        title: 'Balmumu Mühür & El Yazısı',
+        category: 'Detay & Minimal',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#F4EDE2"/>
+          <rect x="35" y="55" width="230" height="290" rx="6" fill="#FCF9F4" stroke="#DFD4C5" stroke-width="1.5"/>
+          <line x1="65" y1="115" x2="235" y2="115" stroke="#C4B6A4" stroke-width="1.5"/>
+          <line x1="65" y1="145" x2="205" y2="145" stroke="#C4B6A4" stroke-width="1.5"/>
+          <line x1="65" y1="175" x2="220" y2="175" stroke="#C4B6A4" stroke-width="1.5"/>
+          <circle cx="150" cy="255" r="34" fill="#5A1A26"/>
+          <circle cx="150" cy="255" r="26" fill="none" stroke="#DFC38D" stroke-width="1.5"/>
+          <text x="150" y="261" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#DFC38D">M&amp;İ</text>
+        `)
+      },
+      {
+        id: 'crystal-champagne',
+        title: 'Kristal Kadeh & Şampanya',
+        category: 'Nişan & Kutlama',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#23191B"/>
+          <circle cx="110" cy="110" r="3" fill="#DFC38D"/><circle cx="195" cy="95" r="4" fill="#DFC38D"/>
+          <circle cx="155" cy="75" r="2.5" fill="#FFF"/><circle cx="215" cy="145" r="3" fill="#DFC38D"/>
+          <!-- İki Kristal Kadeh -->
+          <path d="M98,150 L134,150 L126,215 L106,215 Z" fill="#F4D594" opacity="0.75" stroke="#FFF" stroke-width="1.2"/>
+          <line x1="116" y1="215" x2="116" y2="295" stroke="#FFF" stroke-width="2"/>
+          <line x1="98" y1="295" x2="134" y2="295" stroke="#FFF" stroke-width="2.5"/>
+          <path d="M166,140 L202,140 L194,205 L174,205 Z" fill="#F4D594" opacity="0.75" stroke="#FFF" stroke-width="1.2"/>
+          <line x1="184" y1="205" x2="184" y2="295" stroke="#FFF" stroke-width="2"/>
+          <line x1="166" y1="295" x2="202" y2="295" stroke="#FFF" stroke-width="2.5"/>
+        `)
+      },
+      {
+        id: 'velvet-ring-tray',
+        title: 'Nişan Yüzük Tepsisi & Kadife',
+        category: 'Nişan & Kutlama',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#3B151E"/>
+          <ellipse cx="150" cy="215" rx="108" ry="72" fill="#E8C98E" stroke="#FFF2D6" stroke-width="3"/>
+          <ellipse cx="150" cy="215" rx="94" ry="60" fill="#521D2A"/>
+          <circle cx="132" cy="212" r="18" fill="none" stroke="#F7E2B4" stroke-width="3.5"/>
+          <circle cx="168" cy="212" r="18" fill="none" stroke="#F7E2B4" stroke-width="3.5"/>
+          <path d="M110,255 Q150,275 190,255" stroke="#DFC38D" stroke-width="3" fill="none"/>
+        `)
+      },
+      {
+        id: 'starry-terrace',
+        title: 'Yıldızlı Gece Terası',
+        category: 'Nişan & Kutlama',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="stN" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A1224"/><stop offset="100%" stop-color="#1E2F4D"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#stN)"/>
+          <circle cx="220" cy="75" r="24" fill="#F7E8C4"/>
+          <circle cx="212" cy="70" r="22" fill="#0E182E"/>
+          <circle cx="55" cy="65" r="2" fill="#FFF"/><circle cx="115" cy="48" r="2.5" fill="#DFC38D"/>
+          <circle cx="165" cy="95" r="2" fill="#FFF"/><circle cx="85" cy="135" r="2" fill="#DFC38D"/>
+          <!-- Peri Işıkları -->
+          <path d="M0,165 Q150,215 300,165" fill="none" stroke="#DFC38D" stroke-width="1"/>
+          <circle cx="50" cy="180" r="4" fill="#FFE699"/><circle cx="100" cy="192" r="4" fill="#FFE699"/>
+          <circle cx="150" cy="196" r="4" fill="#FFE699"/><circle cx="200" cy="192" r="4" fill="#FFE699"/>
+          <circle cx="250" cy="180" r="4" fill="#FFE699"/>
+          <rect y="310" width="300" height="90" fill="#141C2B"/>
+        `)
+      },
+      {
+        id: 'autumn-woodland',
+        title: 'Sonbahar Yaprakları & Orman',
+        category: 'Detay & Minimal',
+        dataUri: svgToDataUri(`
+          <defs>
+            <linearGradient id="aut1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2DFC8"/><stop offset="100%" stop-color="#C9885B"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#aut1)"/>
+          <circle cx="150" cy="120" r="85" fill="#FFF3DC" opacity="0.55"/>
+          <ellipse cx="95" cy="165" rx="22" ry="12" transform="rotate(-25 95 165)" fill="#B85335"/>
+          <ellipse cx="195" cy="145" rx="24" ry="13" transform="rotate(30 195 145)" fill="#D47A3C"/>
+          <ellipse cx="145" cy="235" rx="26" ry="14" transform="rotate(-15 145 235)" fill="#9E4229"/>
+          <ellipse cx="215" cy="265" rx="20" ry="11" transform="rotate(40 215 265)" fill="#C96B36"/>
+        `)
+      },
+      {
+        id: 'vintage-car',
+        title: 'Klasik Otomobil & Çiçek',
+        category: 'Düğün & Gelin-Damat',
+        dataUri: svgToDataUri(`
+          <rect width="300" height="400" fill="#EFE7DC"/>
+          <rect y="285" width="300" height="115" fill="#D6C9B8"/>
+          <!-- Klasik Gelin Arabası -->
+          <rect x="65" y="195" width="170" height="65" rx="24" fill="#FAF7F2" stroke="#8C7A68" stroke-width="2"/>
+          <rect x="92" y="155" width="116" height="48" rx="18" fill="#FAF7F2" stroke="#8C7A68" stroke-width="2"/>
+          <circle cx="95" cy="240" r="14" fill="#DFC38D" stroke="#8C7A68" stroke-width="2"/>
+          <circle cx="205" cy="240" r="14" fill="#DFC38D" stroke="#8C7A68" stroke-width="2"/>
+          <rect x="122" y="232" width="56" height="16" rx="4" fill="#3E161E"/>
+          <text x="150" y="243" text-anchor="middle" font-size="8" fill="#DFC38D" font-family="serif">JUST MARRIED</text>
+          <circle cx="150" cy="212" r="14" fill="#E89FA8"/>
+          <circle cx="136" cy="215" r="10" fill="#FFF"/>
+          <circle cx="164" cy="215" r="10" fill="#FFF"/>
+        `)
+      }
+    ];
+
+    // =========================================================================
+    // 2. UYGULAMA DURUMU (STATE) & 10 FİZİKSEL TASARIM DÜNYASI
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_atelier_v4';
+
+    const DEFAULT_STATE = {
+      view: 'landing',
+      step: 1,
+      eventType: 'Düğün',
+      brideName: 'Selin',
+      groomName: 'Arda',
+      brideFamily: '',
+      groomFamily: '',
+      singleHostName: 'Kerem’in 1. Yaş Günü',
+      singleHostSub: 'Elif & Caner Aydın',
+      quote: 'Hayatımızın en güzel gününde sizi de aramızda görmek isteriz.',
+      date: '2027-01-19',
+      time: '19:00',
+      venueTitle: 'Çırağan Palace Kempinski',
+      venueCity: 'Beşiktaş / İstanbul',
+      venueNotes: '',
+      secVenueTime: '',
+      secVenueName: '',
+      themeId: 'gok-kubbe',
+      tone: 'original',
+      // Genişletilmiş Kapak Fotoğrafı Durumu
+      photoDataUrl: '',
+      presetPhotoId: 'sunset-beach', // 'none' veya 16 sahneden biri
+      coverFrameStyle: 'gold-arch',  // 'full-bleed' | 'gold-arch' | 'medallion-oval' | 'editorial-card'
+      photoFocal: 'center',          // 'top' | 'center' | 'bottom'
+      photoZoom: 100,
+      photoDim: 30,
+      applyPhotoToStory: true,
+      musicMood: 'Oda Piyanosu & Çello',
+      showProgram: true,
+      program: [
+        { time: '19:00', label: 'Karşılama & Kokteyl' },
+        { time: '19:45', label: 'Nikâh Töreni' },
+        { time: '20:30', label: 'Akşam Yemeği' },
+        { time: '22:00', label: 'İlk Dans' },
+        { time: '23:30', label: 'After Party' }
+      ],
+      showStory: true,
+      story: [
+        { year: '2022', title: 'İlk Karşılaşma', desc: 'Sonbahar akşamı Moda sahilinde başlayan sohbet.' },
+        { year: '2025', title: 'Evet Dedik', desc: 'Yıldızların altında bir ömre atılan ilk adım.' }
+      ],
+      giftHolder: '',
+      giftIban: '',
+      enableRsvp: true,
+      enableGuestbook: true,
+      whatsappMsg: 'En mutlu günümüzde sizleri de aramızda görmekten mutluluk duyarız. Davetiyemize linkten ulaşabilirsiniz: https://muhurveiz.com/selin-arda',
+      guestbookEntries: [
+        { name: 'Zeynep & Mert Kaya', status: 'Katılıyorum', count: '2 Kişi', note: 'Mutluluğunuz yıldızlar kadar parlak olsun!' }
+      ]
+    };
+
+    let state = { ...DEFAULT_STATE };
+    let isGridThemes = false;
+    let activePhotoCategory = 'Tümü (16)';
+    let countdownInterval = null;
+
+    const DESIGN_WORLDS = [
+      {
+        id: 'gok-kubbe',
+        name: 'Gök Kubbe & Yıldız Haritası',
+        badge: 'ASTROLAB',
+        mechanism: 'Gece safiri ve pirinç astrolab halkaları dönerek açılır ve çiftin yıldız haritasını ortaya çıkarır.'
+      },
+      {
+        id: 'kapadokya',
+        name: 'Kapadokya Şafak Panjuru',
+        badge: '3B PANJUR',
+        mechanism: '3B menteşeli adaçayı ahşap panjurlar dışa açılır; arkasından yükselen sıcak hava balonları ve tüf vadisi belirir.'
+      },
+      {
+        id: 'sakli-hatira',
+        name: 'Saklı Hatıra Madalyon',
+        badge: '18K MADALYON',
+        mechanism: 'Bordo kadife üzerinde asılı 18K altın kabartmalı madalyon menteşesinden açılarak kapak fotoğrafını parlatır.'
+      },
+      {
+        id: 'kintsugi',
+        name: 'Altın Kintsugi Monolit',
+        badge: '24K KİNTSUGİ',
+        mechanism: 'İki porselen taş levha arasındaki 24K altın damar parlayarak iki yana ayrılır ve fildişi kağıdı açar.'
+      },
+      {
+        id: 'sutun-perdesi',
+        name: 'Sütun Perdesi & Mor Salkım',
+        badge: 'TRAVERTEN',
+        mechanism: 'Yivli traverten sütunlar arasındaki ham keten perdeler iki yana toplanırken mor salkım yaprakları süzülür.'
+      },
+      {
+        id: 'sonsuz-iplik',
+        name: 'Sonsuz İplik & Keten Mühür',
+        badge: 'KETEN & MÜHÜR',
+        mechanism: 'Ham dokuma keten üzerinde altın iplik sonsuzluk düğümü örer ve ortadaki bordo balmumu mühür çözülür.'
+      },
+      {
+        id: 'iznik',
+        name: 'İznik Çini Kemeri',
+        badge: 'OSMANLI ÇİNİ',
+        mechanism: 'Turkuaz ve kobalt İznik çiçek motifli oymalı çift kanatlı çini kapı iki yana açılarak kemeri gösterir.'
+      },
+      {
+        id: 'parsomen',
+        name: 'Antik Parşömen & İpek Kurdele',
+        badge: 'PARŞÖMEN',
+        mechanism: 'İpek kurdele çözülür ve el yapımı yırtık kenarlı antik parşömen rulosu aşağı doğru açılır.'
+      },
+      {
+        id: 'art-deco',
+        name: 'Zümrüt Art Deco Sahnesi',
+        badge: '1920s GALA',
+        mechanism: 'Derin zümrüt yeşili ve fırçalanmış pirinç güneş ışını kanatları 1920’ler tiyatro perdesi gibi açılır.'
+      },
+      {
+        id: 'sinema-35mm',
+        name: 'Sinema 35mm Galası',
+        badge: '35MM FİLM',
+        mechanism: 'Sinema klaketi vurulur ve sıcak projektör ışık huzmesi eşliğinde perfore 35mm film şeridi sahnesi açılır.'
+      }
+    ];
+
+    const EVENT_TYPES = ['Düğün', 'Nişan', 'Nikâh', 'Kına', 'Söz', 'Doğum Günü', 'Sünnet', 'Baby Shower', 'Mezuniyet', 'Kurumsal'];
+    const COUPLE_EVENTS = ['Düğün', 'Nişan', 'Nikâh', 'Kına', 'Söz'];
+
+    const PRESET_VENUES = [
+      { title: 'Çırağan Palace Kempinski', city: 'Beşiktaş / İstanbul' },
+      { title: 'Esma Sultan Yalısı', city: 'Ortaköy / İstanbul' },
+      { title: 'Argos in Cappadocia', city: 'Uçhisar / Kapadokya' },
+      { title: 'Swissôtel Büyük Efes', city: 'Alsancak / İzmir' },
+      { title: 'Six Senses Kaplankaya', city: 'Milas / Bodrum' },
+      { title: 'JW Marriott', city: 'Söğütözü / Ankara' }
+    ];
+
+    const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // =========================================================================
+    // 3. FORMATLAMA, KAPAK FOTOĞRAFI ÇERÇEVE MOTORU & 10 TASARIM DÜNYASI
+    // =========================================================================
+    function getDisplayNames() {
+      if (COUPLE_EVENTS.includes(state.eventType)) {
+        return `${state.brideName.trim() || 'Selin'} & ${state.groomName.trim() || 'Arda'}`;
+      }
+      return state.singleHostName.trim() || 'Özel Davet';
+    }
+
+    function getFormattedDateInfo() {
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(d.getTime())) {
+        return { short: '19 Ocak Salı · 19:00', full: '19 Ocak 2027, Salı', upperDate: '19 OCAK 2027', monthYearDay: 'OCAK 2027 · SALI', dayNum: '19', weekday: 'Salı', daysLeft: 39 };
+      }
+      const dayNum = d.getDate();
+      const monthName = TR_MONTHS[d.getMonth()];
+      const year = d.getFullYear();
+      const weekday = TR_DAYS[d.getDay()];
+      const diffDays = Math.max(0, Math.ceil((d.getTime() - Date.now()) / 86400000));
+      return {
+        short: `${dayNum} ${monthName} ${weekday} · ${state.time}`,
+        full: `${dayNum} ${monthName} ${year}, ${weekday}`,
+        upperDate: `${dayNum} ${monthName.toUpperCase()} ${year}`,
+        monthYearDay: `${monthName.toUpperCase()} ${year} · ${weekday.toUpperCase()}`,
+        dayNum: String(dayNum),
+        weekday,
+        daysLeft: diffDays
+      };
+    }
+
+    function getToneFilter() {
+      if (state.tone === 'amber') return 'sepia(0.18) saturate(1.15)';
+      if (state.tone === 'velvet') return 'hue-rotate(-12deg) saturate(1.12)';
+      if (state.tone === 'sage') return 'hue-rotate(16deg) saturate(1.06)';
+      return 'none';
+    }
+
+    function getActiveCoverPhotoData() {
+      if (state.photoDataUrl) {
+        return { src: state.photoDataUrl, title: 'Özel Yüklenen Fotoğraf' };
+      }
+      if (state.presetPhotoId && state.presetPhotoId !== 'none') {
+        const found = PRESET_COVER_SCENES.find(p => p.id === state.presetPhotoId);
+        if (found) return { src: found.dataUri, title: found.title };
+      }
+      return null;
+    }
+
+    // 4 Seçilebilir Çerçeve Stiline Göre Kapak Fotoğrafı Katmanı Üretici
+    function renderFramedCoverPhotoLayer(mode = 'hero') {
+      const photo = getActiveCoverPhotoData();
+      if (!photo) return '';
+
+      const focalPos = state.photoFocal === 'top' ? 'center 15%' : state.photoFocal === 'bottom' ? 'center 85%' : 'center center';
+      const zoomScale = (state.photoZoom || 100) / 100;
+      const dimOpacity = (state.photoDim ?? 30) / 100;
+      const imgTag = `<img src="${photo.src}" alt="${photo.title}" style="object-position:${focalPos}; transform:scale(${zoomScale});" class="w-full h-full object-cover transition-transform duration-300" />`;
+
+      const isHero = mode === 'hero';
+      const isReview = mode === 'review';
+
+      // 1. Tam Ekran Atmosfer
+      if (state.coverFrameStyle === 'full-bleed') {
+        return `
+          <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            ${imgTag}
+            <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(18,12,14,${dimOpacity + 0.1}) 0%, rgba(18,12,14,${dimOpacity}) 50%, rgba(18,12,14,${Math.min(0.85, dimOpacity + 0.35)}) 100%);"></div>
+          </div>`;
+      }
+
+      // 2. Altın Kemer
+      if (state.coverFrameStyle === 'gold-arch') {
+        const archSize = isHero ? 'w-56 h-72 sm:w-64 sm:h-80 mb-4' : isReview ? 'w-24 h-32 mb-1.5' : 'w-8 h-10 mb-0.5';
+        return `
+          <div class="relative z-10 ${archSize} mx-auto rounded-t-full overflow-hidden border-2 border-[#DFC38D] shadow-xl shrink-0">
+            ${imgTag}
+            <div class="absolute inset-0" style="background:rgba(18,12,14,${dimOpacity * 0.45});"></div>
+          </div>`;
+      }
+
+      // 3. Madalyon Oval
+      if (state.coverFrameStyle === 'medallion-oval') {
+        const ovalSize = isHero ? 'w-44 h-56 sm:w-52 sm:h-64 mb-4' : isReview ? 'w-20 h-24 mb-1.5' : 'w-7 h-8 mb-0.5';
+        return `
+          <div class="relative z-10 ${ovalSize} mx-auto rounded-full overflow-hidden border-2 border-[#DFC38D] ring-4 ring-[#B89352]/25 shadow-xl shrink-0">
+            ${imgTag}
+            <div class="absolute inset-0" style="background:rgba(18,12,14,${dimOpacity * 0.4});"></div>
+          </div>`;
+      }
+
+      // 4. Editoryal Kart (Fildişi Paspartu)
+      const cardSize = isHero ? 'w-52 h-60 sm:w-60 sm:h-68 p-2 mb-4' : isReview ? 'w-24 h-28 p-1 mb-1.5' : 'w-8 h-9 p-0.5 mb-0.5';
+      return `
+        <div class="relative z-10 ${cardSize} mx-auto rounded-xl bg-[#FAF7F3] border border-[#D8CEC2] shadow-xl shrink-0">
+          <div class="w-full h-full rounded-lg overflow-hidden relative">
+            ${imgTag}
+            <div class="absolute inset-0" style="background:rgba(18,12,14,${dimOpacity * 0.35});"></div>
+          </div>
+        </div>`;
+    }
+
+    // 10 Tasarım Dünyasının Asıl Kart / Hero Sahnesi Çizimi (Kapak Fotoğrafı ile Tam Entegre)
+    function renderInvitationArtworkHTML(themeId, mode = 'thumb') {
+      const names = getDisplayNames();
+      const dateInfo = getFormattedDateInfo();
+      const bName = state.brideName.trim() || 'Selin';
+      const gName = state.groomName.trim() || 'Arda';
+      const isCouple = COUPLE_EVENTS.includes(state.eventType);
+      const isHero = mode === 'hero';
+      const isReview = mode === 'review';
+      const hasPhoto = Boolean(getActiveCoverPhotoData());
+      const isFullBleed = hasPhoto && state.coverFrameStyle === 'full-bleed';
+
+      const tTitle = isHero ? 'text-4xl sm:text-5xl' : isReview ? 'text-base' : 'text-[8px]';
+      const tSub = isHero ? 'text-[10px]' : isReview ? 'text-[7px]' : 'text-[4.5px]';
+      const tDate = isHero ? 'text-xs' : isReview ? 'text-[8px]' : 'text-[5px]';
+
+      const photoLayer = renderFramedCoverPhotoLayer(mode);
+      const fullBleedBlock = isFullBleed ? photoLayer : '';
+      const framedPhotoBlock = !isFullBleed ? photoLayer : '';
+      const lightTextOnPhoto = isFullBleed ? 'text-[#FAF7F3] drop-shadow-sm' : '';
+      const goldSubOnPhoto = isFullBleed ? 'text-[#DFC38D]' : '';
+
+      // 1. GÖK KUBBE & YILDIZ HARİTASI
+      if (themeId === 'gok-kubbe') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#0D162C] text-[#F6E9CE]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <circle cx="150" cy="180" r="125" fill="none" stroke="#DFC38D" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.55"/>
+              <circle cx="150" cy="180" r="95" fill="none" stroke="#B89352" stroke-width="1.2" opacity="0.65"/>
+              <polyline points="85,115 118,95 148,118 185,92 215,122" fill="none" stroke="#DFC38D" stroke-width="1" opacity="0.8"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.28em] uppercase text-[#DFC38D]">YILDIZ HARİTASI · ${state.eventType.toUpperCase()}</span>
+              <p class="font-display italic ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase text-[#DFC38D]">${dateInfo.upperDate}</p>
+              ${isHero ? `<p class="text-xs font-serif italic text-[#CBD5E1]">${state.venueTitle} · ${state.time}</p>` : ''}
+            </div>
+          </div>`;
+      }
+
+      // 2. KAPADOKYA ŞAFAK PANJURU
+      if (themeId === 'kapadokya') {
+        return `
+          <div style="filter:${getToneFilter()}; background:linear-gradient(180deg,#F9EFE2 0%,#ECD3BA 62%,#DFB792 100%);" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M24,420 L24,145 Q24,38 150,18 Q276,38 276,145 L276,420" fill="none" stroke="#B87E5B" stroke-width="2.4" opacity="0.75"/>
+              <ellipse cx="78" cy="78" rx="15" ry="20" fill="#C85A3B"/><ellipse cx="222" cy="64" rx="12" ry="15" fill="#D98242"/>
+              <path d="M0,348 Q75,318 125,348 T235,342 T300,338 L300,420 L0,420 Z" fill="#C99876" opacity="0.55"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center ${isHero ? 'space-y-2.5' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.26em] uppercase ${goldSubOnPhoto || 'text-[#9E4B32]'}">KAPADOKYA ŞAFAĞI</span>
+              <p class="font-serif italic ${lightTextOnPhoto || 'text-[#2F1D17]'} ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} font-bold tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#6B4232]'}">${dateInfo.upperDate}</p>
+              ${isHero ? `<p class="text-xs font-serif italic ${lightTextOnPhoto || 'text-[#6B4232]'}">${state.venueTitle} · ${state.time}</p>` : ''}
+            </div>
+          </div>`;
+      }
+
+      // 3. SAKLI HATIRA MADALYON
+      if (themeId === 'sakli-hatira') {
+        return `
+          <div style="filter:${getToneFilter()}; background:radial-gradient(circle at 50% 35%, #4A1420 0%, #24080E 100%);" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+            ${fullBleedBlock}
+            <div class="relative z-10 flex flex-col items-center ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.26em] uppercase text-[#DFC38D]">SAKLI HATIRA</span>
+              <p class="font-display italic text-[#FAF3E6] ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase text-[#DFC38D]">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 4. ALTIN KINTSUGI MONOLİT
+      if (themeId === 'kintsugi') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#F7F4EC]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M150,0 L134,92 L162,155 L138,225 L158,295 L144,365 L150,420" fill="none" stroke="#D4A238" stroke-width="2.4" opacity="0.65"/>
+              <path d="M0,128 L88,152 L162,155 L228,132 L300,148" fill="none" stroke="#E5B954" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center px-4 ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.26em] uppercase ${goldSubOnPhoto || 'text-[#9E731B]'}">ALTIN KİNTSUGİ</span>
+              <p class="font-serif ${lightTextOnPhoto || 'text-[#182B25]'} ${tTitle} leading-tight font-semibold">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#9E731B]'} font-bold">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 5. SÜTUN PERDESİ & MOR SALKIM
+      if (themeId === 'sutun-perdesi') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#F2ECE1]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <rect x="22" y="20" width="18" height="390" fill="#E4DAC8" stroke="#C9BCA6" stroke-width="0.8"/>
+              <rect x="260" y="20" width="18" height="390" fill="#E4DAC8" stroke="#C9BCA6" stroke-width="0.8"/>
+              <g fill="#7C6396" opacity="0.6">
+                <circle cx="52" cy="40" r="6"/><circle cx="58" cy="50" r="5"/><circle cx="50" cy="60" r="4.5"/>
+                <circle cx="248" cy="40" r="6"/><circle cx="242" cy="50" r="5"/><circle cx="250" cy="60" r="4.5"/>
+              </g>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center px-6 ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.26em] uppercase ${goldSubOnPhoto || 'text-[#6A5878]'}">MOR SALKIM &amp; TRAVERTEN</span>
+              <p class="font-serif italic ${lightTextOnPhoto || 'text-[#26202B]'} ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#6E6053]'}">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 6. SONSUZ İPLİK & KETEN MÜHÜR
+      if (themeId === 'sonsuz-iplik') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#EFE8DC]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M55,210 C45,140 112,125 150,175 C190,225 258,205 245,275 C230,340 162,328 135,278 C108,228 65,265 55,210 Z"
+                    fill="none" stroke="#B89352" stroke-width="2" opacity="0.75"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center px-4 ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.26em] uppercase ${goldSubOnPhoto || 'text-[#3E161E]'}">SONSUZ İPLİK</span>
+              <p class="font-serif italic ${lightTextOnPhoto || 'text-[#221A1B]'} ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#665859]'}">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 7. İZNİK ÇİNİ KEMERİ
+      if (themeId === 'iznik') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-3 text-center overflow-hidden bg-[#146478]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+              <path d="M34,420 L34,155 Q34,55 150,24 Q266,55 266,155 L266,420 Z" fill="${isFullBleed ? 'none' : '#FAF4E4'}" stroke="#D4A656" stroke-width="2.5"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center px-4 ${isHero ? 'space-y-3 pt-6' : 'space-y-0.5 pt-1'}">
+              ${framedPhotoBlock}
+              <p class="${tSub} font-bold tracking-[0.26em] uppercase ${goldSubOnPhoto || 'text-[#5C4E3C]'}">${state.eventType.toUpperCase()}</p>
+              ${isCouple ? `
+                <div class="font-display ${lightTextOnPhoto || 'text-[#18294A]'} leading-tight ${tTitle}">
+                  <span class="block uppercase">${bName}</span>
+                  <span class="block font-serif italic text-[#B86448] ${isHero ? 'text-xl' : 'text-[6px]'}">&amp;</span>
+                  <span class="block uppercase">${gName}</span>
+                </div>
+              ` : `<p class="font-serif font-semibold ${lightTextOnPhoto || 'text-[#18294A]'} ${tTitle}">${names}</p>`}
+              <p class="${tDate} font-bold tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#146478]'}">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 8. ANTİK PARŞÖMEN & İPEK KURDELE
+      if (themeId === 'parsomen') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#F3E9D7]">
+            ${fullBleedBlock}
+            <div class="absolute inset-3 border-2 border-double border-[#8C6B32]/45 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col items-center px-4 ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.28em] uppercase ${goldSubOnPhoto || 'text-[#8C6B32]'}">EL YAZMASI PARŞÖMEN</span>
+              <p class="font-display italic ${lightTextOnPhoto || 'text-[#2B1F16]'} ${tTitle} leading-tight">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase ${goldSubOnPhoto || 'text-[#6E5844]'}">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 9. ZÜMRÜT ART DECO SAHNESİ
+      if (themeId === 'art-deco') {
+        return `
+          <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center overflow-hidden bg-[#0F2E26] text-[#F5E6C8]">
+            ${fullBleedBlock}
+            <svg viewBox="0 0 300 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none opacity-45">
+              <rect x="14" y="14" width="272" height="392" fill="none" stroke="#DFC38D" stroke-width="1.5"/>
+              <line x1="150" y1="14" x2="14" y2="140" stroke="#DFC38D" stroke-width="1"/>
+              <line x1="150" y1="14" x2="286" y2="140" stroke="#DFC38D" stroke-width="1"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center px-4 ${isHero ? 'space-y-3' : 'space-y-0.5'}">
+              ${framedPhotoBlock}
+              <span class="${tSub} font-bold tracking-[0.28em] uppercase text-[#DFC38D]">ART DECO GALA</span>
+              <p class="font-display ${tTitle} tracking-wide uppercase">${names}</p>
+              <p class="${tDate} tracking-[0.22em] uppercase text-[#DFC38D]">${dateInfo.upperDate}</p>
+            </div>
+          </div>`;
+      }
+
+      // 10. SİNEMA 35MM GALASI
+      return `
+        <div style="filter:${getToneFilter()}" class="w-full h-full relative flex flex-col justify-between p-2.5 text-center overflow-hidden bg-[#1B1512] text-[#F7E8D0]">
+          ${fullBleedBlock}
+          <div class="relative z-10 flex justify-between px-1 opacity-70">
+            <span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span>
+          </div>
+          <div class="relative z-10 my-auto py-3 px-2 rounded-xl bg-[#2A201B]/85 border border-[#E6A85C]/40 flex flex-col items-center ${isHero ? 'space-y-2.5 py-6 px-5' : 'space-y-0.5'}">
+            ${framedPhotoBlock}
+            <span class="${tSub} font-mono tracking-[0.22em] uppercase text-[#E6A85C]">35MM GALASI · ${dateInfo.upperDate}</span>
+            <p class="font-display italic ${tTitle} leading-tight">${names}</p>
+            ${isHero ? `<p class="text-xs font-serif italic text-[#D9C4A9]">${state.venueTitle} · ${state.time}</p>` : ''}
+          </div>
+          <div class="relative z-10 flex justify-between px-1 opacity-70">
+            <span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span><span class="w-1.5 h-1.5 rounded-xs bg-[#F7E8D0]"></span>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 4. 10 BENZERSİZ FİZİKSEL AÇILIŞ KAPAĞI (KAPAK FOTOĞRAFI ROZETLİ)
+    // =========================================================================
+    function buildPhysicalCoverForTheme(themeId) {
+      const bName = state.brideName.trim() || 'Selin';
+      const gName = state.groomName.trim() || 'Arda';
+      const initials = `${bName[0] || 'S'}&${gName[0] || 'A'}`;
+      const names = getDisplayNames();
+      const photo = getActiveCoverPhotoData();
+
+      // Eğer kullanıcı kapak fotoğrafı seçtiyse, 3B madalyon / mühür rozetinin içinde de zarif bir önizleme gösterir
+      const badgeInner = photo
+        ? `<img src="${photo.src}" alt="Kapak" class="w-full h-full object-cover rounded-full" />`
+        : initials;
+
+      if (themeId === 'gok-kubbe') {
+        return `
+          <div class="w-full h-full bg-[#091022] flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 480" class="w-full h-full">
+              <g class="astro-ring-outer">
+                <circle cx="160" cy="220" r="130" fill="none" stroke="#DFC38D" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <circle cx="160" cy="220" r="116" fill="none" stroke="#B89352" stroke-width="1"/>
+              </g>
+              <g class="astro-ring-inner">
+                <circle cx="160" cy="220" r="88" fill="#101B36" stroke="#DFC38D" stroke-width="2"/>
+                <polygon points="160,145 178,202 235,220 178,238 160,295 142,238 85,220 142,202" fill="none" stroke="#B89352" stroke-width="1.2"/>
+                <text x="160" y="226" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#DFC38D">${initials}</text>
+              </g>
+            </svg>
+          </div>`;
+      }
+
+      if (themeId === 'kapadokya') {
+        return `
+          <div class="w-full h-full flex relative overflow-hidden">
+            <div class="shutter-left w-1/2 h-full bg-[#687D6C] border-r-2 border-[#D9B675] flex flex-col justify-center gap-3 px-4">
+              <div class="h-24 rounded-lg border border-[#D9B675]/50 bg-[#5C7060]"></div>
+              <div class="h-24 rounded-lg border border-[#D9B675]/50 bg-[#5C7060]"></div>
+            </div>
+            <div class="shutter-right w-1/2 h-full bg-[#687D6C] border-l-2 border-[#D9B675] flex flex-col justify-center gap-3 px-4">
+              <div class="h-24 rounded-lg border border-[#D9B675]/50 bg-[#5C7060]"></div>
+              <div class="h-24 rounded-lg border border-[#D9B675]/50 bg-[#5C7060]"></div>
+            </div>
+            <div class="wax-seal-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-[#C85A3B] border-2 border-[#F5E6C8] shadow-2xl overflow-hidden flex items-center justify-center font-serif italic text-lg text-[#FAF4E4]">
+              ${badgeInner}
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'sakli-hatira') {
+        return `
+          <div class="w-full h-full bg-[#2A0D13] flex flex-col items-center justify-center relative">
+            <div class="w-[1.5px] h-32 bg-gradient-to-b from-transparent to-[#DFC38D]"></div>
+            <div class="locket-lid-3d w-40 h-40 rounded-full bg-gradient-to-br from-[#E6C78A] via-[#B89352] to-[#8C6B32] border-4 border-[#FAF2E4] shadow-2xl p-1.5 flex flex-col items-center justify-center text-[#2A0D13] overflow-hidden">
+              ${photo ? `<img src="${photo.src}" alt="Madalyon" class="w-full h-full object-cover rounded-full" />` : `<span class="text-[9px] font-bold tracking-[0.25em] uppercase">18K HATIRA</span><span class="font-display italic text-3xl font-bold mt-1">${initials}</span>`}
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'kintsugi') {
+        return `
+          <div class="w-full h-full flex relative overflow-hidden">
+            <div class="slab-left w-1/2 h-full bg-[#EAE5D9] border-r-2 border-[#D4A238] flex items-center justify-end pr-3">
+              <span class="font-display text-xs tracking-widest text-[#8C6B32] uppercase">${bName}</span>
+            </div>
+            <div class="slab-right w-1/2 h-full bg-[#EAE5D9] border-l-2 border-[#D4A238] flex items-center justify-start pl-3">
+              <span class="font-display text-xs tracking-widest text-[#8C6B32] uppercase">${gName}</span>
+            </div>
+            <div class="wax-seal-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#3E161E] border-2 border-[#E5B954] shadow-xl overflow-hidden flex items-center justify-center font-serif italic text-base text-[#E5B954]">
+              ${photo ? badgeInner : '24K'}
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'sutun-perdesi') {
+        return `
+          <div class="w-full h-full flex relative overflow-hidden">
+            <div class="curtain-left w-1/2 h-full bg-gradient-to-r from-[#DFD3BE] to-[#ECE3D3] border-r border-[#B8A88E]"></div>
+            <div class="curtain-right w-1/2 h-full bg-gradient-to-l from-[#DFD3BE] to-[#ECE3D3] border-l border-[#B8A88E]"></div>
+            <span class="wisteria-petal absolute top-10 left-1/4 w-3 h-3 rounded-full bg-[#8D71A8]" style="animation-delay:0s"></span>
+            <span class="wisteria-petal absolute top-6 left-1/2 w-2.5 h-2.5 rounded-full bg-[#9E82B8]" style="animation-delay:1.2s"></span>
+            <span class="wisteria-petal absolute top-12 left-3/4 w-3 h-3 rounded-full bg-[#7C6396]" style="animation-delay:2.1s"></span>
+          </div>`;
+      }
+
+      if (themeId === 'sonsuz-iplik') {
+        return `
+          <div class="w-full h-full bg-[#E8DFD1] flex items-center justify-center relative">
+            <svg viewBox="0 0 240 240" class="w-56 h-56">
+              <path d="M40,120 C40,75 95,75 120,120 C145,165 200,165 200,120 C200,75 145,75 120,120 C95,165 40,165 40,120 Z" fill="none" stroke="#B89352" stroke-width="2.5"/>
+            </svg>
+            <div class="wax-seal-center absolute w-20 h-20 rounded-full bg-[#681C2C] border-2 border-[#DFC38D] shadow-2xl overflow-hidden flex items-center justify-center font-serif italic text-lg text-[#FAF2E4]">
+              ${badgeInner}
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'iznik') {
+        return `
+          <div class="w-full h-full flex relative overflow-hidden">
+            <div class="door-left w-1/2 h-full bg-[#125A6C] border-r-2 border-[#DFC38D] flex items-center justify-center">
+              <div class="w-20 h-44 rounded-t-full border border-[#DFC38D]/60"></div>
+            </div>
+            <div class="door-right w-1/2 h-full bg-[#125A6C] border-l-2 border-[#DFC38D] flex items-center justify-center">
+              <div class="w-20 h-44 rounded-t-full border border-[#DFC38D]/60"></div>
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'parsomen') {
+        return `
+          <div class="w-full h-full flex flex-col justify-between relative overflow-hidden bg-[#EFE3CE]">
+            <div class="scroll-roll-top h-1/2 w-full bg-gradient-to-b from-[#DFCFAF] to-[#EFE3CE] border-b-2 border-[#3E161E] flex items-end justify-center pb-4">
+              <span class="font-display italic text-xl text-[#3E161E]">${names}</span>
+            </div>
+            <div class="scroll-roll-bottom h-1/2 w-full bg-gradient-to-t from-[#DFCFAF] to-[#EFE3CE] border-t-2 border-[#3E161E]"></div>
+            <div class="wax-seal-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#3E161E] border-2 border-[#DFC38D] overflow-hidden flex items-center justify-center text-xs font-bold text-[#DFC38D]">
+              ${photo ? badgeInner : 'M&amp;İ'}
+            </div>
+          </div>`;
+      }
+
+      if (themeId === 'art-deco') {
+        return `
+          <div class="w-full h-full flex relative overflow-hidden">
+            <div class="deco-left w-1/2 h-full bg-[#0B241E] border-r-2 border-[#DFC38D] flex items-center justify-end pr-3">
+              <span class="font-display text-2xl text-[#DFC38D]">${bName[0]}</span>
+            </div>
+            <div class="deco-right w-1/2 h-full bg-[#0B241E] border-l-2 border-[#DFC38D] flex items-center justify-start pl-3">
+              <span class="font-display text-2xl text-[#DFC38D]">${gName[0]}</span>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="cinema-cover-curtain w-full h-full bg-[#171210] flex flex-col items-center justify-center p-6 text-[#F7E8D0]">
+          <svg viewBox="0 0 220 180" class="w-48 h-40">
+            <g class="cinema-clap-arm">
+              <rect x="20" y="35" width="180" height="22" rx="3" fill="#DFC38D"/>
+              <line x1="45" y1="35" x2="35" y2="57" stroke="#171210" stroke-width="6"/>
+              <line x1="85" y1="35" x2="75" y2="57" stroke="#171210" stroke-width="6"/>
+              <line x1="125" y1="35" x2="115" y2="57" stroke="#171210" stroke-width="6"/>
+              <line x1="165" y1="35" x2="155" y2="57" stroke="#171210" stroke-width="6"/>
+            </g>
+            <rect x="20" y="59" width="180" height="95" rx="6" fill="#261E1B" stroke="#DFC38D" stroke-width="1.5"/>
+            <text x="110" y="102" text-anchor="middle" font-family="monospace" font-size="11" fill="#DFC38D">SAHNE 01 · GALA</text>
+            <text x="110" y="126" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#FFF">${names}</text>
+          </svg>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO API ODA MÜZİĞİ SENTEZLEYİCİ
+    // =========================================================================
+    const ChamberAudioEngine = (() => {
+      let ctx = null, playing = false, timer = null, step = 0, customAudio = null;
+      const MOOD_NOTES = {
+        'Oda Piyanosu & Çello': [261.63, 329.63, 392.00, 493.88, 392.00, 329.63],
+        'Gece Yıldız Arpi': [293.66, 369.99, 440.00, 587.33, 440.00, 369.99],
+        'Akdeniz Esintisi': [246.94, 329.63, 392.00, 440.00, 392.00, 329.63]
+      };
+
+      function triggerChord(freq) {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const cello = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        cello.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        cello.frequency.setValueAtTime(freq * 0.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.048, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+
+        osc.connect(gain);
+        cello.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        cello.start(now);
+        osc.stop(now + 2.4);
+        cello.stop(now + 2.4);
+      }
+
+      function loop() {
+        if (!playing || customAudio || state.musicMood === 'Sessiz') return;
+        const notes = MOOD_NOTES[state.musicMood] || MOOD_NOTES['Oda Piyanosu & Çello'];
+        triggerChord(notes[step % notes.length]);
+        step++;
+        timer = setTimeout(loop, 720);
+      }
+
+      function updateIcon() {
+        document.getElementById('guestAudioIcon').textContent = playing && state.musicMood !== 'Sessiz' ? '🔊' : '🔇';
+      }
+
+      return {
+        start() {
+          if (state.musicMood === 'Sessiz') { updateIcon(); return; }
+          if (playing) return;
+          playing = true;
+          updateIcon();
+          if (customAudio) customAudio.play().catch(() => {});
+          else { try { loop(); } catch (e) { playing = false; updateIcon(); } }
+        },
+        stop() {
+          playing = false;
+          clearTimeout(timer);
+          if (customAudio) customAudio.pause();
+          updateIcon();
+        },
+        toggle() {
+          if (playing) this.stop();
+          else this.start();
+        },
+        loadFile(file) {
+          clearTimeout(timer);
+          if (customAudio) customAudio.pause();
+          customAudio = new Audio(URL.createObjectURL(file));
+          customAudio.loop = true;
+          state.musicMood = file.name.slice(0, 16);
+          syncAllUI();
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 6. UI SENKRONİZASYON, KAPAK FOTOĞRAFI STÜDYOSU & MİSAFİR DENEYİMİ
+    // =========================================================================
+    function syncAllUI() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const lbl = document.getElementById('autosaveStatusLabel');
+        lbl.textContent = 'Kaydediliyor...';
+        setTimeout(() => { lbl.textContent = '✓ Taslak otomatik kaydedildi'; }, 350);
+      } catch (e) {}
+
+      const isLanding = state.view === 'landing';
+      document.getElementById('landingScreen').classList.toggle('hidden', !isLanding);
+      document.getElementById('landingHeaderActions').classList.toggle('hidden', !isLanding);
+      document.getElementById('wizardHeaderActions').classList.toggle('hidden', isLanding);
+      document.getElementById('wizardStickySubheader').classList.toggle('hidden', isLanding);
+      document.getElementById('wizardStickyFooter').classList.toggle('hidden', isLanding);
+      document.getElementById('openSavedDraftBtn').classList.toggle('hidden', !localStorage.getItem(STORAGE_KEY));
+
+      if (isLanding) return;
+
+      const themeObj = DESIGN_WORLDS.find(t => t.id === state.themeId) || DESIGN_WORLDS[0];
+      const dInfo = getFormattedDateInfo();
+      const photoInfo = getActiveCoverPhotoData();
+
+      document.getElementById('miniPreviewCard').classList.toggle('hidden', state.step === 4);
+      document.getElementById('miniThemeThumb').innerHTML = renderInvitationArtworkHTML(state.themeId, 'thumb');
+      document.getElementById('miniEventBadge').textContent = state.eventType.toUpperCase();
+      document.getElementById('miniThemeNameTag').textContent = themeObj.name;
+      document.getElementById('miniNamesDisplay').textContent = getDisplayNames();
+      document.getElementById('miniDateTimeDisplay').textContent = `${dInfo.short} · ${state.venueTitle}`;
+
+      document.getElementById('dateSummaryText').textContent = dInfo.full;
+      document.getElementById('daysRemainingBadge').textContent = `${dInfo.weekday} · ${dInfo.daysLeft} gün kaldı`;
+      document.getElementById('selectedThemeTitle').textContent = themeObj.name;
+      document.getElementById('selectedThemeMechanismDesc').textContent = themeObj.mechanism;
+
+      document.getElementById('activeCoverPhotoLabel').textContent = photoInfo
+        ? `Aktif Kapak: ${photoInfo.title}`
+        : 'Aktif Kapak: Fotoğrafsız (Yalnızca Tasarım Dokusu)';
+      document.getElementById('photoZoomValueLabel').textContent = `${state.photoZoom}%`;
+      document.getElementById('photoDimValueLabel').textContent = `${state.photoDim}%`;
+
+      document.querySelectorAll('.focal-btn').forEach(btn => {
+        const isAct = btn.dataset.focal === state.photoFocal;
+        btn.className = isAct
+          ? 'focal-btn py-1 rounded-lg text-[10px] font-semibold bg-[#3E161E] text-white'
+          : 'focal-btn py-1 rounded-lg text-[10px] font-semibold text-[#5A4C4D]';
+      });
+
+      document.querySelectorAll('.step-tab-btn').forEach(btn => {
+        const s = Number(btn.dataset.stepNav);
+        const labels = { 1: 'Davet', 2: 'Zaman, yer', 3: 'Görünüm', 4: 'Son bakış' };
+        btn.textContent = s < state.step ? `✓ ${labels[s]}` : labels[s];
+        btn.className = s === state.step
+          ? 'step-tab-btn pb-2 text-center text-xs font-bold border-b-2 border-[#3E161E] text-[#3E161E] transition'
+          : 'step-tab-btn pb-2 text-center text-xs font-medium border-b-2 border-transparent text-[#786A6B] transition';
+      });
+
+      document.getElementById('stepCounterLabel').textContent = `Adım ${state.step} / 4`;
+
+      ['step1View', 'step2View', 'step3View', 'step4View'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(`step${state.step}View`).classList.remove('hidden');
+
+      const isCouple = COUPLE_EVENTS.includes(state.eventType);
+      document.getElementById('coupleNamesFields').classList.toggle('hidden', !isCouple);
+      document.getElementById('singleHostFields').classList.toggle('hidden', isCouple);
+
+      if (state.step === 4) {
+        const frameObj = COVER_FRAME_STYLES.find(f => f.id === state.coverFrameStyle) || COVER_FRAME_STYLES[0];
+        document.getElementById('finalReviewCardStage').innerHTML = renderInvitationArtworkHTML(state.themeId, 'review');
+        document.getElementById('finalEventSummaryBadge').textContent = `${state.eventType.toUpperCase()} · ${getDisplayNames().toUpperCase()}`;
+        document.getElementById('finalDateTimeSummary').textContent = `${dInfo.short} · ${state.venueTitle}`;
+        document.getElementById('finalChecklistItems').innerHTML = `
+          <div class="flex justify-between"><span>✓ Etkinlik &amp; İsimler</span><span class="font-bold">${state.eventType} · ${getDisplayNames()}</span></div>
+          <div class="flex justify-between"><span>✓ Tarih &amp; Saat</span><span class="font-bold">${dInfo.short}</span></div>
+          <div class="flex justify-between"><span>✓ Mekân</span><span class="font-bold truncate max-w-[170px]">${state.venueTitle}</span></div>
+          <div class="flex justify-between"><span>✓ Fiziksel Açılış Tasarımı</span><span class="font-bold text-[#3E161E]">${themeObj.name}</span></div>
+          <div class="flex justify-between"><span>✓ Kapak Fotoğrafı &amp; Çerçeve</span><span class="font-bold">${photoInfo ? photoInfo.title : 'Fotoğrafsız'} · ${frameObj.name}</span></div>
+          <div class="flex justify-between"><span>✓ Oda Müziği</span><span class="font-bold">${state.musicMood}</span></div>
+        `;
+        drawQrCanvas();
+      }
+
+      const nextBtn = document.getElementById('wizardNextBtn');
+      nextBtn.textContent = state.step === 3 ? 'Son bakışa geç →' : state.step === 4 ? '▸ Misafir gibi aç' : 'Devam →';
+      document.getElementById('wizardFooterPreviewLink').classList.toggle('hidden', state.step === 4);
+    }
+
+    function renderCoverPhotoStudio() {
+      // Kategori Sekmeleri
+      const tabsBox = document.getElementById('coverPhotoCategoryTabs');
+      tabsBox.innerHTML = COVER_CATEGORIES.map(cat => {
+        const active = cat === activePhotoCategory;
+        return `<button type="button" data-pcat="${cat}" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold transition ${active ? 'bg-[#3E161E] text-white' : 'bg-white border border-[#D8CEC2] text-[#5A4C4D] hover:border-[#3E161E]'}">${cat}</button>`;
+      }).join('');
+      tabsBox.querySelectorAll('[data-pcat]').forEach(btn => btn.addEventListener('click', () => {
+        activePhotoCategory = btn.dataset.pcat;
+        renderCoverPhotoStudio();
+      }));
+
+      // 16 Kapak Sahnesi Kartları
+      const filtered = activePhotoCategory === 'Tümü (16)'
+        ? PRESET_COVER_SCENES
+        : PRESET_COVER_SCENES.filter(p => p.category === activePhotoCategory);
+
+      const grid = document.getElementById('presetCoverPhotosGrid');
+      grid.innerHTML = filtered.map(scene => {
+        const isSelected = !state.photoDataUrl && state.presetPhotoId === scene.id;
+        return `
+          <button type="button" data-scene-id="${scene.id}" class="text-left group space-y-1 focus:outline-none">
+            <div class="aspect-[3/4] rounded-xl overflow-hidden relative bg-white transition-all ${isSelected ? 'ring-2 ring-[#3E161E] ring-offset-2 ring-offset-[#FAF7F3] shadow-md' : 'border border-[#D8CEC2] opacity-90 group-hover:opacity-100'}">
+              <img src="${scene.dataUri}" alt="${scene.title}" class="w-full h-full object-cover" />
+              ${isSelected ? '<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#3E161E] text-white text-[9px] flex items-center justify-center">✓</span>' : ''}
+            </div>
+            <span class="block text-[10px] leading-tight truncate ${isSelected ? 'font-bold text-[#3E161E]' : 'font-medium text-[#5A4C4D]'}">${scene.title}</span>
+          </button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-scene-id]').forEach(btn => btn.addEventListener('click', () => {
+        state.photoDataUrl = '';
+        state.presetPhotoId = btn.dataset.sceneId;
+        renderCoverPhotoStudio();
+        renderThemesGallery();
+        syncAllUI();
+      }));
+
+      // 4 Çerçeve Stili Seçici
+      const framesBox = document.getElementById('coverFrameStylesGrid');
+      framesBox.innerHTML = COVER_FRAME_STYLES.map(f => {
+        const active = state.coverFrameStyle === f.id;
+        return `
+          <button type="button" data-frame-id="${f.id}" class="p-2.5 rounded-2xl text-left border transition ${active ? 'bg-[#3E161E] text-white border-[#3E161E] shadow-xs' : 'bg-white text-[#221A1B] border-[#D8CEC2] hover:border-[#3E161E]'}">
+            <span class="block text-[11px] font-bold truncate">${f.name}</span>
+            <span class="block text-[9px] truncate ${active ? 'text-[#DFC38D]' : 'text-[#786A6B]'}">${f.desc}</span>
+          </button>`;
+      }).join('');
+
+      framesBox.querySelectorAll('[data-frame-id]').forEach(btn => btn.addEventListener('click', () => {
+        state.coverFrameStyle = btn.dataset.frameId;
+        renderCoverPhotoStudio();
+        renderThemesGallery();
+        syncAllUI();
+      }));
+    }
+
+    function drawQrCanvas() {
+      const canvas = document.getElementById('qrPreviewCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+      let hash = 2166136261;
+      const str = `${getDisplayNames()}-${state.themeId}-${state.date}`;
+      for (let i = 0; i < str.length; i++) { hash ^= str.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+      const cells = 21, cellSize = Math.floor((size - 12) / cells), offset = 6;
+      ctx.fillStyle = '#3E161E';
+      const finder = (r0, c0) => {
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+          if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))
+            ctx.fillRect(offset + (c0 + c) * cellSize, offset + (r0 + r) * cellSize, cellSize, cellSize);
+        }
+      };
+      finder(0, 0); finder(0, cells - 7); finder(cells - 7, 0);
+      for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) {
+        if ((r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8)) continue;
+        hash = (hash * 1664525 + 1013904223) >>> 0;
+        if ((hash & 1) === 1) ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+      }
+    }
+
+    function openGuestExperience() {
+      const modal = document.getElementById('guestFullPreviewModal');
+      const flow = document.getElementById('guestInvitationFlow');
+      const coverOverlay = document.getElementById('interactiveCoverOverlay');
+      const triggerBox = document.getElementById('coverTriggerActionBox');
+
+      coverOverlay.classList.remove('cover-opened', 'pointer-events-none');
+      triggerBox.classList.remove('hidden');
+      flow.classList.remove('guest-content-visible');
+
+      document.getElementById('coverMechanismVisual').innerHTML = buildPhysicalCoverForTheme(state.themeId);
+      document.getElementById('guestHeroRenderArea').innerHTML = renderInvitationArtworkHTML(state.themeId, 'hero');
+      document.getElementById('guestQuoteDisplay').textContent = state.quote;
+
+      const famBox = document.getElementById('guestFamiliesDisplay');
+      if (COUPLE_EVENTS.includes(state.eventType) && (state.brideFamily || state.groomFamily)) {
+        famBox.classList.remove('hidden');
+        famBox.innerHTML = `
+          <div><span class="block text-[9px] uppercase tracking-widest text-[#8C6B32]">Gelin Ailesi</span><span>${state.brideFamily || '-'}</span></div>
+          <div><span class="block text-[9px] uppercase tracking-widest text-[#8C6B32]">Damat Ailesi</span><span>${state.groomFamily || '-'}</span></div>
+        `;
+      } else {
+        famBox.classList.add('hidden');
+      }
+
+      const dInfo = getFormattedDateInfo();
+      document.getElementById('guestBigDayNumber').textContent = dInfo.dayNum;
+      document.getElementById('guestMonthYearDay').textContent = dInfo.monthYearDay;
+      document.getElementById('guestTimeLine').textContent = `SAAT ${state.time}`;
+
+      updateLiveCountdown();
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateLiveCountdown, 1000);
+
+      document.getElementById('guestProgramSection').classList.toggle('hidden', !state.showProgram);
+      document.getElementById('guestProgramRenderList').innerHTML = state.program.map(p => `
+        <div class="flex items-center justify-center gap-3 text-base text-[#221A1B]">
+          <span class="text-xs font-sans font-bold text-[#8C6B32]">${p.time}</span>
+          <span class="text-[#B89352]">•</span>
+          <span>${p.label}</span>
+        </div>
+      `).join('');
+
+      // Hikayemiz Bölümü & Kapak Fotoğrafını Hikayeye Uygulama
+      document.getElementById('guestStorySection').classList.toggle('hidden', !state.showStory);
+      const storyBanner = document.getElementById('guestStoryBannerBox');
+      const photo = getActiveCoverPhotoData();
+      if (state.applyPhotoToStory && photo) {
+        storyBanner.classList.remove('hidden');
+        storyBanner.innerHTML = `<img src="${photo.src}" alt="${photo.title}" class="w-full h-full object-cover" />`;
+      } else {
+        storyBanner.classList.add('hidden');
+      }
+
+      document.getElementById('guestStoryRenderList').innerHTML = state.story.map(s => `
+        <div class="p-3 rounded-2xl bg-white/85 border border-[#E6DDD2]">
+          <span class="text-[10px] font-bold tracking-widest uppercase text-[#8C6B32]">${s.year} · ${s.title}</span>
+          <p class="font-serif italic text-base text-[#221A1B] mt-0.5">${s.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('guestVenueNameDisplay').textContent = state.venueTitle;
+      document.getElementById('guestVenueCityDisplay').textContent = state.venueCity;
+      document.getElementById('guestVenueNotesDisplay').textContent = state.venueNotes;
+      document.getElementById('guestDirectionsBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venueTitle + ' ' + state.venueCity)}`;
+
+      const secBox = document.getElementById('guestSecVenueDisplay');
+      if (state.secVenueName.trim()) {
+        secBox.classList.remove('hidden');
+        secBox.innerHTML = `<span class="font-bold text-[#3E161E]">After-Party / İkincil Alan:</span> ${state.secVenueTime} · ${state.secVenueName}`;
+      } else {
+        secBox.classList.add('hidden');
+      }
+
+      const giftCard = document.getElementById('guestGiftCard');
+      if (state.giftIban.trim()) {
+        giftCard.classList.remove('hidden');
+        document.getElementById('guestGiftHolderDisplay').textContent = state.giftHolder || getDisplayNames();
+        document.getElementById('guestGiftIbanDisplay').textContent = state.giftIban;
+      } else {
+        giftCard.classList.add('hidden');
+      }
+
+      document.getElementById('openGuestRsvpModalBtn').classList.toggle('hidden', !state.enableRsvp);
+      document.getElementById('guestGuestbookSection').classList.toggle('hidden', !state.enableGuestbook);
+      renderGuestbookList();
+
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      ChamberAudioEngine.start();
+    }
+
+    function triggerPhysicalCoverOpen() {
+      const coverOverlay = document.getElementById('interactiveCoverOverlay');
+      const triggerBox = document.getElementById('coverTriggerActionBox');
+      const flow = document.getElementById('guestInvitationFlow');
+      coverOverlay.classList.add('cover-opened', 'pointer-events-none');
+      triggerBox.classList.add('hidden');
+      flow.classList.add('guest-content-visible');
+    }
+
+    function updateLiveCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('gCdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('gCdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('gCdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('gCdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function renderGuestbookList() {
+      document.getElementById('guestGuestbookList').innerHTML = state.guestbookEntries.map(item => `
+        <div class="p-3 rounded-2xl bg-white/90 border border-[#E6DDD2] text-left">
+          <p class="text-[11px] font-bold text-[#3E161E]">${item.name} <span class="font-normal text-[#786A6B]">• ${item.status} (${item.count})</span></p>
+          <p class="font-serif italic text-base text-[#221A1B] mt-0.5">“${item.note}”</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. DİNAMİK LİSTE RENDERLARI & OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    function renderEventTypes() {
+      const grid = document.getElementById('eventTypeGrid');
+      grid.innerHTML = EVENT_TYPES.map(ev => {
+        const active = ev === state.eventType;
+        return `<button type="button" data-ev="${ev}" class="py-2.5 px-3 rounded-2xl text-xs font-semibold transition ${active ? 'bg-[#3E161E] text-white shadow-xs' : 'bg-[#FAF7F3] border border-[#E6DDD2] text-[#221A1B] hover:border-[#3E161E]'}">${ev}</button>`;
+      }).join('');
+      grid.querySelectorAll('[data-ev]').forEach(b => b.addEventListener('click', () => {
+        state.eventType = b.dataset.ev;
+        renderEventTypes();
+        syncAllUI();
+      }));
+    }
+
+    function renderPresetVenues() {
+      const box = document.getElementById('presetVenuesContainer');
+      box.innerHTML = PRESET_VENUES.map(v => `
+        <button type="button" data-vt="${v.title}" data-vc="${v.city}" class="px-3 py-1 rounded-full bg-white border border-[#D8CEC2] text-[11px] font-medium text-[#3E161E] hover:bg-[#3E161E] hover:text-white transition">${v.title}</button>
+      `).join('');
+      box.querySelectorAll('[data-vt]').forEach(b => b.addEventListener('click', () => {
+        state.venueTitle = b.dataset.vt;
+        state.venueCity = b.dataset.vc;
+        document.getElementById('inputVenueTitle').value = state.venueTitle;
+        document.getElementById('inputVenueCity').value = state.venueCity;
+        document.getElementById('venueGoogleMapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venueTitle + ' ' + state.venueCity)}`;
+        syncAllUI();
+      }));
+    }
+
+    function renderThemesGallery() {
+      const container = document.getElementById('themesGalleryContainer');
+      container.className = isGridThemes
+        ? 'grid grid-cols-2 sm:grid-cols-3 gap-3 pb-2'
+        : 'flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4';
+
+      container.innerHTML = DESIGN_WORLDS.map(t => {
+        const active = t.id === state.themeId;
+        return `
+          <button type="button" data-tid="${t.id}" class="${isGridThemes ? 'w-full' : 'shrink-0 w-32'} text-center space-y-1.5 group focus:outline-none">
+            <div class="relative aspect-[3/4.2] rounded-2xl overflow-hidden bg-white transition-all ${active ? 'ring-2 ring-[#3E161E] ring-offset-2 ring-offset-[#F6F1EB] shadow-md' : 'border border-[#D6C9B8] opacity-90 group-hover:opacity-100'}">
+              <span class="absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded-md bg-black/70 text-[#DFC38D] text-[7.5px] font-bold tracking-wider">${t.badge}</span>
+              ${renderInvitationArtworkHTML(t.id, 'thumb')}
+            </div>
+            <span class="block text-[11px] truncate ${active ? 'font-bold text-[#3E161E]' : 'font-medium text-[#5A4C4D]'}">${t.name}</span>
+          </button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-tid]').forEach(b => b.addEventListener('click', () => {
+        state.themeId = b.dataset.tid;
+        renderThemesGallery();
+        syncAllUI();
+      }));
+    }
+
+    function renderLandingThemeChips() {
+      const box = document.getElementById('landingThemesChipList');
+      box.innerHTML = DESIGN_WORLDS.map(t => `
+        <button type="button" data-hero-launch-theme="${t.id}" class="px-2.5 py-1 rounded-full bg-white border border-[#D8CEC2] text-[11px] font-medium text-[#3E161E] hover:bg-[#3E161E] hover:text-white transition">
+          ${t.name}
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-hero-launch-theme]').forEach(b => b.addEventListener('click', () => {
+        state.themeId = b.dataset.heroLaunchTheme;
+        openGuestExperience();
+      }));
+    }
+
+    function renderProgramAndStoryEditors() {
+      const pList = document.getElementById('programRowsContainer');
+      pList.innerHTML = state.program.map((item, i) => `
+        <div class="flex items-center gap-2">
+          <input type="text" data-pt="${i}" value="${item.time}" class="w-16 px-2 py-1.5 rounded-lg bg-white border border-[#D8CEC2] text-xs font-bold text-center" />
+          <input type="text" data-pl="${i}" value="${item.label}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#D8CEC2] text-xs" />
+          <button type="button" data-pd="${i}" class="w-7 h-7 rounded-lg bg-black/5 text-xs">✕</button>
+        </div>
+      `).join('');
+      pList.querySelectorAll('[data-pt]').forEach(el => el.addEventListener('input', e => { state.program[Number(e.target.dataset.pt)].time = e.target.value; syncAllUI(); }));
+      pList.querySelectorAll('[data-pl]').forEach(el => el.addEventListener('input', e => { state.program[Number(e.target.dataset.pl)].label = e.target.value; syncAllUI(); }));
+      pList.querySelectorAll('[data-pd]').forEach(el => el.addEventListener('click', e => { state.program.splice(Number(e.target.dataset.pd), 1); renderProgramAndStoryEditors(); syncAllUI(); }));
+
+      const sList = document.getElementById('storyRowsContainer');
+      sList.innerHTML = state.story.map((st, i) => `
+        <div class="p-2.5 rounded-xl bg-white border border-[#D8CEC2] space-y-1.5">
+          <div class="flex gap-2">
+            <input type="text" data-sy="${i}" value="${st.year}" class="w-16 px-2 py-1 rounded-lg border border-[#E6DDD2] text-xs font-bold" />
+            <input type="text" data-st="${i}" value="${st.title}" class="flex-1 px-2 py-1 rounded-lg border border-[#E6DDD2] text-xs font-semibold" />
+          </div>
+          <input type="text" data-sd="${i}" value="${st.desc}" class="w-full px-2 py-1 rounded-lg border border-[#E6DDD2] text-xs" />
+        </div>
+      `).join('');
+      sList.querySelectorAll('[data-sy]').forEach(el => el.addEventListener('input', e => { state.story[Number(e.target.dataset.sy)].year = e.target.value; syncAllUI(); }));
+      sList.querySelectorAll('[data-st]').forEach(el => el.addEventListener('input', e => { state.story[Number(e.target.dataset.st)].title = e.target.value; syncAllUI(); }));
+      sList.querySelectorAll('[data-sd]').forEach(el => el.addEventListener('input', e => { state.story[Number(e.target.dataset.sd)].desc = e.target.value; syncAllUI(); }));
+    }
+
+    // Event Bindings
+    document.getElementById('startStudioWizardBtn').addEventListener('click', () => { state.view = 'wizard'; state.step = 1; syncAllUI(); });
+    document.getElementById('landingDemoPreviewBtn').addEventListener('click', openGuestExperience);
+    document.getElementById('brandHomeBtn').addEventListener('click', () => { state.view = 'landing'; syncAllUI(); });
+    document.getElementById('saveAndExitBtn').addEventListener('click', () => { state.view = 'landing'; syncAllUI(); showToast('Taslağınız kaydedildi ✓'); });
+
+    function openDraftModal() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : state;
+      document.getElementById('savedDraftTitle').textContent = `${parsed.brideName || 'Selin'} & ${parsed.groomName || 'Arda'} · ${parsed.eventType || 'Düğün'}`;
+      document.getElementById('savedDraftThumb').innerHTML = renderInvitationArtworkHTML(parsed.themeId || 'gok-kubbe', 'thumb');
+      document.getElementById('savedDraftModal').classList.add('is-open');
+    }
+    document.getElementById('openSavedDraftBtn').addEventListener('click', openDraftModal);
+    document.getElementById('triggerSavedDraftModalBtn').addEventListener('click', openDraftModal);
+    document.getElementById('resumeSavedDraftBtn').addEventListener('click', () => {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      hydrateFormInputs();
+      state.view = 'wizard';
+      document.getElementById('savedDraftModal').classList.remove('is-open');
+      renderEventTypes(); renderThemesGallery(); renderCoverPhotoStudio(); renderProgramAndStoryEditors(); syncAllUI();
+    });
+    document.getElementById('startFreshDraftBtn').addEventListener('click', () => {
+      state = { ...DEFAULT_STATE, view: 'wizard', step: 1 };
+      hydrateFormInputs();
+      document.getElementById('savedDraftModal').classList.remove('is-open');
+      renderEventTypes(); renderThemesGallery(); renderCoverPhotoStudio(); renderProgramAndStoryEditors(); syncAllUI();
+    });
+
+    // Inputs
+    document.getElementById('inputBrideName').addEventListener('input', e => { state.brideName = e.target.value; syncAllUI(); });
+    document.getElementById('inputGroomName').addEventListener('input', e => { state.groomName = e.target.value; syncAllUI(); });
+    document.getElementById('inputBrideFamily').addEventListener('input', e => { state.brideFamily = e.target.value; syncAllUI(); });
+    document.getElementById('inputGroomFamily').addEventListener('input', e => { state.groomFamily = e.target.value; syncAllUI(); });
+    document.getElementById('inputSingleHostName').addEventListener('input', e => { state.singleHostName = e.target.value; syncAllUI(); });
+    document.getElementById('inputSingleHostSub').addEventListener('input', e => { state.singleHostSub = e.target.value; syncAllUI(); });
+    document.getElementById('toggleFamilyNamesBtn').addEventListener('click', () => document.getElementById('familyNamesContainer').classList.toggle('hidden'));
+    document.getElementById('inputInviteQuote').addEventListener('input', e => { state.quote = e.target.value; syncAllUI(); });
+    document.querySelectorAll('.quote-preset-btn').forEach(b => b.addEventListener('click', () => {
+      state.quote = b.dataset.quotePreset;
+      document.getElementById('inputInviteQuote').value = state.quote;
+      syncAllUI();
+    }));
+
+    document.getElementById('inputEventDate').addEventListener('change', e => { state.date = e.target.value; syncAllUI(); });
+    document.getElementById('inputEventTime').addEventListener('change', e => { state.time = e.target.value; syncAllUI(); });
+    document.getElementById('inputVenueTitle').addEventListener('input', e => { state.venueTitle = e.target.value; syncAllUI(); });
+    document.getElementById('inputVenueCity').addEventListener('input', e => { state.venueCity = e.target.value; syncAllUI(); });
+    document.getElementById('inputVenueNotes').addEventListener('input', e => { state.venueNotes = e.target.value; syncAllUI(); });
+    document.getElementById('toggleSecondaryVenueBtn').addEventListener('click', () => document.getElementById('secondaryVenueBox').classList.toggle('hidden'));
+    document.getElementById('inputSecVenueTime').addEventListener('input', e => { state.secVenueTime = e.target.value; syncAllUI(); });
+    document.getElementById('inputSecVenueName').addEventListener('input', e => { state.secVenueName = e.target.value; syncAllUI(); });
+
+    document.getElementById('toggleThemesLayoutBtn').addEventListener('click', e => {
+      isGridThemes = !isGridThemes;
+      e.target.textContent = isGridThemes ? 'Yatay Galeri' : 'Izgara Görünümü (10)';
+      renderThemesGallery();
+    });
+
+    document.querySelectorAll('.tone-btn').forEach(b => b.addEventListener('click', () => {
+      state.tone = b.dataset.tone;
+      renderThemesGallery();
+      syncAllUI();
+    }));
+
+    // Kapak Fotoğrafı Stüdyosu Kontrolleri
+    document.getElementById('uploadPhotoTriggerBtn').addEventListener('click', () => document.getElementById('photoFileInput').click());
+    document.getElementById('photoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const r = new FileReader();
+        r.onload = ev => {
+          state.photoDataUrl = ev.target.result;
+          state.presetPhotoId = 'custom';
+          renderCoverPhotoStudio();
+          renderThemesGallery();
+          syncAllUI();
+          showToast('Kendi kapak fotoğrafınız eklendi ✓');
+        };
+        r.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+      state.photoDataUrl = '';
+      state.presetPhotoId = 'none';
+      renderCoverPhotoStudio();
+      renderThemesGallery();
+      syncAllUI();
+      showToast('Kapak fotoğrafı kaldırıldı');
+    });
+
+    document.getElementById('chkApplyPhotoToStory').addEventListener('change', e => {
+      state.applyPhotoToStory = e.target.checked;
+      syncAllUI();
+    });
+
+    document.querySelectorAll('.focal-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.photoFocal = btn.dataset.focal;
+      renderThemesGallery();
+      syncAllUI();
+    }));
+
+    document.getElementById('inputPhotoZoom').addEventListener('input', e => {
+      state.photoZoom = Number(e.target.value);
+      renderThemesGallery();
+      syncAllUI();
+    });
+
+    document.getElementById('inputPhotoDim').addEventListener('input', e => {
+      state.photoDim = Number(e.target.value);
+      renderThemesGallery();
+      syncAllUI();
+    });
+
+    document.querySelectorAll('.music-mood-btn').forEach(b => b.addEventListener('click', () => {
+      state.musicMood = b.dataset.musicMood;
+      document.querySelectorAll('.music-mood-btn').forEach(btn => {
+        btn.className = btn.dataset.musicMood === state.musicMood
+          ? 'music-mood-btn px-3 py-1.5 rounded-full bg-[#3E161E] text-white text-[10px] font-semibold'
+          : 'music-mood-btn px-3 py-1.5 rounded-full bg-white border border-[#D8CEC2] text-[10px] font-semibold';
+      });
+      syncAllUI();
+    }));
+    document.getElementById('uploadAudioTriggerBtn').addEventListener('click', () => document.getElementById('audioFileInput').click());
+    document.getElementById('audioFileInput').addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) { ChamberAudioEngine.loadFile(e.target.files[0]); showToast('Özel müzik yüklendi'); }
+      e.target.value = '';
+    });
+
+    document.querySelectorAll('.acc-btn').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.acc).classList.toggle('hidden')));
+    document.getElementById('chkShowProgram').addEventListener('change', e => { state.showProgram = e.target.checked; syncAllUI(); });
+    document.getElementById('addProgramRowBtn').addEventListener('click', () => { state.program.push({ time: '00:30', label: 'Kapanış' }); renderProgramAndStoryEditors(); syncAllUI(); });
+    document.getElementById('chkShowStory').addEventListener('change', e => { state.showStory = e.target.checked; syncAllUI(); });
+    document.getElementById('inputGiftHolder').addEventListener('input', e => { state.giftHolder = e.target.value; syncAllUI(); });
+    document.getElementById('inputGiftIban').addEventListener('input', e => { state.giftIban = e.target.value; syncAllUI(); });
+    document.getElementById('chkEnableRsvp').addEventListener('change', e => { state.enableRsvp = e.target.checked; syncAllUI(); });
+    document.getElementById('chkEnableGuestbook').addEventListener('change', e => { state.enableGuestbook = e.target.checked; syncAllUI(); });
+
+    document.getElementById('inputWhatsappMsg').addEventListener('input', e => { state.whatsappMsg = e.target.value; syncAllUI(); });
+    document.getElementById('copyWhatsappMsgBtn').addEventListener('click', () => { navigator.clipboard?.writeText(state.whatsappMsg); showToast('WhatsApp mesajı kopyalandı ✓'); });
+    document.getElementById('downloadQrPngBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = document.getElementById('qrPreviewCanvas').toDataURL('image/png');
+      a.download = 'muhur-ve-iz-qr.png';
+      a.click();
+      showToast('QR kod indirildi');
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'muhur-ve-iz-proje.json';
+      a.click();
+      showToast('JSON projesi dışa aktarıldı');
+    });
+    document.getElementById('importJsonBtn').addEventListener('click', () => document.getElementById('jsonImportInput').click());
+    document.getElementById('jsonImportInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          state = { ...DEFAULT_STATE, ...JSON.parse(ev.target.result), view: 'wizard' };
+          hydrateFormInputs(); renderEventTypes(); renderThemesGallery(); renderCoverPhotoStudio(); renderProgramAndStoryEditors(); syncAllUI();
+          showToast('JSON projesi yüklendi');
+        } catch (err) { showToast('Geçersiz JSON dosyası'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
+    // Navigasyon & Misafir Önizleme
+    document.querySelectorAll('[data-step-nav]').forEach(b => b.addEventListener('click', () => { state.step = Number(b.dataset.stepNav); syncAllUI(); }));
+    document.getElementById('wizardBackBtn').addEventListener('click', () => { if (state.step > 1) state.step--; else state.view = 'landing'; syncAllUI(); });
+    document.getElementById('wizardNextBtn').addEventListener('click', () => { if (state.step < 4) { state.step++; syncAllUI(); } else openGuestExperience(); });
+
+    document.getElementById('miniQuickPreviewBtn').addEventListener('click', openGuestExperience);
+    document.getElementById('topGuestPreviewBtn').addEventListener('click', openGuestExperience);
+    document.getElementById('wizardFooterPreviewLink').addEventListener('click', openGuestExperience);
+    document.getElementById('openGuestLikePreviewBtn').addEventListener('click', openGuestExperience);
+
+    document.getElementById('openPhysicalCoverBtn').addEventListener('click', triggerPhysicalCoverOpen);
+    document.getElementById('replayCoverBtn').addEventListener('click', () => {
+      const coverOverlay = document.getElementById('interactiveCoverOverlay');
+      const triggerBox = document.getElementById('coverTriggerActionBox');
+      const flow = document.getElementById('guestInvitationFlow');
+      document.getElementById('guestFullPreviewModal').scrollTop = 0;
+      coverOverlay.classList.remove('cover-opened', 'pointer-events-none');
+      triggerBox.classList.remove('hidden');
+      flow.classList.remove('guest-content-visible');
+    });
+
+    document.getElementById('closeGuestPreviewBtn').addEventListener('click', () => {
+      document.getElementById('guestFullPreviewModal').classList.add('hidden');
+      clearInterval(countdownInterval);
+      ChamberAudioEngine.stop();
+    });
+    document.getElementById('guestAudioToggleBtn').addEventListener('click', () => ChamberAudioEngine.toggle());
+    document.getElementById('copyGuestIbanBtn').addEventListener('click', () => { navigator.clipboard?.writeText(state.giftIban); showToast('IBAN kopyalandı'); });
+
+    document.getElementById('guestDownloadIcsBtn').addEventListener('click', () => {
+      const names = getDisplayNames();
+      const s = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const e = new Date(s.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${fmt(s)}\r\nDTEND:${fmt(e)}\r\nSUMMARY:${names} - ${state.eventType}\r\nLOCATION:${state.venueTitle} ${state.venueCity}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `${names.replace(/\s+/g, '-')}.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi');
+    });
+
+    document.getElementById('openGuestRsvpModalBtn').addEventListener('click', () => document.getElementById('guestRsvpModal').classList.add('is-open'));
+    document.getElementById('closeGuestRsvpModalBtn').addEventListener('click', () => document.getElementById('guestRsvpModal').classList.remove('is-open'));
+    document.getElementById('guestRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('gRsvpName').value.trim();
+      const status = document.getElementById('gRsvpStatus').value;
+      const count = document.getElementById('gRsvpCount').value;
+      const note = document.getElementById('gRsvpNote').value.trim() || 'Tebrikler!';
+      if (!name) return;
+      state.guestbookEntries.unshift({ name, status, count, note });
+      renderGuestbookList();
+      syncAllUI();
+      e.target.reset();
+      document.getElementById('guestRsvpModal').classList.remove('is-open');
+      showToast('Katılım bildiriminiz anı defterine eklendi ✓');
+    });
+
+    function hydrateFormInputs() {
+      document.getElementById('inputBrideName').value = state.brideName;
+      document.getElementById('inputGroomName').value = state.groomName;
+      document.getElementById('inputBrideFamily').value = state.brideFamily;
+      document.getElementById('inputGroomFamily').value = state.groomFamily;
+      document.getElementById('inputSingleHostName').value = state.singleHostName;
+      document.getElementById('inputSingleHostSub').value = state.singleHostSub;
+      document.getElementById('inputInviteQuote').value = state.quote;
+      document.getElementById('inputEventDate').value = state.date;
+      document.getElementById('inputEventTime').value = state.time;
+      document.getElementById('inputVenueTitle').value = state.venueTitle;
+      document.getElementById('inputVenueCity').value = state.venueCity;
+      document.getElementById('inputVenueNotes').value = state.venueNotes;
+      document.getElementById('inputSecVenueTime').value = state.secVenueTime;
+      document.getElementById('inputSecVenueName').value = state.secVenueName;
+      document.getElementById('inputPhotoZoom').value = state.photoZoom;
+      document.getElementById('inputPhotoDim').value = state.photoDim;
+      document.getElementById('chkApplyPhotoToStory').checked = state.applyPhotoToStory;
+      document.getElementById('inputGiftHolder').value = state.giftHolder;
+      document.getElementById('inputGiftIban').value = state.giftIban;
+      document.getElementById('inputWhatsappMsg').value = state.whatsappMsg;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
+    }
+
+    // Başlangıç
+    hydrateFormInputs();
+    renderLandingThemeChips();
+    renderEventTypes();
+    renderPresetVenues();
+    renderThemesGallery();
+    renderCoverPhotoStudio();
+    renderProgramAndStoryEditors();
+    syncAllUI();
+  </script>
+</body>
+</html>
