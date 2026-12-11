@@ -70,9 +70,10 @@
 
   var lang = 'tr';
   try { lang = localStorage.getItem('davetiye_dil') || ''; } catch (e) {}
-  var qs = /[?&]lang=(en|tr)/.exec(location.search);
+  var qs = /[?&]lang=(en|tr|de)/.exec(location.search);
   if (qs) lang = qs[1];
-  if (lang !== 'en' && lang !== 'tr') lang = (navigator.language || '').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+  var nl = (navigator.language || '').toLowerCase();
+  if (['tr', 'en', 'de'].indexOf(lang) < 0) lang = nl.indexOf('tr') === 0 ? 'tr' : nl.indexOf('de') === 0 ? 'de' : 'en';
 
   var orig = new WeakMap();
   function walk() {
@@ -82,10 +83,11 @@
       var p = n.parentNode && n.parentNode.nodeName;
       if (p === 'SCRIPT' || p === 'STYLE') return;
       var raw = n.nodeValue, key = (orig.get(n) != null) ? orig.get(n) : raw.trim();
+      var DEd = window.I18N_DE || {};
       if (!Object.prototype.hasOwnProperty.call(EN, key)) return;
       if (orig.get(n) == null) orig.set(n, key);
       var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
-      n.nodeValue = lead + (lang === 'en' ? EN[key] : key) + trail;
+      n.nodeValue = lead + (lang === 'en' ? EN[key] : lang === 'de' ? (DEd[key] != null ? DEd[key] : EN[key]) : key) + trail;
     });
   }
   function apply() {
@@ -96,14 +98,14 @@
       b.style.background = on ? '#C93E16' : 'transparent'; b.style.color = on ? '#FFFFFF' : '#6B5B52';
     });
     var d = document.querySelector('meta[name=description]');
-    if (d) d.setAttribute('content', lang === 'en' ? 'Create your own digital invitation: upload photos, pick music, share with one link. RSVPs collected in your dashboard.' : 'Davetiyeni kendin hazırla: fotoğraf yükle, müzik seç, tek linkle paylaş. Katılım yanıtları panelde.');
+    if (d) d.setAttribute('content', lang === 'de' ? 'Gestalte deine digitale Einladung selbst: Fotos hochladen, Musik wählen, per Link teilen. Zusagen im Dashboard.' : lang === 'en' ? 'Create your own digital invitation: upload photos, pick music, share with one link. RSVPs collected in your dashboard.' : 'Davetiyeni kendin hazırla: fotoğraf yükle, müzik seç, tek linkle paylaş. Katılım yanıtları panelde.');
     var S = window.SITE || {};
-    document.title = (S.brand && S.brand.charAt(0) !== '[' ? S.brand : (lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye')) + (S.brand && S.brand.charAt(0) !== '[' ? ' | ' + (lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye') : '');
+    document.title = (S.brand && S.brand.charAt(0) !== '[' ? S.brand : (lang === 'de' ? 'Digitale Einladung' : lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye')) + (S.brand && S.brand.charAt(0) !== '[' ? ' | ' + (lang === 'de' ? 'Digitale Einladung' : lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye') : '');
     if (window.SITE_RERENDER) window.SITE_RERENDER();
   }
   window.I18N = {
     get lang() { return lang; },
-    quotes: QUOTES,
+    quotes: QUOTES, get quotesDe() { return window.I18N_DE_QUOTES; },
     set: function (l) { lang = l; try { localStorage.setItem('davetiye_dil', l); } catch (e) {} apply(); },
     apply: apply
   };
