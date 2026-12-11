@@ -208,7 +208,7 @@
       '<p style="font-size:12px;color:#bfae9c;margin:8px 0 0;line-height:1.5">Önce “Özelleştir” bölümünden isimleri, tarihi, fotoğrafları ve müziği düzenle. Sonra burada yayınla.</p>' +
       '<div id="dvLogin"><input id="dvEmail" type="email" autocomplete="email" placeholder="E-posta adresin" style="' + inp + '"><button type="button" id="dvSend" style="' + pb + '">Giriş linki gönder</button><p style="font-size:11px;color:#bfae9c;margin:6px 0 0">Şifre yok. Mailine bir giriş linki gelir.</p></div>' +
       '<div id="dvAuthed" hidden style="margin-top:12px;font-size:12px;color:#bfae9c;display:flex;justify-content:space-between;gap:8px"><span>Giriş: <b id="dvWho" style="color:#EAD39C"></b></span><button type="button" id="dvOut" style="background:none;border:0;color:#EAD39C;cursor:pointer;font-size:12px">Çıkış</button></div>' +
-      '<div id="dvCodeWrap"><input id="dvCode" type="text" autocomplete="off" placeholder="Yayın kodun" style="' + inp + '"></div>' +
+      '<div id="dvCodeWrap"><input id="dvCode" type="text" autocomplete="off" placeholder="Yayın kodun (yoksa boş bırak)" style="' + inp + '"></div>' +
       '<button type="button" id="dvGo" style="' + pb + '">' + (EDIT_ID ? 'Kaydet' : 'Davetiyemi yayınla') + '</button>' +
       '<p id="dvStatus" style="font-size:12px;color:#d8cbbd;margin:10px 0 0;line-height:1.5"></p>' +
       '<div id="dvResult" hidden style="margin-top:8px"><input id="dvLink" readonly style="' + inp + ';margin-top:0"><button type="button" id="dvCopy" style="' + pb + '">Linki kopyala</button></div>' +
@@ -247,8 +247,7 @@
       var go = $('dvGo');
       if (!sbReady) { st('Yayın sistemi kurulu değil.', true); return; }
       if (!(await AUTH.session())) { st('Önce e-posta ile giriş yap.', true); return; }
-      var code = $('dvCode').value.trim();
-      if (!EDIT_ID && !code) { st('Lütfen sipariş sonrası verilen yayın kodunu yaz.', true); return; }
+      var code = $('dvCode').value.trim() || 'ACIK';
       go.disabled = true; go.style.opacity = '.6';
       try {
         publishId = EDIT_ID || publishId || randomId(10);
@@ -284,7 +283,8 @@
         st(EDIT_ID ? 'Değişiklikler kaydedildi.' : 'Davetiyen yayında! Linki kopyalayıp WhatsApp’tan paylaşabilirsin. Yanıtları “Davetiyelerim” sayfasından izlersin.');
       } catch (e) {
         var m = String(e.message || e), t = 'Yayınlanamadı: ' + m;
-        if (m.indexOf('invalid_code') >= 0) t = 'Bu yayın kodu geçersiz ya da daha önce kullanılmış.';
+        if (m.indexOf('invalid_code') >= 0) t = 'Bu yayın kodu geçersiz ya da daha önce kullanılmış. Kodsuz yayın şu an kapalıysa kod gerekir.';
+        else if (m.indexOf('limit') >= 0) t = 'Kodsuz yayın için hesap başına davetiye sınırına ulaşıldı.';
         else if (m.indexOf('login_required') >= 0) t = 'Oturumun kapanmış, lütfen yeniden giriş yap.';
         else if (m.indexOf('not_owner') >= 0) t = 'Bu davetiye bu hesaba ait değil.';
         st(t, true);
