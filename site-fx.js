@@ -3,7 +3,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1) Örnek kartlarında canlı telefon önizlemesi
-  var W = 390, H = 560;
+  var W = 390, H = 693;
   function mountPreview(card) {
     var box = card.querySelector('span');
     if (!box || box.getAttribute('data-live')) return;
