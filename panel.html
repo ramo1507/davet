@@ -56,7 +56,7 @@
 
   <section id="app" class="hidden">
     <div class="row" style="margin-bottom:16px">
-      <a class="btn" href="davetiye.html">Yeni davetiye hazırla</a>
+      <a class="btn" href="sablonlar.html">Yeni davetiye hazırla</a>
     </div>
     <div id="list"></div>
   </section>
@@ -110,17 +110,19 @@
 
   function inviteCard(inv, rsvps) {
     const f = (inv.config && inv.config.fields) || {};
-    const title = (f.inputBride || '') + ' & ' + (f.inputGroom || '');
+    const C = inv.config || {};
+    const title = C.title || ((f.inputBride || '') + ' & ' + (f.inputGroom || ''));
+    const page = C.page || 'davetiye.html';
     const mine = rsvps.filter((r) => r.invite_id === inv.id);
     const yes = mine.filter((r) => r.status === 'Katılıyorum');
     const no = mine.filter((r) => r.status === 'Katılamıyorum');
     const people = yes.reduce((t, r) => t + (r.guests || 0), 0);
-    const link = new URL('davetiye.html?d=' + inv.id, location.href).href;
-    const editLink = new URL('davetiye.html?edit=' + inv.id, location.href).href;
+    const link = new URL(page + '?d=' + inv.id, location.href).href;
+    const editLink = new URL(page + '?edit=' + inv.id, location.href).href;
 
     const card = el('div', { class: 'card' });
     card.appendChild(el('h2', { text: title, style: 'font-size:24px' }));
-    card.appendChild(el('div', { class: 'meta', text: [f.inputDateText, f.inputVenue].filter(Boolean).join(' • ') }));
+    card.appendChild(el('div', { class: 'meta', text: C.meta || [f.inputDateText, f.inputVenue].filter(Boolean).join(' • ') }));
 
     const lb = el('div', { class: 'linkbox' });
     const inp = el('input', { type: 'text', readonly: 'readonly', 'aria-label': 'Davetiye linki' });
