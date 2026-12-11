@@ -124,6 +124,7 @@
     var S = window.SITE || {};
     document.title = (S.brand && S.brand.charAt(0) !== '[' ? S.brand : (lang === 'de' ? 'Digitale Einladung' : lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye')) + (S.brand && S.brand.charAt(0) !== '[' ? ' | ' + (lang === 'de' ? 'Digitale Einladung' : lang === 'en' ? 'Digital Invitation' : 'Dijital Davetiye') : '');
     if (window.SITE_RERENDER) window.SITE_RERENDER();
+    if (window.FX_RERENDER) window.FX_RERENDER();
   }
   window.I18N = {
     get lang() { return lang; },

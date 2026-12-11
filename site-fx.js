@@ -53,6 +53,49 @@
     }, 3800);
   }
 
+
+  // 3) Ruh haline göre filtre
+  var FILTERS = [
+    { id: 'all', tr: 'Tümü', en: 'All', de: 'Alle' },
+    { id: 'acik', tr: 'Açık ve zarif', en: 'Light & elegant', de: 'Hell & elegant' },
+    { id: 'koyu', tr: 'Koyu ve gösterişli', en: 'Dark & dramatic', de: 'Dunkel & dramatisch' },
+    { id: 'doga', tr: 'Doğa ve deniz', en: 'Nature & sea', de: 'Natur & Meer' },
+    { id: 'nostalji', tr: 'Nostaljik', en: 'Nostalgic', de: 'Nostalgisch' },
+    { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }
+  ];
+  var TAGS = {
+    'yaprak': 'doga', 'muhurlu-zarf': 'acik nostalji', 'davetiye': 'doga', 'nisan': 'nisan', 'sonsuz-iplik': 'acik', 'sakli-hatira': 'koyu',
+    'altin-kintsugi': 'koyu', 'sutun-perdesi': 'acik', 'denizde-tekne': 'koyu doga', 'yildiz-yagmuru': 'koyu', 'kintsugi-mermer': 'acik',
+    'polaroid-film': 'nostalji', 'aydinger-zarf': 'acik nostalji'
+  };
+  var sec = document.getElementById('temalar');
+  if (sec && cards.length) {
+    var grid = cards[0].parentNode, bar = document.createElement('div'), cur = 'all';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px';
+    grid.parentNode.insertBefore(bar, grid);
+    var tagOf = function (a) { var m = /([a-z-]+)\.html/.exec(a.getAttribute('href') || ''); return (m && TAGS[m[1]]) || ''; };
+    var lg = function () { return (window.I18N && window.I18N.lang) || 'tr'; };
+    var paint = function () {
+      bar.textContent = '';
+      FILTERS.forEach(function (f) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = f[lg()];
+        var on = f.id === cur;
+        b.style.cssText = 'height:38px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid ' + (on ? '#C93E16' : '#EAD3B8') + ';background:' + (on ? '#C93E16' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2B1B14');
+        b.addEventListener('click', function () { cur = f.id; paint(); apply(); });
+        bar.appendChild(b);
+      });
+    };
+    var apply = function () {
+      cards.forEach(function (a) {
+        var show = cur === 'all' || (' ' + tagOf(a) + ' ').indexOf(' ' + cur + ' ') >= 0 || (cur === 'all');
+        if (a.getAttribute('href').indexOf('studyo') >= 0) show = cur === 'all';
+        a.style.display = show ? '' : 'none';
+      });
+    };
+    paint(); apply();
+    window.FX_RERENDER = paint;
+  }
+
   // 4) Kaydırınca beliren öğeler
   if ('IntersectionObserver' in window && !reduce) {
     doc.classList.add('fx');

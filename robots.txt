@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ramo1507.github.io/davet/sitemap.xml
