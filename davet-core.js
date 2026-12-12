@@ -13,7 +13,7 @@
   var VIEW_ID = QS.get('d');
   var EDIT_ID = QS.get('edit');
   var MODE = VIEW_ID ? 'view' : EDIT_ID ? 'edit' : 'demo';
-  var embedded = window.self !== window.top;
+  var embedded = window.self !== window.top && !QS.get('fr');
   var $ = function (id) { return document.getElementById(id); };
 
   var files = {};          // slot -> File | {server:true}

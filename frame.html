@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Davetiye önizleme</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 30%,#FFF8EE 0%,#F3DFC8 100%);color:#2B1B14;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:414px;height:868px;transform-origin:center center;flex:none}
+#phone{position:absolute;inset:0;border-radius:64px;background:#141210;padding:12px;box-shadow:0 40px 80px rgba(43,27,20,.35),0 0 0 2px #3a332d inset,0 0 0 1px rgba(0,0,0,.4)}
+#screen{width:390px;height:844px;border-radius:52px;overflow:hidden;background:#000;position:relative}
+#screen iframe{width:390px;height:844px;border:0;display:block;background:#fff}
+#island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:32px;border-radius:20px;background:#000;z-index:5;pointer-events:none}
+#bar{position:fixed;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;font-size:14px;z-index:9}
+#bar a{color:#6B5B52;text-decoration:none;background:rgba(255,255,255,.7);padding:8px 14px;border-radius:999px;border:1px solid #EAD3B8}
+</style>
+</head>
+<body>
+<div id="bar"><a href="index.html">&larr; Ana sayfa</a><a id="plain" href="#">Çerçevesiz aç</a></div>
+<div id="stage"><div id="phone"><div id="island"></div><div id="screen"><iframe id="f" title="Davetiye" allow="autoplay; fullscreen"></iframe></div></div></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), u = q.get('u') || '';
+  if (!/^[a-z0-9\/_-]+\.html(\?[^#]*)?$/i.test(u) || /(^|\/)\.\./.test(u)) { location.replace('index.html'); return; }
+  var sep = u.indexOf('?') >= 0 ? '&' : '?';
+  document.getElementById('f').src = u + sep + 'fr=1';
+  document.getElementById('plain').href = u + sep + 'nofr=1';
+  var st = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(1, (innerHeight - 56) / 868, (innerWidth - 24) / 414);
+    st.style.transform = 'scale(' + s + ')';
+    st.style.margin = (-(868 * (1 - s)) / 2) + 'px ' + (-(414 * (1 - s)) / 2) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
