@@ -115,15 +115,15 @@
     applying = true;
     try {
       var base = SB + '/storage/v1/object/public/' + BUCKET + '/' + encodeURIComponent(id) + '/';
-      var F = cfg.fields || {};
-      Object.keys(F).forEach(function (fid) {
-        var el = $(fid); if (!el) return;
-        el.value = F[fid]; fire(el, 'input'); fire(el, 'change');
-      });
       var TH = cfg.themes || (cfg.theme && ATTRS[0] ? (function () { var o = {}; o[ATTRS[0]] = cfg.theme; return o; })() : {});
       Object.keys(TH).forEach(function (a) {
         var b = document.querySelector('[' + a + '="' + String(TH[a]).replace(/"/g, '') + '"]');
         if (b) b.click();
+      });
+      var F = cfg.fields || {};
+      Object.keys(F).forEach(function (fid) {
+        var el = $(fid); if (!el) return;
+        el.value = F[fid]; fire(el, 'input'); fire(el, 'change');
       });
       if (A.applyBtn && $(A.applyBtn)) $(A.applyBtn).click();
       var p = cfg.photos || {}, q = p.v ? '?v=' + p.v : '';
