@@ -4,6 +4,7 @@
 (function () {
   var A = window.DAVET_ADAPTER;
   if (!A) return;
+  try { var fs = document.createElement('script'); fs.src = '../fit-names.js'; document.head.appendChild(fs); } catch (e) {}
   var AUTH = window.Auth || null;
   var sbReady = !!(AUTH && AUTH.ready);
   var SB = sbReady ? AUTH.url : '';
