@@ -60,6 +60,8 @@
 "Davetiyelerim":"My invitations",
 "DENİZDE YÜZEN TEKNE":"SAILING BOAT AT SEA",
 "Denizde Yüzen Tekne":"Sailing Boat at Sea",
+"İSTANBUL BOĞAZI":"ISTANBUL BOSPHORUS",
+"İstanbul Boğazı & Yalı Kapısı":"Istanbul Bosphorus & Yalı Gate",
 "Fenerli bir teknenin gece denizinde yol aldığı, kıyı temalı, haritalı düğün davetiyesi.":"A coastal wedding invitation with a map, where a lantern-lit boat sails across the night sea.",
 "YILDIZ YAĞMURU":"SHOOTING STARS",
 "Yıldız Yağmuru":"Shooting Stars",

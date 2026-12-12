@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İstanbul Boğazı &amp; Tarihi Yalı Kapısı — Dijital Davetiye Stüdyosu</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-palace: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-base: #070d19;
+      --surface-card: rgba(7, 13, 25, 0.91);
+      --surface-inner: rgba(255, 255, 255, 0.06);
+      --text-primary: #FBF8F2;
+      --text-secondary: #DCE4F2;
+      --accent-gold: #E4C072;
+      --accent-gold-strong: #F8E4B4;
+      --border-gold: rgba(228, 192, 114, 0.42);
+      --pill-bg: rgba(7, 13, 25, 0.92);
+      --scrim-gradient: linear-gradient(180deg, rgba(5, 10, 20, 0.56) 0%, rgba(7, 13, 25, 0.64) 50%, rgba(4, 8, 16, 0.88) 100%);
+      --btn-primary-bg: linear-gradient(135deg, #E8C77B 0%, #B88B38 100%);
+      --btn-primary-text: #09111E;
+      --input-bg: rgba(4, 9, 18, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* ===================================================================== */
+    /* 1. TAM EKRAN GERÇEK İSTANBUL FOTOĞRAFI & OKUMA PERDESİ (SCRIM)         */
+    /* ===================================================================== */
+    #istanbulBackdropWrapper {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #istanbulBackdropPhoto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.06);
+      transition: transform 5.5s ease-out, filter 0.55s ease, opacity 0.6s ease;
+    }
+
+    body.gate-is-open #istanbulBackdropPhoto {
+      transform: scale(1.0);
+    }
+
+    #istanbulReadabilityScrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim-gradient);
+      transition: background 0.55s ease, opacity 0.35s ease;
+    }
+
+    #bosphorusParticlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. 3D TARİHİ YALI & FERFORJE DEMİR KAPI AÇILIŞ SAHNESİ                */
+    /* ===================================================================== */
+    #yaliGateStage {
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      transition: visibility 1.65s, opacity 1.55s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(6, 12, 24, 0.32) 0%, rgba(4, 8, 16, 0.78) 100%);
+    }
+
+    .gate-door-left {
+      transform-origin: left center;
+      transition: transform 1.55s var(--ease-palace);
+      will-change: transform;
+      backface-visibility: hidden;
+      background: linear-gradient(90deg, rgba(8, 14, 26, 0.90) 0%, rgba(12, 20, 36, 0.72) 65%, rgba(8, 14, 26, 0.85) 100%);
+    }
+
+    .gate-door-right {
+      transform-origin: right center;
+      transition: transform 1.55s var(--ease-palace);
+      will-change: transform;
+      backface-visibility: hidden;
+      background: linear-gradient(270deg, rgba(8, 14, 26, 0.90) 0%, rgba(12, 20, 36, 0.72) 65%, rgba(8, 14, 26, 0.85) 100%);
+    }
+
+    #yaliGateStage.is-open .gate-door-left {
+      transform: rotateY(-108deg);
+    }
+
+    #yaliGateStage.is-open .gate-door-right {
+      transform: rotateY(108deg);
+    }
+
+    .gate-pillar-left,
+    .gate-pillar-right {
+      transition: transform 1.55s var(--ease-palace), opacity 1.3s ease;
+      background: linear-gradient(90deg, #CFC4B0 0%, #F5EFE2 45%, #B9AC96 100%);
+      box-shadow: inset -5px 0 12px rgba(0, 0, 0, 0.35), inset 3px 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    #yaliGateStage.is-open .gate-pillar-left {
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+
+    #yaliGateStage.is-open .gate-pillar-right {
+      transform: translateX(110%);
+      opacity: 0;
+    }
+
+    #gateCenterPlaque {
+      transition: opacity 0.65s ease, transform 0.9s var(--ease-palace);
+    }
+
+    #yaliGateStage.is-open #gateCenterPlaque {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    #yaliGateStage.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes lanternPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 232, 175, 0.85), 0 0 46px rgba(228, 192, 114, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(255, 246, 218, 1), 0 0 68px rgba(228, 192, 114, 0.85);
+      }
+    }
+    .palace-lantern-glow {
+      animation: lanternPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes crestGlowPulse {
+      0%, 100% {
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75), 0 0 26px rgba(228, 192, 114, 0.5);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.85), 0 0 44px rgba(248, 228, 180, 0.85);
+        transform: scale(1.03);
+      }
+    }
+    .monogram-crest-btn {
+      animation: crestGlowPulse 3.4s ease-in-out infinite;
+    }
+
+    /* ===================================================================== */
+    /* 3. YÜKSEK KONTRASTLI EDİTORYAL DAVETİYE KARTLARI                       */
+    /* ===================================================================== */
+    .editorial-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 28px 65px -18px rgba(0, 0, 0, 0.65);
+      color: var(--text-primary);
+      transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+    }
+
+    .editorial-subbox {
+      background: var(--surface-inner);
+      border: 1px solid var(--border-gold);
+    }
+
+    .editorial-input {
+      background: var(--input-bg);
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+    }
+    .editorial-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.65;
+    }
+
+    @keyframes cardRiseIn {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-section {
+      opacity: 0;
+    }
+    body.gate-is-open .reveal-section {
+      animation: cardRiseIn 0.95s var(--ease-palace) forwards;
+    }
+    .d-1 { animation-delay: 0.18s; }
+    .d-2 { animation-delay: 0.34s; }
+    .d-3 { animation-delay: 0.50s; }
+
+    /* Çekmece */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-palace);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); }
+    ::-webkit-scrollbar-thumb { background: rgba(228, 192, 114, 0.45); border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-amber-400/30">
+
+  <!-- Gizli Özel Fotoğraf Seçici -->
+  <input type="file" id="customPhotoFileInput" accept="image/*" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- TAM EKRAN GERÇEK İSTANBUL FOTOĞRAFI & YÜKSEK KONTRAST OKUMA PERDESİ   -->
+  <!-- ===================================================================== -->
+  <div id="istanbulBackdropWrapper" aria-hidden="true">
+    <img id="istanbulBackdropPhoto"
+         src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1920&q=85"
+         alt="İstanbul Boğazı Panoraması" />
+    <div id="istanbulReadabilityScrim"></div>
+  </div>
+
+  <!-- Boğaz Altın Işıltıları & Yükselen Dilek Fenerleri -->
+  <canvas id="bosphorusParticlesCanvas"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. YÜZEN ÜST KONTROL ÇUBUĞU                                           -->
+  <!-- ===================================================================== -->
+  <header id="topHeaderBar" class="fixed top-3.5 left-3.5 right-3.5 z-40 max-w-2xl mx-auto flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div id="studioLogoBadge" style="background: var(--pill-bg);"
+           class="px-3.5 py-1.5 rounded-full backdrop-blur-md border border-[var(--border-gold)] text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[var(--accent-gold)] shadow-xl flex items-center gap-1.5">
+        <span>🏛️</span>
+        <span>MÜHÜR &amp; İZ · BOĞAZ YALISI</span>
+      </div>
+
+      <button type="button" id="exitGuestModeBtn" style="background: var(--pill-bg);"
+              class="hidden px-3.5 py-1.5 rounded-full backdrop-blur-md border border-[var(--border-gold)] text-[11px] font-bold text-[var(--accent-gold)] shadow-xl">
+        ✎ Düzenlemeye Dön
+      </button>
+    </div>
+
+    <div id="headerRightControls" class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button type="button" id="replayGateBtn" title="Yalı Kapısını Tekrar İzle" style="background: var(--pill-bg);"
+              class="hidden px-3 py-2 rounded-full backdrop-blur-md border border-[var(--border-gold)] text-[11px] font-bold text-[var(--accent-gold)] shadow-xl hover:brightness-110 transition active:scale-95">
+        ↺ Kapıyı Tekrar İzle
+      </button>
+
+      <button type="button" id="soundToggleBtn" aria-label="Sesi Aç veya Kapat" style="background: var(--pill-bg);"
+              class="w-9 h-9 rounded-full backdrop-blur-md border border-[var(--border-gold)] text-[var(--accent-gold)] flex items-center justify-center text-xs shadow-xl transition active:scale-90">
+        <span id="soundToggleIcon">🔊</span>
+      </button>
+
+      <button type="button" id="openDrawerBtn"
+              style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-xl hover:brightness-105 transition active:scale-95">
+        <span>✦</span>
+        <span>Özelleştir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. 3D TARİHİ BOĞAZ YALISI & FERFORJE KAPI AÇILIŞ SAHNESİ              -->
+  <!-- ===================================================================== -->
+  <section id="yaliGateStage" class="fixed inset-0 z-30 flex items-stretch justify-between overflow-hidden select-none">
+
+    <!-- Sol Yivli Mermer Sütun & Saray Feneri -->
+    <div class="gate-pillar-left relative z-20 w-6 sm:w-11 md:w-14 border-r border-amber-200/45 flex flex-col items-center justify-between py-16 shrink-0">
+      <div class="w-full h-3 bg-gradient-to-b from-amber-300/70 to-transparent"></div>
+      <div class="flex flex-col items-center">
+        <div class="w-4 h-1.5 rounded-t bg-[#221A10]"></div>
+        <div class="palace-lantern-glow w-5 h-7 sm:w-6 sm:h-8 rounded-b-lg rounded-t-sm bg-gradient-to-b from-[#FFFBE8] via-[#F7D788] to-[#D69838] border border-[#6E4F1B]"></div>
+        <div class="w-2.5 h-3 bg-[#221A10] rounded-b"></div>
+      </div>
+      <div class="w-full h-4 bg-gradient-to-t from-black/40 to-transparent"></div>
+    </div>
+
+    <!-- Merkez Çift Kanatlı Ferforje Kapı & Yüksek Kontrastlı İsim Plakası -->
+    <div class="relative flex-1 flex items-stretch overflow-hidden">
+
+      <!-- Sol Ferforje Kapı Kanadı -->
+      <div class="gate-door-left w-1/2 h-full relative border-r border-amber-300/50">
+        <svg viewBox="0 0 300 720" preserveAspectRatio="none" class="w-full h-full">
+          <defs>
+            <linearGradient id="palaceGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF0C2" />
+              <stop offset="50%" stop-color="#DFB868" />
+              <stop offset="100%" stop-color="#9A722A" />
+            </linearGradient>
+          </defs>
+          <path d="M0,115 Q150,25 300,15" fill="none" stroke="url(#palaceGoldGrad)" stroke-width="5" />
+          <path d="M0,132 Q150,42 300,32" fill="none" stroke="#111A2B" stroke-width="7" />
+          <rect x="0" y="615" width="300" height="105" fill="#0B1322" stroke="url(#palaceGoldGrad)" stroke-width="2.5" />
+          <g stroke="#111A2B" stroke-width="6">
+            <line x1="40" y1="96" x2="40" y2="615" />
+            <line x1="95" y1="70" x2="95" y2="615" />
+            <line x1="150" y1="50" x2="150" y2="615" />
+            <line x1="205" y1="36" x2="205" y2="615" />
+            <line x1="260" y1="26" x2="260" y2="615" />
+          </g>
+          <g fill="none" stroke="url(#palaceGoldGrad)" stroke-width="2.4">
+            <path d="M40,190 C95,155 150,225 205,180 C250,145 275,205 298,185" />
+            <path d="M40,510 C95,475 150,545 205,500 C250,475 275,525 298,510" />
+            <path d="M300,255 A115,115 0 0,0 300,465" stroke-width="4" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Sağ Ferforje Kapı Kanadı -->
+      <div class="gate-door-right w-1/2 h-full relative border-l border-amber-300/50">
+        <svg viewBox="0 0 300 720" preserveAspectRatio="none" class="w-full h-full">
+          <path d="M0,15 Q150,25 300,115" fill="none" stroke="url(#palaceGoldGrad)" stroke-width="5" />
+          <path d="M0,32 Q150,42 300,132" fill="none" stroke="#111A2B" stroke-width="7" />
+          <rect x="0" y="615" width="300" height="105" fill="#0B1322" stroke="url(#palaceGoldGrad)" stroke-width="2.5" />
+          <g stroke="#111A2B" stroke-width="6">
+            <line x1="40" y1="26" x2="40" y2="615" />
+            <line x1="95" y1="36" x2="95" y2="615" />
+            <line x1="150" y1="50" x2="150" y2="615" />
+            <line x1="205" y1="70" x2="205" y2="615" />
+            <line x1="260" y1="96" x2="260" y2="615" />
+          </g>
+          <g fill="none" stroke="url(#palaceGoldGrad)" stroke-width="2.4">
+            <path d="M2,185 C25,205 50,145 95,180 C150,225 205,155 260,190" />
+            <path d="M2,510 C25,525 50,475 95,500 C150,545 205,475 260,510" />
+            <path d="M0,255 A115,115 0 0,1 0,465" stroke-width="4" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Merkez Yüksek Kontrastlı Altın Arma, Çift İsim Plakası & Açılış Düğmesi -->
+      <div id="gateCenterPlaque" class="absolute inset-0 z-20 flex flex-col items-center justify-between py-18 px-4">
+        <!-- Üst Saray Etiketi -->
+        <div class="px-4 py-1.5 rounded-full bg-[#070D19]/90 backdrop-blur-md border border-[#E4C072]/45 shadow-xl text-center">
+          <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.26em] uppercase text-[#F8E4B4]">
+            İSTANBUL BOĞAZI · TARİHİ YALI DAVETİ
+          </span>
+        </div>
+
+        <!-- Merkez Yaldızlı Monogram Arması -->
+        <button type="button" id="crestOpenTriggerBtn" aria-label="Yalı Kapısını Aç"
+                class="monogram-crest-btn group relative w-36 h-36 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center cursor-pointer focus:outline-none"
+                style="background: radial-gradient(circle at 32% 28%, #FFF6D6 0%, #E4C072 46%, #9E7328 90%, #6D4D14 100%); border: 3px solid #FFF8E0;">
+          <span class="absolute inset-2.5 rounded-full border border-[#2C1E06]/45 pointer-events-none"></span>
+          <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.28em] uppercase text-[#241804]">
+            BOĞAZ YALISI
+          </span>
+          <span id="gateCrestInitials" class="font-script text-4xl sm:text-5xl text-[#170F02] mt-0.5 leading-none">
+            E &amp; K
+          </span>
+          <span class="text-[8px] font-bold tracking-[0.24em] uppercase text-[#241804]/85 mt-1">
+            MÜHÜR &amp; İZ
+          </span>
+        </button>
+
+        <!-- Alt Yüksek Kontrastlı İsim & Manzara Plakası -->
+        <div class="w-full max-w-md mx-auto rounded-3xl bg-[#070D19]/88 backdrop-blur-md border border-[#E4C072]/45 p-4 sm:p-5 text-center space-y-3 shadow-2xl">
+          <div>
+            <h1 id="gateCoupleNamesText" class="font-serif italic font-bold text-3xl sm:text-4xl text-[#FBF8F2] tracking-tight">
+              Ece &amp; Kerem
+            </h1>
+            <p id="gateDateVenueSubtitle" class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#E4C072] mt-0.5">
+              26 EYLÜL 2026 · ESMA SULTAN YALISI
+            </p>
+          </div>
+
+          <!-- Kapı Üzerinden Gerçek İstanbul Manzarası Hızlı Seçici -->
+          <div id="gateQuickScenePills" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+
+          <button type="button" id="openGateActionBtn"
+                  style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.13em] uppercase shadow-xl transition transform hover:scale-[1.03] active:scale-95">
+            <span>🏛️</span>
+            <span>Yalı Kapısını Aç &amp; Davete Buyur Et</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sağ Yivli Mermer Sütun & Saray Feneri -->
+    <div class="gate-pillar-right relative z-20 w-6 sm:w-11 md:w-14 border-l border-amber-200/45 flex flex-col items-center justify-between py-16 shrink-0">
+      <div class="w-full h-3 bg-gradient-to-b from-amber-300/70 to-transparent"></div>
+      <div class="flex flex-col items-center">
+        <div class="w-4 h-1.5 rounded-t bg-[#221A10]"></div>
+        <div class="palace-lantern-glow w-5 h-7 sm:w-6 sm:h-8 rounded-b-lg rounded-t-sm bg-gradient-to-b from-[#FFFBE8] via-[#F7D788] to-[#D69838] border border-[#6E4F1B]"></div>
+        <div class="w-2.5 h-3 bg-[#221A10] rounded-b"></div>
+      </div>
+      <div class="w-full h-4 bg-gradient-to-t from-black/40 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ANA EDİTORYAL BOĞAZ & SARAY DAVETİYE AKIŞI                         -->
+  <!-- ===================================================================== -->
+  <main id="mainInvitationBody" class="relative z-10 max-w-xl mx-auto px-4 sm:px-6 pt-24 pb-28 space-y-8">
+
+    <!-- KART 1: ANA DAVETİYE & GERÇEK İSTANBUL KAPAK ÇERÇEVESİ -->
+    <article class="reveal-section d-1 editorial-card rounded-[2rem] p-6 sm:p-9 text-center space-y-6">
+      <div class="flex items-center justify-center gap-3 text-[var(--accent-gold)]">
+        <span class="w-8 h-[1px] bg-current opacity-60"></span>
+        <span id="invEventTypeHeading" class="text-[11px] font-bold tracking-[0.28em] uppercase">DÜĞÜN DAVETİ</span>
+        <span class="w-8 h-[1px] bg-current opacity-60"></span>
+      </div>
+
+      <!-- Gerçek İstanbul Kapak Fotoğrafı Çerçevesi -->
+      <div id="coverPhotoFrameBox" class="mx-auto"></div>
+
+      <!-- Çift İsimleri & Aile Satırları -->
+      <div class="space-y-1.5">
+        <h2 id="invCoupleMainHeading" class="font-serif italic font-bold text-5xl sm:text-6xl leading-[1.06] tracking-tight text-[var(--text-primary)]">
+          Ece &amp; Kerem
+        </h2>
+        <div id="invFamilyNamesGrid" class="hidden pt-2 grid grid-cols-2 gap-4 max-w-xs mx-auto text-xs font-serif text-[var(--text-secondary)]"></div>
+      </div>
+
+      <!-- Davet Sözü -->
+      <blockquote id="invQuoteParagraph" class="font-serif italic text-xl sm:text-2xl leading-relaxed max-w-md mx-auto text-[var(--text-primary)]">
+        “İstanbul Boğazı’nın iki yakasını birleştiren bu büyülü gecede, yalı rıhtımında mutluluğumuza tanıklık etmenizi dileriz.”
+      </blockquote>
+
+      <!-- Tarih, Saat & Mekân -->
+      <div class="pt-4 border-t border-[var(--border-gold)] space-y-1">
+        <p id="invDateBanner" class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-[var(--accent-gold)]">
+          26 EYLÜL 2026 · CUMARTESİ
+        </p>
+        <p id="invTimeVenueBanner" class="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
+          Saat 19:00 · Esma Sultan Yalısı, Ortaköy / İstanbul
+        </p>
+      </div>
+
+      <!-- Canlı 4 Kutulu Geri Sayım Sayacı -->
+      <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto pt-1">
+        <div class="editorial-subbox p-2.5 rounded-2xl">
+          <span id="cdDays" class="block font-serif text-2xl sm:text-3xl font-bold text-[var(--accent-gold)] tabular-nums">00</span>
+          <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--text-secondary)]">GÜN</span>
+        </div>
+        <div class="editorial-subbox p-2.5 rounded-2xl">
+          <span id="cdHours" class="block font-serif text-2xl sm:text-3xl font-bold text-[var(--accent-gold)] tabular-nums">00</span>
+          <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--text-secondary)]">SAAT</span>
+        </div>
+        <div class="editorial-subbox p-2.5 rounded-2xl">
+          <span id="cdMinutes" class="block font-serif text-2xl sm:text-3xl font-bold text-[var(--accent-gold)] tabular-nums">00</span>
+          <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--text-secondary)]">DAKİKA</span>
+        </div>
+        <div class="editorial-subbox p-2.5 rounded-2xl">
+          <span id="cdSeconds" class="block font-serif text-2xl sm:text-3xl font-bold text-[var(--accent-gold-strong)] tabular-nums">00</span>
+          <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--text-secondary)]">SANİYE</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- KART 2: TÖREN AKIŞI, YALI LOKASYONU, .ICS TAKVİM & IBAN -->
+    <section class="reveal-section d-2 editorial-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-[var(--border-gold)] pb-3">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.26em] uppercase text-[var(--accent-gold)]">01 · SEREMONİ &amp; YALI RIHTIMI</span>
+          <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mt-0.5 text-[var(--text-primary)]">Gecenin Akışı</h3>
+        </div>
+        <span class="text-lg text-[var(--accent-gold)]">✦</span>
+      </div>
+
+      <!-- Program Listesi -->
+      <div id="invProgramRows" class="space-y-3"></div>
+
+      <!-- Mekân + Harita + .ics Takvim -->
+      <div class="editorial-subbox p-4 sm:p-5 rounded-2xl space-y-3.5">
+        <div>
+          <span class="text-[9px] font-bold tracking-[0.24em] uppercase text-[var(--accent-gold)]">DAVET YALISI</span>
+          <h4 id="invVenueHeading" class="font-serif text-2xl font-bold mt-0.5 text-[var(--text-primary)]">Esma Sultan Yalısı</h4>
+          <p id="invAddressHeading" class="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">Muallim Naci Cad. Yalı Çıkmazı No:20, Ortaköy / Beşiktaş, İstanbul</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="invMapsLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Esma+Sultan+Yalisi+Istanbul" target="_blank" rel="noopener noreferrer"
+             style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+             class="py-3 px-4 rounded-xl text-center text-xs font-bold tracking-[0.14em] uppercase shadow hover:brightness-105 transition">
+            📍 Haritada Aç
+          </a>
+          <button type="button" id="invIcsBtn"
+                  class="py-3 px-4 rounded-xl border border-[var(--border-gold)] text-[var(--accent-gold)] text-center text-xs font-bold tracking-[0.14em] uppercase hover:bg-white/[0.06] transition">
+            📅 Takvime Ekle (.ics)
+          </button>
+        </div>
+      </div>
+
+      <!-- Opsiyonel Hediye & IBAN Kartı -->
+      <div id="invIbanContainer" class="editorial-subbox p-4 sm:p-5 rounded-2xl space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[9px] font-bold tracking-[0.24em] uppercase text-[var(--accent-gold)]">HEDİYE &amp; IBAN BİLGİSİ</span>
+          <span id="invIbanRecipient" class="text-xs font-semibold text-[var(--text-secondary)]">Ece &amp; Kerem</span>
+        </div>
+        <div class="editorial-input flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl">
+          <code id="invIbanCodeText" class="text-xs sm:text-sm font-mono font-bold tracking-wider break-all text-[var(--text-primary)]">TR48 0006 2001 7890 0006 5432 10</code>
+          <button type="button" id="copyIbanBtn"
+                  style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+                  class="shrink-0 px-4 py-2 rounded-lg text-[11px] font-bold tracking-wider uppercase hover:brightness-105 transition active:scale-95">
+            📋 IBAN Kopyala
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KART 3: LCV & "BOĞAZ'A DİLEK FENERİ BIRAK" CANLI ANI DEFTERİ -->
+    <section class="reveal-section d-3 editorial-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-[var(--border-gold)] pb-3">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.26em] uppercase text-[var(--accent-gold)]">02 · LCV &amp; BOĞAZ DİLEK FENERİ</span>
+          <h3 class="font-serif italic text-2xl sm:text-3xl font-bold mt-0.5 text-[var(--text-primary)]">Boğaz’a Dilek Feneri Bırakın</h3>
+        </div>
+        <span class="text-lg text-[var(--accent-gold)]">🏮</span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        Katılım durumunuzu bildirin ve çiftimize tebrik mesajınızı yazın; gönderdiğiniz anda İstanbul Boğazı gökyüzüne adınıza parlayan bir <strong>altın dilek feneri</strong> yükselecek ve kaligrafi kartınız anı defterine eklenecektir.
+      </p>
+
+      <form id="wishLanternForm" class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-[var(--accent-gold)] mb-1">Adınız Soyadınız</label>
+            <input type="text" id="rsvpNameField" required placeholder="Örn: Selin & Arda Kaya"
+                   class="editorial-input w-full px-3.5 py-3 rounded-xl focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--accent-gold)] mb-1">Katılım</label>
+              <select id="rsvpStatusField" class="editorial-input w-full px-2.5 py-3 rounded-xl focus:outline-none">
+                <option value="Katılıyorum">Katılıyorum</option>
+                <option value="Katılamıyorum">Katılamıyorum</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[var(--accent-gold)] mb-1">Kişi</label>
+              <select id="rsvpCountField" class="editorial-input w-full px-2.5 py-3 rounded-xl focus:outline-none">
+                <option value="1 Kişi">1 Kişi</option>
+                <option value="2 Kişi" selected>2 Kişi</option>
+                <option value="3 Kişi">3 Kişi</option>
+                <option value="4 Kişi">4 Kişi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-[var(--accent-gold)] mb-1">Dilek Feneri Mesajınız</label>
+          <textarea id="rsvpMessageField" rows="2" required placeholder="Boğaz’ın iki yakası gibi ömrünüz hep birleşsin, sonsuz mutluluklar..."
+                    class="editorial-input w-full px-3.5 py-2.5 rounded-xl focus:outline-none resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+                style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+                class="w-full py-3.5 rounded-full text-xs font-bold tracking-[0.15em] uppercase shadow-xl hover:brightness-105 transition active:scale-[0.98]">
+          🏮 Yanıtı Gönder &amp; Boğaz’a Fener Bırak
+        </button>
+      </form>
+
+      <!-- Canlı Kaligrafi Anı Defteri Kartları -->
+      <div id="guestbookCardsList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 pt-2 border-t border-[var(--border-gold)]"></div>
+    </section>
+
+    <footer class="editorial-card rounded-2xl py-4 px-5 text-center text-[11px] space-y-1">
+      <p class="font-serif italic text-base font-bold text-[var(--accent-gold)]">Mühür &amp; İz — Dijital Davetiye Stüdyosu</p>
+      <p class="text-[var(--text-secondary)]">İstanbul Boğazı &amp; Tarihi Yalı Koleksiyonu</p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SAĞDAN AÇILAN "ÖZELLEŞTİR" STÜDYO ÇEKMECESİ                        -->
+  <!-- ===================================================================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex justify-end">
+    <aside class="drawer-panel w-full max-w-md h-full bg-[#070D19] border-l border-[#E4C072]/35 text-[#FBF8F2] flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-[#E4C072]/25 flex items-center justify-between">
+        <div>
+          <span class="text-[9px] font-bold tracking-[0.28em] uppercase text-[#E4C072]">MÜHÜR &amp; İZ ATELIER</span>
+          <h3 class="font-serif italic text-2xl text-white">Boğaz Yalısı Özelleştir</h3>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+        <!-- Hızlı Eylemler -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="drawerReplayBtn"
+                  class="py-2.5 px-2 rounded-xl bg-[#E4C072]/15 border border-[#E4C072]/40 text-[#F8E4B4] font-semibold hover:bg-[#E4C072]/25 transition">
+            ↺ Kapıyı İzle
+          </button>
+          <button type="button" id="drawerCleanGuestBtn"
+                  class="py-2.5 px-2 rounded-xl bg-white/10 border border-white/15 text-white font-semibold hover:bg-white/15 transition">
+            👁 Misafir Gör
+          </button>
+          <button type="button" id="drawerResetAllBtn"
+                  class="py-2.5 px-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 font-semibold hover:bg-rose-500/25 transition">
+            ⟲ Sıfırla
+          </button>
+        </div>
+
+        <!-- 1. 3 Boğaz & Saray Atmosfer Paleti -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E4C072]">1. Boğaz &amp; Saray Atmosferi</label>
+          <div id="themeSelectorGrid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- 2. Etkinlik Türü, İsimler, Aileler & Davet Sözü -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.05] border border-[#E4C072]/25">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E4C072]">2. Davet &amp; Çift Bilgileri</label>
+          <div class="grid grid-cols-3 gap-1.5" id="eventTypeGrid"></div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">1. İsim (Gelin)</span>
+              <input type="text" id="editBrideInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">2. İsim (Damat)</span>
+              <input type="text" id="editGroomInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">Gelin Ailesi (İsteğe bağlı)</span>
+              <input type="text" id="editBrideFamInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">Damat Ailesi (İsteğe bağlı)</span>
+              <input type="text" id="editGroomFamInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-[#DCE4F2] mb-1">Şiirsel Davet Sözü</span>
+            <textarea id="editVerseInp" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Tarih, Saat, Yalı Mekânı & Opsiyonel IBAN -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.05] border border-[#E4C072]/25">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E4C072]">3. Tarih, Yalı &amp; IBAN</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">Tarih</span>
+              <input type="date" id="editDateInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-[#DCE4F2] mb-1">Saat</span>
+              <input type="time" id="editTimeInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <span class="block text-[10px] text-[#DCE4F2] mb-1">Mekân / Yalı Adı</span>
+            <input type="text" id="editVenueInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+          </div>
+          <div>
+            <span class="block text-[10px] text-[#DCE4F2] mb-1">Açık Adres</span>
+            <input type="text" id="editAddressInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs text-white" />
+          </div>
+
+          <div class="pt-2 border-t border-white/10 space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-semibold text-[#F8E4B4]">IBAN Kartını Göster</span>
+              <input type="checkbox" id="editShowIbanChk" checked class="w-4 h-4 accent-[#E4C072]" />
+            </label>
+            <input type="text" id="editIbanInp" class="w-full px-3 py-2 rounded-xl bg-black/55 border border-[#E4C072]/30 text-xs font-mono text-white" />
+          </div>
+        </div>
+
+        <!-- 4. Gerçek İstanbul Fotoğrafları, Çerçeve, Odak, Zoom & Okuma Perdesi -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.05] border border-[#E4C072]/25">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#E4C072]">4. İstanbul Fotoğrafı &amp; Çerçeve</label>
+            <button type="button" id="hideCoverFrameBtn" class="text-[10px] text-[#E4C072]/85 underline">Çerçeveyi Gizle</button>
+          </div>
+
+          <button type="button" id="uploadCustomPhotoBtn"
+                  class="w-full py-2.5 px-3 rounded-xl bg-[#E4C072]/15 hover:bg-[#E4C072]/25 border border-dashed border-[#E4C072]/50 text-[#F8E4B4] font-semibold transition">
+            📷 Kendi Fotoğrafını Yükle
+          </button>
+
+          <div id="istanbulPresetsGrid" class="grid grid-cols-3 gap-2"></div>
+          <div id="frameStyleGrid" class="grid grid-cols-2 gap-1.5 pt-1"></div>
+          <div id="focalPointGrid" class="grid grid-cols-3 gap-1.5"></div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] text-[#DCE4F2]">
+              <span>Yakınlaştırma (Zoom)</span>
+              <span id="zoomValueBadge">100%</span>
+            </div>
+            <input type="range" id="zoomRangeSlider" min="100" max="155" value="100" class="w-full accent-[#E4C072]" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] text-[#DCE4F2]">
+              <span>Arka Plan Okuma Perdesi (Kontrast)</span>
+              <span id="scrimOpacityBadge">85%</span>
+            </div>
+            <input type="range" id="scrimOpacitySlider" min="45" max="100" value="85" class="w-full accent-[#E4C072]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-[#E4C072]/25 bg-[#050A14]">
+        <button type="button" id="saveAndCloseDrawerBtn"
+                style="background: var(--btn-primary-bg); color: var(--btn-primary-text);"
+                class="w-full py-3 rounded-full text-xs font-bold tracking-[0.15em] uppercase shadow-xl">
+          ✓ Kaydet &amp; Kapat
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#070D19]/95 border border-[#E4C072]/60 text-[#F8E4B4] text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 3 BOĞAZ & SARAY ATMOSFERİ (YÜKSEK KONTRAST GARANTİLİ) + 6 İSTANBUL FOTOĞRAFI
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_istanbul_yali_highcontrast_v3';
+
+    const PALACE_THEMES = {
+      moonlightNavy: {
+        id: 'moonlightNavy',
+        name: 'Boğaz Mehtabı & Lacivert Saray',
+        desc: 'Derin Boğaz laciverti kadife kartlar ve şampanya altını tipografi',
+        bgBase: '#070d19',
+        surfaceCard: 'rgba(7, 13, 25, 0.91)',
+        surfaceInner: 'rgba(255, 255, 255, 0.06)',
+        textPrimary: '#FBF8F2',
+        textSecondary: '#DCE4F2',
+        accentGold: '#E4C072',
+        accentGoldStrong: '#FFF0C2',
+        borderGold: 'rgba(228, 192, 114, 0.42)',
+        pillBg: 'rgba(7, 13, 25, 0.92)',
+        scrimGradient: 'linear-gradient(180deg, rgba(5, 10, 20, 0.56) 0%, rgba(7, 13, 25, 0.64) 50%, rgba(4, 8, 16, 0.88) 100%)',
+        btnPrimaryBg: 'linear-gradient(135deg, #E8C77B 0%, #B88B38 100%)',
+        btnPrimaryText: '#09111E',
+        inputBg: 'rgba(4, 9, 18, 0.72)',
+        imgFilter: 'brightness(0.84) contrast(1.06) saturate(1.08)'
+      },
+      ciraganSunset: {
+        id: 'ciraganSunset',
+        name: 'Çırağan Günbatımı & Gül Altın',
+        desc: 'Koyu bordo-mürdüm kadife kartlar, gül altın ve sıcak fildişi yazılar',
+        bgBase: '#1d0a12',
+        surfaceCard: 'rgba(30, 11, 19, 0.91)',
+        surfaceInner: 'rgba(255, 235, 228, 0.07)',
+        textPrimary: '#FFF9F6',
+        textSecondary: '#F0D5DC',
+        accentGold: '#EEB492',
+        accentGoldStrong: '#FFE6D6',
+        borderGold: 'rgba(238, 180, 146, 0.44)',
+        pillBg: 'rgba(30, 11, 19, 0.92)',
+        scrimGradient: 'linear-gradient(180deg, rgba(24, 9, 15, 0.54) 0%, rgba(36, 13, 22, 0.62) 50%, rgba(18, 6, 11, 0.88) 100%)',
+        btnPrimaryBg: 'linear-gradient(135deg, #F3BE9E 0%, #C47D59 100%)',
+        btnPrimaryText: '#1A080F',
+        inputBg: 'rgba(18, 6, 11, 0.72)',
+        imgFilter: 'brightness(0.86) contrast(1.05) sepia(0.14) saturate(1.16)'
+      },
+      dolmabahceMorning: {
+        id: 'dolmabahceMorning',
+        name: 'Dolmabahçe Sabahı & Mermer Beyaz',
+        desc: 'Yüksek opaklıkta mermer beyazı kartlar, derin lacivert mürekkep ve antik altın',
+        bgBase: '#f3ede2',
+        surfaceCard: 'rgba(253, 250, 243, 0.94)',
+        surfaceInner: 'rgba(19, 28, 46, 0.05)',
+        textPrimary: '#131C2E',
+        textSecondary: '#39465E',
+        accentGold: '#8F6A26',
+        accentGoldStrong: '#6E4F16',
+        borderGold: 'rgba(143, 106, 38, 0.42)',
+        pillBg: 'rgba(253, 250, 243, 0.95)',
+        scrimGradient: 'linear-gradient(180deg, rgba(243, 237, 226, 0.42) 0%, rgba(243, 237, 226, 0.55) 50%, rgba(243, 237, 226, 0.86) 100%)',
+        btnPrimaryBg: 'linear-gradient(135deg, #162238 0%, #263859 100%)',
+        btnPrimaryText: '#FBF8F2',
+        inputBg: 'rgba(255, 255, 255, 0.92)',
+        imgFilter: 'brightness(0.96) contrast(1.04) saturate(1.05)'
+      }
+    };
+
+    function createIstanbulFallbackSvg(title, subtitle) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091529"/><stop offset="60%" stop-color="#1A355B"/><stop offset="100%" stop-color="#070E1B"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/><circle cx="600" cy="340" r="140" fill="#F8E4B4" opacity="0.2"/><text x="600" y="390" fill="#E4C072" font-family="Georgia, serif" font-size="44" font-style="italic" text-anchor="middle">${title}</text><text x="600" y="445" fill="#FBF8F2" font-family="sans-serif" font-size="22" letter-spacing="6" text-anchor="middle">${subtitle}</text></svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    const ISTANBUL_PHOTOS = [
+      {
+        id: 'ortakoy-bridge',
+        shortLabel: 'Ortaköy & Köprü',
+        title: 'Ortaköy Camii & Boğaziçi Köprüsü',
+        uri: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('Ortaköy Camii & Boğaziçi Köprüsü', 'İSTANBUL BOĞAZI')
+      },
+      {
+        id: 'maidens-tower',
+        shortLabel: 'Kız Kulesi',
+        title: 'Kız Kulesi & İstanbul Boğazı',
+        uri: 'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('Kız Kulesi & İstanbul Boğazı', 'ÜSKÜDAR · SALACAK')
+      },
+      {
+        id: 'galata-golden-horn',
+        shortLabel: 'Galata & Haliç',
+        title: 'Galata Kulesi & Haliç Akşamı',
+        uri: 'https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('Galata Kulesi & Haliç', 'TARİHİ YARIMADA')
+      },
+      {
+        id: 'dolmabahce-shore',
+        shortLabel: 'Dolmabahçe',
+        title: 'Dolmabahçe Sarayı & Boğaz Rıhtımı',
+        uri: 'https://images.unsplash.com/photo-1622587853578-dd1bf9608d26?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('Dolmabahçe Sarayı & Boğaz', 'BEŞİKTAŞ · İSTANBUL')
+      },
+      {
+        id: 'yali-mansions',
+        shortLabel: 'Tarihi Yalılar',
+        title: 'Boğaz’da Tarihi Yalılar & Kıyı',
+        uri: 'https://images.unsplash.com/photo-1589561454226-796a8aa89b05?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('Boğaz’da Tarihi Yalılar', 'BOĞAZİÇİ SAHİLİ')
+      },
+      {
+        id: 'bosphorus-ferry',
+        shortLabel: 'Boğaz Vapuru',
+        title: 'İstanbul Silüeti & Günbatımı Vapuru',
+        uri: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85',
+        fallback: createIstanbulFallbackSvg('İstanbul Silüeti & Boğaz', 'GÜNBATIMI')
+      }
+    ];
+
+    const EVENT_TYPES = ['Düğün Daveti', 'Nişan Töreni', 'Nikâh Daveti'];
+    const FRAME_STYLES = [
+      { id: 'full', label: 'Tam Ekran Atmosfer' },
+      { id: 'arch', label: 'Altın Kemer' },
+      { id: 'oval', label: 'Madalyon Oval' },
+      { id: 'editorial', label: 'Editoryal Kart' }
+    ];
+    const FOCAL_POINTS = [
+      { id: 'top', label: 'Üst Odak' },
+      { id: 'center', label: 'Merkez' },
+      { id: 'bottom', label: 'Alt Odak' }
+    ];
+
+    const DEFAULT_STATE = {
+      themeKey: 'moonlightNavy',
+      eventType: 'Düğün Daveti',
+      brideName: 'Ece',
+      groomName: 'Kerem',
+      brideFamily: '',
+      groomFamily: '',
+      verse: 'İstanbul Boğazı’nın iki yakasını birleştiren bu büyülü gecede, yalı rıhtımında mutluluğumuza tanıklık etmenizi dileriz.',
+      date: '2026-09-26',
+      time: '19:00',
+      venue: 'Esma Sultan Yalısı',
+      address: 'Muallim Naci Cad. Yalı Çıkmazı No:20, Ortaköy / Beşiktaş, İstanbul',
+      showIban: true,
+      iban: 'TR48 0006 2001 7890 0006 5432 10',
+      customPhotoUrl: '',
+      presetId: 'ortakoy-bridge',
+      showCoverFrame: true,
+      frameStyle: 'arch',
+      focalPoint: 'center',
+      zoom: 100,
+      scrimStrength: 85,
+      soundOn: true,
+      program: [
+        { time: '19:00', title: 'Rıhtımda Karşılama & Boğaz Kokteyli' },
+        { time: '20:00', title: 'Nikâh Töreni' },
+        { time: '21:00', title: 'Boğaz Yemeği & İlk Dans' },
+        { time: '23:30', title: 'Gece Kutlaması' }
+      ],
+      wishes: [
+        { name: 'Selin & Arda Kaya', status: 'Katılıyorum', count: '2 Kişi', note: 'Boğaz’ın iki yakası gibi ömrünüz hep birleşsin, sonsuz mutluluklar!' },
+        { name: 'Deniz & Mert Yılmaz', status: 'Katılıyorum', count: '2 Kişi', note: 'Tarihi yalı rıhtımında bu büyülü geceye tanıklık etmek için sabırsızlanıyoruz.' }
+      ]
+    };
+
+    let state = { ...DEFAULT_STATE };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_DAYS = ['PAZAR', 'PAZARTESİ', 'SALI', 'ÇARŞAMBA', 'PERŞEMBE', 'CUMA', 'CUMARTESİ'];
+
+    // =========================================================================
+    // 2. CANVAS ÜZERİNDE ALTIN TOZ & BOĞAZ DİLEK FENERLERİ ANİMASYONU
+    // =========================================================================
+    const pCanvas = document.getElementById('bosphorusParticlesCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+    let cdpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let lanterns = [];
+    let sparkles = [];
+
+    function setupCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      pCanvas.width = cw * cdpr;
+      pCanvas.height = ch * cdpr;
+      pCtx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+
+      sparkles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: 1 + Math.random() * 1.8,
+        vy: -0.15 - Math.random() * 0.2,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      if (lanterns.length === 0) {
+        lanterns = Array.from({ length: 6 }, (_, i) => ({
+          x: cw * (0.15 + i * 0.14),
+          y: ch * (0.35 + (i % 3) * 0.16),
+          vy: 0.22 + Math.random() * 0.16,
+          sway: Math.random() * Math.PI * 2,
+          size: 7 + Math.random() * 3.5,
+          label: ''
+        }));
+      }
+    }
+
+    function addWishLantern(guestName) {
+      lanterns.push({
+        x: cw * (0.30 + Math.random() * 0.40),
+        y: ch * 0.78,
+        vy: 0.56,
+        sway: 0,
+        size: 11,
+        label: guestName
+      });
+    }
+
+    let animTick = 0;
+    function renderParticles() {
+      animTick += 0.02;
+      pCtx.clearRect(0, 0, cw, ch);
+
+      for (let i = 0; i < sparkles.length; i++) {
+        const s = sparkles[i];
+        s.y += s.vy;
+        if (s.y < -10) { s.y = ch + 10; s.x = Math.random() * cw; }
+        const alpha = 0.2 + 0.3 * (0.5 + 0.5 * Math.sin(animTick * 2 + s.phase));
+        pCtx.fillStyle = `rgba(248, 228, 180, ${alpha})`;
+        pCtx.beginPath();
+        pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        pCtx.fill();
+      }
+
+      for (let i = 0; i < lanterns.length; i++) {
+        const l = lanterns[i];
+        l.y -= l.vy;
+        l.sway += 0.024;
+        const lx = l.x + Math.sin(l.sway) * 14;
+        if (l.y < -45) {
+          l.y = ch * 0.80;
+          l.x = cw * (0.14 + Math.random() * 0.72);
+          l.label = '';
+        }
+
+        pCtx.save();
+        const g = pCtx.createRadialGradient(lx, l.y, 1, lx, l.y, l.size * 2.4);
+        g.addColorStop(0, 'rgba(255, 243, 198, 0.92)');
+        g.addColorStop(0.5, 'rgba(228, 192, 114, 0.36)');
+        g.addColorStop(1, 'transparent');
+        pCtx.fillStyle = g;
+        pCtx.beginPath();
+        pCtx.arc(lx, l.y, l.size * 2.4, 0, Math.PI * 2);
+        pCtx.fill();
+
+        pCtx.fillStyle = '#FFEAB8';
+        pCtx.beginPath();
+        pCtx.roundRect(lx - l.size * 0.45, l.y - l.size * 0.6, l.size * 0.9, l.size * 1.2, 3);
+        pCtx.fill();
+
+        if (l.label) {
+          pCtx.font = 'italic 700 14px "Cormorant Garamond", Georgia, serif';
+          pCtx.fillStyle = '#FFF9E6';
+          pCtx.textAlign = 'center';
+          pCtx.shadowColor = 'rgba(0,0,0,0.9)';
+          pCtx.shadowBlur = 8;
+          pCtx.fillText(`✦ ${l.label}`, lx, l.y - l.size - 6);
+        }
+        pCtx.restore();
+      }
+
+      requestAnimationFrame(renderParticles);
+    }
+
+    window.addEventListener('resize', setupCanvas);
+
+    // =========================================================================
+    // 3. WEB AUDIO API: SARAY ÇANI, FERFORJE KAPI & BOĞAZ HARMONİSİ
+    // =========================================================================
+    const PalaceAudio = (() => {
+      let ctx = null, playing = false, timer = null, step = 0;
+      const CHORDS = [
+        [293.66, 440.00, 587.33],
+        [329.63, 493.88, 659.25],
+        [349.23, 523.25, 698.46],
+        [293.66, 440.00, 587.33]
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playLoop() {
+        if (!playing || !state.soundOn) return;
+        try {
+          ensureCtx();
+          const now = ctx.currentTime;
+          CHORDS[step % CHORDS.length].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            g.gain.setValueAtTime(0.0001, now + idx * 0.09);
+            g.gain.linearRampToValueAtTime(0.022, now + idx * 0.09 + 0.12);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 2.5);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 2.6);
+          });
+          step++;
+          timer = setTimeout(playLoop, 2500);
+        } catch (e) {}
+      }
+
+      return {
+        playGateOpen() {
+          if (!state.soundOn) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            [587.33, 880.00, 1174.66, 1479.98].forEach((f, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + i * 0.08);
+              g.gain.setValueAtTime(0.0001, now + i * 0.08);
+              g.gain.linearRampToValueAtTime(0.05 / (i * 0.3 + 1), now + i * 0.08 + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 2.6);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + i * 0.08);
+              osc.stop(now + i * 0.08 + 2.7);
+            });
+            if (!playing) {
+              playing = true;
+              playLoop();
+            }
+          } catch (e) {}
+        },
+        playChime() {
+          if (!state.soundOn) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1174.66, now);
+            g.gain.setValueAtTime(0.035, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.0);
+          } catch (e) {}
+        },
+        toggle() {
+          state.soundOn = !state.soundOn;
+          if (!state.soundOn) {
+            playing = false;
+            clearTimeout(timer);
+          } else {
+            playing = true;
+            playLoop();
+          }
+          saveState();
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. UI SENKRONİZASYON, KONTRAST UYGULAMA & YALI KAPISI 3D AÇILIŞI
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyThemeVariables() {
+      const t = PALACE_THEMES[state.themeKey] || PALACE_THEMES.moonlightNavy;
+      const r = document.documentElement.style;
+      r.setProperty('--bg-base', t.bgBase);
+      r.setProperty('--surface-card', t.surfaceCard);
+      r.setProperty('--surface-inner', t.surfaceInner);
+      r.setProperty('--text-primary', t.textPrimary);
+      r.setProperty('--text-secondary', t.textSecondary);
+      r.setProperty('--accent-gold', t.accentGold);
+      r.setProperty('--accent-gold-strong', t.accentGoldStrong);
+      r.setProperty('--border-gold', t.borderGold);
+      r.setProperty('--pill-bg', t.pillBg);
+      r.setProperty('--scrim-gradient', t.scrimGradient);
+      r.setProperty('--btn-primary-bg', t.btnPrimaryBg);
+      r.setProperty('--btn-primary-text', t.btnPrimaryText);
+      r.setProperty('--input-bg', t.inputBg);
+
+      const bgImg = document.getElementById('istanbulBackdropPhoto');
+      const scrim = document.getElementById('istanbulReadabilityScrim');
+      if (bgImg) bgImg.style.filter = t.imgFilter;
+      if (scrim) scrim.style.opacity = String((Number(state.scrimStrength) || 85) / 100);
+    }
+
+    function getSelectedPhoto() {
+      if (state.customPhotoUrl) {
+        return {
+          uri: state.customPhotoUrl,
+          fallback: ISTANBUL_PHOTOS[0].fallback,
+          title: 'Özel Yüklenen Fotoğraf'
+        };
+      }
+      return ISTANBUL_PHOTOS.find(p => p.id === state.presetId) || ISTANBUL_PHOTOS[0];
+    }
+
+    function getFormattedDateTr() {
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(d.getTime())) return '26 EYLÜL 2026 · CUMARTESİ';
+      return `${d.getDate()} ${TR_MONTHS[d.getMonth()]} ${d.getFullYear()} · ${TR_DAYS[d.getDay()]}`;
+    }
+
+    function renderGateQuickScenePills() {
+      const container = document.getElementById('gateQuickScenePills');
+      if (!container) return;
+      container.innerHTML = ISTANBUL_PHOTOS.slice(0, 4).map(p => {
+        const active = !state.customPhotoUrl && state.presetId === p.id;
+        return `
+          <button type="button" data-scene-id="${p.id}"
+                  class="px-2.5 py-1 rounded-full text-[10px] font-bold border transition ${active ? 'bg-[#E4C072] text-[#070D19] border-[#FFF6D6]' : 'bg-white/10 text-[#FBF8F2] border-[#E4C072]/35 hover:bg-white/20'}">
+            ${p.shortLabel}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-scene-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.customPhotoUrl = '';
+          state.presetId = btn.dataset.sceneId;
+          renderDrawerControls();
+          syncAllUI();
+        });
+      });
+    }
+
+    function renderCoverPhotoFrame() {
+      const photo = getSelectedPhoto();
+      const bgImg = document.getElementById('istanbulBackdropPhoto');
+      if (bgImg) {
+        bgImg.onerror = () => { bgImg.src = photo.fallback; };
+        if (bgImg.src !== photo.uri) bgImg.src = photo.uri;
+      }
+
+      const box = document.getElementById('coverPhotoFrameBox');
+      if (!state.showCoverFrame) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      const posY = state.verticalFocus === 'top' ? '15%' : state.verticalFocus === 'bottom' ? '85%' : '50%';
+      const zoomScale = (Number(state.zoom) || 100) / 100;
+      const imgStyle = `object-position: center ${posY}; transform: scale(${zoomScale}); transition: transform 0.25s ease;`;
+      const errAttr = `onerror="this.onerror=null;this.src='${photo.fallback}';"`;
+
+      if (state.frameStyle === 'full') {
+        box.className = 'w-full h-56 sm:h-64 rounded-3xl overflow-hidden border border-[var(--border-gold)] shadow-xl';
+        box.innerHTML = `<img src="${photo.uri}" ${errAttr} alt="${photo.title}" style="${imgStyle}" class="w-full h-full object-cover" />`;
+      } else if (state.frameStyle === 'oval') {
+        box.className = 'w-48 h-60 sm:w-56 sm:h-68 mx-auto rounded-full p-1.5 border-2 border-[var(--accent-gold)] shadow-2xl overflow-hidden';
+        box.innerHTML = `<img src="${photo.uri}" ${errAttr} alt="${photo.title}" style="${imgStyle}" class="w-full h-full object-cover rounded-full" />`;
+      } else if (state.frameStyle === 'editorial') {
+        box.className = 'editorial-subbox w-full max-w-xs mx-auto p-3 rounded-2xl shadow-xl';
+        box.innerHTML = `<div class="overflow-hidden rounded-xl h-52"><img src="${photo.uri}" ${errAttr} alt="${photo.title}" style="${imgStyle}" class="w-full h-full object-cover" /></div>`;
+      } else {
+        // Altın Kemer
+        box.className = 'w-48 h-60 sm:w-56 sm:h-68 mx-auto rounded-t-full p-1.5 border-2 border-[var(--accent-gold)] shadow-2xl overflow-hidden';
+        box.innerHTML = `<img src="${photo.uri}" ${errAttr} alt="${photo.title}" style="${imgStyle}" class="w-full h-full object-cover rounded-t-full" />`;
+      }
+    }
+
+    function syncAllUI() {
+      saveState();
+      applyThemeVariables();
+      renderGateQuickScenePills();
+      renderCoverPhotoFrame();
+
+      const b = state.brideName.trim() || 'Ece';
+      const g = state.groomName.trim() || 'Kerem';
+      const couple = `${b} & ${g}`;
+      const initials = `${b[0] || 'E'} & ${g[0] || 'K'}`;
+      const dateStr = getFormattedDateTr();
+
+      // Kapı üzerindeki yazılar
+      document.getElementById('gateCrestInitials').textContent = initials;
+      document.getElementById('gateCoupleNamesText').textContent = couple;
+      document.getElementById('gateDateVenueSubtitle').textContent = `${dateStr.split(' · ')[0]} · ${state.venue.toUpperCase()}`;
+
+      // Ana davetiye yazıları
+      document.getElementById('invEventTypeHeading').textContent = state.eventType.toUpperCase();
+      document.getElementById('invCoupleMainHeading').textContent = couple;
+      document.getElementById('invQuoteParagraph').textContent = `“${state.verse}”`;
+      document.getElementById('invDateBanner').textContent = dateStr;
+      document.getElementById('invTimeVenueBanner').textContent = `Saat ${state.time} · ${state.venue}`;
+
+      const famGrid = document.getElementById('invFamilyNamesGrid');
+      if (state.brideFamily.trim() || state.groomFamily.trim()) {
+        famGrid.classList.remove('hidden');
+        famGrid.innerHTML = `
+          <div><span class="block text-[9px] font-sans uppercase tracking-widest opacity-75">Gelin Ailesi</span><strong class="font-semibold">${state.brideFamily || '-'}</strong></div>
+          <div><span class="block text-[9px] font-sans uppercase tracking-widest opacity-75">Damat Ailesi</span><strong class="font-semibold">${state.groomFamily || '-'}</strong></div>
+        `;
+      } else {
+        famGrid.classList.add('hidden');
+      }
+
+      // Program listesi
+      document.getElementById('invProgramRows').innerHTML = state.program.map(item => `
+        <div class="flex items-baseline justify-between gap-3 py-2 border-b border-[var(--border-gold)] last:border-none">
+          <span class="font-serif text-lg sm:text-xl font-semibold text-[var(--text-primary)]">${item.title}</span>
+          <span class="text-xs font-bold tracking-wider text-[var(--accent-gold)] shrink-0">${item.time}</span>
+        </div>
+      `).join('');
+
+      // Mekân & Harita
+      document.getElementById('invVenueHeading').textContent = state.venue;
+      document.getElementById('invAddressHeading').textContent = state.address;
+      document.getElementById('invMapsLinkBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venue + ' ' + state.address)}`;
+
+      // Opsiyonel IBAN Kartı
+      const ibanBox = document.getElementById('invIbanContainer');
+      if (state.showIban) {
+        ibanBox.classList.remove('hidden');
+        document.getElementById('invIbanRecipient').textContent = couple;
+        document.getElementById('invIbanCodeText').textContent = state.iban;
+      } else {
+        ibanBox.classList.add('hidden');
+      }
+
+      // Canlı Anı Defteri Kartları
+      document.getElementById('guestbookCardsList').innerHTML = state.wishes.map(w => `
+        <div class="editorial-subbox p-3.5 rounded-2xl space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[var(--accent-gold)]">🏮 ${w.name}</span>
+            <span class="font-medium text-[var(--text-secondary)]">${w.status} · ${w.count}</span>
+          </div>
+          <p class="font-serif italic text-base sm:text-lg leading-snug text-[var(--text-primary)]">“${w.note}”</p>
+        </div>
+      `).join('');
+
+      document.getElementById('soundToggleIcon').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    function openYaliGate() {
+      const gate = document.getElementById('yaliGateStage');
+      PalaceAudio.playGateOpen();
+      gate.classList.add('is-open');
+      document.body.classList.add('gate-is-open');
+      document.getElementById('replayGateBtn').classList.remove('hidden');
+    }
+
+    function replayYaliGate() {
+      const gate = document.getElementById('yaliGateStage');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      gate.classList.remove('is-open');
+      document.body.classList.remove('gate-is-open');
+      document.getElementById('replayGateBtn').classList.add('hidden');
+    }
+
+    function updateCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 5. ÖZELLEŞTİRME ÇEKMECESİ KONTROLLERİ & OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    function renderDrawerControls() {
+      // 1. 3 Boğaz Atmosferi
+      const tGrid = document.getElementById('themeSelectorGrid');
+      tGrid.innerHTML = Object.values(PALACE_THEMES).map(t => {
+        const active = t.id === state.themeKey;
+        return `
+          <button type="button" data-theme-key="${t.id}" class="p-3 rounded-2xl text-left border transition flex items-center gap-3 ${active ? 'bg-[#E4C072]/20 border-[#E4C072]' : 'bg-black/45 border-white/10 hover:border-[#E4C072]/45'}">
+            <span class="w-8 h-8 rounded-full border border-white/30 shrink-0" style="background:linear-gradient(135deg, ${t.bgBase} 52%, ${t.accentGold} 52%);"></span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-white">${t.name}</span>
+              <span class="block text-[10px] text-[#DCE4F2] truncate">${t.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      tGrid.querySelectorAll('[data-theme-key]').forEach(btn => btn.addEventListener('click', () => {
+        state.themeKey = btn.dataset.themeKey;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+
+      // 2. Etkinlik Türü
+      const evGrid = document.getElementById('eventTypeGrid');
+      evGrid.innerHTML = EVENT_TYPES.map(ev => {
+        const active = ev === state.eventType;
+        return `<button type="button" data-ev-val="${ev}" class="py-2 px-2 rounded-xl text-[10px] font-bold transition ${active ? 'bg-[#E4C072] text-[#070D19]' : 'bg-black/45 border border-white/10 text-[#DCE4F2]'}">${ev}</button>`;
+      }).join('');
+      evGrid.querySelectorAll('[data-ev-val]').forEach(btn => btn.addEventListener('click', () => {
+        state.eventType = btn.dataset.evVal;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+
+      // 3. 6 Gerçek İstanbul Fotoğrafı
+      const pGrid = document.getElementById('istanbulPresetsGrid');
+      pGrid.innerHTML = ISTANBUL_PHOTOS.map(p => {
+        const active = state.showCoverFrame && !state.customPhotoUrl && state.presetId === p.id;
+        return `
+          <button type="button" data-ist-id="${p.id}" class="text-left group space-y-1">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border ${active ? 'ring-2 ring-[#E4C072] border-[#E4C072]' : 'border-white/15 opacity-85 group-hover:opacity-100'}">
+              <img src="${p.uri}" onerror="this.onerror=null;this.src='${p.fallback}';" alt="${p.title}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[9px] text-[#DCE4F2] truncate">${p.title}</span>
+          </button>`;
+      }).join('');
+      pGrid.querySelectorAll('[data-ist-id]').forEach(btn => btn.addEventListener('click', () => {
+        state.showCoverFrame = true;
+        state.customPhotoUrl = '';
+        state.presetId = btn.dataset.istId;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+
+      // 4. Çerçeve Stilleri
+      const fGrid = document.getElementById('frameStyleGrid');
+      fGrid.innerHTML = FRAME_STYLES.map(fs => {
+        const active = fs.id === state.frameStyle;
+        return `<button type="button" data-f-id="${fs.id}" class="py-2 px-2 rounded-xl text-[10px] font-bold transition ${active ? 'bg-[#E4C072] text-[#070D19]' : 'bg-black/45 border border-white/10 text-[#DCE4F2]'}">${fs.label}</button>`;
+      }).join('');
+      fGrid.querySelectorAll('[data-f-id]').forEach(btn => btn.addEventListener('click', () => {
+        state.showCoverFrame = true;
+        state.frameStyle = btn.dataset.fId;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+
+      // 5. Dikey Odak
+      const fpGrid = document.getElementById('focalPointGrid');
+      fpGrid.innerHTML = FOCAL_POINTS.map(fp => {
+        const active = fp.id === state.focalPoint;
+        return `<button type="button" data-fp-id="${fp.id}" class="py-1.5 px-2 rounded-xl text-[10px] font-semibold transition ${active ? 'bg-[#E4C072]/25 border border-[#E4C072] text-[#F8E4B4]' : 'bg-black/45 border border-white/10 text-[#DCE4F2]'}">${fp.label}</button>`;
+      }).join('');
+      fpGrid.querySelectorAll('[data-fp-id]').forEach(btn => btn.addEventListener('click', () => {
+        state.focalPoint = btn.dataset.fpId;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+    }
+
+    function hydrateInputs() {
+      document.getElementById('editBrideInp').value = state.brideName;
+      document.getElementById('editGroomInp').value = state.groomName;
+      document.getElementById('editBrideFamInp').value = state.brideFamily;
+      document.getElementById('editGroomFamInp').value = state.groomFamily;
+      document.getElementById('editVerseInp').value = state.verse;
+      document.getElementById('editDateInp').value = state.date;
+      document.getElementById('editTimeInp').value = state.time;
+      document.getElementById('editVenueInp').value = state.venue;
+      document.getElementById('editAddressInp').value = state.address;
+      document.getElementById('editShowIbanChk').checked = state.showIban;
+      document.getElementById('editIbanInp').value = state.iban;
+      document.getElementById('zoomRangeSlider').value = state.zoom;
+      document.getElementById('zoomValueBadge').textContent = `${state.zoom}%`;
+      document.getElementById('scrimOpacitySlider').value = state.scrimStrength;
+      document.getElementById('scrimOpacityBadge').textContent = `${state.scrimStrength}%`;
+    }
+
+    // Olay Dinleyicileri
+    document.getElementById('crestOpenTriggerBtn').addEventListener('click', openYaliGate);
+    document.getElementById('openGateActionBtn').addEventListener('click', openYaliGate);
+    document.getElementById('replayGateBtn').addEventListener('click', replayYaliGate);
+    document.getElementById('drawerReplayBtn').addEventListener('click', () => {
+      document.getElementById('drawerBackdrop').classList.remove('is-open');
+      replayYaliGate();
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      PalaceAudio.toggle();
+      syncAllUI();
+      showToast(state.soundOn ? 'Saray çanı & Boğaz harmonisi açık 🔊' : 'Sessiz mod aktif 🔇');
+    });
+
+    // Misafir Gibi Gör (Temiz Önizleme)
+    document.getElementById('drawerCleanGuestBtn').addEventListener('click', () => {
+      document.getElementById('drawerBackdrop').classList.remove('is-open');
+      document.getElementById('headerRightControls').classList.add('hidden');
+      document.getElementById('studioLogoBadge').classList.add('hidden');
+      document.getElementById('exitGuestModeBtn').classList.remove('hidden');
+      showToast('Misafir görünümü aktif');
+    });
+    document.getElementById('exitGuestModeBtn').addEventListener('click', () => {
+      document.getElementById('headerRightControls').classList.remove('hidden');
+      document.getElementById('studioLogoBadge').classList.remove('hidden');
+      document.getElementById('exitGuestModeBtn').classList.add('hidden');
+    });
+
+    // Sıfırla
+    document.getElementById('drawerResetAllBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      hydrateInputs();
+      renderDrawerControls();
+      syncAllUI();
+      showToast('Varsayılan ayarlara dönüldü ⟲');
+    });
+
+    // Çekmece Aç/Kapa
+    const drawerEl = document.getElementById('drawerBackdrop');
+    document.getElementById('openDrawerBtn').addEventListener('click', () => drawerEl.classList.add('is-open'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawerEl.classList.remove('is-open'));
+    document.getElementById('saveAndCloseDrawerBtn').addEventListener('click', () => {
+      drawerEl.classList.remove('is-open');
+      showToast('Tasarım kaydedildi ✓');
+    });
+
+    // Form alanları canlı senkronizasyon
+    document.getElementById('editBrideInp').addEventListener('input', e => { state.brideName = e.target.value; syncAllUI(); });
+    document.getElementById('editGroomInp').addEventListener('input', e => { state.groomName = e.target.value; syncAllUI(); });
+    document.getElementById('editBrideFamInp').addEventListener('input', e => { state.brideFamily = e.target.value; syncAllUI(); });
+    document.getElementById('editGroomFamInp').addEventListener('input', e => { state.groomFamily = e.target.value; syncAllUI(); });
+    document.getElementById('editVerseInp').addEventListener('input', e => { state.verse = e.target.value; syncAllUI(); });
+    document.getElementById('editDateInp').addEventListener('change', e => { state.date = e.target.value; syncAllUI(); });
+    document.getElementById('editTimeInp').addEventListener('change', e => { state.time = e.target.value; syncAllUI(); });
+    document.getElementById('editVenueInp').addEventListener('input', e => { state.venue = e.target.value; syncAllUI(); });
+    document.getElementById('editAddressInp').addEventListener('input', e => { state.address = e.target.value; syncAllUI(); });
+    document.getElementById('editShowIbanChk').addEventListener('change', e => { state.showIban = e.target.checked; syncAllUI(); });
+    document.getElementById('editIbanInp').addEventListener('input', e => { state.iban = e.target.value; syncAllUI(); });
+
+    // Özel Fotoğraf Yükleme, Çerçeve Gizleme, Zoom & Kontrast Perdesi
+    document.getElementById('uploadCustomPhotoBtn').addEventListener('click', () => document.getElementById('customPhotoFileInput').click());
+    document.getElementById('customPhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.showCoverFrame = true;
+          state.customPhotoUrl = ev.target.result;
+          renderDrawerControls();
+          syncAllUI();
+          showToast('Özel fotoğraf yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('hideCoverFrameBtn').addEventListener('click', () => {
+      state.showCoverFrame = !state.showCoverFrame;
+      document.getElementById('hideCoverFrameBtn').textContent = state.showCoverFrame ? 'Çerçeveyi Gizle' : 'Çerçeveyi Göster';
+      renderDrawerControls();
+      syncAllUI();
+    });
+
+    document.getElementById('zoomRangeSlider').addEventListener('input', e => {
+      state.zoom = Number(e.target.value);
+      document.getElementById('zoomValueBadge').textContent = `${state.zoom}%`;
+      syncAllUI();
+    });
+
+    document.getElementById('scrimOpacitySlider').addEventListener('input', e => {
+      state.scrimStrength = Number(e.target.value);
+      document.getElementById('scrimOpacityBadge').textContent = `${state.scrimStrength}%`;
+      syncAllUI();
+    });
+
+    // IBAN Kopyala
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = state.iban.trim();
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      PalaceAudio.playChime();
+      showToast('IBAN panoya kopyalandı 📋');
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('invIcsBtn').addEventListener('click', () => {
+      const couple = `${state.brideName} & ${state.groomName}`;
+      const start = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Istanbul Bogazi Yali//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${couple} - ${state.eventType}`,
+        `LOCATION:${state.venue}, ${state.address}`,
+        `DESCRIPTION:${state.verse}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${couple.replace(/\s+/g, '-')}-Bogaz-Yalisi-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    });
+
+    // LCV & Boğaz'a Dilek Feneri Bırakma
+    document.getElementById('wishLanternForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpNameField').value.trim();
+      const status = document.getElementById('rsvpStatusField').value;
+      const count = document.getElementById('rsvpCountField').value;
+      const note = document.getElementById('rsvpMessageField').value.trim();
+      if (!name || !note) return;
+
+      state.wishes.unshift({ name, status, count, note });
+      syncAllUI();
+      e.target.reset();
+      addWishLantern(name);
+      PalaceAudio.playChime();
+      showToast(`🏮 "${name}" adına İstanbul Boğazı gökyüzüne dilek feneri bırakıldı!`);
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // Başlangıç
+    setupCanvas();
+    renderParticles();
+    hydrateInputs();
+    renderDrawerControls();
+    syncAllUI();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "drawerBackdrop", "applyBtn": "saveAndCloseDrawerBtn", "openBtn": "openDrawerBtn", "themeAttrs": ["data-theme-key", "data-ev-val", "data-f-id", "data-fp-id", "data-ist-id", "data-scene-id"], "coverSlot": "cover", "files": {"cover": "customPhotoFileInput"}, "rsvp": {"form": "wishLanternForm", "name": "rsvpNameField", "status": "rsvpStatusField", "count": "rsvpCountField", "note": "rsvpMessageField", "wall": "guestbookCardsList"}, "hide": ["openDrawerBtn"], "titleIds": ["editBrideInp", "editGroomInp"], "metaIds": ["editDateInp", "editVenueInp"], "id": "istanbul-bogazi"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

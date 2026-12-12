@@ -60,6 +60,8 @@ window.I18N_DE = {
 "Davetiyelerim":"Meine Einladungen",
 "DENİZDE YÜZEN TEKNE":"SEGELBOOT AUF DEM MEER",
 "Denizde Yüzen Tekne":"Segelboot auf dem Meer",
+"İSTANBUL BOĞAZI":"BOSPORUS ISTANBUL",
+"İstanbul Boğazı & Yalı Kapısı":"Bosporus Istanbul & Yalı-Tor",
 "Fenerli bir teknenin gece denizinde yol aldığı, kıyı temalı, haritalı düğün davetiyesi.":"Eine Hochzeitseinladung im Küstenstil mit Karte, in der ein Boot mit Laterne durch die Nacht segelt.",
 "YILDIZ YAĞMURU":"STERNENREGEN",
 "Yıldız Yağmuru":"Sternenregen",
