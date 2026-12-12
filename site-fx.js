@@ -64,7 +64,7 @@
   ];
   var TAGS = {
     'yaprak': 'doga', 'muhurlu-zarf': 'acik nostalji', 'davetiye': 'doga', 'nisan': 'nisan', 'sonsuz-iplik': 'acik', 'sakli-hatira': 'koyu',
-    'altin-kintsugi': 'koyu', 'sutun-perdesi': 'acik', 'denizde-tekne': 'koyu doga', 'istanbul-bogazi': 'koyu doga', 'yildiz-yagmuru': 'koyu', 'kintsugi-mermer': 'acik',
+    'altin-kintsugi': 'koyu', 'sutun-perdesi': 'acik', 'denizde-tekne': 'koyu doga', 'istanbul-bogazi': 'koyu doga', 'mumlu-pasta': 'koyu', 'yildiz-yagmuru': 'koyu', 'kintsugi-mermer': 'acik',
     'polaroid-film': 'nostalji', 'aydinger-zarf': 'acik nostalji'
   };
   var sec = document.getElementById('temalar');
@@ -73,7 +73,7 @@
     var tabs = document.createElement('div'); tabs.style.cssText = 'display:flex;gap:8px;margin:0 0 10px';
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px';
     grid.parentNode.insertBefore(tabs, grid); grid.parentNode.insertBefore(bar, grid);
-    var EV = [{ id: 'dugun', tr: 'Düğün', en: 'Wedding', de: 'Hochzeit' }, { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }];
+    var EV = [{ id: 'dugun', tr: 'Düğün', en: 'Wedding', de: 'Hochzeit' }, { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }, { id: 'dogum', tr: 'Doğum günü', en: 'Birthday', de: 'Geburtstag' }];
     var hrefOf = function (a) { return a.getAttribute('href') || ''; };
     cards.forEach(function (a) { a.setAttribute('data-h0', hrefOf(a)); });
     var tagOf = function (a) { var m = /([a-z-]+)\.html/.exec(a.getAttribute('href') || ''); return (m && TAGS[m[1]]) || ''; };
@@ -104,8 +104,9 @@
         var show = cur === 'all' || (' ' + tagOf(a) + ' ').indexOf(' ' + cur + ' ') >= 0 || (cur === 'all');
         var h0 = a.getAttribute('data-h0'), plain = /(studyo|davetiye)\.html/.test(h0);
         if (h0.indexOf('studyo') >= 0) show = cur === 'all';
-        if (ev === 'nisan') { show = !plain; a.setAttribute('href', h0.indexOf('nisan.html') >= 0 ? h0 : h0 + '?tur=nisan'); a.style.order = h0.indexOf('nisan.html') >= 0 ? '-1' : ''; }
-        else { if (h0.indexOf('nisan.html') >= 0) show = false; a.setAttribute('href', h0); a.style.order = ''; }
+        if (ev === 'nisan') { show = !plain && h0.indexOf('mumlu-pasta') < 0; a.setAttribute('href', h0.indexOf('nisan.html') >= 0 ? h0 : h0 + '?tur=nisan'); a.style.order = h0.indexOf('nisan.html') >= 0 ? '-1' : ''; }
+        else if (ev === 'dogum') { show = h0.indexOf('mumlu-pasta') >= 0; a.setAttribute('href', h0); a.style.order = ''; }
+        else { if (h0.indexOf('nisan.html') >= 0 || h0.indexOf('mumlu-pasta') >= 0) show = false; a.setAttribute('href', h0); a.style.order = ''; }
         a.style.display = show ? '' : 'none';
       });
     };

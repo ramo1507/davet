@@ -178,16 +178,27 @@
     var v = (el.value || '') + ' ' + ((el.selectedOptions && el.selectedOptions[0] && el.selectedOptions[0].textContent) || '');
     return /katılam|gelemey|hayır|maalesef|yok\b/i.test(v);
   }
+  var btnDecline = false;
+  document.addEventListener('click', function (e) {
+    var R = A.rsvp; if (!R || !e.target || !e.target.closest) return;
+    if (R.noBtn && e.target.closest('#' + R.noBtn)) btnDecline = true;
+    else if (R.yesBtn && e.target.closest('#' + R.yesBtn)) btnDecline = false;
+  }, true);
   document.addEventListener('submit', async function (e) {
-    if (MODE !== 'view' || !A.rsvp || !e.target || e.target.id !== A.rsvp.form) return;
+    if (MODE !== 'view' || !e.target) return;
+    var R = null, msgOnly = false;
+    if (A.rsvp && e.target.id === A.rsvp.form) R = A.rsvp;
+    else if (A.rsvp2 && e.target.id === A.rsvp2.form) { R = A.rsvp2; msgOnly = true; }
+    if (!R) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    var R = A.rsvp, form = e.target;
+    var form = e.target;
     var name = ($(R.name).value || '').trim();
     if (!name) return;
-    var st = $(R.status), cnt = R.count && $(R.count), nt = R.note && $(R.note);
-    var declined = st ? isDecline(st) : false;
-    var guests = declined ? 0 : (cnt ? (parseInt(cnt.value, 10) || 1) : 1);
+    var st = R.status && $(R.status), cnt = R.count && $(R.count), nt = R.note && $(R.note);
+    var declined = msgOnly ? false : (st ? isDecline(st) : (R.noBtn ? btnDecline : false));
+    var guests = msgOnly ? 0 : (declined ? 0 : (cnt ? (parseInt(cnt.value, 10) || 1) : 1));
     var wish = nt ? (nt.value || '').trim().slice(0, 500) : '';
+    if (msgOnly && !wish) return;
     try {
       var r = await fetch(SB + '/rest/v1/rsvps', {
         method: 'POST',
@@ -196,8 +207,9 @@
       });
       if (!r.ok) throw new Error('rsvp:' + r.status);
       if (wish) { wishes.unshift({ name: name, wish: wish }); renderWall(); }
-      form.reset();
-      toast(declined ? 'Yanıtınız iletildi, teşekkür ederiz' : 'Yanıtınız iletildi, sizi aramızda görmek için sabırsızlanıyoruz');
+      form.reset(); if (R.yesBtn) btnDecline = false;
+      if (msgOnly) form.classList.add('hidden');
+      toast(msgOnly ? 'Mesajınız deftere eklendi, teşekkür ederiz' : declined ? 'Yanıtınız iletildi, teşekkür ederiz' : 'Yanıtınız iletildi, sizi aramızda görmek için sabırsızlanıyoruz');
     } catch (err) { toast('Yanıtınız kaydedilemedi, lütfen tekrar deneyin'); }
   }, true);
 

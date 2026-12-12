@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mumlu Pasta — Doğum Günü Dijital Davetiye Stüdyosu</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-celebration: cubic-bezier(0.22, 1, 0.36, 1);
+      --paper-bg: #F8F3EC;
+      --paper-alt: #EFE8DD;
+      --ink-main: #2A1E17;
+      --ink-muted: #766558;
+      --accent-gold: #B68A44;
+      --accent-gold-light: #E8C784;
+      --btn-dark: #2C1E16;
+      --btn-dark-text: #FAF5EE;
+      --border-soft: rgba(182, 138, 68, 0.28);
+      --hero-overlay: linear-gradient(180deg, rgba(16, 11, 8, 0.48) 0%, rgba(18, 12, 8, 0.38) 45%, rgba(14, 9, 6, 0.82) 100%);
+      --pill-bg: rgba(24, 17, 13, 0.84);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* ===================================================================== */
+    /* 1. AÇILIŞ SAHNESİ: MUMLU & VOLKAN MAYTAPLI DOĞUM GÜNÜ PASTASI         */
+    /* ===================================================================== */
+    #cakeIntroStage {
+      background: radial-gradient(circle at 50% 42%, #1E1712 0%, #0E0B09 68%, #070504 100%);
+      transition: opacity 1.15s var(--ease-celebration), visibility 1.15s;
+      will-change: opacity;
+    }
+
+    #cakeIntroStage.stage-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Bokeh arka plan ışıkları */
+    @keyframes bokehFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-10px) scale(1.08); opacity: 0.78; }
+    }
+    .bokeh-orb {
+      animation: bokehFloat 4.5s ease-in-out infinite;
+    }
+
+    /* "PASTAYA DOKUN" Nabız Halkası */
+    @keyframes touchRingPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 240, 200, 0.55), inset 0 0 24px rgba(255, 240, 200, 0.16);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 14px rgba(255, 240, 200, 0), inset 0 0 32px rgba(255, 240, 200, 0.28);
+      }
+    }
+    .touch-cake-ring {
+      animation: touchRingPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Mum Alevi Titreşimi */
+    @keyframes candleFlameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      35% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      70% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.92; }
+    }
+    .candle-flame-lit {
+      transform-origin: center bottom;
+      animation: candleFlameFlicker 0.65s ease-in-out infinite;
+    }
+
+    /* Siyah Mermer Masa Üstü & Altın Stand */
+    .marble-table-surface {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 224, 165, 0.18) 0%, transparent 65%),
+        linear-gradient(135deg, #161413 0%, #0B0A09 45%, #1D1916 70%, #090807 100%);
+      border-top: 1px solid rgba(232, 199, 132, 0.28);
+    }
+
+    /* ===================================================================== */
+    /* 2. TAM EKRAN KAPAK & EDİTORYAL DAVETİYE AKIŞI                         */
+    /* ===================================================================== */
+    .hero-celebration-section {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    #heroBackdropImg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.05);
+      transition: transform 6s ease-out;
+    }
+
+    body.candles-ignited #heroBackdropImg {
+      transform: scale(1.0);
+    }
+
+    #heroScrimLayer {
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+      transition: background 0.5s ease;
+    }
+
+    @keyframes scrollCueBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-cue-anim {
+      animation: scrollCueBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Editoryal Kağıt Bölümleri */
+    .paper-section {
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .editorial-line-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--ink-main);
+      transition: border-color 0.25s ease;
+    }
+    .editorial-line-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Çekmece & Modal */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease-celebration);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(182, 138, 68, 0.4); border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-amber-400/25">
+
+  <!-- Gizli Kapak Fotoğrafı Yükleyici -->
+  <input type="file" id="heroPhotoFileInput" accept="image/*" class="hidden" />
+
+  <!-- ===================================================================== -->
+  <!-- YÜZEN ÜST KONTROL ÇUBUĞU (ÖZELLEŞTİR, TEKRAR YAK & MİSAFİR MODU)     -->
+  <!-- ===================================================================== -->
+  <header id="floatingStudioBar" class="fixed top-3.5 left-3.5 right-3.5 z-40 max-w-xl mx-auto flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <div id="brandBadgePill" style="background: var(--pill-bg);"
+           class="px-3.5 py-1.5 rounded-full backdrop-blur-md border border-amber-200/30 text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-[#F7E5BF] shadow-lg flex items-center gap-1.5">
+        <span>🎂</span>
+        <span>MÜHÜR &amp; İZ · MUMLU PASTA</span>
+      </div>
+
+      <button type="button" id="exitGuestPreviewBtn" style="background: var(--pill-bg);"
+              class="hidden px-3.5 py-1.5 rounded-full backdrop-blur-md border border-amber-200/35 text-[11px] font-bold text-[#F7E5BF] shadow-lg">
+        ✎ Düzenlemeye Dön
+      </button>
+    </div>
+
+    <div id="studioRightBtns" class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+      <button type="button" id="replayCandlesBtn" title="Mumları Tekrar Yak" style="background: var(--pill-bg);"
+              class="hidden px-3 py-2 rounded-full backdrop-blur-md border border-amber-200/35 text-[11px] font-bold text-[#F7E5BF] shadow-lg hover:brightness-110 transition active:scale-95">
+        ↺ Mumları Tekrar Yak
+      </button>
+
+      <button type="button" id="openCustomizeBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#D8B26E] to-[#A67C37] text-[#17110C] text-xs font-bold shadow-lg hover:brightness-105 transition active:scale-95">
+        <span>✦</span>
+        <span>Özelleştir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sağ Alt Yüzen Ses Aç/Kapat Düğmesi -->
+  <button type="button" id="floatingAudioBtn" aria-label="Sesi Aç veya Kapat"
+          class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#1C1510]/90 backdrop-blur-md border border-amber-200/35 text-[#F7E5BF] flex items-center justify-center text-sm shadow-2xl transition active:scale-90">
+    <span id="audioStateEmoji">🔊</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 1. AÇILIŞ SAHNESİ: MUMLU & VOLKAN MAYTAPLI 3 KATLI DOĞUM GÜNÜ PASTASI -->
+  <!-- ===================================================================== -->
+  <section id="cakeIntroStage" class="fixed inset-0 z-30 flex flex-col justify-between overflow-hidden select-none">
+
+    <!-- Sağ Üst "GEÇ" Düğmesi -->
+    <div class="relative z-30 flex justify-end px-4 pt-16 sm:pt-5">
+      <button type="button" id="skipCakeIntroBtn"
+              class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-[0.2em] uppercase text-[#FAF3E8] transition active:scale-95">
+        GEÇ
+      </button>
+    </div>
+
+    <!-- Arka Plan Sıcak Mum Bokeh Işıkları -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="bokeh-orb absolute top-24 left-8 w-20 h-20 rounded-full bg-amber-300/20 blur-xl"></div>
+      <div class="bokeh-orb absolute top-36 right-10 w-24 h-24 rounded-full bg-amber-200/20 blur-xl" style="animation-delay: 1.2s;"></div>
+      <div class="bokeh-orb absolute bottom-44 left-12 w-16 h-16 rounded-full bg-orange-300/25 blur-lg" style="animation-delay: 2.1s;"></div>
+      <div class="bokeh-orb absolute bottom-48 right-12 w-20 h-20 rounded-full bg-amber-300/20 blur-lg" style="animation-delay: 0.7s;"></div>
+    </div>
+
+    <!-- Gerçek Zamanlı Volkan Maytap Kıvılcımları HTML5 Canvas Katmanı -->
+    <canvas id="sparklerPhysicsCanvas" class="absolute inset-0 w-full h-full z-20 pointer-events-none"></canvas>
+
+    <!-- Merkez: 3 Katlı Altın Varaklı & Pudra Güllü Doğum Günü Pastası + "PASTAYA DOKUN" -->
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-end px-4">
+      <div id="birthdayCakeInteractiveBox" role="button" tabindex="0" aria-label="Pastaya dokun ve mumları yak"
+           class="relative w-full max-w-[360px] sm:max-w-[400px] mx-auto cursor-pointer group flex flex-col items-center">
+
+        <!-- Detaylı 3 Katlı Lüks Doğum Günü Pastası + İnce Altın Mumlar + 2 Volkan Maytap -->
+        <svg id="luxuryCakeSvg" viewBox="0 0 420 470" class="w-full h-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]">
+          <defs>
+            <linearGradient id="buttercreamGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E7DDD0" />
+              <stop offset="32%" stop-color="#FDF9F3" />
+              <stop offset="72%" stop-color="#F5EDE1" />
+              <stop offset="100%" stop-color="#D8CBB9" />
+            </linearGradient>
+            <linearGradient id="goldCandleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9E742A" />
+              <stop offset="50%" stop-color="#F7E1A3" />
+              <stop offset="100%" stop-color="#8A611C" />
+            </linearGradient>
+            <radialGradient id="flameGlowGrad" cx="50%" cy="60%" r="55%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="38%" stop-color="#FFE680" />
+              <stop offset="75%" stop-color="#FF9429" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#FF6A00" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="goldStandGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7D591B" />
+              <stop offset="45%" stop-color="#F3D999" />
+              <stop offset="100%" stop-color="#6B4A14" />
+            </linearGradient>
+          </defs>
+
+          <!-- İNCE ALTIN DOĞUM GÜNÜ MUMLARI (8 Adet) -->
+          <g id="cakeCandlesGroup">
+            <!-- Mum 1 -->
+            <rect x="163" y="96" width="4.5" height="58" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="165.2" cy="87" rx="6" ry="12" fill="url(#flameGlowGrad)" />
+            <!-- Mum 2 -->
+            <rect x="174" y="88" width="4.5" height="66" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="176.2" cy="79" rx="6.5" ry="13" fill="url(#flameGlowGrad)" />
+            <!-- Mum 3 -->
+            <rect x="186" y="82" width="4.5" height="72" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="188.2" cy="73" rx="6.5" ry="13" fill="url(#flameGlowGrad)" />
+            <!-- Mum 4 -->
+            <rect x="198" y="78" width="4.5" height="76" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="200.2" cy="69" rx="7" ry="14" fill="url(#flameGlowGrad)" />
+            <!-- Mum 5 -->
+            <rect x="210" y="79" width="4.5" height="75" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="212.2" cy="70" rx="7" ry="14" fill="url(#flameGlowGrad)" />
+            <!-- Mum 6 -->
+            <rect x="222" y="84" width="4.5" height="70" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="224.2" cy="75" rx="6.5" ry="13" fill="url(#flameGlowGrad)" />
+            <!-- Mum 7 -->
+            <rect x="234" y="90" width="4.5" height="64" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="236.2" cy="81" rx="6" ry="12" fill="url(#flameGlowGrad)" />
+            <!-- Mum 8 -->
+            <rect x="245" y="97" width="4.5" height="57" rx="2" fill="url(#goldCandleGrad)" />
+            <ellipse class="cake-flame opacity-0 transition-opacity duration-200" cx="247.2" cy="88" rx="6" ry="12" fill="url(#flameGlowGrad)" />
+          </g>
+
+          <!-- İKİ YANDA VOLKAN MAYTAP ÇUBUKLARI (Sol & Sağ) -->
+          <g id="sparklerWandsGroup">
+            <!-- Sol Maytap Çubuğu -->
+            <line x1="152" y1="154" x2="132" y2="74" stroke="#B9B2A8" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="143" y1="118" x2="132" y2="74" stroke="#E5DEC9" stroke-width="4.2" stroke-linecap="round" />
+            <!-- Sağ Maytap Çubuğu -->
+            <line x1="268" y1="154" x2="288" y2="74" stroke="#B9B2A8" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="277" y1="118" x2="288" y2="74" stroke="#E5DEC9" stroke-width="4.2" stroke-linecap="round" />
+          </g>
+
+          <!-- ÜST KAT (1. Kat) -->
+          <g>
+            <rect x="142" y="152" width="136" height="68" rx="8" fill="url(#buttercreamGrad)" />
+            <ellipse cx="210" cy="152" rx="68" ry="10" fill="#FFFDF9" />
+            <!-- Altın Varak Parçacıkları -->
+            <g fill="#C99B42" opacity="0.85">
+              <polygon points="188,168 195,165 193,174" />
+              <polygon points="204,177 212,174 209,184" />
+              <polygon points="196,193 205,191 201,200" />
+              <polygon points="218,186 225,183 222,193" />
+            </g>
+          </g>
+
+          <!-- ORTA KAT (2. Kat) -->
+          <g>
+            <rect x="114" y="218" width="192" height="82" rx="10" fill="url(#buttercreamGrad)" />
+            <ellipse cx="210" cy="218" rx="96" ry="12" fill="#FCF7F0" />
+            <!-- Altın Varak Parçacıkları -->
+            <g fill="#C99B42" opacity="0.88">
+              <polygon points="175,236 184,233 180,244" />
+              <polygon points="194,250 203,246 199,258" />
+              <polygon points="215,240 223,238 220,249" />
+              <polygon points="184,270 193,267 189,278" />
+              <polygon points="226,265 234,262 230,273" />
+            </g>
+          </g>
+
+          <!-- ALT KAT (3. Kat) -->
+          <g>
+            <rect x="86" y="298" width="248" height="94" rx="12" fill="url(#buttercreamGrad)" />
+            <ellipse cx="210" cy="298" rx="124" ry="14" fill="#FAF4EB" />
+            <!-- Altın Varak Parçacıkları -->
+            <g fill="#C99B42" opacity="0.9">
+              <polygon points="164,318 174,314 169,326" />
+              <polygon points="186,334 196,330 192,343" />
+              <polygon points="210,322 219,319 215,332" />
+              <polygon points="175,358 185,355 180,368" />
+              <polygon points="228,348 238,344 233,358" />
+              <polygon points="198,370 207,367 203,379" />
+            </g>
+          </g>
+
+          <!-- PUDRA & ŞAMPANYA GÜLLER + OKALİPTÜS YAPRAKLARI -->
+          <g>
+            <!-- Sol Orta Gül Demeti -->
+            <ellipse cx="118" cy="222" rx="16" ry="8" transform="rotate(-28 118 222)" fill="#4D5E46" />
+            <circle cx="136" cy="212" r="18" fill="#E6C3B8" />
+            <circle cx="136" cy="212" r="11" fill="#F4DDD5" />
+            <circle cx="155" cy="222" r="15" fill="#F2E2D4" />
+            <circle cx="155" cy="222" r="8" fill="#FFF7F0" />
+
+            <!-- Sağ Üst-Orta Gül Demeti -->
+            <ellipse cx="294" cy="216" rx="17" ry="8" transform="rotate(24 294 216)" fill="#495A42" />
+            <circle cx="272" cy="214" r="19" fill="#E8C5BA" />
+            <circle cx="272" cy="214" r="11" fill="#F7E2DA" />
+            <circle cx="252" cy="225" r="14" fill="#F5E6D8" />
+
+            <!-- Sol Alt Gül Demeti -->
+            <ellipse cx="86" cy="306" rx="18" ry="8" transform="rotate(-22 86 306)" fill="#45553F" />
+            <circle cx="106" cy="300" r="20" fill="#E4BFB3" />
+            <circle cx="106" cy="300" r="12" fill="#F6DFD7" />
+            <circle cx="128" cy="312" r="17" fill="#F3E3D5" />
+            <circle cx="94" cy="322" r="15" fill="#EAD0C6" />
+
+            <!-- Sağ Alt Gül Demeti -->
+            <ellipse cx="332" cy="312" rx="18" ry="8" transform="rotate(25 332 312)" fill="#485841" />
+            <circle cx="312" cy="306" r="19" fill="#E6C2B7" />
+            <circle cx="312" cy="306" r="11" fill="#F7E1D9" />
+            <circle cx="290" cy="318" r="16" fill="#F5E6D9" />
+          </g>
+
+          <!-- ALTIN PASTA STANDI -->
+          <g>
+            <ellipse cx="210" cy="396" rx="146" ry="12" fill="url(#goldStandGrad)" />
+            <rect x="64" y="394" width="292" height="7" rx="3.5" fill="url(#goldStandGrad)" />
+            <path d="M196,401 L224,401 L219,446 L201,446 Z" fill="url(#goldStandGrad)" />
+            <ellipse cx="210" cy="450" rx="58" ry="9" fill="url(#goldStandGrad)" />
+          </g>
+        </svg>
+
+        <!-- PASTAYA DOKUN Merkez Halkası (Videodaki Gibi) -->
+        <div id="touchCakeTargetOverlay" class="absolute inset-0 flex flex-col items-center justify-center pt-16 pointer-events-none">
+          <div class="touch-cake-ring w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-white/85 bg-black/25 backdrop-blur-[2px] flex items-center justify-center">
+            <span class="w-3 h-3 rounded-full bg-amber-200/90 shadow-[0_0_16px_#FFE8A3]"></span>
+          </div>
+          <span class="mt-3 font-serif text-xs sm:text-sm font-semibold tracking-[0.28em] uppercase text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+            PASTAYA DOKUN
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Siyah Mermer Masa & Küçük Adak Mumları Alt Şeridi -->
+    <div class="marble-table-surface relative z-10 h-20 sm:h-24 w-full flex items-center justify-between px-6 sm:px-14">
+      <!-- Sol Masa Mumu -->
+      <div class="flex flex-col items-center">
+        <div class="w-2.5 h-3.5 rounded-full bg-amber-200 blur-[1px] shadow-[0_0_18px_#FFC857]"></div>
+        <div class="w-6 h-7 rounded-b-md bg-white/15 border border-amber-200/30"></div>
+      </div>
+
+      <!-- Taç Yaprakları -->
+      <div class="flex items-center gap-6 opacity-75">
+        <span class="w-5 h-3 rounded-full bg-[#E8C5BA] rotate-12 inline-block shadow"></span>
+        <span class="w-6 h-3.5 rounded-full bg-[#F4DDD5] -rotate-12 inline-block shadow"></span>
+        <span class="w-4 h-2.5 rounded-full bg-[#DFB5A8] rotate-45 inline-block shadow"></span>
+      </div>
+
+      <!-- Sağ Masa Mumu -->
+      <div class="flex flex-col items-center">
+        <div class="w-2.5 h-3.5 rounded-full bg-amber-200 blur-[1px] shadow-[0_0_18px_#FFC857]"></div>
+        <div class="w-6 h-7 rounded-b-md bg-white/15 border border-amber-200/30"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. TAM EKRAN KAPAK & EDİTORYAL DOĞUM GÜNÜ DAVETİYE AKIŞI              -->
+  <!-- ===================================================================== -->
+  <main id="birthdayMainInvitation" class="relative z-10">
+
+    <!-- BÖLÜM A: TAM EKRAN MUM IŞIKLI KUTLAMA MASASI KAPAĞI -->
+    <section class="hero-celebration-section px-5 pt-24 pb-10 text-center text-white">
+      <img id="heroBackdropImg"
+           src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=85"
+           alt="Mum ışıklı kutlama masası" />
+      <div id="heroScrimLayer"></div>
+
+      <!-- Üst Boşluk Dengesi -->
+      <div class="relative z-10 h-6"></div>
+
+      <!-- Merkez Başlık: "Doğum Günüm" / "Elif" / "yeni yaşımı birlikte kutlayalım" -->
+      <div class="relative z-10 max-w-lg mx-auto space-y-2">
+        <p id="heroTopSubtitle" class="font-serif italic text-xl sm:text-2xl text-[#F7E8D0] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          Doğum Günüm
+        </p>
+        <h1 id="heroHostName" class="font-script text-7xl sm:text-8xl leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] py-1">
+          Elif
+        </h1>
+        <p id="heroBottomTagline" class="font-serif text-lg sm:text-xl text-[#F3E5CE] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          yeni yaşımı birlikte kutlayalım
+        </p>
+      </div>
+
+      <!-- Alt "AŞAĞI KAYDIRIN" Göstergesi -->
+      <div class="relative z-10 flex flex-col items-center gap-2 pt-8">
+        <a href="#editorialPaperBody" class="scroll-cue-anim inline-flex flex-col items-center gap-1.5 text-[10px] font-bold tracking-[0.32em] uppercase text-[#F5E6CD]/90 hover:text-white">
+          <span>AŞAĞI KAYDIRIN</span>
+          <span class="text-sm">⌄</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BÖLÜM B: SICAK KREM / FİLDİŞİ EDİTORYAL DAVETİYE AKIŞI -->
+    <div id="editorialPaperBody" class="paper-section">
+      <div class="max-w-lg mx-auto px-6 sm:px-8 py-16 sm:py-20 space-y-16 text-center">
+
+        <!-- 1. SEVGİLİ DOSTLARIM & SAMİMİ DAVET SÖZÜ -->
+        <section class="space-y-5">
+          <span id="invSalutationTag" class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+            SEVGİLİ DOSTLARIM,
+          </span>
+          <p id="invPrimaryParagraph" class="font-serif text-2xl sm:text-[27px] leading-[1.42] text-[var(--ink-main)]">
+            Yeni yaşıma sevdiklerimle güzel bir akşam yemeğiyle merhaba diyorum.
+          </p>
+          <p id="invSecondaryParagraph" class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)] max-w-sm mx-auto">
+            O masada senin de yerin hazır. Şık ama rahat bir kıyafetle gel, birlikte mumları üfleyelim.
+          </p>
+        </section>
+
+        <!-- İnce Altın Ayraç -->
+        <div class="w-12 h-[1px] bg-[var(--accent-gold)]/45 mx-auto"></div>
+
+        <!-- 2. TARİH & CANLI GERİ SAYIM (PAZAR / 14 / KASIM 2027 / Saat 19:30) -->
+        <section class="space-y-4">
+          <span id="invDayOfWeek" class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+            PAZAR
+          </span>
+          <div id="invDayNumber" class="font-serif text-6xl sm:text-7xl font-normal leading-none text-[var(--ink-main)]">
+            14
+          </div>
+          <div id="invMonthYear" class="text-xs sm:text-sm font-semibold tracking-[0.26em] uppercase text-[var(--ink-main)]">
+            KASIM 2027
+          </div>
+          <div id="invTimeLine" class="font-serif italic text-lg text-[var(--ink-muted)]">
+            Saat 19:30
+          </div>
+
+          <!-- 4 Sütunlu Canlı Geri Sayım -->
+          <div class="grid grid-cols-4 gap-3 max-w-xs mx-auto pt-4">
+            <div>
+              <span id="cdDays" class="block font-serif text-3xl sm:text-4xl text-[var(--ink-main)] tabular-nums">00</span>
+              <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]">GÜN</span>
+            </div>
+            <div>
+              <span id="cdHours" class="block font-serif text-3xl sm:text-4xl text-[var(--ink-main)] tabular-nums">00</span>
+              <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]">SAAT</span>
+            </div>
+            <div>
+              <span id="cdMinutes" class="block font-serif text-3xl sm:text-4xl text-[var(--ink-main)] tabular-nums">00</span>
+              <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]">DAKİKA</span>
+            </div>
+            <div>
+              <span id="cdSeconds" class="block font-serif text-3xl sm:text-4xl text-[var(--ink-main)] tabular-nums">00</span>
+              <span class="text-[9px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]">SANİYE</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" id="downloadIcsBtn"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--border-soft)] text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--accent-gold)] hover:bg-black/[0.03] transition">
+              <span>📅 Takvime Ekle (.ics)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- İnce Altın Ayraç -->
+        <div class="w-12 h-[1px] bg-[var(--accent-gold)]/45 mx-auto"></div>
+
+        <!-- 3. NEREDE & YOL TARİFİ AL -->
+        <section class="space-y-3">
+          <span class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+            NEREDE
+          </span>
+          <h2 id="invVenueTitle" class="font-serif text-3xl sm:text-4xl font-normal text-[var(--ink-main)]">
+            Gül Bahçesi Restoran
+          </h2>
+          <p id="invVenueAddress" class="text-xs sm:text-sm text-[var(--ink-muted)]">
+            Bebek, Beşiktaş - İstanbul
+          </p>
+          <div class="pt-3">
+            <a id="invDirectionsBtn" href="https://www.google.com/maps/search/?api=1&query=Bebek+Besiktas+Istanbul" target="_blank" rel="noopener noreferrer"
+               class="inline-block px-7 py-3 rounded-full border border-[var(--ink-main)]/35 text-[10px] font-bold tracking-[0.24em] uppercase text-[var(--ink-main)] hover:bg-[var(--btn-dark)] hover:text-[var(--btn-dark-text)] transition">
+              YOL TARİFİ AL
+            </a>
+          </div>
+        </section>
+
+        <!-- İnce Altın Ayraç -->
+        <div class="w-12 h-[1px] bg-[var(--accent-gold)]/45 mx-auto"></div>
+
+        <!-- 4. PARTİ PROGRAMI (DİKEY ZARİF ÇİZGİ & SAATLER) -->
+        <section class="space-y-6">
+          <span class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+            PARTİ PROGRAMI
+          </span>
+
+          <div id="partyScheduleTimeline" class="max-w-xs mx-auto text-left space-y-5 relative"></div>
+        </section>
+
+        <!-- İnce Altın Ayraç -->
+        <div class="w-12 h-[1px] bg-[var(--accent-gold)]/45 mx-auto"></div>
+
+        <!-- 5. KATILIM (LCV) FORMU -->
+        <section class="space-y-5">
+          <div class="space-y-1.5">
+            <span class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+              KATILIM
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[var(--ink-main)]">
+              Bize katılacak mısınız?
+            </h2>
+          </div>
+
+          <form id="rsvpAttendanceForm" class="max-w-sm mx-auto space-y-5 text-left">
+            <div>
+              <label class="block text-[9px] font-bold tracking-[0.24em] uppercase text-[var(--ink-muted)] mb-1">
+                AD SOYAD
+              </label>
+              <input type="text" id="rsvpFullNameInp" required placeholder="Adınız ve soyadınız"
+                     class="editorial-line-input w-full py-2.5 text-sm" />
+            </div>
+
+            <!-- Geliyorum / Gelemiyorum Pill Butonları -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button type="button" id="attendYesBtn"
+                      style="background-color: var(--btn-dark); color: var(--btn-dark-text);"
+                      class="py-3 rounded-full border border-[var(--btn-dark)] text-xs font-semibold transition">
+                Geliyorum
+              </button>
+              <button type="button" id="attendNoBtn"
+                      class="py-3 rounded-full border border-[var(--border-soft)] text-xs font-semibold text-[var(--ink-main)] hover:border-[var(--ink-main)]/50 transition">
+                Gelemiyorum
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-[9px] font-bold tracking-[0.24em] uppercase text-[var(--ink-muted)] mb-1">
+                NOTUNUZ (İSTEĞE BAĞLI)
+              </label>
+              <input type="text" id="rsvpOptionalNoteInp" placeholder="Kısa bir doğum günü dileği..."
+                     class="editorial-line-input w-full py-2.5 text-sm" />
+            </div>
+
+            <button type="submit"
+                    style="background-color: var(--btn-dark); color: var(--btn-dark-text);"
+                    class="w-full py-3.5 rounded-full text-[11px] font-bold tracking-[0.26em] uppercase shadow-md hover:opacity-95 transition active:scale-[0.98]">
+              GÖNDER
+            </button>
+          </form>
+        </section>
+
+        <!-- İnce Altın Ayraç -->
+        <div class="w-12 h-[1px] bg-[var(--accent-gold)]/45 mx-auto"></div>
+
+        <!-- 6. MESAJLAR / ANI DEFTERİ -->
+        <section class="space-y-5">
+          <div class="space-y-1.5">
+            <span class="block text-[10px] font-bold tracking-[0.32em] uppercase text-[var(--accent-gold)]">
+              MESAJLAR
+            </span>
+            <h2 id="messagesForHostHeading" class="font-serif text-3xl sm:text-4xl font-normal text-[var(--ink-main)]">
+              Elif için bir not bırakın
+            </h2>
+          </div>
+
+          <div>
+            <button type="button" id="openMessageBoxBtn"
+                    class="px-7 py-3 rounded-full border border-[var(--ink-main)]/35 text-[10px] font-bold tracking-[0.24em] uppercase text-[var(--ink-main)] hover:bg-[var(--btn-dark)] hover:text-[var(--btn-dark-text)] transition">
+              MESAJ YAZ
+            </button>
+          </div>
+
+          <!-- Açılır Hızlı Mesaj Kutusu -->
+          <form id="quickGuestbookForm" class="hidden max-w-sm mx-auto p-4 rounded-2xl bg-black/[0.03] border border-[var(--border-soft)] space-y-3 text-left">
+            <input type="text" id="gbSenderInp" required placeholder="Adınız Soyadınız"
+                   class="editorial-line-input w-full py-2 text-xs" />
+            <textarea id="gbNoteInp" rows="2" required placeholder="Doğum günü tebrik mesajınız..."
+                      class="editorial-line-input w-full py-2 text-xs resize-none"></textarea>
+            <button type="submit"
+                    style="background-color: var(--btn-dark); color: var(--btn-dark-text);"
+                    class="w-full py-2.5 rounded-full text-[10px] font-bold tracking-[0.22em] uppercase">
+              Notu Deftere Ekle
+            </button>
+          </form>
+
+          <!-- Bırakılan Tebrik Notları -->
+          <div id="birthdayWishesList" class="max-w-sm mx-auto space-y-3 text-left pt-2"></div>
+        </section>
+
+        <!-- 7. ALT İMZA MONOGRAMI & STÜDYO BİLGİSİ -->
+        <footer class="pt-8 pb-6 space-y-3">
+          <div id="footerMonogramLetter" class="font-script text-5xl text-[var(--accent-gold)]">
+            E
+          </div>
+          <p class="text-[10px] font-bold tracking-[0.22em] uppercase text-[var(--ink-muted)]">
+            Mühür &amp; İz — Dijital Davetiye Stüdyosu
+          </p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SAĞDAN AÇILAN "ÖZELLEŞTİR" STÜDYO ÇEKMECESİ                        -->
+  <!-- ===================================================================== -->
+  <div id="customizeDrawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex justify-end">
+    <aside class="drawer-panel w-full max-w-md h-full bg-[#17120E] border-l border-amber-200/20 text-[#FAF5EE] flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-amber-200/15 flex items-center justify-between">
+        <div>
+          <span class="text-[9px] font-bold tracking-[0.28em] uppercase text-[#E8C784]">MÜHÜR &amp; İZ · MUMLU PASTA</span>
+          <h3 class="font-serif italic text-2xl text-white">Doğum Günü Özelleştir</h3>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+        <!-- Hızlı Eylemler -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="drawerReplayCandlesBtn"
+                  class="py-2.5 px-2 rounded-xl bg-amber-300/15 border border-amber-200/35 text-[#F7E5BF] font-semibold hover:bg-amber-300/25 transition">
+            ↺ Mumları Yak
+          </button>
+          <button type="button" id="drawerCleanGuestBtn"
+                  class="py-2.5 px-2 rounded-xl bg-white/10 border border-white/15 text-white font-semibold hover:bg-white/15 transition">
+            👁 Misafir Gör
+          </button>
+          <button type="button" id="drawerResetDefaultBtn"
+                  class="py-2.5 px-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 font-semibold hover:bg-rose-500/25 transition">
+            ⟲ Sıfırla
+          </button>
+        </div>
+
+        <!-- 1. 3 Doğum Günü Atmosferi -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">1. Doğum Günü Atmosferi</label>
+          <div id="birthdayThemesGrid" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- 2. İsim, Başlıklar & Davet Mesajı -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">2. Kişisel Bilgiler &amp; Davet Sözü</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-amber-100/75 mb-1">Doğum Günü Sahibi</span>
+              <input type="text" id="inpHostName" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-amber-100/75 mb-1">Üst Başlık</span>
+              <input type="text" id="inpHeroSubtitle" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Alt Slogan</span>
+            <input type="text" id="inpHeroTagline" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Ana Davet Cümlesi</span>
+            <textarea id="inpPrimaryText" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white resize-none"></textarea>
+          </div>
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Kıyafet &amp; Samimi Not</span>
+            <textarea id="inpSecondaryText" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Tarih, Saat & Mekân -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">3. Tarih, Saat &amp; Mekân</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] text-amber-100/75 mb-1">Tarih</span>
+              <input type="date" id="inpEventDate" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+            <div>
+              <span class="block text-[10px] text-amber-100/75 mb-1">Saat</span>
+              <input type="time" id="inpEventTime" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Mekân Adı</span>
+            <input type="text" id="inpVenueName" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Semt / Şehir</span>
+            <input type="text" id="inpVenueAddress" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+        </div>
+
+        <!-- 4. Parti Programı Düzenleyici -->
+        <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">4. Parti Programı</label>
+          <div id="scheduleEditorRows" class="space-y-2"></div>
+        </div>
+
+        <!-- 5. Kapak Fotoğrafı Seçici -->
+        <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">5. Kapak Kutlama Fotoğrafı</label>
+          <button type="button" id="uploadHeroPhotoBtn"
+                  class="w-full py-2.5 px-3 rounded-xl bg-amber-300/15 hover:bg-amber-300/25 border border-dashed border-amber-200/45 text-[#F7E5BF] font-semibold transition">
+            📷 Kendi Fotoğrafını Yükle
+          </button>
+          <div id="heroPhotoPresetsGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 6. Gelen Katılım (LCV) Özeti -->
+        <div class="space-y-2 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#E8C784]">6. Gelen LCV Yanıtları</label>
+            <span id="rsvpCounterBadge" class="text-[10px] text-amber-100/80">2 Yanıt</span>
+          </div>
+          <div id="drawerRsvpSummaryList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-200/15 bg-[#100C09]">
+        <button type="button" id="saveAndCloseDrawerBtn"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-[#D8B26E] to-[#A67C37] text-[#17110C] text-xs font-bold tracking-[0.16em] uppercase shadow-lg">
+          ✓ Kaydet &amp; Kapat
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="celebrationToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1C1510]/95 border border-amber-200/45 text-[#F7E5BF] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 3 DOĞUM GÜNÜ ATMOSFERİ & 6 HAZIR KUTLAMA KAPAK FOTOĞRAFI
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_mumlu_pasta_dogum_gunu_v1';
+
+    const BIRTHDAY_THEMES = {
+      candlelightGold: {
+        id: 'candlelightGold',
+        name: 'Gece Mumları & Altın Maytap',
+        desc: 'Sıcak mum ışığı, krem fildişi kağıt (#F8F3EC) ve koyu kahve tipografi',
+        paperBg: '#F8F3EC',
+        inkMain: '#2A1E17',
+        inkMuted: '#766558',
+        accentGold: '#B68A44',
+        btnDark: '#2C1E16',
+        btnDarkText: '#FAF5EE',
+        borderSoft: 'rgba(182, 138, 68, 0.28)',
+        heroOverlay: 'linear-gradient(180deg, rgba(16, 11, 8, 0.48) 0%, rgba(18, 12, 8, 0.36) 45%, rgba(14, 9, 6, 0.84) 100%)',
+        pillBg: 'rgba(24, 17, 13, 0.85)'
+      },
+      dustyRoseChampagne: {
+        id: 'dustyRoseChampagne',
+        name: 'Gül Kurusu & Şampanya',
+        desc: 'Pudra pembe ipek kağıt, gül kurusu vurgular ve romantik akşam ışığı',
+        paperBg: '#FBF3F4',
+        inkMain: '#331D24',
+        inkMuted: '#7D5C66',
+        accentGold: '#B86B77',
+        btnDark: '#47232E',
+        btnDarkText: '#FFF8F9',
+        borderSoft: 'rgba(184, 107, 119, 0.30)',
+        heroOverlay: 'linear-gradient(180deg, rgba(34, 15, 22, 0.48) 0%, rgba(38, 18, 25, 0.36) 45%, rgba(28, 11, 17, 0.84) 100%)',
+        pillBg: 'rgba(38, 18, 25, 0.86)'
+      },
+      emeraldBrass: {
+        id: 'emeraldBrass',
+        name: 'Zümrüt Gece & Pirinç',
+        desc: 'Sıcak krem kağıt üzerinde derin zümrüt yeşili ve antik pirinç',
+        paperBg: '#F4F6F1',
+        inkMain: '#13261E',
+        inkMuted: '#52685E',
+        accentGold: '#9C7E3C',
+        btnDark: '#132A20',
+        btnDarkText: '#F6F9F4',
+        borderSoft: 'rgba(156, 126, 60, 0.30)',
+        heroOverlay: 'linear-gradient(180deg, rgba(9, 22, 17, 0.50) 0%, rgba(11, 26, 20, 0.38) 45%, rgba(7, 18, 13, 0.85) 100%)',
+        pillBg: 'rgba(11, 26, 20, 0.86)'
+      }
+    };
+
+    const HERO_PHOTO_PRESETS = [
+      {
+        id: 'candle-dinner-table',
+        title: 'Mum Işıklı Uzun Masa',
+        uri: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        id: 'sparkler-cake-night',
+        title: 'Maytaplı Doğum Günü Pastası',
+        uri: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        id: 'champagne-toast',
+        title: 'Şampanya & Gece Işıkları',
+        uri: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        id: 'fairy-lights-garden',
+        title: 'Peri Işıklı Bahçe Akşamı',
+        uri: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        id: 'rose-gold-cake',
+        title: 'Pudra Güllü & Altın Pasta',
+        uri: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=1800&q=85'
+      },
+      {
+        id: 'bosphorus-terrace',
+        title: 'Boğaz Terası & Mumlar',
+        uri: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1800&q=85'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      themeKey: 'candlelightGold',
+      hostName: 'Elif',
+      heroSubtitle: 'Doğum Günüm',
+      heroTagline: 'yeni yaşımı birlikte kutlayalım',
+      salutation: 'SEVGİLİ DOSTLARIM,',
+      primaryText: 'Yeni yaşıma sevdiklerimle güzel bir akşam yemeğiyle merhaba diyorum.',
+      secondaryText: 'O masada senin de yerin hazır. Şık ama rahat bir kıyafetle gel, birlikte mumları üfleyelim.',
+      date: '2027-11-14',
+      time: '19:30',
+      venue: 'Gül Bahçesi Restoran',
+      address: 'Bebek, Beşiktaş - İstanbul',
+      customHeroUrl: '',
+      presetId: 'candle-dinner-table',
+      soundOn: true,
+      schedule: [
+        { time: '19:30', title: 'Karşılama Kokteyli' },
+        { time: '20:00', title: 'Akşam Yemeği' },
+        { time: '21:30', title: 'Pasta & Mumlar' },
+        { time: '22:00', title: 'Sohbet ve Müzik' }
+      ],
+      rsvps: [
+        { name: 'Zeynep Kaya', attending: 'Geliyorum', note: 'Nice mutlu, sağlıklı ve ışıl ışıl yaşların olsun canım!' },
+        { name: 'Mert Arslan', attending: 'Geliyorum', note: 'Mumları birlikte üflemek için sabırsızlanıyorum.' }
+      ]
+    };
+
+    let state = { ...DEFAULT_STATE };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    let currentAttendingChoice = 'Geliyorum';
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_DAYS = ['PAZAR', 'PAZARTESİ', 'SALI', 'ÇARŞAMBA', 'PERŞEMBE', 'CUMA', 'CUMARTESİ'];
+
+    // =========================================================================
+    // 2. HTML5 CANVAS VOLKAN MAYTAP KIVILCIM & IŞIK ŞELALESİ FİZİK MOTORU
+    // =========================================================================
+    const sparkCanvas = document.getElementById('sparklerPhysicsCanvas');
+    const sCtx = sparkCanvas.getContext('2d');
+    let sw = window.innerWidth;
+    let sh = window.innerHeight;
+    let sdpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let sparks = [];
+    let sparklerActive = false;
+    let sparklerIntensity = 0;
+
+    function resizeSparkCanvas() {
+      sw = window.innerWidth;
+      sh = window.innerHeight;
+      sdpr = Math.min(window.devicePixelRatio || 1, 2);
+      sparkCanvas.width = sw * sdpr;
+      sparkCanvas.height = sh * sdpr;
+      sCtx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    }
+
+    function getSparklerNozzleCoords() {
+      const cakeBox = document.getElementById('luxuryCakeSvg');
+      if (!cakeBox) return [{ x: sw * 0.42, y: sh * 0.34 }, { x: sw * 0.58, y: sh * 0.34 }];
+      const rect = cakeBox.getBoundingClientRect();
+      return [
+        { x: rect.left + rect.width * (132 / 420), y: rect.top + rect.height * (74 / 470) },
+        { x: rect.left + rect.width * (288 / 420), y: rect.top + rect.height * (74 / 470) }
+      ];
+    }
+
+    function emitSparklerFountain(countPerNozzle) {
+      const nozzles = getSparklerNozzleCoords();
+      nozzles.forEach(nozzle => {
+        for (let i = 0; i < countPerNozzle; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 0.95;
+          const speed = 3.2 + Math.random() * 8.4 * sparklerIntensity;
+          sparks.push({
+            x: nozzle.x + (Math.random() - 0.5) * 4,
+            y: nozzle.y + (Math.random() - 0.5) * 4,
+            px: nozzle.x,
+            py: nozzle.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            life: 1.0,
+            decay: 0.015 + Math.random() * 0.022,
+            size: 1.2 + Math.random() * 2.1,
+            hue: 34 + Math.random() * 18
+          });
+        }
+      });
+    }
+
+    function animateSparklers() {
+      sCtx.clearRect(0, 0, sw, sh);
+
+      if (sparklerActive) {
+        sparklerIntensity = Math.min(1, sparklerIntensity + 0.07);
+        emitSparklerFountain(14);
+
+        // Maytap uçlarında parlak beyaz-altın çekirdek parıltısı
+        const nozzles = getSparklerNozzleCoords();
+        nozzles.forEach(n => {
+          const glow = sCtx.createRadialGradient(n.x, n.y, 1, n.x, n.y, 58 * sparklerIntensity);
+          glow.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+          glow.addColorStop(0.28, 'rgba(255, 224, 140, 0.85)');
+          glow.addColorStop(0.65, 'rgba(255, 168, 52, 0.25)');
+          glow.addColorStop(1, 'transparent');
+          sCtx.fillStyle = glow;
+          sCtx.beginPath();
+          sCtx.arc(n.x, n.y, 58 * sparklerIntensity, 0, Math.PI * 2);
+          sCtx.fill();
+        });
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16; // Yerçekimiyle süzülme
+        p.vx *= 0.985;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        sCtx.save();
+        sCtx.globalCompositeOperation = 'lighter';
+        sCtx.strokeStyle = `hsla(${p.hue}, 100%, ${65 + p.life * 32}%, ${p.life})`;
+        sCtx.lineWidth = p.size;
+        sCtx.lineCap = 'round';
+        sCtx.beginPath();
+        sCtx.moveTo(p.px, p.py);
+        sCtx.lineTo(p.x, p.y);
+        sCtx.stroke();
+        sCtx.restore();
+      }
+
+      requestAnimationFrame(animateSparklers);
+    }
+
+    window.addEventListener('resize', resizeSparkCanvas);
+
+    // =========================================================================
+    // 3. WEB AUDIO API: MAYTAP CIZIRTISI & KUTLAMA ARPI / PİYANO MELODİSİ
+    // =========================================================================
+    const CelebrationAudio = (() => {
+      let ctx = null;
+
+      function ensureAudio() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      return {
+        playSparklerAndBirthdayMelody() {
+          if (!state.soundOn) return;
+          try {
+            ensureAudio();
+            const now = ctx.currentTime;
+
+            // 1. Volkan Maytap Cızırtısı (2.2 saniyelik yüksek frekanslı kıvılcım sesi)
+            const len = Math.floor(ctx.sampleRate * 2.2);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              const env = Math.sin((i / len) * Math.PI);
+              data[i] = (Math.random() > 0.72 ? (Math.random() * 2 - 1) : 0) * env;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 3400;
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.055, now);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+            src.connect(hp);
+            hp.connect(nGain);
+            nGain.connect(ctx.destination);
+            src.start(now);
+
+            // 2. Sıcak Kutlama Melodisi ("İyi Ki Doğdun" motifinden esinlenen arp akorları)
+            const notes = [
+              { f: 392.00, t: 0.10, d: 0.35 },
+              { f: 392.00, t: 0.35, d: 0.35 },
+              { f: 440.00, t: 0.62, d: 0.60 },
+              { f: 392.00, t: 1.05, d: 0.60 },
+              { f: 523.25, t: 1.48, d: 0.65 },
+              { f: 493.88, t: 1.92, d: 1.40 }
+            ];
+            notes.forEach(n => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(n.f, now + n.t);
+              g.gain.setValueAtTime(0.0001, now + n.t);
+              g.gain.linearRampToValueAtTime(0.055, now + n.t + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + n.t);
+              osc.stop(now + n.t + n.d + 0.05);
+            });
+          } catch (e) {}
+        },
+        playSoftChime() {
+          if (!state.soundOn) return;
+          try {
+            ensureAudio();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            g.gain.setValueAtTime(0.035, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.9);
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. PASTA MUMLARINI YAKMA, MAYTAP ATEŞLEME & DAVETİYE GEÇİŞİ
+    // =========================================================================
+    let isIgnitingNow = false;
+
+    function igniteCakeCandlesAndSparklers() {
+      if (isIgnitingNow) return;
+      isIgnitingNow = true;
+
+      document.getElementById('touchCakeTargetOverlay').classList.add('opacity-0');
+      CelebrationAudio.playSparklerAndBirthdayMelody();
+
+      // Mumları sırayla yak
+      const flames = document.querySelectorAll('.cake-flame');
+      flames.forEach((flame, idx) => {
+        setTimeout(() => {
+          flame.classList.remove('opacity-0');
+          flame.classList.add('candle-flame-lit');
+        }, idx * 55);
+      });
+
+      // Hemen ardından volkan maytapları ateşle
+      setTimeout(() => {
+        sparklerActive = true;
+        sparklerIntensity = 0.35;
+      }, 280);
+
+      // 2.3 saniyelik kıvılcım şöleninden sonra davetiyeye geç
+      setTimeout(() => {
+        dismissCakeStage();
+      }, 2450);
+    }
+
+    function dismissCakeStage() {
+      sparklerActive = false;
+      document.getElementById('cakeIntroStage').classList.add('stage-dismissed');
+      document.body.classList.add('candles-ignited');
+      document.getElementById('replayCandlesBtn').classList.remove('hidden');
+      isIgnitingNow = false;
+    }
+
+    function replayCakeIntroStage() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      sparklerActive = false;
+      sparklerIntensity = 0;
+      sparks = [];
+      isIgnitingNow = false;
+
+      document.querySelectorAll('.cake-flame').forEach(f => {
+        f.classList.add('opacity-0');
+        f.classList.remove('candle-flame-lit');
+      });
+      document.getElementById('touchCakeTargetOverlay').classList.remove('opacity-0');
+      document.getElementById('cakeIntroStage').classList.remove('stage-dismissed');
+      document.body.classList.remove('candles-ignited');
+      document.getElementById('replayCandlesBtn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. UI SENKRONİZASYON, GERİ SAYIM & ÖZELLEŞTİRME ÇEKMECESİ
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyBirthdayTheme() {
+      const t = BIRTHDAY_THEMES[state.themeKey] || BIRTHDAY_THEMES.candlelightGold;
+      const r = document.documentElement.style;
+      r.setProperty('--paper-bg', t.paperBg);
+      r.setProperty('--ink-main', t.inkMain);
+      r.setProperty('--ink-muted', t.inkMuted);
+      r.setProperty('--accent-gold', t.accentGold);
+      r.setProperty('--btn-dark', t.btnDark);
+      r.setProperty('--btn-dark-text', t.btnDarkText);
+      r.setProperty('--border-soft', t.borderSoft);
+      r.setProperty('--hero-overlay', t.heroOverlay);
+      r.setProperty('--pill-bg', t.pillBg);
+    }
+
+    function syncAllUI() {
+      saveState();
+      applyBirthdayTheme();
+
+      const host = state.hostName.trim() || 'Elif';
+      document.getElementById('heroTopSubtitle').textContent = state.heroSubtitle;
+      document.getElementById('heroHostName').textContent = host;
+      document.getElementById('heroBottomTagline').textContent = state.heroTagline;
+
+      // Kapak fotoğrafı
+      let heroSrc = state.customHeroUrl;
+      if (!heroSrc) {
+        const found = HERO_PHOTO_PRESETS.find(p => p.id === state.presetId) || HERO_PHOTO_PRESETS[0];
+        heroSrc = found.uri;
+      }
+      const heroImg = document.getElementById('heroBackdropImg');
+      if (heroImg && heroImg.src !== heroSrc) heroImg.src = heroSrc;
+
+      // Editoryal metinler
+      document.getElementById('invSalutationTag').textContent = state.salutation.toUpperCase();
+      document.getElementById('invPrimaryParagraph').textContent = state.primaryText;
+      document.getElementById('invSecondaryParagraph').textContent = state.secondaryText;
+
+      // Tarih & Saat
+      const d = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      if (!isNaN(d.getTime())) {
+        document.getElementById('invDayOfWeek').textContent = TR_DAYS[d.getDay()];
+        document.getElementById('invDayNumber').textContent = String(d.getDate());
+        document.getElementById('invMonthYear').textContent = `${TR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      }
+      document.getElementById('invTimeLine').textContent = `Saat ${state.time}`;
+
+      // Mekân & Harita
+      document.getElementById('invVenueTitle').textContent = state.venue;
+      document.getElementById('invVenueAddress').textContent = state.address;
+      document.getElementById('invDirectionsBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venue + ' ' + state.address)}`;
+
+      // Parti Programı (Dikey çizgi + saatler)
+      document.getElementById('partyScheduleTimeline').innerHTML = state.schedule.map(item => `
+        <div class="flex items-center gap-4">
+          <span class="w-12 text-right font-serif text-sm font-semibold text-[var(--accent-gold)] shrink-0">${item.time}</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)] shrink-0"></span>
+          <span class="font-serif text-lg sm:text-xl text-[var(--ink-main)]">${item.title}</span>
+        </div>
+      `).join('');
+
+      // Mesajlar başlığı & Anı defteri listesi
+      document.getElementById('messagesForHostHeading').textContent = `${host} için bir not bırakın`;
+      const wishesWithNotes = state.rsvps.filter(r => r.note && r.note.trim().length > 0);
+      document.getElementById('birthdayWishesList').innerHTML = wishesWithNotes.map(w => `
+        <div class="p-4 rounded-2xl bg-black/[0.025] border border-[var(--border-soft)] space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[var(--accent-gold)]">${w.name}</span>
+            <span class="text-[var(--ink-muted)]">${w.attending || 'Katılıyor'}</span>
+          </div>
+          <p class="font-serif italic text-base sm:text-lg leading-snug text-[var(--ink-main)]">“${w.note}”</p>
+        </div>
+      `).join('');
+
+      // Çekmece LCV Özeti
+      document.getElementById('rsvpCounterBadge').textContent = `${state.rsvps.length} Yanıt`;
+      document.getElementById('drawerRsvpSummaryList').innerHTML = state.rsvps.map(r => `
+        <div class="p-2.5 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-semibold text-white truncate">${r.name}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.attending === 'Geliyorum' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${r.attending}</span>
+        </div>
+      `).join('');
+
+      // Alt İmza Monogramı
+      document.getElementById('footerMonogramLetter').textContent = host[0] || 'E';
+      document.getElementById('audioStateEmoji').textContent = state.soundOn ? '🔊' : '🔇';
+    }
+
+    function updateCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function renderDrawerControls() {
+      // 3 Atmosfer
+      const tGrid = document.getElementById('birthdayThemesGrid');
+      tGrid.innerHTML = Object.values(BIRTHDAY_THEMES).map(t => {
+        const active = t.id === state.themeKey;
+        return `
+          <button type="button" data-btheme="${t.id}" class="p-3 rounded-2xl text-left border transition flex items-center gap-3 ${active ? 'bg-amber-300/20 border-[#E8C784]' : 'bg-black/45 border-white/10 hover:border-amber-200/35'}">
+            <span class="w-8 h-8 rounded-full border border-white/30 shrink-0" style="background:linear-gradient(135deg, ${t.paperBg} 52%, ${t.accentGold} 52%);"></span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-white">${t.name}</span>
+              <span class="block text-[10px] text-amber-100/75 truncate">${t.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      tGrid.querySelectorAll('[data-btheme]').forEach(btn => btn.addEventListener('click', () => {
+        state.themeKey = btn.dataset.btheme;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+
+      // Parti Programı Satırları
+      const schEl = document.getElementById('scheduleEditorRows');
+      schEl.innerHTML = state.schedule.map((item, idx) => `
+        <div class="grid grid-cols-3 gap-1.5">
+          <input type="text" id="schT${idx}" data-sch-time="${idx}" value="${item.time}" class="px-2.5 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          <input type="text" id="schN${idx}" data-sch-title="${idx}" value="${item.title}" class="col-span-2 px-2.5 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+        </div>
+      `).join('');
+      schEl.querySelectorAll('[data-sch-time]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.schTime)].time = e.target.value;
+        syncAllUI();
+      }));
+      schEl.querySelectorAll('[data-sch-title]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.schTitle)].title = e.target.value;
+        syncAllUI();
+      }));
+
+      // 6 Kapak Fotoğrafı
+      const pGrid = document.getElementById('heroPhotoPresetsGrid');
+      pGrid.innerHTML = HERO_PHOTO_PRESETS.map(p => {
+        const active = !state.customHeroUrl && state.presetId === p.id;
+        return `
+          <button type="button" data-hpreset="${p.id}" class="text-left group space-y-1">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border ${active ? 'ring-2 ring-[#E8C784] border-[#E8C784]' : 'border-white/15 opacity-80 group-hover:opacity-100'}">
+              <img src="${p.uri}" alt="${p.title}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[9px] text-amber-100/75 truncate">${p.title}</span>
+          </button>`;
+      }).join('');
+      pGrid.querySelectorAll('[data-hpreset]').forEach(btn => btn.addEventListener('click', () => {
+        state.customHeroUrl = '';
+        state.presetId = btn.dataset.hpreset;
+        renderDrawerControls();
+        syncAllUI();
+      }));
+    }
+
+    function hydrateDrawerInputs() {
+      document.getElementById('inpHostName').value = state.hostName;
+      document.getElementById('inpHeroSubtitle').value = state.heroSubtitle;
+      document.getElementById('inpHeroTagline').value = state.heroTagline;
+      document.getElementById('inpPrimaryText').value = state.primaryText;
+      document.getElementById('inpSecondaryText').value = state.secondaryText;
+      document.getElementById('inpEventDate').value = state.date;
+      document.getElementById('inpEventTime').value = state.time;
+      document.getElementById('inpVenueName').value = state.venue;
+      document.getElementById('inpVenueAddress').value = state.address;
+    }
+
+    // =========================================================================
+    // 6. OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    const cakeBox = document.getElementById('birthdayCakeInteractiveBox');
+    cakeBox.addEventListener('click', igniteCakeCandlesAndSparklers);
+    cakeBox.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        igniteCakeCandlesAndSparklers();
+      }
+    });
+
+    document.getElementById('skipCakeIntroBtn').addEventListener('click', dismissCakeStage);
+    document.getElementById('replayCandlesBtn').addEventListener('click', replayCakeIntroStage);
+    document.getElementById('drawerReplayCandlesBtn').addEventListener('click', () => {
+      document.getElementById('customizeDrawerBackdrop').classList.remove('is-open');
+      replayCakeIntroStage();
+    });
+
+    // Ses Aç/Kapa
+    document.getElementById('floatingAudioBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      syncAllUI();
+      if (state.soundOn) CelebrationAudio.playSoftChime();
+      showToast(state.soundOn ? 'Kutlama melodisi & maytap sesi açık 🔊' : 'Sessiz mod aktif 🔇');
+    });
+
+    // Misafir Gibi Gör
+    document.getElementById('drawerCleanGuestBtn').addEventListener('click', () => {
+      document.getElementById('customizeDrawerBackdrop').classList.remove('is-open');
+      document.getElementById('studioRightBtns').classList.add('hidden');
+      document.getElementById('brandBadgePill').classList.add('hidden');
+      document.getElementById('exitGuestPreviewBtn').classList.remove('hidden');
+      showToast('Misafir görünümü aktif');
+    });
+    document.getElementById('exitGuestPreviewBtn').addEventListener('click', () => {
+      document.getElementById('studioRightBtns').classList.remove('hidden');
+      document.getElementById('brandBadgePill').classList.remove('hidden');
+      document.getElementById('exitGuestPreviewBtn').classList.add('hidden');
+    });
+
+    // Sıfırla
+    document.getElementById('drawerResetDefaultBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      hydrateDrawerInputs();
+      renderDrawerControls();
+      syncAllUI();
+      showToast('Varsayılan ayarlara dönüldü ⟲');
+    });
+
+    // Çekmece Aç/Kapa
+    const drawerBackdrop = document.getElementById('customizeDrawerBackdrop');
+    document.getElementById('openCustomizeBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveAndCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Doğum günü davetiyesi kaydedildi ✓');
+    });
+
+    // Çekmece Input Senkronizasyonu
+    document.getElementById('inpHostName').addEventListener('input', e => { state.hostName = e.target.value; syncAllUI(); });
+    document.getElementById('inpHeroSubtitle').addEventListener('input', e => { state.heroSubtitle = e.target.value; syncAllUI(); });
+    document.getElementById('inpHeroTagline').addEventListener('input', e => { state.heroTagline = e.target.value; syncAllUI(); });
+    document.getElementById('inpPrimaryText').addEventListener('input', e => { state.primaryText = e.target.value; syncAllUI(); });
+    document.getElementById('inpSecondaryText').addEventListener('input', e => { state.secondaryText = e.target.value; syncAllUI(); });
+    document.getElementById('inpEventDate').addEventListener('change', e => { state.date = e.target.value; syncAllUI(); });
+    document.getElementById('inpEventTime').addEventListener('change', e => { state.time = e.target.value; syncAllUI(); });
+    document.getElementById('inpVenueName').addEventListener('input', e => { state.venue = e.target.value; syncAllUI(); });
+    document.getElementById('inpVenueAddress').addEventListener('input', e => { state.address = e.target.value; syncAllUI(); });
+
+    // Özel Fotoğraf Yükleme
+    document.getElementById('uploadHeroPhotoBtn').addEventListener('click', () => document.getElementById('heroPhotoFileInput').click());
+    document.getElementById('heroPhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customHeroUrl = ev.target.result;
+          renderDrawerControls();
+          syncAllUI();
+          showToast('Kutlama fotoğrafı yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // Geliyorum / Gelemiyorum Pill Seçimi
+    const yesBtn = document.getElementById('attendYesBtn');
+    const noBtn = document.getElementById('attendNoBtn');
+    function updateAttendingPills() {
+      if (currentAttendingChoice === 'Geliyorum') {
+        yesBtn.style.backgroundColor = 'var(--btn-dark)';
+        yesBtn.style.color = 'var(--btn-dark-text)';
+        noBtn.style.backgroundColor = 'transparent';
+        noBtn.style.color = 'var(--ink-main)';
+      } else {
+        noBtn.style.backgroundColor = 'var(--btn-dark)';
+        noBtn.style.color = 'var(--btn-dark-text)';
+        yesBtn.style.backgroundColor = 'transparent';
+        yesBtn.style.color = 'var(--ink-main)';
+      }
+    }
+    yesBtn.addEventListener('click', () => { currentAttendingChoice = 'Geliyorum'; updateAttendingPills(); });
+    noBtn.addEventListener('click', () => { currentAttendingChoice = 'Gelemiyorum'; updateAttendingPills(); });
+
+    // Katılım (LCV) Formu Gönderimi
+    document.getElementById('rsvpAttendanceForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpFullNameInp').value.trim();
+      const note = document.getElementById('rsvpOptionalNoteInp').value.trim();
+      if (!name) return;
+
+      state.rsvps.unshift({ name, attending: currentAttendingChoice, note });
+      syncAllUI();
+      e.target.reset();
+      currentAttendingChoice = 'Geliyorum';
+      updateAttendingPills();
+      CelebrationAudio.playSoftChime();
+      showToast(`🎂 Teşekkürler ${name}, katılım yanıtınız kaydedildi!`);
+    });
+
+    // Mesaj Yaz Kutusu Aç/Kapa & Gönder
+    document.getElementById('openMessageBoxBtn').addEventListener('click', () => {
+      document.getElementById('quickGuestbookForm').classList.toggle('hidden');
+    });
+    document.getElementById('quickGuestbookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('gbSenderInp').value.trim();
+      const note = document.getElementById('gbNoteInp').value.trim();
+      if (!name || !note) return;
+
+      state.rsvps.unshift({ name, attending: 'Tebrik Mesajı', note });
+      syncAllUI();
+      e.target.reset();
+      document.getElementById('quickGuestbookForm').classList.add('hidden');
+      CelebrationAudio.playSoftChime();
+      showToast(`✨ "${name}" adına doğum günü notunuz eklendi!`);
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const host = state.hostName.trim() || 'Elif';
+      const start = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Mumlu Pasta Dogum Gunu//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${host} - Doğum Günü Kutlaması`,
+        `LOCATION:${state.venue}, ${state.address}`,
+        `DESCRIPTION:${state.primaryText}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${host.replace(/\s+/g, '-')}-Dogum-Gunu.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('celebrationToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // Başlangıç
+    resizeSparkCanvas();
+    animateSparklers();
+    hydrateDrawerInputs();
+    renderDrawerControls();
+    syncAllUI();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizeDrawerBackdrop", "applyBtn": "saveAndCloseDrawerBtn", "openBtn": "openCustomizeBtn", "themeAttrs": ["data-btheme", "data-hpreset"], "coverSlot": "cover", "files": {"cover": "heroPhotoFileInput"}, "rsvp": {"form": "rsvpAttendanceForm", "name": "rsvpFullNameInp", "note": "rsvpOptionalNoteInp", "wall": "birthdayWishesList", "yesBtn": "attendYesBtn", "noBtn": "attendNoBtn"}, "rsvp2": {"form": "quickGuestbookForm", "name": "gbSenderInp", "note": "gbNoteInp"}, "hide": ["openCustomizeBtn", "drawerCleanGuestBtn", "exitGuestPreviewBtn"], "titleIds": ["inpHostName"], "metaIds": ["inpEventDate", "inpVenueName"], "id": "mumlu-pasta", "eventType": false};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>
