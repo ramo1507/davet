@@ -135,7 +135,8 @@
     });
     const open = el('a', { class: 'btn ghost', href: link, target: '_blank', rel: 'noopener', text: 'Aç' });
     const edit = el('a', { class: 'btn ghost', href: editLink, text: 'Düzenle' });
-    lb.appendChild(inp); lb.appendChild(copy); lb.appendChild(open); lb.appendChild(edit);
+    const wa = el('a', { class: 'btn ghost', href: 'https://wa.me/?text=' + encodeURIComponent((title ? title + ' – davetiyemiz: ' : 'Davetiyemiz: ') + link), target: '_blank', rel: 'noopener', text: 'WhatsApp\'ta paylaş' });
+    lb.appendChild(inp); lb.appendChild(copy); lb.appendChild(wa); lb.appendChild(open); lb.appendChild(edit);
     card.appendChild(lb);
 
     const stats = el('div', { class: 'stats' }, [
@@ -158,11 +159,25 @@
           el('td', { class: r.status === 'Katılıyorum' ? 'ok' : 'no', text: r.status }),
           el('td', { text: String(r.guests) }),
           el('td', { text: r.wish || '' }),
-          el('td', { text: fmtDate(r.created_at) })
+          el('td', { text: fmtDate(r.created_at) }),
+          (() => {
+            const b = el('button', { type: 'button', class: 'ghost', text: 'Sil', style: 'padding:4px 10px;font-size:12px' });
+            b.addEventListener('click', async () => {
+              if (!confirm('Bu yanıt silinsin mi?')) return;
+              b.disabled = true;
+              try {
+                const h = await A.headers();
+                const d = await fetch(A.url + '/rest/v1/rsvps?id=eq.' + encodeURIComponent(r.id), { method: 'DELETE', headers: h });
+                if (!d.ok) throw new Error('x');
+                location.reload();
+              } catch (e) { b.disabled = false; b.textContent = 'Silinemedi'; }
+            });
+            return el('td', {}, [b]);
+          })()
         ]));
       });
       const table = el('table', {}, [
-        el('thead', {}, [el('tr', {}, ['Ad', 'Durum', 'Kişi', 'Mesaj', 'Tarih'].map((h) => el('th', { text: h })))]),
+        el('thead', {}, [el('tr', {}, ['Ad', 'Durum', 'Kişi', 'Mesaj', 'Tarih', ''].map((h) => el('th', { text: h })))]),
         tb
       ]);
       det.appendChild(el('div', { class: 'tablewrap' }, [table]));
@@ -190,7 +205,7 @@
       const ri = await fetch(A.url + '/rest/v1/invitations?select=id,config,created_at&order=created_at.desc', { headers: h });
       if (ri.status === 401) { A.signOut(); showLogin(); $('app').classList.add('hidden'); return; }
       const invs = await ri.json();
-      const rr = await fetch(A.url + '/rest/v1/rsvps?select=invite_id,name,status,guests,wish,created_at&order=created_at.desc&limit=5000', { headers: h });
+      const rr = await fetch(A.url + '/rest/v1/rsvps?select=id,invite_id,name,status,guests,wish,created_at&order=created_at.desc&limit=5000', { headers: h });
       const rsvps = rr.ok ? await rr.json() : [];
       list.textContent = '';
       if (!invs.length) {
