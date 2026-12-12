@@ -76,6 +76,8 @@ window.I18N_DE = {
 "Sayfa Çevirmeli Kitap":"Blätterbuch",
 "OPERA":"OPER",
 "Venedik Opera Perdesi":"Venezianischer Opernvorhang",
+"DİJİTAL DAVETİYE":"DIGITALE EINLADUNG",
+"KDV dahil":"inkl. MwSt.",
 "DOĞUM GÜNÜ":"GEBURTSTAG",
 "Mumlu Pasta":"Kuchen mit Kerzen",
 "30 Yaş":"30 Jahre",

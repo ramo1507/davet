@@ -76,6 +76,8 @@
 "Sayfa Çevirmeli Kitap":"Page-Turning Book",
 "OPERA":"OPERA",
 "Venedik Opera Perdesi":"Venetian Opera Curtain",
+"DİJİTAL DAVETİYE":"DIGITAL INVITATION",
+"KDV dahil":"VAT included",
 "DOĞUM GÜNÜ":"BIRTHDAY",
 "Mumlu Pasta":"Candlelit Cake",
 "30 Yaş":"Age 30",

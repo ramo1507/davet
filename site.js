@@ -1,8 +1,8 @@
 // Sitenin değişebilir bilgileri. Yalnızca bu dosyayı düzenleyin.
 window.SITE = {
   brand: "[MARKA ADI]",
-  price: "[FİYAT]",
-  priceFull: "[FİYAT]",
+  price: "699",
+  priceFull: "699",
   whatsapp: "90XXXXXXXXXX",
   yayinSuresi: "[YAYIN SÜRESİ]",
   teslimSuresi: "[TESLİM SÜRESİ]",
