@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kristal Kar Küresi &amp; Kış Masalı — Dijital Davetiye Stüdyosu (Mühür &amp; İz)</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-winter: cubic-bezier(0.22, 1, 0.36, 1);
+      --sky-deep: #08111f;
+      --sky-mid: #102442;
+      --accent-gold: #e2c07d;
+      --accent-gold-deep: #9c7634;
+      --ice-tint: rgba(218, 236, 255, 0.22);
+      --page-bg: #08111f;
+      --card-bg: rgba(13, 24, 43, 0.86);
+      --card-inner: rgba(255, 255, 255, 0.05);
+      --ink-main: #f8fbff;
+      --ink-muted: #b8c8df;
+      --primary-btn: #e2c07d;
+      --primary-btn-text: #091220;
+      --border-frost: rgba(226, 192, 125, 0.32);
+      --scrim-opacity: 0.64;
+      --cover-pos-y: 42%;
+      --cover-zoom: 1.05;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--page-bg);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* ===================================================================== */
+    /* 1. KRİSTAL KAR KÜRESİ AÇILIŞ SAHNESİ & SALLAMA ANİMASYONU             */
+    /* ===================================================================== */
+    #snowGlobeOpeningOverlay {
+      background: radial-gradient(circle at 50% 34%, var(--sky-mid) 0%, var(--sky-deep) 68%, #040811 100%);
+      transition: opacity 1.1s var(--ease-winter), visibility 1.1s;
+      will-change: opacity;
+    }
+
+    #snowGlobeOpeningOverlay.globe-stage-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes globeShakeBurst {
+      0%   { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
+      14%  { transform: rotate(-6.5deg) translate3d(-10px, -4px, 0) scale(1.03); }
+      28%  { transform: rotate(6.5deg) translate3d(10px, -2px, 0) scale(1.04); }
+      42%  { transform: rotate(-5deg) translate3d(-8px, 3px, 0) scale(1.03); }
+      56%  { transform: rotate(4.5deg) translate3d(8px, -2px, 0) scale(1.02); }
+      72%  { transform: rotate(-2.5deg) translate3d(-4px, 0, 0) scale(1.01); }
+      86%  { transform: rotate(1.5deg) translate3d(3px, 0, 0) scale(1); }
+      100% { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
+    }
+
+    .globe-shaking {
+      animation: globeShakeBurst 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Cam Küre Speküler Parlama & Buz Kristali Kenar Çerçevesi */
+    .crystal-dome-shell {
+      position: relative;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.24) 0%, rgba(186, 220, 255, 0.09) 34%, rgba(8, 17, 31, 0.55) 78%, rgba(4, 9, 18, 0.86) 100%);
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.82),
+        0 0 46px rgba(226, 192, 125, 0.24),
+        inset 0 0 34px rgba(220, 240, 255, 0.34),
+        inset -16px -22px 44px rgba(6, 13, 26, 0.78),
+        inset 14px 16px 32px rgba(255, 255, 255, 0.36);
+      border: 2px solid rgba(235, 245, 255, 0.45);
+      overflow: hidden;
+    }
+
+    /* Dışa Doğru Eriyen Buz Kristali Halkası */
+    #frostRimOverlay {
+      background:
+        radial-gradient(circle at 50% 50%, transparent 56%, rgba(225, 244, 255, 0.22) 78%, rgba(240, 250, 255, 0.52) 100%);
+      transition: opacity 1.15s var(--ease-winter), transform 1.15s var(--ease-winter);
+      pointer-events: none;
+    }
+
+    #snowGlobeOpeningOverlay.frost-melting #frostRimOverlay {
+      opacity: 0;
+      transform: scale(1.18);
+    }
+
+    /* Antik Pirinç & Ahşap Kar Küresi Kaidesi */
+    .globe-pedestal-base {
+      background: linear-gradient(180deg, #4b331d 0%, #2b1b0e 52%, #190f07 100%);
+      border-top: 3px solid var(--accent-gold);
+      border-bottom: 4px solid #7d5b24;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85), inset 0 2px 10px rgba(255, 232, 178, 0.32);
+    }
+
+    @keyframes ctaGlowPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(226, 192, 125, 0.48);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7), 0 0 0 12px rgba(226, 192, 125, 0);
+      }
+    }
+    .cta-glow-pulse {
+      animation: ctaGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    /* ===================================================================== */
+    /* 2. KAPAK KEN BURNS, SCRIM & BUZLU CAM EDİTORYAL KARTLAR               */
+    /* ===================================================================== */
+    @keyframes kenBurnsWinter {
+      0% { transform: scale(var(--cover-zoom)) translate3d(0, 0, 0); }
+      50% { transform: scale(calc(var(--cover-zoom) + 0.07)) translate3d(-1.1%, -0.8%, 0); }
+      100% { transform: scale(var(--cover-zoom)) translate3d(0, 0, 0); }
+    }
+    .kenburns-running {
+      animation: kenBurnsWinter 24s ease-in-out infinite;
+    }
+
+    .winter-hero-stage {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-color: var(--sky-deep);
+    }
+
+    #heroCoverPhoto {
+      object-position: center var(--cover-pos-y);
+      transform: scale(var(--cover-zoom));
+    }
+
+    #heroScrimLayer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 12, 24, calc(var(--scrim-opacity) * 0.88)) 0%,
+        rgba(8, 16, 32, calc(var(--scrim-opacity) * 0.62)) 46%,
+        rgba(5, 10, 20, min(0.96, calc(var(--scrim-opacity) + 0.28))) 100%
+      );
+      transition: background 0.3s ease;
+    }
+
+    .frost-hero-plaque {
+      background: rgba(10, 20, 38, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 192, 125, 0.42);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .frost-editorial-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-frost);
+      box-shadow: 0 22px 52px -22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .frost-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-frost);
+      border-radius: 0.85rem;
+      color: var(--ink-main);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .frost-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .frost-input option {
+      background-color: #0d182b;
+      color: #f8fbff;
+    }
+
+    @keyframes gentleDownCue {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .gentle-down-cue {
+      animation: gentleDownCue 2.2s ease-in-out infinite;
+    }
+
+    /* Özelleştir Çekmecesi */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease-winter);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Misafir Görünümü */
+    body.guest-preview-active #studioTopUtilityBar {
+      display: none !important;
+    }
+    body.guest-preview-active #guestExitPill {
+      display: flex !important;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(226, 192, 125, 0.42); border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-amber-300/30">
+
+  <!-- Gizli Cihaz Fotoğraf Yükleyici -->
+  <input type="file" id="devicePhotoFileInput" accept="image/*" class="hidden" />
+
+  <!-- Arka Plan Sürekli Süzülen Ortam Kar Yağışı Canvas -->
+  <canvas id="ambientWinterSnowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Misafir Görünümünden Çıkış Düğmesi -->
+  <div id="guestExitPill" class="hidden fixed top-3.5 left-3.5 z-50">
+    <button type="button" id="exitGuestViewBtn"
+            class="px-4 py-2 rounded-full bg-[#0a1324]/92 backdrop-blur-md border border-amber-200/45 text-xs font-bold text-[#e2c07d] shadow-xl">
+      ✎ Stüdyo Düzenlemeye Dön
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- YÜZEN STÜDYO ÜST KONTROL ÇUBUĞU                                       -->
+  <!-- ===================================================================== -->
+  <header id="studioTopUtilityBar" class="fixed top-2.5 left-2.5 right-2.5 z-40 max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Sol: Marka & Etkinlik Türü Switcher -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-[#0a1324]/90 backdrop-blur-md border border-amber-200/30 rounded-full p-1 shadow-xl">
+      <span class="pl-2.5 pr-1 text-[10px] font-display font-bold tracking-[0.14em] text-[#e2c07d] hidden md:inline">
+        MÜHÜR &amp; İZ
+      </span>
+      <button type="button" data-evmode="wedding" class="evmode-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        💍 Düğün &amp; Nişan
+      </button>
+      <button type="button" data-evmode="sunnet" class="evmode-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        👑 Sünnet Düğünü
+      </button>
+      <button type="button" data-evmode="birthday" class="evmode-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        🎂 Doğum Günü
+      </button>
+    </div>
+
+    <!-- Sağ: Tekrar Salla, Ses, Misafir Gör, Özelleştir & HTML İndir -->
+    <div class="pointer-events-auto flex items-center gap-1.5 flex-wrap justify-end">
+      <button type="button" id="replaySnowGlobeBtn" title="Kar Küresini Tekrar Salla"
+              class="px-3 py-2 rounded-full bg-[#0a1324]/90 backdrop-blur-md border border-amber-200/35 text-[11px] font-bold text-[#e2c07d] shadow-xl hover:brightness-110 transition active:scale-95">
+        ↺ <span class="hidden sm:inline">Kar Küresini Tekrar Salla</span>
+      </button>
+
+      <button type="button" id="toggleWinterSoundBtn" aria-label="Kış Melodisini Aç veya Kapat"
+              class="w-9 h-9 rounded-full bg-[#0a1324]/90 backdrop-blur-md border border-amber-200/35 text-[#e2c07d] flex items-center justify-center text-xs shadow-xl transition active:scale-90">
+        <span id="winterSoundIcon">🔊</span>
+      </button>
+
+      <button type="button" id="topGuestViewBtn"
+              class="px-3 py-2 rounded-full bg-[#0a1324]/90 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white shadow-xl hover:bg-white/15 transition active:scale-95">
+        👁️ <span class="hidden md:inline">Misafir Gör</span>
+      </button>
+
+      <button type="button" id="openStudioDrawerBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#e2c07d] to-[#a87e35] text-[#091220] text-xs font-bold shadow-xl hover:brightness-105 transition active:scale-95">
+        <span>⚙️</span>
+        <span>Özelleştir</span>
+      </button>
+
+      <button type="button" id="topDownloadHtmlBtn" title="Hazır Davetiye HTML İndir"
+              class="px-3 py-2 rounded-full bg-emerald-600/85 hover:bg-emerald-500 backdrop-blur-md border border-emerald-200/35 text-[11px] font-bold text-white shadow-xl transition active:scale-95">
+        ⬇️ <span class="hidden lg:inline">Hazır Davetiye HTML İndir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TAM EKRAN KRİSTAL KAR KÜRESİ & KIŞ MASALI AÇILIŞ SAHNESİ            -->
+  <!-- ===================================================================== -->
+  <section id="snowGlobeOpeningOverlay" class="fixed inset-0 z-30 flex flex-col items-center justify-between px-4 pt-20 pb-8 sm:pb-10 overflow-hidden select-none">
+
+    <!-- Üst Bilgilendirme & GEÇ Düğmesi -->
+    <div class="relative z-20 w-full max-w-2xl flex items-center justify-between">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-200/30 text-[10px] font-display font-bold tracking-[0.22em] uppercase text-[#e2c07d]">
+        <span>❄️</span>
+        <span id="openingPaletteBadge">Kuzey Işığı &amp; Saf Kristal</span>
+      </div>
+
+      <button type="button" id="skipSnowGlobeBtn"
+              class="px-4 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-[0.22em] uppercase text-white shadow-lg transition active:scale-95">
+        GEÇ
+      </button>
+    </div>
+
+    <!-- MERKEZ: İNTERAKTİF KRİSTAL KAR KÜRESİ & ANTİK PİRİNÇ KAİDE -->
+    <div class="relative z-20 flex flex-col items-center justify-center my-auto">
+      <div id="snowGlobeInteractiveAssembly"
+           role="button"
+           tabindex="0"
+           aria-label="Kar Küresini Salla ve Aç"
+           class="group cursor-pointer flex flex-col items-center">
+
+        <!-- Cam Küre Kubbesi -->
+        <div class="crystal-dome-shell w-[265px] h-[265px] sm:w-[325px] sm:h-[325px]">
+          <!-- Küre İçi Kar Fırtınası & Altın Yıldız Tozu Canvas -->
+          <canvas id="insideGlobeSnowCanvas" class="absolute inset-0 w-full h-full block z-10"></canvas>
+
+          <!-- Küre İçi Kış Sarayı, Çam Ormanı & Altın Fener Silüeti SVG -->
+          <svg viewBox="0 0 320 320" class="absolute inset-0 w-full h-full pointer-events-none z-[5]">
+            <defs>
+              <radialGradient id="palaceLanternGlow" cx="50%" cy="62%" r="48%">
+                <stop offset="0%" stop-color="rgba(255, 224, 148, 0.52)" />
+                <stop offset="55%" stop-color="rgba(226, 192, 125, 0.16)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+              <linearGradient id="snowGroundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4f9ff" />
+                <stop offset="100%" stop-color="#b7cce6" />
+              </linearGradient>
+              <linearGradient id="palaceBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c446b" />
+                <stop offset="100%" stop-color="#132138" />
+              </linearGradient>
+            </defs>
+
+            <!-- Sıcak Altın Fener Halesi -->
+            <circle cx="160" cy="195" r="115" fill="url(#palaceLanternGlow)" />
+
+            <!-- Uzak Kar Tepeleri -->
+            <path d="M12,245 Q95,212 175,236 Q245,214 308,245 L308,320 L12,320 Z" fill="#1b3052" opacity="0.85" />
+
+            <!-- Kış Sarayı Silüeti & Işıklı Pencereler -->
+            <g transform="translate(88, 122)">
+              <!-- Ana Kuleler & Kubbeler -->
+              <rect x="52" y="34" width="40" height="78" fill="url(#palaceBodyGrad)" stroke="rgba(226,192,125,0.45)" stroke-width="1" />
+              <path d="M52,34 Q72,4 92,34 Z" fill="#e2c07d" />
+              <line x1="72" y1="0" x2="72" y2="10" stroke="#fff3cf" stroke-width="1.8" />
+
+              <!-- Sol & Sağ Kanatlar -->
+              <rect x="16" y="56" width="36" height="56" fill="url(#palaceBodyGrad)" />
+              <polygon points="14,56 34,36 54,56" fill="#23395c" stroke="rgba(226,192,125,0.4)" stroke-width="1" />
+              <rect x="92" y="56" width="36" height="56" fill="url(#palaceBodyGrad)" />
+              <polygon points="90,56 110,36 130,56" fill="#23395c" stroke="rgba(226,192,125,0.4)" stroke-width="1" />
+
+              <!-- Işıldayan Altın Saray Pencereleri -->
+              <rect x="65" y="48" width="14" height="20" rx="7" fill="#ffe6a3" />
+              <rect x="65" y="76" width="14" height="24" rx="7" fill="#ffd97d" />
+              <rect x="28" y="68" width="10" height="16" rx="5" fill="#ffe6a3" />
+              <rect x="106" y="68" width="10" height="16" rx="5" fill="#ffe6a3" />
+            </g>
+
+            <!-- Karlı Çam Ağaçları -->
+            <g fill="#12243d">
+              <polygon points="56,245 72,188 88,245" />
+              <polygon points="60,222 72,175 84,222" fill="#dcebff" opacity="0.7" />
+              <polygon points="234,245 250,185 266,245" />
+              <polygon points="238,220 250,172 262,220" fill="#dcebff" opacity="0.7" />
+              <polygon points="36,252 48,210 60,252" />
+              <polygon points="262,252 274,208 286,252" />
+            </g>
+
+            <!-- Ön Kar Zemini & Minyatür Sokak Feneri -->
+            <path d="M18,246 Q160,226 302,246 L302,320 L18,320 Z" fill="url(#snowGroundGrad)" />
+            <line x1="118" y1="214" x2="118" y2="242" stroke="#3b2816" stroke-width="2.5" />
+            <circle cx="118" cy="211" r="4.5" fill="#fff4cc" />
+            <circle cx="118" cy="211" r="11" fill="rgba(255, 232, 163, 0.45)" />
+          </svg>
+
+          <!-- Eriyen Buz Kristali Kenar Halkası -->
+          <div id="frostRimOverlay" class="absolute inset-0 z-20 rounded-full"></div>
+
+          <!-- Cam Kubbe Üst Speküler Yansıma -->
+          <div class="absolute top-4 left-7 w-24 h-12 rounded-full bg-white/25 blur-[2px] -rotate-25 pointer-events-none z-20"></div>
+        </div>
+
+        <!-- Antik Pirinç & Ahşap Kaide (Tarih & Baş Harfler İşlemeli) -->
+        <div class="globe-pedestal-base -mt-5 w-[215px] sm:w-[255px] py-3 px-4 rounded-b-3xl rounded-t-xl relative z-20 text-center">
+          <div class="border border-[#e2c07d]/55 rounded-xl py-1.5 px-3 bg-black/35">
+            <span id="pedestalInitialsEl" class="block font-display text-sm sm:text-base font-bold tracking-[0.24em] text-[#f8e3ac]">
+              E &amp; K
+            </span>
+            <span id="pedestalDateEl" class="block text-[9px] font-bold tracking-[0.24em] uppercase text-[#e2c07d]/85 mt-0.5">
+              20 ARALIK 2026
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Küre Altı Başlık & Etkileşim Düğmesi -->
+      <div class="mt-5 text-center px-4 max-w-md space-y-1.5">
+        <p id="openingOverlineText" class="text-[11px] font-display font-bold tracking-[0.32em] uppercase text-[#e2c07d]">
+          KIŞ MASALIMIZA DAVETLİSİNİZ
+        </p>
+        <h2 id="openingNamesText" class="font-script text-4xl sm:text-5xl text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+          Elif &amp; Kerem
+        </h2>
+        <p id="openingHintText" class="text-xs text-[#b8c8df]">
+          Küreye dokunun, sallayın veya aşağıdaki düğmeye basın
+        </p>
+
+        <div class="pt-2">
+          <button type="button" id="shakeAndOpenGlobeBtn"
+                  class="cta-glow-pulse inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f0d394] via-[#d7b065] to-[#a67e35] text-[#091220] text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase shadow-[0_14px_38px_rgba(0,0,0,0.75)] hover:brightness-105 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+            <span>❄️</span>
+            <span>Kar Küresini Salla &amp; Aç</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-1"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ANA EDİTORYAL DAVETİYE SAYFASI (YÜKSEK KONTRAST BUZLU CAM KARTLAR) -->
+  <!-- ===================================================================== -->
+  <main id="mainWinterInvitation" class="relative z-10">
+
+    <!-- BÖLÜM A: TAM EKRAN KAPAK SAHNESİ -->
+    <section class="winter-hero-stage px-5 sm:px-8 pt-24 pb-10 text-center text-white">
+      <img id="heroCoverPhoto"
+           src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85"
+           onerror="this.src='https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85'"
+           alt="Kış Masalı Kapak Fotoğrafı"
+           class="kenburns-running absolute inset-0 w-full h-full object-cover" />
+      <div id="heroScrimLayer"></div>
+
+      <div class="relative z-10 h-2"></div>
+
+      <!-- Buzlu Kristal Cam Kapak Plaketi -->
+      <div class="relative z-10 max-w-lg mx-auto w-full frost-hero-plaque rounded-3xl px-6 py-8 sm:px-9 sm:py-10 space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-[#e2c07d]/40 text-[10px] font-bold tracking-[0.2em] uppercase text-[#e2c07d]">
+          <span>❄️</span>
+          <span id="heroPaletteNameBadge">Kuzey Işığı &amp; Saf Kristal</span>
+        </div>
+
+        <p id="heroOverlineEl" class="text-[11px] sm:text-xs font-display font-bold tracking-[0.32em] uppercase text-[#e2c07d]">
+          EVLENİYORUZ
+        </p>
+
+        <h1 id="heroNamesEl" class="font-script text-5xl sm:text-7xl leading-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.88)]">
+          Elif &amp; Kerem
+        </h1>
+
+        <p id="heroTaglineEl" class="font-serif italic text-lg sm:text-xl text-[#f0f6ff]/95">
+          Kar taneleri gökyüzünden süzülürken hayatımızın en sıcak hikâyesine tanıklık etmenizi dileriz
+        </p>
+
+        <!-- Tarih Kilidi -->
+        <div class="pt-2 space-y-1.5">
+          <div class="flex items-center justify-center gap-4 sm:gap-5">
+            <span id="heroMonthEl" class="py-1.5 px-3 border-y border-[#e2c07d]/60 text-xs font-bold tracking-[0.26em] uppercase text-[#f8fbff]">
+              ARALIK
+            </span>
+            <span id="heroDayEl" class="font-serif text-5xl sm:text-6xl font-semibold leading-none text-white">
+              20
+            </span>
+            <span id="heroYearEl" class="py-1.5 px-3 border-y border-[#e2c07d]/60 text-xs font-bold tracking-[0.26em] uppercase text-[#f8fbff]">
+              2026
+            </span>
+          </div>
+          <p id="heroWeekdayTimeEl" class="text-[11px] font-bold tracking-[0.28em] uppercase text-[#e2c07d]">
+            PAZAR · SAAT 19:00
+          </p>
+        </div>
+
+        <!-- Takvim Eylemleri -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" id="downloadIcsBtn"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-amber-200/45 text-xs font-bold tracking-[0.14em] text-white transition active:scale-95">
+            <span>📅</span>
+            <span>Takvime Ekle (.ics)</span>
+          </button>
+          <a id="googleCalAnchor" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/35 hover:bg-black/55 border border-white/20 text-xs font-bold tracking-[0.12em] text-[#e2c07d] transition">
+            <span>Google Takvim</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Aşağı Kaydır İşareti -->
+      <div class="relative z-10 pt-6">
+        <a href="#winterBodyFlow" class="gentle-down-cue inline-flex flex-col items-center gap-1 text-[10px] font-bold tracking-[0.3em] uppercase text-[#f0f6ff]">
+          <span>AŞAĞI KAYDIRINIZ</span>
+          <span class="text-sm">⌄</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BÖLÜM B: EDİTORYAL DAVETİYE KARTLARI -->
+    <div id="winterBodyFlow" class="max-w-xl mx-auto px-5 sm:px-7 py-14 sm:py-16 space-y-10">
+
+      <!-- 1. DAVET SÖZÜ & AİLE KARTLARI -->
+      <section class="frost-editorial-card rounded-3xl p-7 sm:p-9 text-center space-y-5">
+        <span id="bodySalutationEl" class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">
+          DEĞERLİ AİLEMİZ VE DOSTLARIMIZ,
+        </span>
+        <p id="bodyInviteTextEl" class="font-serif text-2xl sm:text-[27px] leading-relaxed text-[var(--ink-main)]">
+          Birlikteliğimizi sevgi ve saygıyla taçlandırdığımız bu büyülü kış akşamında, siz değerli sevdiklerimizi de aramızda görmekten onur duyarız.
+        </p>
+        <p id="bodySubNoteEl" class="text-xs sm:text-sm text-[var(--ink-muted)]">
+          Sıcak karşılama kokteyli ve gala yemeğimizde görüşmek dileğiyle.
+        </p>
+
+        <div id="familyCardsGrid" class="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border-frost)]">
+          <div class="p-4 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)] space-y-1">
+            <span id="fam1RoleEl" class="block text-[9px] font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">GELİN AİLESİ</span>
+            <p id="fam1NameEl" class="font-serif text-lg font-semibold text-[var(--ink-main)]">Selma &amp; Ahmet Yılmaz</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)] space-y-1">
+            <span id="fam2RoleEl" class="block text-[9px] font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">DAMAT AİLESİ</span>
+            <p id="fam2NameEl" class="font-serif text-lg font-semibold text-[var(--ink-main)]">Nalan &amp; Mustafa Kaya</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CANLI GERİ SAYIM -->
+      <section class="frost-editorial-card rounded-3xl p-7 sm:p-8 text-center space-y-4">
+        <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">BÜYÜK GÜNE KALAN SÜRE</span>
+        <h2 id="countdownDateSubtitle" class="font-serif text-xl sm:text-2xl font-semibold text-[var(--ink-main)]">
+          20 Aralık 2026 Pazar · 19:00
+        </h2>
+
+        <div class="grid grid-cols-4 gap-2.5 pt-1">
+          <div class="p-3 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)]">
+            <span id="cdDays" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">GÜN</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)]">
+            <span id="cdHours" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">SAAT</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)]">
+            <span id="cdMinutes" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">DAKİKA</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)]">
+            <span id="cdSeconds" class="block font-serif text-3xl font-bold text-[var(--accent-gold)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">SANİYE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROGRAM AKIŞI (DİKEY ZAMAN ÇİZELGESİ) -->
+      <section class="frost-editorial-card rounded-3xl p-7 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">KIŞ GECESİ AKIŞI</span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[var(--ink-main)]">Program Akışı</h2>
+        </div>
+
+        <div class="relative pl-6 border-l-2 border-[var(--accent-gold)]/55 space-y-5" id="programTimelineList"></div>
+      </section>
+
+      <!-- 4. MEKÂN, KIYAFET KODU & HARİTA YOL TARİFİ -->
+      <section class="frost-editorial-card rounded-3xl overflow-hidden text-center">
+        <a id="venueMapLink" href="https://www.google.com/maps/search/?api=1&query=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener noreferrer"
+           class="group relative block h-40 bg-[#10203b] border-b border-[var(--border-frost)] overflow-hidden">
+          <svg viewBox="0 0 400 160" preserveAspectRatio="none" class="w-full h-full">
+            <rect width="400" height="160" fill="#132644" />
+            <path d="M0,42 L400,62 M0,114 L400,98 M95,0 L125,160 M280,0 L250,160" stroke="rgba(220,238,255,0.22)" stroke-width="8" />
+            <path d="M0,78 Q200,64 400,84" fill="none" stroke="#e2c07d" stroke-width="4" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl drop-shadow transform group-hover:-translate-y-1 transition">📍</span>
+            <span class="mt-1 px-4 py-1 rounded-full bg-[#091220]/90 border border-[#e2c07d]/45 shadow text-[10px] font-bold tracking-[0.2em] uppercase text-[#e2c07d]">
+              HARİTADA AÇ / YOL TARİFİ
+            </span>
+          </div>
+        </a>
+
+        <div class="p-7 space-y-2.5">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">DAVET YERİ</span>
+          <h3 id="venueTitleEl" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ink-main)]">
+            Çırağan Palace Kempinski
+          </h3>
+          <p id="venueAddressEl" class="text-xs sm:text-sm text-[var(--ink-muted)]">
+            Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul
+          </p>
+          <div class="pt-1">
+            <span id="dressCodePill" class="inline-block px-3.5 py-1 rounded-full bg-[var(--card-inner)] border border-[var(--border-frost)] text-[10px] font-bold tracking-[0.18em] uppercase text-[var(--accent-gold)]">
+              ❄️ Kıyafet Kodu: Kış Şıklığı &amp; Gece Kıyafeti
+            </span>
+          </div>
+          <div class="pt-3">
+            <a id="venueDirectionsBtn" href="https://www.google.com/maps/search/?api=1&query=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener noreferrer"
+               style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+               class="inline-block px-8 py-3 rounded-full text-xs font-bold tracking-[0.18em] uppercase shadow-md hover:opacity-95 transition">
+              HARİTADA AÇ / YOL TARİFİ
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HEDİYE / TAKI IBAN KARTI -->
+      <section id="ibanCardContainer" class="frost-editorial-card rounded-3xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-display font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">TAKI &amp; HEDİYE IBAN</span>
+          <span id="ibanHolderEl" class="text-xs font-semibold text-[var(--ink-muted)]">Kerem Kaya</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)]">
+          <code id="ibanCodeEl" class="text-xs sm:text-sm font-mono font-bold tracking-wider break-all">TR48 0006 2001 7890 0006 5432 10</code>
+          <button type="button" id="copyIbanBtn"
+                  style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+                  class="shrink-0 px-4 py-2 rounded-xl text-[11px] font-bold tracking-wider uppercase hover:opacity-90 transition active:scale-95">
+            📋 IBAN Kopyala
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. LCV (KATILIM BİLDİRİMİ) & ANI / TEBRİK DEFTERİ -->
+      <section class="frost-editorial-card rounded-3xl p-7 sm:p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">LCV &amp; ANI / TEBRİK DEFTERİ</span>
+          <h2 id="rsvpHeadingEl" class="font-script text-4xl sm:text-5xl text-[var(--ink-main)]">
+            Elif &amp; Kerem için bir not bırakın
+          </h2>
+        </div>
+
+        <form id="winterRsvpForm" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1.5">AD SOYAD</label>
+              <input type="text" id="rsvpNameInp" required placeholder="Adınız Soyadınız"
+                     class="frost-input w-full px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1.5">KATILIM</label>
+                <select id="rsvpStatusSel" class="frost-input w-full px-2.5 py-2.5 text-xs">
+                  <option value="Geliyorum">Geliyorum</option>
+                  <option value="Gelemiyorum">Gelemiyorum</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1.5">KİŞİ SAYISI</label>
+                <select id="rsvpGuestsSel" class="frost-input w-full px-2.5 py-2.5 text-xs">
+                  <option value="1 Kişi">1 Kişi</option>
+                  <option value="2 Kişi" selected>2 Kişi</option>
+                  <option value="3 Kişi">3 Kişi</option>
+                  <option value="4 Kişi">4 Kişi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1.5">TEBRİK &amp; ANI MESAJINIZ</label>
+            <textarea id="rsvpMsgInp" rows="2" required placeholder="Güzel dileklerinizi buraya yazabilirsiniz..."
+                      class="frost-input w-full px-3.5 py-2.5 text-sm resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+                  style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+                  class="w-full py-3.5 rounded-full text-xs font-bold tracking-[0.22em] uppercase shadow-lg hover:opacity-95 transition active:scale-[0.98]">
+            ❄️ Yanıtı Gönder &amp; Anı Defterine Ekle
+          </button>
+        </form>
+
+        <div id="guestbookWallList" class="space-y-2.5 max-h-64 overflow-y-auto pt-3 border-t border-[var(--border-frost)]"></div>
+      </section>
+
+      <footer class="text-center text-[11px] text-[var(--ink-muted)] pt-2 pb-8 space-y-1">
+        <p id="footerMonogramText" class="font-display text-xl font-semibold tracking-[0.24em] text-[var(--accent-gold)]">E &amp; K</p>
+        <p class="font-bold tracking-[0.22em] uppercase">Mühür &amp; İz — Kristal Kar Küresi &amp; Kış Masalı Davetiye Stüdyosu</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SAĞDAN AÇILAN SEKMELİ "ÖZELLEŞTİR" STÜDYO ÇEKMECESİ                -->
+  <!-- ===================================================================== -->
+  <div id="studioDrawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex justify-end">
+    <aside class="drawer-panel w-full max-w-md h-full bg-[#091220] border-l border-amber-200/25 text-[#f8fbff] flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-amber-200/15 flex items-center justify-between">
+        <div>
+          <span class="text-[9px] font-display font-bold tracking-[0.26em] uppercase text-[#e2c07d]">MÜHÜR &amp; İZ · KIŞ STÜDYOSU</span>
+          <h3 class="font-serif italic text-2xl text-white">Davetiye Özelleştirme</h3>
+        </div>
+        <button type="button" id="closeStudioDrawerBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white">✕</button>
+      </div>
+
+      <!-- 4 Sekme -->
+      <div class="grid grid-cols-4 gap-1 p-2 bg-black/45 border-b border-amber-200/15 text-[10px] font-bold">
+        <button type="button" data-wtab="tabGeneral" class="wtab-btn py-2 px-1 rounded-xl bg-amber-300/20 text-[#e2c07d]">✍️ Genel &amp; Metin</button>
+        <button type="button" data-wtab="tabVisual" class="wtab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">❄️ Tema &amp; Görsel</button>
+        <button type="button" data-wtab="tabSchedule" class="wtab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">📅 Program &amp; Yer</button>
+        <button type="button" data-wtab="tabIban" class="wtab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">💳 IBAN &amp; Dışa Aktar</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+
+        <!-- SEKME 1: GENEL & METİN -->
+        <div id="tabGeneral" class="wtab-panel space-y-4">
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Etkinlik Türü</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-evmode="wedding" class="evmode-btn p-2 rounded-xl border text-[10px] font-bold">💍 Düğün</button>
+              <button type="button" data-evmode="sunnet" class="evmode-btn p-2 rounded-xl border text-[10px] font-bold">👑 Sünnet</button>
+              <button type="button" data-evmode="birthday" class="evmode-btn p-2 rounded-xl border text-[10px] font-bold">🎂 Doğum Günü</button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Başlık &amp; Davet Sözleri</label>
+            <input type="text" id="inpOverline" placeholder="Üst Başlık" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpNames" placeholder="İsimler" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpTagline" placeholder="Kapak Sloganı" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpSalutation" placeholder="Hitap" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <textarea id="inpInviteText" rows="3" placeholder="Davet Metni" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white resize-none"></textarea>
+            <input type="text" id="inpSubNote" placeholder="Alt Not" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Aile / Ev Sahibi Kartları</span>
+              <input type="checkbox" id="chkShowFamily" class="w-4 h-4 accent-[#e2c07d]" />
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="inpFam1Role" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam1Name" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam2Role" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam2Name" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: TEMA & GÖRSEL -->
+        <div id="tabVisual" class="wtab-panel hidden space-y-4">
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">3 Kış Renk Paleti</label>
+            <div id="winterPalettesContainer" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <button type="button" id="triggerDevicePhotoBtn"
+                  class="w-full py-3 px-4 rounded-2xl bg-amber-300/15 hover:bg-amber-300/25 border border-dashed border-amber-200/45 text-[#e2c07d] font-bold transition">
+            📷 Cihazdan Fotoğraf Yükle
+          </button>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Veya Harici Fotoğraf URL Yapıştır</span>
+            <input type="url" id="inpPhotoUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Ken Burns Hafif Hareket</span>
+              <input type="checkbox" id="chkKenBurns" class="w-4 h-4 accent-[#e2c07d]" />
+            </label>
+
+            <div>
+              <div class="flex justify-between text-[10px] text-amber-100/80 mb-1">
+                <span>Okunabilirlik Perdesi (Scrim)</span>
+                <span id="lblScrimVal">64%</span>
+              </div>
+              <input type="range" id="rngScrim" min="35" max="92" value="64" class="w-full accent-[#e2c07d]" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[10px] text-amber-100/80 mb-1">
+                <span>Dikey Odak Noktası</span>
+                <span id="lblFocusYVal">42%</span>
+              </div>
+              <input type="range" id="rngFocusY" min="0" max="100" value="42" class="w-full accent-[#e2c07d]" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[10px] text-amber-100/80 mb-1">
+                <span>Kapak Yakınlaştırma (Zoom)</span>
+                <span id="lblZoomVal">1.05x</span>
+              </div>
+              <input type="range" id="rngZoom" min="100" max="135" value="105" class="w-full accent-[#e2c07d]" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">8 Küratörlü Kış &amp; Kutlama Fotoğrafı</label>
+            <div id="curatedPhotosGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: PROGRAM & YER -->
+        <div id="tabSchedule" class="wtab-panel hidden space-y-4">
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Tarih, Saat, Mekân &amp; Kıyafet Kodu</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="inpDate" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="time" id="inpTime" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+            <input type="text" id="inpVenue" placeholder="Mekân Adı" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpAddress" placeholder="Açık Adres" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpDressCode" placeholder="Kıyafet Kodu" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-2 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Program Akışı (Saat, Başlık &amp; Detay)</label>
+            <div id="scheduleEditorRows" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: IBAN & DIŞA AKTAR -->
+        <div id="tabIban" class="wtab-panel hidden space-y-4">
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#e2c07d]">Takı &amp; Hediye IBAN Kartı</span>
+              <input type="checkbox" id="chkShowIban" class="w-4 h-4 accent-[#e2c07d]" />
+            </label>
+            <input type="text" id="inpIbanHolder" placeholder="Alıcı Adı" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpIbanCode" placeholder="TR00 ..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs font-mono text-white" />
+          </div>
+        </div>
+
+        <!-- MİSAFİR GÖR & HAZIR DAVETİYE HTML İNDİR -->
+        <div class="pt-3 border-t border-amber-200/15 space-y-2">
+          <button type="button" id="downloadStandaloneHtmlBtn"
+                  class="w-full py-3 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold transition">
+            ⬇️ Hazır Davetiye HTML İndir
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="enterGuestViewBtn"
+                    class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold transition">
+              👁️ Misafir Gör
+            </button>
+            <button type="button" id="resetWinterStudioBtn"
+                    class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 font-semibold transition">
+              ⟲ Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-200/15 bg-[#050a14]">
+        <button type="button" id="saveCloseDrawerBtn"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-[#e2c07d] to-[#a87e35] text-[#091220] text-xs font-bold tracking-[0.18em] uppercase shadow-lg">
+          ✓ Kaydet &amp; Kapat
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="winterToastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#091220]/95 border border-amber-200/45 text-[#e2c07d] text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERİ MODELİ: 3 KIŞ RENK PALETİ, 8 KÜRATED FOTOĞRAF & ETKİNLİK MODLARI
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_kristal_kar_kuresi_v1';
+
+    const WINTER_PALETTES = [
+      {
+        id: 'northernLightCrystal',
+        name: 'Kuzey Işığı & Saf Kristal',
+        desc: 'Derin kutup gecesi laciverti, buzlu kristal cam ve şampanya altını',
+        skyDeep: '#08111f',
+        skyMid: '#11284a',
+        pageBg: '#08111f',
+        cardBg: 'rgba(13, 24, 43, 0.86)',
+        cardInner: 'rgba(255, 255, 255, 0.05)',
+        inkMain: '#f8fbff',
+        inkMuted: '#b8c8df',
+        accentGold: '#e2c07d',
+        primaryBtn: '#e2c07d',
+        primaryBtnText: '#091220',
+        border: 'rgba(226, 192, 125, 0.32)',
+        snowTint: 'rgba(240, 248, 255, 0.92)'
+      },
+      {
+        id: 'glacialSilverWinterRose',
+        name: 'Buzul Gümüş & Kış Gülü',
+        desc: 'Arduvaz kış alacakaranlığı, buzlu gül kuvarsı, gümüş ve antik altın',
+        skyDeep: '#121824',
+        skyMid: '#242d40',
+        pageBg: '#121824',
+        cardBg: 'rgba(24, 31, 46, 0.88)',
+        cardInner: 'rgba(244, 214, 224, 0.06)',
+        inkMain: '#fcf7f9',
+        inkMuted: '#d4dce8',
+        accentGold: '#e5be9e',
+        primaryBtn: '#d4dce8',
+        primaryBtnText: '#121824',
+        border: 'rgba(212, 220, 232, 0.32)',
+        snowTint: 'rgba(252, 240, 245, 0.92)'
+      },
+      {
+        id: 'emeraldPineGoldenSnow',
+        name: 'Zümrüt Çam & Altın Kar',
+        desc: 'Derin alpin çam yeşili, sıcak fildişi kırağı ve parlatılmış altın',
+        skyDeep: '#091815',
+        skyMid: '#12332c',
+        pageBg: '#091815',
+        cardBg: 'rgba(13, 33, 28, 0.88)',
+        cardInner: 'rgba(255, 248, 232, 0.06)',
+        inkMain: '#fbf9f2',
+        inkMuted: '#c5d6ce',
+        accentGold: '#d9b26f',
+        primaryBtn: '#d9b26f',
+        primaryBtnText: '#091815',
+        border: 'rgba(217, 178, 111, 0.32)',
+        snowTint: 'rgba(255, 250, 235, 0.92)'
+      }
+    ];
+
+    const CURATED_EIGHT_PHOTOS = [
+      { id: 'win-01', title: 'Yıldızlı Kış Gökyüzü & Kar', uri: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-02', title: 'Kış Sarayı & Işıltılı Salon', uri: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-03', title: 'Karlı Çam Ormanı & Fener', uri: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-04', title: 'Klasik Düğün & Tören', uri: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-05', title: 'Kristal & Mum Işığı Gala', uri: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-06', title: 'Kış Dağları & Alacakaranlık', uri: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-07', title: 'İstanbul Boğazı Gece Işıkları', uri: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'win-08', title: 'Altın Kıvılcımlar & Kutlama', uri: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=85' }
+    ];
+
+    const EVENT_MODE_DEFAULTS = {
+      wedding: {
+        paletteId: 'northernLightCrystal',
+        photoId: 'win-01',
+        overline: 'EVLENİYORUZ',
+        names: 'Elif & Kerem',
+        tagline: 'Kar taneleri gökyüzünden süzülürken hayatımızın en sıcak hikâyesine tanıklık etmenizi dileriz',
+        salutation: 'DEĞERLİ AİLEMİZ VE DOSTLARIMIZ,',
+        inviteText: 'Birlikteliğimizi sevgi ve saygıyla taçlandırdığımız bu büyülü kış akşamında, siz değerli sevdiklerimizi de aramızda görmekten onur duyarız.',
+        subNote: 'Sıcak karşılama kokteyli ve gala yemeğimizde görüşmek dileğiyle.',
+        dressCode: 'Kış Şıklığı & Gece Kıyafeti',
+        showFamily: true,
+        fam1Role: 'GELİN AİLESİ',
+        fam1Name: 'Selma & Ahmet Yılmaz',
+        fam2Role: 'DAMAT AİLESİ',
+        fam2Name: 'Nalan & Mustafa Kaya',
+        schedule: [
+          { time: '19:00', title: 'Sıcak Karşılama & Kokteyl', detail: 'Şömine başında arp dinletisi ve karşılama ikramları' },
+          { time: '20:00', title: 'Nikâh Töreni', detail: 'Kristal salonda nikâh merasimi' },
+          { time: '20:45', title: 'İlk Dans & Gala Yemeği', detail: 'Kış masalı menüsü ve canlı orkestra' },
+          { time: '22:30', title: 'Pasta Kesimi & Kutlama', detail: 'Altın kıvılcımlar eşliğinde gece kutlaması' }
+        ]
+      },
+      sunnet: {
+        paletteId: 'emeraldPineGoldenSnow',
+        photoId: 'win-02',
+        overline: 'SÜNNETİMİZ VAR',
+        names: 'Halis Çınar',
+        tagline: 'Oğlumuzun bu ilk mürüvvet gecesinde siz değerli dostlarımızı da aramızda görmekten onur duyarız',
+        salutation: 'SEVGİLİ DOSTLARIMIZ,',
+        inviteText: 'Oğlumuzun bu mutlu ve gururlu gününde, sevincimizi siz kıymetli dostlarımızla paylaşmaktan büyük onur duyarız.',
+        subNote: 'Kına ve takı merasimimize teşriflerinizi bekleriz.',
+        dressCode: 'Klasik & Kış Gala Şıklığı',
+        showFamily: true,
+        fam1Role: 'ANNE',
+        fam1Name: 'Fatoş Aydın',
+        fam2Role: 'BABA',
+        fam2Name: 'Yunus Aydın',
+        schedule: [
+          { time: '18:30', title: 'Karşılama & Salona Giriş', detail: 'Meşaleler ve müzik eşliğinde açılış' },
+          { time: '19:30', title: 'Gala Akşam Yemeği', detail: 'Misafirlerimiz için özel kış menüsü' },
+          { time: '20:30', title: 'Kına & Takı Merasimi', detail: 'Aile ve dostların tebrik töreni' },
+          { time: '21:45', title: 'Pasta Kesimi & Eğlence', detail: 'Müzik ve kutlama programı' }
+        ]
+      },
+      birthday: {
+        paletteId: 'glacialSilverWinterRose',
+        photoId: 'win-05',
+        overline: 'KIŞ DOĞUM GÜNÜM',
+        names: 'Defne · 28',
+        tagline: 'Yeni yaşıma kristal kar taneleri ve en sevdiğim dostlarımla merhaba diyorum',
+        salutation: 'SEVGİLİ DOSTLARIM,',
+        inviteText: 'Yeni yaşımın ilk akşamını sıcacık bir kış sofrasında birlikte kutluyoruz. O masada senin de yerin hazır; gel, birlikte kutlayalım.',
+        subNote: 'Kış şıklığı ve ışıltılı dokunuşlarla beklerim.',
+        dressCode: 'Kış Şıklığı & Kadife Dokunuşlar',
+        showFamily: false,
+        fam1Role: 'EV SAHİBİ',
+        fam1Name: 'Defne Arslan',
+        fam2Role: 'KONSEPT',
+        fam2Name: 'Kış Masalı Akşam Yemeği',
+        schedule: [
+          { time: '19:30', title: 'Sıcak İçecek & Karşılama', detail: 'Teras lounge alanında buluşma' },
+          { time: '20:30', title: 'Kış Akşam Yemeği', detail: 'Özel tadım menüsü ve sohbet' },
+          { time: '22:00', title: 'Doğum Günü Pastası & Dilekler', detail: 'Mum üfleme ve kutlama' },
+          { time: '22:45', title: 'Müzik & Dans', detail: 'Gece boyu DJ performansı' }
+        ]
+      }
+    };
+
+    const INITIAL_STATE = {
+      eventMode: 'wedding',
+      ...EVENT_MODE_DEFAULTS.wedding,
+      customPhotoUrl: '',
+      kenBurns: true,
+      scrimOpacity: 64,
+      focusY: 42,
+      coverZoom: 105,
+      date: '2026-12-20',
+      time: '19:00',
+      venue: 'Çırağan Palace Kempinski',
+      address: 'Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul',
+      showIban: true,
+      ibanHolder: 'Kerem Kaya',
+      ibanCode: 'TR48 0006 2001 7890 0006 5432 10',
+      soundEnabled: true,
+      guestbook: [
+        { name: 'Zeynep & Arda Demir', status: 'Geliyorum', guests: '2 Kişi', message: 'Kar taneleri kadar saf ve ömür boyu sürecek bir mutluluk diliyoruz!' },
+        { name: 'Mert Canpolat', status: 'Geliyorum', guests: '1 Kişi', message: 'Bu masalsı kış akşamında yanınızda olmak için sabırsızlanıyorum.' }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_MONTHS_TITLE = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const TR_DAYS = ['PAZAR', 'PAZARTESİ', 'SALI', 'ÇARŞAMBA', 'PERŞEMBE', 'CUMA', 'CUMARTESİ'];
+    const TR_DAYS_TITLE = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // =========================================================================
+    // 2. WEB AUDIO API KRİSTAL CELESTA / RÜZGAR ÇANI & KIŞ PARILTISI MOTORU
+    // =========================================================================
+    const WinterCelestaAudio = (() => {
+      let ctx = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      return {
+        playCrystalBlizzardMelody() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            // Kristal celesta & rüzgar çanı arpeji + yumuşak kış ışıltısı
+            const notes = [
+              { f: 523.25, t: 0.00, d: 1.5, g: 0.04 },
+              { f: 659.25, t: 0.14, d: 1.5, g: 0.04 },
+              { f: 783.99, t: 0.28, d: 1.6, g: 0.042 },
+              { f: 987.77, t: 0.42, d: 1.7, g: 0.038 },
+              { f: 1046.50, t: 0.58, d: 1.9, g: 0.045 },
+              { f: 1318.51, t: 0.76, d: 2.0, g: 0.035 },
+              { f: 1567.98, t: 0.95, d: 2.1, g: 0.028 }
+            ];
+            notes.forEach(n => {
+              const osc = ctx.createOscillator();
+              const harmonic = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              harmonic.type = 'triangle';
+              osc.frequency.setValueAtTime(n.f, now + n.t);
+              harmonic.frequency.setValueAtTime(n.f * 2, now + n.t);
+
+              gain.gain.setValueAtTime(0.0001, now + n.t);
+              gain.gain.linearRampToValueAtTime(n.g, now + n.t + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+              const harmGain = ctx.createGain();
+              harmGain.gain.setValueAtTime(0.18, now + n.t);
+
+              osc.connect(gain);
+              harmonic.connect(harmGain);
+              harmGain.connect(gain);
+              gain.connect(ctx.destination);
+
+              osc.start(now + n.t);
+              harmonic.start(now + n.t);
+              osc.stop(now + n.t + n.d + 0.05);
+              harmonic.stop(now + n.t + n.d + 0.05);
+            });
+          } catch (e) {}
+        },
+        playChimePing() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1174.66, now);
+            g.gain.setValueAtTime(0.03, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.9);
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. HTML5 CANVAS KAR KÜRESİ GİRDAP FİZİĞİ & ARKA PLAN ORTAM KAR YAĞIŞI
+    // =========================================================================
+    const domeCanvas = document.getElementById('insideGlobeSnowCanvas');
+    const dCtx = domeCanvas.getContext('2d');
+    const D_SIZE = 325;
+    const dDpr = Math.min(window.devicePixelRatio || 1, 2);
+    domeCanvas.width = D_SIZE * dDpr;
+    domeCanvas.height = D_SIZE * dDpr;
+    dCtx.setTransform(dDpr, 0, 0, dDpr, 0, 0);
+
+    let swirlEnergy = 0.25; // Salla & Aç tetiklendiğinde 1.0'a sıçrar
+
+    const domeFlakes = Array.from({ length: 95 }, () => {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.random() * 145;
+      return {
+        x: 162.5 + Math.cos(ang) * rad,
+        y: 162.5 + Math.sin(ang) * rad,
+        r: 1.1 + Math.random() * 2.5,
+        vy: 0.35 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        isGoldDust: Math.random() > 0.68
+      };
+    });
+
+    function animateInsideDomeSnow() {
+      dCtx.clearRect(0, 0, D_SIZE, D_SIZE);
+      swirlEnergy = Math.max(0.18, swirlEnergy * 0.985);
+
+      const cx = D_SIZE * 0.5;
+      const cy = D_SIZE * 0.5;
+      const maxR = 152;
+
+      domeFlakes.forEach(f => {
+        f.phase += 0.03 + swirlEnergy * 0.09;
+        const dx = f.x - cx;
+        const dy = f.y - cy;
+        const dist = Math.hypot(dx, dy);
+
+        // Girdap teğet kuvveti + yerçekimi süzülmesi
+        if (swirlEnergy > 0.32) {
+          const vortexSpeed = swirlEnergy * 3.6;
+          f.x += (-dy / Math.max(18, dist)) * vortexSpeed + Math.cos(f.phase) * 1.4;
+          f.y += (dx / Math.max(18, dist)) * vortexSpeed - swirlEnergy * 1.1;
+        } else {
+          f.x += Math.sin(f.phase) * 0.45;
+          f.y += f.vy;
+        }
+
+        // Küre sınırları içinde tut
+        const ndx = f.x - cx;
+        const ndy = f.y - cy;
+        const nDist = Math.hypot(ndx, ndy);
+        if (nDist > maxR || f.y > cy + 88) {
+          const resetAng = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
+          const resetRad = Math.random() * 135;
+          f.x = cx + Math.cos(resetAng) * resetRad;
+          f.y = cy + Math.sin(resetAng) * resetRad;
+        }
+
+        dCtx.fillStyle = f.isGoldDust
+          ? `rgba(248, 222, 152, ${Math.min(0.95, 0.45 + swirlEnergy * 0.5)})`
+          : `rgba(255, 255, 255, ${Math.min(0.95, 0.55 + swirlEnergy * 0.4)})`;
+        dCtx.beginPath();
+        dCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        dCtx.fill();
+      });
+
+      requestAnimationFrame(animateInsideDomeSnow);
+    }
+
+    // Tam Ekran Arka Plan Ortam Kar Yağışı Canvas
+    const ambCanvas = document.getElementById('ambientWinterSnowCanvas');
+    const aCtx = ambCanvas.getContext('2d');
+    let aw = window.innerWidth;
+    let ah = window.innerHeight;
+    let aDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeAmbientCanvas() {
+      aw = window.innerWidth;
+      ah = window.innerHeight;
+      aDpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambCanvas.width = aw * aDpr;
+      ambCanvas.height = ah * aDpr;
+      aCtx.setTransform(aDpr, 0, 0, aDpr, 0, 0);
+    }
+
+    const ambientSnowPool = Array.from({ length: 65 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.0 + Math.random() * 2.4,
+      vy: 0.35 + Math.random() * 0.75,
+      drift: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    }));
+
+    function animateAmbientSnow() {
+      aCtx.clearRect(0, 0, aw, ah);
+      const pal = WINTER_PALETTES.find(p => p.id === state.paletteId) || WINTER_PALETTES[0];
+
+      ambientSnowPool.forEach(s => {
+        s.drift += 0.015;
+        s.x += Math.sin(s.drift) * 0.4;
+        s.y += s.vy;
+        if (s.y > ah + 10) {
+          s.y = -10;
+          s.x = Math.random() * aw;
+        }
+        if (s.x < -10) s.x = aw + 10;
+        if (s.x > aw + 10) s.x = -10;
+
+        aCtx.globalAlpha = s.alpha;
+        aCtx.fillStyle = pal.snowTint;
+        aCtx.beginPath();
+        aCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        aCtx.fill();
+      });
+      aCtx.globalAlpha = 1;
+      requestAnimationFrame(animateAmbientSnow);
+    }
+
+    window.addEventListener('resize', resizeAmbientCanvas);
+
+    // =========================================================================
+    // 4. KAR KÜRESİNİ SALLA & AÇ TETİKLEYİCİLERİ (DOKUNMA, SÜRÜKLEME, SALLAMA)
+    // =========================================================================
+    let globeTriggered = false;
+
+    function triggerSnowGlobeShakeAndOpen() {
+      swirlEnergy = 1.0;
+      const assembly = document.getElementById('snowGlobeInteractiveAssembly');
+      assembly.classList.remove('globe-shaking');
+      void assembly.offsetWidth;
+      assembly.classList.add('globe-shaking');
+
+      if (globeTriggered) return;
+      globeTriggered = true;
+
+      WinterCelestaAudio.playCrystalBlizzardMelody();
+
+      const overlay = document.getElementById('snowGlobeOpeningOverlay');
+      setTimeout(() => {
+        overlay.classList.add('frost-melting');
+      }, 420);
+
+      setTimeout(() => {
+        overlay.classList.add('globe-stage-hidden');
+      }, 1550);
+    }
+
+    function replaySnowGlobeOpening() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      globeTriggered = false;
+      swirlEnergy = 0.85;
+      const overlay = document.getElementById('snowGlobeOpeningOverlay');
+      overlay.classList.remove('globe-stage-hidden', 'frost-melting');
+    }
+
+    // Küre üzerinde sürükleme/sallama (pointer/touch gesture)
+    let pointerStartX = null;
+    const globeAssemblyEl = document.getElementById('snowGlobeInteractiveAssembly');
+    globeAssemblyEl.addEventListener('pointerdown', e => {
+      pointerStartX = e.clientX;
+    });
+    globeAssemblyEl.addEventListener('pointermove', e => {
+      if (pointerStartX !== null && Math.abs(e.clientX - pointerStartX) > 28) {
+        pointerStartX = null;
+        triggerSnowGlobeShakeAndOpen();
+      }
+    });
+    globeAssemblyEl.addEventListener('pointerup', () => {
+      pointerStartX = null;
+    });
+
+    // Mobil cihaz sallama ivmeölçeri (devicemotion)
+    window.addEventListener('devicemotion', e => {
+      if (globeTriggered) return;
+      const acc = e.accelerationIncludingGravity;
+      if (acc && (Math.abs(acc.x) > 19 || Math.abs(acc.y) > 19)) {
+        triggerSnowGlobeShakeAndOpen();
+      }
+    });
+
+    // =========================================================================
+    // 5. UI SENKRONİZASYONU & GERİ SAYIM
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getInitials(str) {
+      const clean = str.trim();
+      if (clean.includes('&')) {
+        const parts = clean.split('&').map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) return `${parts[0][0]} & ${parts[1][0]}`.toUpperCase();
+      }
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (words.length >= 2 && !/^\d+$/.test(words[words.length - 1])) {
+        return `${words[0][0]} · ${words[words.length - 1][0]}`.toUpperCase();
+      }
+      return (clean[0] || 'M').toUpperCase();
+    }
+
+    function applyPaletteAndCss() {
+      const pal = WINTER_PALETTES.find(p => p.id === state.paletteId) || WINTER_PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--sky-deep', pal.skyDeep);
+      r.setProperty('--sky-mid', pal.skyMid);
+      r.setProperty('--page-bg', pal.pageBg);
+      r.setProperty('--card-bg', pal.cardBg);
+      r.setProperty('--card-inner', pal.cardInner);
+      r.setProperty('--ink-main', pal.inkMain);
+      r.setProperty('--ink-muted', pal.inkMuted);
+      r.setProperty('--accent-gold', pal.accentGold);
+      r.setProperty('--primary-btn', pal.primaryBtn);
+      r.setProperty('--primary-btn-text', pal.primaryBtnText);
+      r.setProperty('--border-frost', pal.border);
+      r.setProperty('--scrim-opacity', (state.scrimOpacity / 100).toFixed(2));
+      r.setProperty('--cover-pos-y', `${state.focusY}%`);
+      r.setProperty('--cover-zoom', (state.coverZoom / 100).toFixed(2));
+
+      const coverEl = document.getElementById('heroCoverPhoto');
+      if (state.kenBurns) coverEl.classList.add('kenburns-running');
+      else coverEl.classList.remove('kenburns-running');
+    }
+
+    function syncAllUI() {
+      saveState();
+      applyPaletteAndCss();
+
+      const pal = WINTER_PALETTES.find(p => p.id === state.paletteId) || WINTER_PALETTES[0];
+      let photoUri = state.customPhotoUrl;
+      if (!photoUri) {
+        const found = CURATED_EIGHT_PHOTOS.find(p => p.id === state.photoId) || CURATED_EIGHT_PHOTOS[0];
+        photoUri = found.uri;
+      }
+      document.getElementById('heroCoverPhoto').src = photoUri;
+
+      const initials = getInitials(state.names);
+      document.getElementById('pedestalInitialsEl').textContent = initials;
+      document.getElementById('footerMonogramText').textContent = initials;
+
+      document.getElementById('openingPaletteBadge').textContent = pal.name;
+      document.getElementById('heroPaletteNameBadge').textContent = pal.name;
+      document.getElementById('openingOverlineText').textContent = state.overline.toUpperCase();
+      document.getElementById('openingNamesText').textContent = state.names;
+
+      document.getElementById('heroOverlineEl').textContent = state.overline.toUpperCase();
+      document.getElementById('heroNamesEl').textContent = state.names;
+      document.getElementById('heroTaglineEl').textContent = state.tagline;
+
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (!isNaN(d.getTime())) {
+        const mUp = TR_MONTHS[d.getMonth()];
+        const mTitle = TR_MONTHS_TITLE[d.getMonth()];
+        const dayNum = d.getDate();
+        const yearNum = d.getFullYear();
+        const wUp = TR_DAYS[d.getDay()];
+        const wTitle = TR_DAYS_TITLE[d.getDay()];
+
+        document.getElementById('pedestalDateEl').textContent = `${dayNum} ${mUp} ${yearNum}`;
+        document.getElementById('heroMonthEl').textContent = mUp;
+        document.getElementById('heroDayEl').textContent = String(dayNum);
+        document.getElementById('heroYearEl').textContent = String(yearNum);
+        document.getElementById('heroWeekdayTimeEl').textContent = `${wUp} · SAAT ${state.time}`;
+        document.getElementById('countdownDateSubtitle').textContent = `${dayNum} ${mTitle} ${yearNum} ${wTitle} · ${state.time}`;
+
+        const endDt = new Date(d.getTime() + 4 * 3600000);
+        const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        document.getElementById('googleCalAnchor').href =
+          `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(state.names + ' - ' + state.overline)}&dates=${fmt(d)}/${fmt(endDt)}&details=${encodeURIComponent(state.inviteText)}&location=${encodeURIComponent(state.venue + ', ' + state.address)}`;
+      }
+
+      document.getElementById('bodySalutationEl').textContent = state.salutation.toUpperCase();
+      document.getElementById('bodyInviteTextEl').textContent = state.inviteText;
+      document.getElementById('bodySubNoteEl').textContent = state.subNote;
+
+      const famGrid = document.getElementById('familyCardsGrid');
+      if (state.showFamily) {
+        famGrid.classList.remove('hidden');
+        document.getElementById('fam1RoleEl').textContent = state.fam1Role;
+        document.getElementById('fam1NameEl').textContent = state.fam1Name;
+        document.getElementById('fam2RoleEl').textContent = state.fam2Role;
+        document.getElementById('fam2NameEl').textContent = state.fam2Name;
+      } else {
+        famGrid.classList.add('hidden');
+      }
+
+      document.getElementById('programTimelineList').innerHTML = state.schedule.map(row => `
+        <div class="relative space-y-0.5">
+          <span class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[var(--accent-gold)] ring-4 ring-[var(--page-bg)]"></span>
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-serif text-lg sm:text-xl font-semibold text-[var(--ink-main)]">${row.title}</span>
+            <span class="text-xs font-bold tracking-wider text-[var(--accent-gold)] shrink-0">${row.time}</span>
+          </div>
+          ${row.detail ? `<p class="text-xs text-[var(--ink-muted)]">${row.detail}</p>` : ''}
+        </div>
+      `).join('');
+
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venue + ' ' + state.address)}`;
+      document.getElementById('venueTitleEl').textContent = state.venue;
+      document.getElementById('venueAddressEl').textContent = state.address;
+      document.getElementById('dressCodePill').textContent = `❄️ Kıyafet Kodu: ${state.dressCode}`;
+      document.getElementById('venueMapLink').href = mapsUrl;
+      document.getElementById('venueDirectionsBtn').href = mapsUrl;
+
+      const ibanBox = document.getElementById('ibanCardContainer');
+      if (state.showIban) {
+        ibanBox.classList.remove('hidden');
+        document.getElementById('ibanHolderEl').textContent = state.ibanHolder;
+        document.getElementById('ibanCodeEl').textContent = state.ibanCode;
+      } else {
+        ibanBox.classList.add('hidden');
+      }
+
+      document.getElementById('rsvpHeadingEl').textContent = `${state.names} için bir not bırakın`;
+      document.getElementById('guestbookWallList').innerHTML = state.guestbook.map(item => `
+        <div class="p-3.5 rounded-2xl bg-[var(--card-inner)] border border-[var(--border-frost)] space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[var(--accent-gold)]">❄️ ${item.name}</span>
+            <span class="text-[var(--ink-muted)]">${item.status}${item.guests !== '' ? ' · ' + item.guests : ''}</span>
+          </div>
+          <p class="font-serif italic text-base leading-snug text-[var(--ink-main)]">“${item.message}”</p>
+        </div>
+      `).join('');
+
+      document.getElementById('winterSoundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      document.querySelectorAll('.evmode-btn').forEach(btn => {
+        const active = btn.dataset.evmode === state.eventMode;
+        btn.className = `evmode-btn px-2.5 py-1 rounded-full text-[11px] font-bold transition ${active ? 'bg-[#e2c07d] text-[#091220]' : 'text-white/80 hover:text-white'}`;
+      });
+    }
+
+    function updateCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 6. ÇEKMECE LİSTELERİ & OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    function renderDrawerLists() {
+      const pCont = document.getElementById('winterPalettesContainer');
+      pCont.innerHTML = WINTER_PALETTES.map(p => {
+        const active = p.id === state.paletteId;
+        return `
+          <button type="button" data-pid="${p.id}" class="p-3 rounded-2xl text-left border transition flex items-center gap-3 ${active ? 'bg-amber-300/20 border-[#e2c07d]' : 'bg-black/45 border-white/10 hover:border-amber-200/35'}">
+            <span class="w-7 h-7 rounded-full border border-white/30 shrink-0" style="background:linear-gradient(135deg, ${p.skyMid} 50%, ${p.accentGold} 50%);"></span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-white">${p.name}</span>
+              <span class="block text-[10px] text-amber-100/70 truncate">${p.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      pCont.querySelectorAll('[data-pid]').forEach(btn => btn.addEventListener('click', () => {
+        state.paletteId = btn.dataset.pid;
+        renderDrawerLists();
+        syncAllUI();
+        showToast('Kış renk paleti uygulandı ❄️');
+      }));
+
+      const phGrid = document.getElementById('curatedPhotosGrid');
+      phGrid.innerHTML = CURATED_EIGHT_PHOTOS.map(ph => {
+        const active = !state.customPhotoUrl && state.photoId === ph.id;
+        return `
+          <button type="button" data-phid="${ph.id}" class="text-left group space-y-1">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border ${active ? 'ring-2 ring-[#e2c07d] border-[#e2c07d]' : 'border-white/15 opacity-80 group-hover:opacity-100'}">
+              <img src="${ph.uri}" onerror="this.src='https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80'" alt="${ph.title}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[9px] text-amber-100/75 truncate">${ph.title}</span>
+          </button>`;
+      }).join('');
+      phGrid.querySelectorAll('[data-phid]').forEach(btn => btn.addEventListener('click', () => {
+        state.customPhotoUrl = '';
+        state.photoId = btn.dataset.phid;
+        document.getElementById('inpPhotoUrl').value = '';
+        renderDrawerLists();
+        syncAllUI();
+      }));
+
+      const schRows = document.getElementById('scheduleEditorRows');
+      schRows.innerHTML = state.schedule.map((row, idx) => `
+        <div class="p-2.5 rounded-xl bg-black/40 border border-amber-200/20 space-y-1.5">
+          <div class="grid grid-cols-3 gap-1.5">
+            <input type="text" id="sT${idx}" data-stime="${idx}" value="${row.time}" class="px-2.5 py-1.5 rounded-lg bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="sN${idx}" data-stitle="${idx}" value="${row.title}" class="col-span-2 px-2.5 py-1.5 rounded-lg bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+          <input type="text" data-sdetail="${idx}" value="${row.detail || ''}" placeholder="Detay açıklaması" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-amber-200/20 text-[11px] text-white/90" />
+        </div>
+      `).join('');
+      schRows.querySelectorAll('[data-stime]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stime)].time = e.target.value;
+        syncAllUI();
+      }));
+      schRows.querySelectorAll('[data-stitle]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stitle)].title = e.target.value;
+        syncAllUI();
+      }));
+      schRows.querySelectorAll('[data-sdetail]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.sdetail)].detail = e.target.value;
+        syncAllUI();
+      }));
+    }
+
+    function hydrateInputs() {
+      document.getElementById('inpOverline').value = state.overline;
+      document.getElementById('inpNames').value = state.names;
+      document.getElementById('inpTagline').value = state.tagline;
+      document.getElementById('inpSalutation').value = state.salutation;
+      document.getElementById('inpInviteText').value = state.inviteText;
+      document.getElementById('inpSubNote').value = state.subNote;
+      document.getElementById('chkShowFamily').checked = state.showFamily;
+      document.getElementById('inpFam1Role').value = state.fam1Role;
+      document.getElementById('inpFam1Name').value = state.fam1Name;
+      document.getElementById('inpFam2Role').value = state.fam2Role;
+      document.getElementById('inpFam2Name').value = state.fam2Name;
+
+      document.getElementById('inpPhotoUrl').value = state.customPhotoUrl.startsWith('http') ? state.customPhotoUrl : '';
+      document.getElementById('chkKenBurns').checked = state.kenBurns;
+      document.getElementById('rngScrim').value = state.scrimOpacity;
+      document.getElementById('lblScrimVal').textContent = `${state.scrimOpacity}%`;
+      document.getElementById('rngFocusY').value = state.focusY;
+      document.getElementById('lblFocusYVal').textContent = `${state.focusY}%`;
+      document.getElementById('rngZoom').value = state.coverZoom;
+      document.getElementById('lblZoomVal').textContent = `${(state.coverZoom / 100).toFixed(2)}x`;
+
+      document.getElementById('inpDate').value = state.date;
+      document.getElementById('inpTime').value = state.time;
+      document.getElementById('inpVenue').value = state.venue;
+      document.getElementById('inpAddress').value = state.address;
+      document.getElementById('inpDressCode').value = state.dressCode;
+      document.getElementById('chkShowIban').checked = state.showIban;
+      document.getElementById('inpIbanHolder').value = state.ibanHolder;
+      document.getElementById('inpIbanCode').value = state.ibanCode;
+    }
+
+    // Kar Küresi Açılış & Tekrar Oynatma Düğmeleri
+    document.getElementById('snowGlobeInteractiveAssembly').addEventListener('click', triggerSnowGlobeShakeAndOpen);
+    document.getElementById('shakeAndOpenGlobeBtn').addEventListener('click', triggerSnowGlobeShakeAndOpen);
+    document.getElementById('skipSnowGlobeBtn').addEventListener('click', () => {
+      document.getElementById('snowGlobeOpeningOverlay').classList.add('globe-stage-hidden');
+    });
+    document.getElementById('replaySnowGlobeBtn').addEventListener('click', replaySnowGlobeOpening);
+
+    // Etkinlik Türü Switcher
+    document.querySelectorAll('.evmode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.evmode;
+        const def = EVENT_MODE_DEFAULTS[mode];
+        if (!def) return;
+        state.eventMode = mode;
+        Object.assign(state, JSON.parse(JSON.stringify(def)));
+        state.customPhotoUrl = '';
+        hydrateInputs();
+        renderDrawerLists();
+        syncAllUI();
+        showToast(`${mode === 'wedding' ? '💍 Düğün & Nişan' : mode === 'sunnet' ? '👑 Sünnet Düğünü' : '🎂 Doğum Günü'} modu yüklendi`);
+      });
+    });
+
+    // Ses Aç/Kapat
+    document.getElementById('toggleWinterSoundBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      syncAllUI();
+      if (state.soundEnabled) WinterCelestaAudio.playChimePing();
+      showToast(state.soundEnabled ? 'Kristal ses açık 🔊' : 'Sessiz mod 🔇');
+    });
+
+    // Çekmece Sekmeleri & Aç/Kapa
+    document.querySelectorAll('.wtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wtab-btn').forEach(b => b.className = 'wtab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white');
+        btn.className = 'wtab-btn py-2 px-1 rounded-xl bg-amber-300/20 text-[#e2c07d]';
+        document.querySelectorAll('.wtab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.wtab).classList.remove('hidden');
+      });
+    });
+
+    const drawerBackdrop = document.getElementById('studioDrawerBackdrop');
+    document.getElementById('openStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Kaydedildi ✓');
+    });
+
+    // Canlı Alan Bağlamaları
+    const bindInput = (id, key, isCheck = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(isCheck ? 'change' : 'input', e => {
+        state[key] = isCheck ? e.target.checked : e.target.value;
+        syncAllUI();
+      });
+    };
+    bindInput('inpOverline', 'overline');
+    bindInput('inpNames', 'names');
+    bindInput('inpTagline', 'tagline');
+    bindInput('inpSalutation', 'salutation');
+    bindInput('inpInviteText', 'inviteText');
+    bindInput('inpSubNote', 'subNote');
+    bindInput('chkShowFamily', 'showFamily', true);
+    bindInput('inpFam1Role', 'fam1Role');
+    bindInput('inpFam1Name', 'fam1Name');
+    bindInput('inpFam2Role', 'fam2Role');
+    bindInput('inpFam2Name', 'fam2Name');
+    bindInput('chkKenBurns', 'kenBurns', true);
+    bindInput('inpDate', 'date');
+    bindInput('inpTime', 'time');
+    bindInput('inpVenue', 'venue');
+    bindInput('inpAddress', 'address');
+    bindInput('inpDressCode', 'dressCode');
+    bindInput('chkShowIban', 'showIban', true);
+    bindInput('inpIbanHolder', 'ibanHolder');
+    bindInput('inpIbanCode', 'ibanCode');
+
+    document.getElementById('inpPhotoUrl').addEventListener('input', e => {
+      state.customPhotoUrl = e.target.value.trim();
+      renderDrawerLists();
+      syncAllUI();
+    });
+    document.getElementById('rngScrim').addEventListener('input', e => {
+      state.scrimOpacity = Number(e.target.value);
+      document.getElementById('lblScrimVal').textContent = `${state.scrimOpacity}%`;
+      syncAllUI();
+    });
+    document.getElementById('rngFocusY').addEventListener('input', e => {
+      state.focusY = Number(e.target.value);
+      document.getElementById('lblFocusYVal').textContent = `${state.focusY}%`;
+      syncAllUI();
+    });
+    document.getElementById('rngZoom').addEventListener('input', e => {
+      state.coverZoom = Number(e.target.value);
+      document.getElementById('lblZoomVal').textContent = `${(state.coverZoom / 100).toFixed(2)}x`;
+      syncAllUI();
+    });
+
+    document.getElementById('triggerDevicePhotoBtn').addEventListener('click', () => document.getElementById('devicePhotoFileInput').click());
+    document.getElementById('devicePhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customPhotoUrl = ev.target.result;
+          renderDrawerLists();
+          syncAllUI();
+          showToast('Cihaz fotoğrafı yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const start = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Kristal Kar Kuresi Davetiye//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${state.names} - ${state.overline}`,
+        `LOCATION:${state.venue}, ${state.address}`,
+        `DESCRIPTION:${state.inviteText}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Kar-Kuresi-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    });
+
+    // IBAN Kopyala
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = state.ibanCode.trim();
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      WinterCelestaAudio.playChimePing();
+      showToast('IBAN panoya kopyalandı 📋');
+    });
+
+    // LCV & Anı Defteri
+    document.getElementById('winterRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpNameInp').value.trim();
+      const status = document.getElementById('rsvpStatusSel').value;
+      const guests = document.getElementById('rsvpGuestsSel').value;
+      const message = document.getElementById('rsvpMsgInp').value.trim();
+      if (!name || !message) return;
+
+      state.guestbook.unshift({ name, status, guests, message });
+      syncAllUI();
+      e.target.reset();
+      WinterCelestaAudio.playChimePing();
+      showToast(`❄️ Teşekkürler ${name}, notunuz anı defterine eklendi!`);
+    });
+
+    // Misafir Gör & Sıfırla & Hazır Davetiye HTML İndir
+    function activateGuestPreview() {
+      drawerBackdrop.classList.remove('is-open');
+      document.body.classList.add('guest-preview-active');
+      showToast('Misafir görünümü aktif');
+    }
+    document.getElementById('topGuestViewBtn').addEventListener('click', activateGuestPreview);
+    document.getElementById('enterGuestViewBtn').addEventListener('click', activateGuestPreview);
+    document.getElementById('exitGuestViewBtn').addEventListener('click', () => {
+      document.body.classList.remove('guest-preview-active');
+    });
+
+    document.getElementById('resetWinterStudioBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      hydrateInputs();
+      renderDrawerLists();
+      syncAllUI();
+      showToast('Varsayılana sıfırlandı ⟲');
+    });
+
+    function exportStandaloneGuestHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.add('guest-preview-active');
+      const exitPill = clone.querySelector('#guestExitPill');
+      if (exitPill) exitPill.remove();
+
+      const inject = clone.ownerDocument.createElement('script');
+      inject.textContent = `try { localStorage.setItem('${STORAGE_KEY}', ${JSON.stringify(JSON.stringify(state))}); } catch(e) {}`;
+      clone.querySelector('head').appendChild(inject);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([htmlOut], { type: 'text/html;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Kristal-Kar-Kuresi-Davetiye.html`;
+      a.click();
+      showToast('Hazır Davetiye HTML dosyası indirildi ⬇️');
+    }
+    document.getElementById('topDownloadHtmlBtn').addEventListener('click', exportStandaloneGuestHtml);
+    document.getElementById('downloadStandaloneHtmlBtn').addEventListener('click', exportStandaloneGuestHtml);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('winterToastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // Başlat
+    resizeAmbientCanvas();
+    animateInsideDomeSnow();
+    animateAmbientSnow();
+    hydrateInputs();
+    renderDrawerLists();
+    syncAllUI();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "applyBtn": "saveCloseDrawerBtn", "openBtn": "openStudioDrawerBtn", "coverSlot": "cover", "eventType": false, "themeAttrs": ["data-pid", "data-phid", "data-evmode"], "files": {"cover": "devicePhotoFileInput"}, "rsvp": {"form": "winterRsvpForm", "name": "rsvpNameInp", "status": "rsvpStatusSel", "count": "rsvpGuestsSel", "note": "rsvpMsgInp", "wall": "guestbookWallList"}, "hide": ["openStudioDrawerBtn", "exitGuestViewBtn", "topGuestViewBtn", "topDownloadHtmlBtn"], "hideSel": ["div:has(> .evmode-btn)"], "titleIds": ["inpNames"], "metaIds": ["inpDate", "inpVenue"], "id": "kristal-kar"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

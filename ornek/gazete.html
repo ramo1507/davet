@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Mühür &amp; İz — Özel Baskı Gazete Dijital Davetiye Stüdyosu</title>
+
+  <!-- Google Fonts: Playfair Display, Libre Baskerville, Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Masaüstü & Mobil Arka Plan */
+      --desk-1: #1C1917;
+      --desk-2: #0D0B0A;
+
+      /* Varsayılan Baskı Teması: Klasik Siyah Mürekkep */
+      --newsprint-bg: #F4EFE6;
+      --newsprint-tint: #EAE2D3;
+      --ink-primary: #181715;
+      --ink-secondary: #4D4841;
+      --press-accent: #9E2A2B;
+      --rule-color: #2A2723;
+      --rule-soft: rgba(42, 39, 35, 0.24);
+      --badge-bg: #181715;
+      --badge-ink: #F4EFE6;
+
+      /* Manşet Fotoğraf Kadraj ve Filtre Değişkenleri */
+      --photo-pos-y: 35%;
+      --photo-zoom: 1.02;
+      --photo-filter: grayscale(100%) contrast(1.16) brightness(1.02);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, var(--desk-1) 0%, var(--desk-2) 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      user-select: none;
+    }
+
+    .font-headline { font-family: 'Playfair Display', Georgia, serif; }
+    .font-editorial { font-family: 'Libre Baskerville', Georgia, serif; }
+    .font-italic-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ===================================================================== */
+    /* ANA TELEFON SAHNESİ (100dvh TAM SIĞAN GAZETE ÇERÇEVESİ)               */
+    /* ===================================================================== */
+    .studio-shell {
+      width: 100%;
+      height: 100dvh;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top, 6px) 10px env(safe-area-inset-bottom, 8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+    }
+
+    /* ===================================================================== */
+    /* ÜST STÜDYO ARAÇ ÇUBUĞU                                                */
+    /* ===================================================================== */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 199, 134, 0.32);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      z-index: 30;
+    }
+
+    .mode-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .ev-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .ev-btn.is-active {
+      background: #F4EFE6;
+      color: #181715;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tool-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4EFE6;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .tool-btn:active { transform: scale(0.94); }
+
+    .tool-btn-accent {
+      background: linear-gradient(135deg, #E8C984, #B58B3B);
+      color: #181715;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tool-btn-export {
+      background: #1B6B48;
+      color: #FFFFFF;
+      border-color: rgba(167, 243, 208, 0.4);
+    }
+
+    /* Misafir Önizleme Modu */
+    .guest-return-bar {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 50;
+    }
+    body.guest-preview .top-bar { display: none !important; }
+    body.guest-preview .guest-return-bar { display: block !important; }
+    body.guest-preview .quick-photo-tag { display: none !important; }
+
+    /* ===================================================================== */
+    /* 3B GAZETE SAYFASI GÖVDESİ (100dvh İÇİNE TAM OTURUR)                   */
+    /* ===================================================================== */
+    .newspaper-stage {
+      flex: 1;
+      height: calc(100dvh - 96px);
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding-right: 9px;
+    }
+
+    .newspaper-chassis {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1900px;
+      border-radius: 4px 12px 12px 4px;
+      box-shadow:
+        0 22px 46px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Sağ Kenardaki Katmanlı Gazete Kâğıdı Kalınlığı */
+    .newsprint-edge-stack {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -9px;
+      width: 10px;
+      border-radius: 0 8px 8px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--newsprint-bg) 0px,
+        #CFC6B4 1.5px,
+        var(--newsprint-tint) 3px
+      );
+      border-top: 1px solid rgba(0, 0, 0, 0.25);
+      border-right: 1.5px solid var(--rule-color);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.52);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Gazete Yaprağı (Aktif ve Alt Sayfa) */
+    .news-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 12px 12px 4px;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 13px 10px 18px;
+      background-color: var(--newsprint-bg);
+      background-image:
+        radial-gradient(rgba(24, 23, 21, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(158, 42, 43, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.03) 100%);
+      background-size: 16px 16px, 23px 23px, 100% 100%;
+      background-position: 0 0, 8px 8px, 0 0;
+      border: 1.5px solid var(--rule-color);
+      color: var(--ink-primary);
+      will-change: transform;
+    }
+
+    /* Sol Katlama İzi & Matbaa Sırt Gölgesi */
+    .fold-crease-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 18px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(255, 255, 255, 0.18) 42%,
+        rgba(0, 0, 0, 0.1) 78%,
+        transparent 100%
+      );
+      border-right: 1px dashed var(--rule-soft);
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    /* Yatay Gazete Katlama İzi (Orta Hafif Kat Çizgisi) */
+    .horizontal-fold-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.09), transparent);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* Sayfa Çevirme Sırasında Dinamik Gölge */
+    .turn-shadow-mask {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0.1) 48%, rgba(255, 255, 255, 0.18) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    /* Sağ Alt Kıvrık Gazete Köşesi */
+    .curled-news-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, transparent 48%, rgba(0, 0, 0, 0.16) 50%, var(--newsprint-bg) 100%);
+      border-top-left-radius: 6px;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* ===================================================================== */
+    /* GAZETE TİPOGRAFİSİ & MİZANPAJ BİLEŞENLERİ                             */
+    /* ===================================================================== */
+    .masthead-box {
+      text-align: center;
+      border-bottom: 2.5px double var(--rule-color);
+      padding-bottom: 5px;
+      flex-shrink: 0;
+    }
+
+    .masthead-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      padding: 2.5px 2px;
+      margin-bottom: 4px;
+      color: var(--ink-secondary);
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(20px, 5.4vw, 26px);
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .sub-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--rule-color);
+      padding-bottom: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .press-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      background: var(--press-accent);
+      color: #FFFFFF;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .news-body-flow {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 0 2px;
+      overflow: hidden;
+    }
+
+    /* Manşet Başlığı */
+    .main-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(20px, 5.3vw, 25px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--ink-primary);
+    }
+
+    .sub-deck-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+      padding: 4px 2px;
+    }
+
+    /* Manşet Fotoğraf Çerçevesi */
+    .news-photo-frame {
+      position: relative;
+      width: 100%;
+      height: clamp(148px, 28dvh, 215px);
+      border: 1.5px solid var(--rule-color);
+      padding: 3px;
+      background: var(--newsprint-tint);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .news-photo-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      background: #1A1917;
+    }
+
+    .news-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--photo-pos-y);
+      transform: scale(var(--photo-zoom));
+      filter: var(--photo-filter);
+      transition: filter 0.25s ease, transform 0.2s ease, object-position 0.2s ease;
+    }
+
+    .quick-photo-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 15;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(24, 23, 21, 0.85);
+      color: #F4EFE6;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .photo-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 9.5px;
+      font-style: italic;
+      font-family: 'Libre Baskerville', serif;
+      color: var(--ink-secondary);
+      padding-top: 3px;
+    }
+
+    .front-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1.5px solid var(--rule-color);
+      padding-top: 6px;
+      font-size: 11px;
+      line-height: 1.38;
+    }
+
+    .col-divider-right {
+      border-right: 1px solid var(--rule-soft);
+      padding-right: 8px;
+    }
+
+    /* Drop-Cap (Gazete Baş Harfi) */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 0.84;
+      padding-right: 6px;
+      padding-top: 2px;
+      color: var(--press-accent);
+    }
+
+    /* Gazete İlan Kutusu */
+    .editorial-box {
+      border: 1px solid var(--rule-color);
+      background: var(--newsprint-tint);
+      padding: 8px 10px;
+    }
+
+    .editorial-double-box {
+      border: 2px double var(--rule-color);
+      background: var(--newsprint-tint);
+      padding: 9px 10px;
+    }
+
+    /* Geri Sayım Gazete Takvimi */
+    .press-cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .press-cd-cell {
+      border: 1.5px solid var(--rule-color);
+      background: var(--newsprint-tint);
+      padding: 7px 4px;
+      text-align: center;
+    }
+
+    .press-cd-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .press-cd-lbl {
+      display: block;
+      margin-top: 3px;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--ink-secondary);
+    }
+
+    /* Program Bülteni Satırları */
+    .bulletin-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule-soft);
+      align-items: start;
+    }
+    .bulletin-row:last-child { border-bottom: none; }
+
+    .bulletin-time-badge {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 2px 4px;
+      text-align: center;
+      border: 1px solid var(--rule-color);
+      background: var(--newsprint-tint);
+    }
+
+    /* Kroki / Harita Kutusu */
+    .editorial-map-box {
+      position: relative;
+      height: clamp(104px, 18dvh, 138px);
+      border: 1.5px solid var(--rule-color);
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+    }
+
+    /* LCV & Okur Köşesi Form Elemanları */
+    .press-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--rule-color);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      user-select: text;
+    }
+    .press-input:focus {
+      outline: none;
+      border-color: var(--press-accent);
+      background: #FFFFFF;
+    }
+
+    .press-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--rule-color);
+      border-radius: 3px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .press-action-btn:active { transform: scale(0.96); }
+
+    .reader-letters-feed {
+      max-height: 76px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 2px;
+    }
+
+    .reader-letter-item {
+      padding: 5px 8px;
+      border-left: 2.5px solid var(--press-accent);
+      background: var(--newsprint-tint);
+      font-size: 10.5px;
+    }
+
+    .news-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--rule-color);
+      padding-top: 4px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    /* ===================================================================== */
+    /* ALT GAZETE SAYFA GEZİNTİ ÇUBUĞU                                       */
+    /* ===================================================================== */
+    .bottom-nav-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 199, 134, 0.32);
+      z-index: 30;
+    }
+
+    .page-nav-btn {
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4EFE6;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .page-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+    .page-nav-btn.is-next-primary {
+      background: #F4EFE6;
+      color: #181715;
+      border-color: #F4EFE6;
+    }
+    .page-nav-btn:not(:disabled):active { transform: scale(0.94); }
+
+    .dots-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ndot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.22s ease;
+    }
+    .ndot.is-active {
+      width: 16px;
+      background: #E8C984;
+    }
+
+    /* ===================================================================== */
+    /* SAĞDAN AÇILAN STÜDYO ÖZELLEŞTİRME ÇEKMECESİ                           */
+    /* ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.26s ease, visibility 0.26s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      height: 100dvh;
+      background: #161412;
+      border-left: 1px solid rgba(232, 201, 132, 0.25);
+      color: #F4EFE6;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s var(--ease-paper);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(232, 201, 132, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid rgba(232, 201, 132, 0.16);
+    }
+
+    .dtab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .dtab.is-active {
+      background: rgba(232, 201, 132, 0.22);
+      color: #E8C984;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 12px;
+    }
+
+    .dpane.hidden { display: none !important; }
+
+    .dbox {
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(232, 201, 132, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dinp {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 201, 132, 0.25);
+      background: rgba(0, 0, 0, 0.5);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      user-select: text;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .choice-pill {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.42);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .choice-pill.is-active {
+      border-color: #E8C984;
+      background: rgba(232, 201, 132, 0.22);
+      color: #E8C984;
+    }
+
+    .drawer-footer {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(232, 201, 132, 0.16);
+      background: #0D0B0A;
+    }
+
+    /* Toast Bildirimi */
+    #toastBanner {
+      position: fixed;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.96);
+      border: 1px solid rgba(232, 201, 132, 0.55);
+      color: #E8C984;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    #toastBanner.is-visible { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Gizli Manşet Fotoğrafı Yükleyicisi -->
+  <input type="file" id="newsPhotoFileInput" accept="image/*" style="display:none;" />
+
+  <!-- Misafir Önizlemesinden Çıkış Düğmesi -->
+  <div class="guest-return-bar">
+    <button type="button" id="exitGuestPreviewBtn" class="tool-btn" style="background:rgba(20,18,16,0.92); color:#E8C984;">
+      ✎ Düzenlemeye Dön
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELEFON EKRANINA %100 SIĞAN ANA GAZETE SAHNESİ (100dvh)               -->
+  <!-- ===================================================================== -->
+  <div class="studio-shell">
+
+    <!-- 1. ÜST STÜDYO ARAÇ ÇUBUĞU -->
+    <header class="top-bar">
+      <div class="mode-group">
+        <button type="button" data-evmode="wedding" class="ev-btn is-active">💍 Düğün</button>
+        <button type="button" data-evmode="sunnet" class="ev-btn">👑 Sünnet</button>
+        <button type="button" data-evmode="birthday" class="ev-btn">🎂 Doğum Günü</button>
+      </div>
+
+      <div class="tool-group">
+        <button type="button" id="toggleSoundBtn" class="tool-btn" aria-label="Sesi Aç veya Kapat">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button type="button" id="topGuestBtn" class="tool-btn" title="Misafir Görünümü">👁️</button>
+        <button type="button" id="openDrawerBtn" class="tool-btn tool-btn-accent">⚙️ Özelleştir</button>
+        <button type="button" id="topExportBtn" class="tool-btn tool-btn-export" title="Hazır Davetiye HTML İndir">⬇️</button>
+      </div>
+    </header>
+
+    <!-- 2. 3B SAYFA ÇEVİRMELİ GAZETE GÖVDESİ -->
+    <main class="newspaper-stage">
+      <div id="newspaperChassis" class="newspaper-chassis">
+        <div class="newsprint-edge-stack"></div>
+
+        <!-- Alt Yaprak (Çevirme sırasında altta görünen hedef sayfa) -->
+        <article id="underNewsSheet" class="news-sheet" style="z-index: 2;"></article>
+
+        <!-- Üst Yaprak (Aktif gazete sayfası - Parmakla 3B sürüklenir) -->
+        <article id="activeNewsSheet" class="news-sheet" style="z-index: 5;"></article>
+      </div>
+    </main>
+
+    <!-- 3. ALT GAZETE SAYFA GEZİNTİ ÇUBUĞU -->
+    <nav class="bottom-nav-bar" aria-label="Gazete Sayfa Gezintisi">
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button type="button" id="prevNewsBtn" class="page-nav-btn" disabled>← Önceki</button>
+        <button type="button" id="firstNewsBtn" class="page-nav-btn" style="padding:6px 8px;" title="Manşete Dön">Manşet</button>
+      </div>
+
+      <div id="newsDotsStrip" class="dots-strip"></div>
+
+      <button type="button" id="nextNewsBtn" class="page-nav-btn is-next-primary">Sonraki →</button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SAĞDAN AÇILAN 4 SEKMELİ STÜDYO ÖZELLEŞTİRME ÇEKMECESİ                 -->
+  <!-- ===================================================================== -->
+  <div id="studioDrawerBackdrop" class="drawer-backdrop">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span style="font-size:9px; font-weight:800; letter-spacing:0.2em; color:#E8C984;">MÜHÜR &amp; İZ · MATBAA STÜDYOSU</span>
+          <h2 class="font-headline" style="font-size:20px; color:#FFFFFF;">Özel Baskı Gazete Ayarları</h2>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="tool-btn">✕</button>
+      </div>
+
+      <!-- 4 Sekme -->
+      <div class="drawer-tabs">
+        <button type="button" data-dtab="paneMasthead" class="dtab is-active">Genel &amp;<br/>Manşet</button>
+        <button type="button" data-dtab="panePhoto" class="dtab">Manşet<br/>Resmi</button>
+        <button type="button" data-dtab="paneProgram" class="dtab">Aile &amp;<br/>Program</button>
+        <button type="button" data-dtab="paneVenueExport" class="dtab">Mekân &amp;<br/>İndir</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- SEKME 1: GENEL, BASKI TEMASI & MANŞET -->
+        <div id="paneMasthead" class="dpane" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">3 GAZETE BASKI TEMASI</span>
+            <div id="printThemeGrid" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">GAZETE LOGOSU &amp; MANŞET METİNLERİ</span>
+            <input type="text" id="inpMasthead" placeholder="Gazete Adı (Örn: AŞK & KUTLAMA GAZETESİ)" class="dinp" />
+            <input type="text" id="inpEdition" placeholder="Sayı / Baskı Bilgisi" class="dinp" />
+            <input type="text" id="inpHeadline" placeholder="Ana Manşet" class="dinp" />
+            <input type="text" id="inpSubDeck" placeholder="Spot / Alt Başlık" class="dinp" />
+            <input type="text" id="inpNames" placeholder="İsimler" class="dinp" />
+            <textarea id="inpLeadStory" rows="3" placeholder="Ön Sayfa Haber Metni" class="dinp" style="resize:none;"></textarea>
+          </div>
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">TARİH &amp; SAAT</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="date" id="inpDate" class="dinp" />
+              <input type="time" id="inpTime" class="dinp" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: MANŞET RESMİ & BASKI FİLTRESİ -->
+        <div id="panePhoto" class="dpane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="uploadNewsPhotoBtn" class="tool-btn tool-btn-accent" style="width:100%; justify-content:center; padding:10px;">
+            📷 Cihazdan Manşet Fotoğrafı Yükle
+          </button>
+
+          <input type="url" id="inpCustomPhotoUrl" placeholder="Veya Fotoğraf URL Yapıştır..." class="dinp" />
+          <input type="text" id="inpPhotoCaption" placeholder="Fotoğraf Alt Yazısı" class="dinp" />
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">GAZETE BASKI FOTOĞRAF FİLTRESİ</span>
+            <div id="photoFilterGrid" class="choice-grid-3"></div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>Dikey Odak Noktası</span>
+                <span id="lblPhotoPosY">35%</span>
+              </div>
+              <input type="range" id="rngPhotoPosY" min="0" max="100" value="35" style="width:100%; accent-color:#E8C984;" />
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>Yakınlaştırma (Zoom)</span>
+                <span id="lblPhotoZoom">102%</span>
+              </div>
+              <input type="range" id="rngPhotoZoom" min="100" max="145" value="102" style="width:100%; accent-color:#E8C984;" />
+            </div>
+          </div>
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">8 KÜRATÖRLÜ ARŞİV FOTOĞRAFI</span>
+            <div id="curatedPhotosGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: AİLE İLANI, HİKÂYE & PROGRAM -->
+        <div id="paneProgram" class="dpane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">AİLE İLANI &amp; HİKÂYE KÖŞESİ</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <input type="text" id="inpFam1Role" class="dinp" />
+              <input type="text" id="inpFam1Name" class="dinp" />
+              <input type="text" id="inpFam2Role" class="dinp" />
+              <input type="text" id="inpFam2Name" class="dinp" />
+            </div>
+            <textarea id="inpStoryBody" rows="3" placeholder="Tanışma & Kutlama Hikâyesi" class="dinp" style="resize:none;"></textarea>
+            <input type="text" id="inpPullQuote" placeholder="Vurgulu Alıntı Sözü" class="dinp" />
+          </div>
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">4 ADIMLI PROGRAM BÜLTENİ</span>
+            <div id="scheduleRowsEditor" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: MEKÂN, IBAN & DIŞA AKTAR -->
+        <div id="paneVenueExport" class="dpane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">TÖREN &amp; DAVET ADRESİ</span>
+            <input type="text" id="inpVenueName" placeholder="Mekân Adı" class="dinp" />
+            <input type="text" id="inpVenueCity" placeholder="Semt / Şehir" class="dinp" />
+            <input type="text" id="inpVenueAddress" placeholder="Açık Adres" class="dinp" />
+            <input type="url" id="inpVenueMapUrl" placeholder="Özel Google Haritalar Linki (İsteğe Bağlı)" class="dinp" />
+            <input type="text" id="inpDressCode" placeholder="Kıyafet Kodu" class="dinp" />
+          </div>
+
+          <div class="dbox">
+            <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+              <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">HEDİYE &amp; TAKI İLANI (IBAN)</span>
+              <input type="checkbox" id="chkShowIban" style="accent-color:#E8C984; width:16px; height:16px;" />
+            </label>
+            <input type="text" id="inpIbanOwner" placeholder="Hesap Sahibi" class="dinp" />
+            <input type="text" id="inpIbanNumber" placeholder="TR00 ..." class="dinp" style="font-family:monospace;" />
+          </div>
+
+          <div class="dbox">
+            <span style="font-size:10px; font-weight:800; letter-spacing:0.14em; color:#E8C984;">PAYLAŞIM &amp; DIŞA AKTARMA</span>
+            <button type="button" id="drawerExportBtn" class="tool-btn tool-btn-export" style="width:100%; justify-content:center; padding:10px;">
+              ⬇️ Hazır Gazete Davetiye HTML İndir
+            </button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" id="drawerGuestBtn" class="tool-btn" style="justify-content:center; padding:9px;">
+                👁️ Misafir Gör
+              </button>
+              <button type="button" id="resetStudioBtn" class="tool-btn" style="justify-content:center; padding:9px; color:#FDA4AF;">
+                ⟲ Sıfırla
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="saveCloseDrawerBtn" class="tool-btn tool-btn-accent" style="width:100%; justify-content:center; padding:10px;">
+          ✓ Kaydet &amp; Gazeteye Dön
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toastBanner">Güncellendi</div>
+
+  <script>
+    // =========================================================================
+    // 1. VERİ MODELİ: 3 GAZETE BASKI TEMASI, 3 FİLTRE, 8 FOTOĞRAF & 3 MOD
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_gazete_davetiye_v1';
+    const TOTAL_PAGES = 6;
+
+    const NEWSPAPER_THEMES = [
+      {
+        id: 'classicInk',
+        name: 'Klasik Siyah Mürekkep',
+        desc: 'Sıcak krem gazete kâğıdı, koyu matbaa mürekkebi ve vişne baskı vurgusu',
+        bg: '#F4EFE6',
+        tint: '#EAE2D3',
+        ink: '#181715',
+        inkSoft: '#4D4841',
+        accent: '#9E2A2B',
+        rule: '#2A2723',
+        ruleSoft: 'rgba(42, 39, 35, 0.24)',
+        badgeBg: '#181715',
+        badgeInk: '#F4EFE6'
+      },
+      {
+        id: 'goldFoilEdition',
+        name: 'Altın Varak Özel Sayı',
+        desc: 'Fildişi pamuklu kâğıt, espresso mürekkep ve metalik altın varak',
+        bg: '#FBF7EF',
+        tint: '#F1E8D7',
+        ink: '#1F1A14',
+        inkSoft: '#5A5043',
+        accent: '#B8892E',
+        rule: '#3B3022',
+        ruleSoft: 'rgba(59, 48, 34, 0.24)',
+        badgeBg: '#1F1A14',
+        badgeInk: '#FBF7EF'
+      },
+      {
+        id: 'nostalgicSepia',
+        name: 'Nostaljik Arşiv Baskı',
+        desc: 'Yıllanmış sepya gazete dokusu, kahve mürekkep ve orman yeşili mühür',
+        bg: '#EBE0CC',
+        tint: '#DFD1B8',
+        ink: '#2B2118',
+        inkSoft: '#5C4B3B',
+        accent: '#2D5A43',
+        rule: '#3B2E22',
+        ruleSoft: 'rgba(59, 46, 34, 0.26)',
+        badgeBg: '#2B2118',
+        badgeInk: '#EBE0CC'
+      }
+    ];
+
+    const PHOTO_FILTERS = [
+      { id: 'bw', label: 'Siyah-Beyaz Baskı', css: 'grayscale(100%) contrast(1.16) brightness(1.02)' },
+      { id: 'sepia', label: 'Nostaljik Sepya', css: 'sepia(68%) contrast(1.08) brightness(0.99)' },
+      { id: 'color', label: 'Doğal Renkli', css: 'contrast(1.04) saturate(1.06)' }
+    ];
+
+    const CURATED_PHOTOS = [
+      { id: 'np-01', title: 'Klasik Gelin Arabası & Çift', uri: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-02', title: 'Gelin & Damat Yürüyüşü', uri: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-03', title: 'Tarihi Saray & Avlu Töreni', uri: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-04', title: 'Gala Gecesi & İlk Dans', uri: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-05', title: 'İstanbul Boğazı Panoraması', uri: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-06', title: 'Bahçe Nikâhı & Çiçek Kemeri', uri: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-07', title: 'Klasik Beyaz Otomobil', uri: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'np-08', title: 'Kutlama & Altın Konfeti', uri: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85' }
+    ];
+
+    const EVENT_MODE_PRESETS = {
+      wedding: {
+        themeId: 'classicInk',
+        photoFilterId: 'bw',
+        photoId: 'np-01',
+        masthead: 'AŞK & KUTLAMA GAZETESİ',
+        edition: 'ÖZEL DÜĞÜN BASKISI · SAYI: 01',
+        headline: 'YILIN EN BÜYÜK BULUŞMASI: SELEN & KEREM EVLENİYOR!',
+        subDeck: 'İki kalbin ömür boyu sürecek ortak yolculuğu, sevdiklerinin tanıklığında başlıyor',
+        names: 'Selen & Kerem',
+        photoCaption: 'Çiftin mutluluk karesi — Özel Baskı Arşivi',
+        leadStory: 'Birlikteliklerini sevgi ve saygıyla taçlandıran Selen Yılmaz ile Kerem Kaya, bu mutlu günlerinde tüm aile büyüklerini ve dostlarını nikâh törenlerine davet ediyor.',
+        fam1Role: 'GELİN AİLESİ',
+        fam1Name: 'Selma & Ahmet Yılmaz',
+        fam2Role: 'DAMAT AİLESİ',
+        fam2Name: 'Nalan & Mustafa Kaya',
+        storyBody: '2021 sonbaharında İstanbul’da başlayan dostlukları, yıllar içinde birbirlerinin en güvenli limanına dönüştü. Şimdi bu güzel hikâyeyi sevdiklerinin huzurunda evlilikle taçlandırıyorlar.',
+        pullQuote: '“Aynı gökyüzünün altında, ömür boyu el ele yürümeye söz veriyoruz.”',
+        dressCode: 'Klasik & Gala Şıklığı',
+        schedule: [
+          { time: '19:00', title: 'Karşılama & Kokteyl', detail: 'Boğaz terasında canlı müzik ve ikramlar' },
+          { time: '20:00', title: 'Nikâh Merasimi', detail: 'Çiçek kemeri altında resmi nikâh töreni' },
+          { time: '20:45', title: 'İlk Dans & Gala Yemeği', detail: 'Akşam yemeği ve kutlama başlangıcı' },
+          { time: '22:00', title: 'Pasta & Gece Eğlencesi', detail: 'Canlı orkestra eşliğinde kutlama' }
+        ]
+      },
+      sunnet: {
+        themeId: 'goldFoilEdition',
+        photoFilterId: 'sepia',
+        photoId: 'np-03',
+        masthead: 'MÜRÜVVET & ŞENLİK POSTASI',
+        edition: 'SÜNNET DÜĞÜNÜ ÖZEL SAYISI · NO: 01',
+        headline: 'GURUR GÜNÜMÜZ: HALİS ÇINAR DELİKANLILIĞA ADIM ATIYOR!',
+        subDeck: 'Arslan ailesinin kıymetli evladı Halis Çınar’ın sünnet merasimine tüm dostlarımız davetlidir',
+        names: 'Halis Çınar',
+        photoCaption: 'Günün kahramanı Halis Çınar — Hatıra Baskısı',
+        leadStory: 'Ailemizin neşesi Halis Çınar’ın bu ilk mürüvvetinde sevincimizi paylaşmak üzere siz kıymetli aile büyüklerimizi ve dostlarımızı sünnet düğünümüze bekliyoruz.',
+        fam1Role: 'ANNESİ',
+        fam1Name: 'Elif Arslan',
+        fam2Role: 'BABASI',
+        fam2Name: 'Burak Arslan',
+        storyBody: 'Büyük bir heyecan ve gururla hazırlandığımız bu özel günde, geleneksel sünnet konvoyumuzun ardından gerçekleşecek takı ve kutlama törenimizde sizlerle olmayı diliyoruz.',
+        pullQuote: '“Oğlumuzun bu mutlu gününde dostlarımızın duası en büyük armağanımızdır.”',
+        dressCode: 'Klasik & Gece Şıklığı',
+        schedule: [
+          { time: '17:00', title: 'Sünnet Konvoyu', detail: 'Davul-zurna eşliğinde şehir turu' },
+          { time: '19:00', title: 'Karşılama & Salona Giriş', detail: 'Meşaleler ve müzik eşliğinde açılış' },
+          { time: '20:15', title: 'Kına & Takı Merasimi', detail: 'Aile ve dostların tebrik töreni' },
+          { time: '21:30', title: 'Pasta Kesimi & Eğlence', detail: 'Canlı orkestra ve kutlama' }
+        ]
+      },
+      birthday: {
+        themeId: 'nostalgicSepia',
+        photoFilterId: 'color',
+        photoId: 'np-08',
+        masthead: 'GECENİN MANŞETİ · GALA',
+        edition: 'DOĞUM GÜNÜ ÖZEL BASKISI · VIP',
+        headline: "UNUTULMAZ GECE: ELİF'İN 25. YAŞ GALASI BAŞLIYOR!",
+        subDeck: 'Yeni yaşa yıldızların altında, en sevilen dostlarla birlikte merhaba deniyor',
+        names: "Elif'in 25. Yaş Galası",
+        photoCaption: '25. Yaş Kutlama Galası — Özel Davetiye Sayısı',
+        leadStory: 'Yeni yaşımın ilk akşamını unutulmaz bir kutlamayla taçlandırıyoruz. O masada senin de yerin hazır; gel, bu özel gecenin manşetini birlikte atalım!',
+        fam1Role: 'EV SAHİBİ',
+        fam1Name: 'Elif Demir',
+        fam2Role: 'KONSEPT',
+        fam2Name: '25. Yaş Gala Akşamı',
+        storyBody: 'Geride bıraktığım 25 yılın en güzel hatıraları hep sizinle birikti. Yeni yaşımın ilk dileğini de en yakın dostlarımla aynı sofrada tutmak istiyorum.',
+        pullQuote: '“En güzel yaşlar, en güzel dostlarla paylaşılanlardır.”',
+        dressCode: 'Gece & Kokteyl Şıklığı',
+        schedule: [
+          { time: '19:30', title: 'Karşılama & Aperitifler', detail: 'Teras lounge alanında buluşma' },
+          { time: '20:30', title: 'Kutlama Akşam Yemeği', detail: 'Özel tadım menüsü ve sohbet' },
+          { time: '22:00', title: 'Doğum Günü Pastası', detail: 'Mum üfleme ve dilek zamanı' },
+          { time: '22:45', title: 'Müzik & After Party', detail: 'Gece boyu DJ performansı' }
+        ]
+      }
+    };
+
+    const INITIAL_STATE = {
+      eventMode: 'wedding',
+      ...EVENT_MODE_PRESETS.wedding,
+      customPhotoUrl: '',
+      photoPosY: 35,
+      photoZoom: 102,
+      date: '2027-06-19',
+      time: '19:00',
+      venueName: 'Çırağan Sarayı Bahçesi',
+      venueCity: 'Beşiktaş · İstanbul',
+      venueAddress: 'Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul',
+      venueMapUrl: '',
+      showIban: true,
+      ibanOwner: 'Kerem Kaya',
+      ibanNumber: 'TR48 0006 2001 7890 0006 5432 10',
+      soundEnabled: true,
+      letters: [
+        { name: 'Ece & Mert Demir', status: 'Geliyorum', guests: '2 Kişi', note: 'Manşetlere yakışır bir mutluluk diliyoruz, oradayız!' },
+        { name: 'Deniz Aksoy', status: 'Geliyorum', guests: '1 Kişi', note: 'Bu tarihi güne tanıklık etmek için sabırsızlanıyorum.' }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    let currentPage = 0;
+    let isTurning = false;
+    let showIbanPanel = false;
+
+    const TR_MONTHS_UP = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_MONTHS_TITLE = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const TR_DAYS_TITLE = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // =========================================================================
+    // 2. WEB AUDIO API: MATBAA GAZETE KÂĞIDI HIŞIRTISI SES EFEKTİ
+    // =========================================================================
+    const NewsprintAudio = (() => {
+      let ctx = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      return {
+        playPaperRustle(dir = 1) {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const duration = 0.27;
+            const bufferSize = Math.floor(ctx.sampleRate * duration);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            for (let i = 0; i < bufferSize; i++) {
+              const env = Math.sin((i / bufferSize) * Math.PI);
+              data[i] = (Math.random() * 2 - 1) * env;
+            }
+
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            // Gazete kâğıdı karakteristiği için çift bant geçiren filtre
+            const bandpass = ctx.createBiquadFilter();
+            bandpass.type = 'bandpass';
+            bandpass.frequency.setValueAtTime(dir > 0 ? 1450 : 2200, now);
+            bandpass.frequency.exponentialRampToValueAtTime(dir > 0 ? 2900 : 1200, now + 0.23);
+            bandpass.Q.value = 1.8;
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.085, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            noise.connect(bandpass);
+            bandpass.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start(now);
+          } catch (e) {}
+        },
+        playTypewriterDing() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1046.5, now);
+            gain.gain.setValueAtTime(0.032, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.58);
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. TEMA, TARİH & FOTOĞRAF YARDIMCILARI
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getDateInfo() {
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(d.getTime())) {
+        return { day: '19', monthUp: 'HAZİRAN', monthTitle: 'Haziran', year: '2027', weekday: 'Cumartesi', fullTr: '19 Haziran 2027 Cumartesi' };
+      }
+      const day = String(d.getDate());
+      const monthUp = TR_MONTHS_UP[d.getMonth()];
+      const monthTitle = TR_MONTHS_TITLE[d.getMonth()];
+      const year = String(d.getFullYear());
+      const weekday = TR_DAYS_TITLE[d.getDay()];
+      return {
+        day,
+        monthUp,
+        monthTitle,
+        year,
+        weekday,
+        fullTr: `${day} ${monthTitle} ${year} ${weekday}`
+      };
+    }
+
+    function getPhotoUri() {
+      if (state.customPhotoUrl) return state.customPhotoUrl;
+      const found = CURATED_PHOTOS.find(p => p.id === state.photoId) || CURATED_PHOTOS[0];
+      return found.uri;
+    }
+
+    function applyNewspaperTheme() {
+      const th = NEWSPAPER_THEMES.find(t => t.id === state.themeId) || NEWSPAPER_THEMES[0];
+      const pf = PHOTO_FILTERS.find(f => f.id === state.photoFilterId) || PHOTO_FILTERS[0];
+      const r = document.documentElement.style;
+
+      r.setProperty('--newsprint-bg', th.bg);
+      r.setProperty('--newsprint-tint', th.tint);
+      r.setProperty('--ink-primary', th.ink);
+      r.setProperty('--ink-secondary', th.inkSoft);
+      r.setProperty('--press-accent', th.accent);
+      r.setProperty('--rule-color', th.rule);
+      r.setProperty('--rule-soft', th.ruleSoft);
+      r.setProperty('--badge-bg', th.badgeBg);
+      r.setProperty('--badge-ink', th.badgeInk);
+
+      r.setProperty('--photo-pos-y', `${state.photoPosY}%`);
+      r.setProperty('--photo-zoom', (state.photoZoom / 100).toFixed(2));
+      r.setProperty('--photo-filter', pf.css);
+    }
+
+    // =========================================================================
+    // 4. 6 GAZETE SAYFASININ HTML ÜRETİCİSİ (HER BİRİ 100dvh İÇİNE SIĞAR)
+    // =========================================================================
+    function buildNewsPageHTML(pageIdx) {
+      const dt = getDateInfo();
+      const fallbackImg = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80';
+      const mapsHref = (state.venueMapUrl || '').trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venueName + ' ' + state.venueAddress)}`;
+
+      const startDt = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const endDt = new Date(startDt.getTime() + 4 * 3600000);
+      const fmtCal = x => isNaN(x.getTime()) ? '' : x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const gCalHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(state.names + ' - ' + state.masthead)}&dates=${fmtCal(startDt)}/${fmtCal(endDt)}&details=${encodeURIComponent(state.leadStory)}&location=${encodeURIComponent(state.venueName + ', ' + state.venueAddress)}`;
+
+      const chromeLayers = `
+        <div class="fold-crease-shadow"></div>
+        <div class="horizontal-fold-line"></div>
+        <div class="turn-shadow-mask"></div>
+        ${pageIdx < TOTAL_PAGES - 1 ? '<div class="curled-news-corner"></div>' : ''}
+      `;
+
+      // SAYFA 1: MANŞET & ÖN SAYFA
+      if (pageIdx === 0) {
+        return `
+          ${chromeLayers}
+          <header class="masthead-box">
+            <div class="masthead-meta-row">
+              <span>${state.edition}</span>
+              <span>${dt.fullTr}</span>
+              <span>FİYATI: TEBESSÜM</span>
+            </div>
+            <h1 class="masthead-title">${state.masthead}</h1>
+          </header>
+
+          <div class="news-body-flow">
+            <h2 class="main-headline">${state.headline}</h2>
+            <p class="sub-deck-text">${state.subDeck}</p>
+
+            <div>
+              <div class="news-photo-frame">
+                <button type="button" data-action="quickPhoto" class="quick-photo-tag">📷 Manşet Resmi</button>
+                <div class="news-photo-inner">
+                  <img src="${getPhotoUri()}" onerror="this.src='${fallbackImg}'" alt="${state.names}" />
+                </div>
+              </div>
+              <div class="photo-caption-bar">
+                <span>▲ ${state.photoCaption}</span>
+                <span class="press-pill">ÖZEL HABER</span>
+              </div>
+            </div>
+
+            <div class="front-two-cols">
+              <div class="col-divider-right">
+                <p class="drop-cap font-editorial" style="font-size:10.5px;">${state.leadStory}</p>
+              </div>
+              <div style="display:flex; flex-direction:column; justify-content:space-between; gap:5px;">
+                <div class="editorial-box" style="padding:6px 8px;">
+                  <span style="display:block; font-size:8px; font-weight:800; letter-spacing:0.14em; color:var(--press-accent);">TÖREN TARİHİ &amp; YERİ</span>
+                  <strong class="font-headline" style="display:block; font-size:13px; margin-top:1px;">${dt.day} ${dt.monthTitle} ${dt.year} · ${state.time}</strong>
+                  <span style="display:block; font-size:10px; color:var(--ink-secondary);">${state.venueName}</span>
+                </div>
+                <button type="button" data-turn="next" class="press-action-btn" style="width:100%; padding:7px 8px; font-size:9.5px;">
+                  Haberin Devamı: Sayfa 2 →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="news-footer-bar">
+            <span>${state.names}</span>
+            <span>SAYFA 1 / ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      // SAYFA 2: AİLE İLANI & TANIŞMA HİKÂYESİ KÖŞESİ
+      if (pageIdx === 1) {
+        return `
+          ${chromeLayers}
+          <header class="sub-page-header">
+            <span>${state.masthead}</span>
+            <span class="press-pill">AİLE &amp; HİKÂYE</span>
+          </header>
+
+          <div class="news-body-flow">
+            <div>
+              <span style="display:block; font-size:9px; font-weight:800; letter-spacing:0.18em; color:var(--press-accent); text-align:center;">RESMİ AİLE DUYURUSU</span>
+              <h2 class="main-headline" style="font-size:21px; margin-top:2px;">AİLELERİN MUTLU İLANI</h2>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="editorial-double-box" style="text-align:center;">
+                <span style="display:block; font-size:8.5px; font-weight:800; letter-spacing:0.16em; color:var(--press-accent);">${state.fam1Role}</span>
+                <p class="font-headline" style="font-size:15px; font-weight:800; margin-top:3px; line-height:1.2;">${state.fam1Name}</p>
+              </div>
+              <div class="editorial-double-box" style="text-align:center;">
+                <span style="display:block; font-size:8.5px; font-weight:800; letter-spacing:0.16em; color:var(--press-accent);">${state.fam2Role}</span>
+                <p class="font-headline" style="font-size:15px; font-weight:800; margin-top:3px; line-height:1.2;">${state.fam2Name}</p>
+              </div>
+            </div>
+
+            <div class="editorial-box" style="padding:10px 11px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--rule-soft); padding-bottom:4px; margin-bottom:6px;">
+                <span style="font-size:9px; font-weight:800; letter-spacing:0.16em;">KÖŞE YAZISI · HİKÂYEMİZ</span>
+                <span style="font-size:9px; font-style:italic; color:var(--ink-secondary);">Özel Röportaj</span>
+              </div>
+              <p class="drop-cap font-editorial" style="font-size:11.5px; line-height:1.48;">
+                ${state.storyBody}
+              </p>
+            </div>
+
+            <blockquote style="border-top:1.5px solid var(--rule-color); border-bottom:1.5px solid var(--rule-color); padding:7px 6px; text-align:center;">
+              <p class="font-italic-serif" style="font-style:italic; font-size:16px; font-weight:600; color:var(--press-accent);">
+                ${state.pullQuote}
+              </p>
+            </blockquote>
+          </div>
+
+          <footer class="news-footer-bar">
+            <span>${dt.fullTr}</span>
+            <span>SAYFA 2 / ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      // SAYFA 3: GÜNÜN TAKVİMİ & CANLI GERİ SAYIM
+      if (pageIdx === 2) {
+        return `
+          ${chromeLayers}
+          <header class="sub-page-header">
+            <span>${state.masthead}</span>
+            <span class="press-pill">GÜNÜN TAKVİMİ</span>
+          </header>
+
+          <div class="news-body-flow">
+            <div style="text-align:center;">
+              <span style="font-size:9px; font-weight:800; letter-spacing:0.18em; color:var(--press-accent);">TARİHİ NOT EDİNİZ</span>
+              <h2 class="main-headline" style="font-size:21px; margin-top:2px;">BÜYÜK GÜNE KALAN SÜRE</h2>
+            </div>
+
+            <div class="editorial-double-box" style="text-align:center; padding:11px;">
+              <div style="display:flex; align-items:center; justify-content:center; gap:14px;">
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.2em; border-top:1.5px solid var(--rule-color); border-bottom:1.5px solid var(--rule-color); padding:4px 8px;">${dt.monthUp}</span>
+                <span class="font-headline" style="font-size:44px; font-weight:900; line-height:1;">${dt.day}</span>
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.2em; border-top:1.5px solid var(--rule-color); border-bottom:1.5px solid var(--rule-color); padding:4px 8px;">${dt.year}</span>
+              </div>
+              <p style="margin-top:6px; font-size:11px; font-weight:800; letter-spacing:0.16em; color:var(--press-accent);">
+                ${dt.weekday.toUpperCase()} · SAAT ${state.time}
+              </p>
+            </div>
+
+            <div>
+              <span style="display:block; text-align:center; font-size:8.5px; font-weight:800; letter-spacing:0.18em; color:var(--ink-secondary); margin-bottom:5px;">MATBAA GERİ SAYIM SAYACI</span>
+              <div class="press-cd-grid">
+                <div class="press-cd-cell"><span class="press-cd-num" data-cd="days">00</span><span class="press-cd-lbl">GÜN</span></div>
+                <div class="press-cd-cell"><span class="press-cd-num" data-cd="hours">00</span><span class="press-cd-lbl">SAAT</span></div>
+                <div class="press-cd-cell"><span class="press-cd-num" data-cd="mins">00</span><span class="press-cd-lbl">DAKİKA</span></div>
+                <div class="press-cd-cell"><span class="press-cd-num" data-cd="secs" style="color:var(--press-accent);">00</span><span class="press-cd-lbl">SANİYE</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" data-action="ics" class="press-action-btn" style="width:100%;">
+                📅 Takvime Ekle (.ics Dosyası İndir)
+              </button>
+              <a href="${gCalHref}" target="_blank" rel="noopener noreferrer" class="press-action-btn" style="width:100%; background:transparent; color:var(--ink-primary);">
+                🗓️ Google Takvim’e Kaydet
+              </a>
+            </div>
+          </div>
+
+          <footer class="news-footer-bar">
+            <span>${state.venueName}</span>
+            <span>SAYFA 3 / ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      // SAYFA 4: ETKİNLİK BÜLTENİ & PROGRAM AKIŞI
+      if (pageIdx === 3) {
+        return `
+          ${chromeLayers}
+          <header class="sub-page-header">
+            <span>${state.masthead}</span>
+            <span class="press-pill">GÜNÜN BÜLTENİ</span>
+          </header>
+
+          <div class="news-body-flow">
+            <div style="text-align:center;">
+              <span style="font-size:9px; font-weight:800; letter-spacing:0.18em; color:var(--press-accent);">SAAT SAAT AKIŞ ÇİZELGESİ</span>
+              <h2 class="main-headline" style="font-size:21px; margin-top:2px;">GÜNÜN PROGRAM BÜLTENİ</h2>
+            </div>
+
+            <div class="editorial-box" style="padding:8px 10px;">
+              ${state.schedule.map(row => `
+                <div class="bulletin-row">
+                  <span class="bulletin-time-badge">${row.time}</span>
+                  <div>
+                    <strong class="font-headline" style="display:block; font-size:14px; line-height:1.15;">${row.title}</strong>
+                    <span style="display:block; font-size:10.5px; color:var(--ink-secondary); margin-top:2px;">${row.detail}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="editorial-double-box" style="text-align:center; padding:7px 10px;">
+              <span style="font-size:8.5px; font-weight:800; letter-spacing:0.18em; color:var(--press-accent);">KIYAFET KODU DUYURUSU</span>
+              <p class="font-editorial" style="font-size:12px; font-weight:700; margin-top:2px;">
+                ✨ ${state.dressCode}
+              </p>
+            </div>
+          </div>
+
+          <footer class="news-footer-bar">
+            <span>${dt.fullTr}</span>
+            <span>SAYFA 4 / ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      // SAYFA 5: MEKÂN REHBERİ & KROKİ
+      if (pageIdx === 4) {
+        return `
+          ${chromeLayers}
+          <header class="sub-page-header">
+            <span>${state.masthead}</span>
+            <span class="press-pill">MEKÂN &amp; KROKİ</span>
+          </header>
+
+          <div class="news-body-flow">
+            <div style="text-align:center;">
+              <span style="font-size:9px; font-weight:800; letter-spacing:0.18em; color:var(--press-accent);">DAVET YERİ REHBERİ</span>
+              <h2 class="main-headline" style="font-size:21px; margin-top:2px;">TÖREN &amp; DAVET ADRESİ</h2>
+            </div>
+
+            <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="editorial-map-box">
+              <svg viewBox="0 0 360 130" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+                <rect width="360" height="130" fill="#E6DEC8" />
+                <path d="M0,30 L360,48 M0,94 L360,76 M82,0 L108,130 M256,0 L230,130" stroke="#FBF8F1" stroke-width="7" />
+                <path d="M0,64 Q180,50 360,70" fill="none" stroke="#9E2A2B" stroke-width="3.5" stroke-dasharray="6,4" />
+              </svg>
+              <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;">
+                <span style="font-size:24px;">📍</span>
+                <span style="padding:4px 11px; background:var(--badge-bg); color:var(--badge-ink); font-size:9px; font-weight:800; letter-spacing:0.16em;">HARİTA KROKİSİNİ AÇ</span>
+              </div>
+            </a>
+
+            <div class="editorial-double-box" style="text-align:center;">
+              <span style="font-size:8.5px; font-weight:800; letter-spacing:0.16em; color:var(--press-accent);">${state.venueCity}</span>
+              <h3 class="font-headline" style="font-size:20px; font-weight:900; margin-top:2px;">${state.venueName}</h3>
+              <p class="font-editorial" style="font-size:11px; color:var(--ink-secondary); margin-top:4px; line-height:1.4;">
+                ${state.venueAddress}
+              </p>
+            </div>
+
+            <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="press-action-btn" style="width:100%;">
+              🧭 Haritada Yol Tarifi Al
+            </a>
+          </div>
+
+          <footer class="news-footer-bar">
+            <span>${state.venueCity}</span>
+            <span>SAYFA 5 / ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      // SAYFA 6: KATILIM BİLDİRİMİ (LCV), OKUR TEBRİK KÖŞESİ & HEDİYE İLANI
+      return `
+        ${chromeLayers}
+        <header class="sub-page-header">
+          <span>${state.masthead}</span>
+          <span class="press-pill">OKUR KÖŞESİ &amp; LCV</span>
+        </header>
+
+        <div class="news-body-flow">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <h2 class="main-headline" style="font-size:17px; text-align:left;">LCV BİLDİRİM FORMU</h2>
+            ${state.showIban ? `
+              <button type="button" data-action="toggleIban" style="padding:4px 8px; border:1px solid var(--rule-color); background:var(--newsprint-tint); color:var(--ink-primary); font-size:9px; font-weight:800; cursor:pointer; white-space:nowrap;">
+                🎁 ${showIbanPanel ? 'İlanı Gizle' : 'Hediye / IBAN İlanı'}
+              </button>
+            ` : ''}
+          </div>
+
+          ${(state.showIban && showIbanPanel) ? `
+            <div class="editorial-double-box" style="padding:7px 9px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="min-width:0;">
+                <span style="display:block; font-size:8px; font-weight:800; color:var(--press-accent);">HEDİYE &amp; TAKI İLANI · ${state.ibanOwner}</span>
+                <code style="font-size:10.5px; font-weight:700; word-break:break-all;">${state.ibanNumber}</code>
+              </div>
+              <button type="button" data-action="copyIban" class="press-action-btn" style="padding:5px 9px; font-size:9px; flex-shrink:0;">Kopyala</button>
+            </div>
+          ` : ''}
+
+          <form id="newsRsvpForm" style="display:flex; flex-direction:column; gap:5px;">
+            <input type="text" id="rsvpReaderName" required placeholder="Okur / Misafir Adı Soyadı" class="press-input" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <select id="rsvpReaderStatus" class="press-input">
+                <option value="Geliyorum">✓ Katılıyorum</option>
+                <option value="Gelemiyorum">✕ Katılamıyorum</option>
+              </select>
+              <select id="rsvpReaderGuests" class="press-input">
+                <option value="1 Kişi">1 Kişi</option>
+                <option value="2 Kişi" selected>2 Kişi</option>
+                <option value="3 Kişi">3 Kişi</option>
+                <option value="4 Kişi">4 Kişi</option>
+              </select>
+            </div>
+            <input type="text" id="rsvpReaderNote" required placeholder="Editöre / Çifte tebrik notunuz..." class="press-input" />
+            <button type="submit" class="press-action-btn" style="width:100%; padding:8px;">
+              📰 Yanıtı Gönder &amp; Köşede Yayınla
+            </button>
+          </form>
+
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:8.5px; font-weight:800; letter-spacing:0.14em; color:var(--press-accent);">OKUR TEBRİK &amp; ANI KÖŞESİ (${state.letters.length})</span>
+            </div>
+            <div class="reader-letters-feed">
+              ${state.letters.map(item => `
+                <div class="reader-letter-item">
+                  <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:800;">
+                    <span>${item.name}</span>
+                    <span style="color:var(--ink-secondary);">${item.status}${item.guests !== '' ? ' · ' + item.guests : ''}</span>
+                  </div>
+                  <p class="font-editorial" style="font-style:italic; font-size:10.5px; margin-top:2px;">“${item.note}”</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <footer class="news-footer-bar">
+          <span>MÜHÜR &amp; İZ MATBAASI</span>
+          <span>SAYFA 6 / ${TOTAL_PAGES}</span>
+        </footer>
+      `;
+    }
+
+    // =========================================================================
+    // 5. GERÇEK ZAMANLI 3B GAZETE SAYFA ÇEVİRME MOTORU
+    // =========================================================================
+    const chassisEl = document.getElementById('newspaperChassis');
+    const activeSheetEl = document.getElementById('activeNewsSheet');
+    const underSheetEl = document.getElementById('underNewsSheet');
+
+    function renderNewspaper() {
+      saveState();
+      applyNewspaperTheme();
+
+      activeSheetEl.innerHTML = buildNewsPageHTML(currentPage);
+      activeSheetEl.style.transition = 'none';
+      activeSheetEl.style.transform = 'rotateY(0deg)';
+      activeSheetEl.style.zIndex = '5';
+
+      const nextIdx = Math.min(TOTAL_PAGES - 1, currentPage + 1);
+      underSheetEl.innerHTML = buildNewsPageHTML(nextIdx);
+      underSheetEl.style.transition = 'none';
+      underSheetEl.style.transform = 'rotateY(0deg)';
+      underSheetEl.style.zIndex = '2';
+
+      updateCountdownClock();
+      updateBottomNavigation();
+      bindPageControls();
+    }
+
+    function updateBottomNavigation() {
+      const prevBtn = document.getElementById('prevNewsBtn');
+      const firstBtn = document.getElementById('firstNewsBtn');
+      const nextBtn = document.getElementById('nextNewsBtn');
+
+      prevBtn.disabled = currentPage === 0;
+      firstBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === TOTAL_PAGES - 1;
+      nextBtn.textContent = currentPage === 0 ? 'Sayfa Çevir →' : (currentPage === TOTAL_PAGES - 1 ? 'Son Sayfa' : 'Sonraki →');
+
+      const dotsStrip = document.getElementById('newsDotsStrip');
+      dotsStrip.innerHTML = Array.from({ length: TOTAL_PAGES }, (_, idx) => `
+        <button type="button" data-page="${idx}" class="ndot ${idx === currentPage ? 'is-active' : ''}" aria-label="Sayfa ${idx + 1}"></button>
+      `).join('');
+
+      dotsStrip.querySelectorAll('[data-page]').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const target = Number(dot.dataset.page);
+          if (target !== currentPage && !isTurning) turnToNewspaperPage(target);
+        });
+      });
+
+      document.querySelectorAll('.ev-btn').forEach(btn => {
+        if (btn.dataset.evmode === state.eventMode) btn.classList.add('is-active');
+        else btn.classList.remove('is-active');
+      });
+
+      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function turnToNewspaperPage(targetIdx) {
+      if (isTurning || targetIdx < 0 || targetIdx >= TOTAL_PAGES || targetIdx === currentPage) return;
+      isTurning = true;
+
+      const forward = targetIdx > currentPage;
+      NewsprintAudio.playPaperRustle(forward ? 1 : -1);
+
+      if (forward) {
+        underSheetEl.innerHTML = buildNewsPageHTML(targetIdx);
+        underSheetEl.style.zIndex = '2';
+
+        const mask = activeSheetEl.querySelector('.turn-shadow-mask');
+        if (mask) {
+          mask.style.transition = 'opacity 0.52s ease';
+          mask.style.opacity = '0.85';
+        }
+
+        activeSheetEl.style.zIndex = '6';
+        activeSheetEl.style.transition = 'transform 0.56s var(--ease-paper)';
+        activeSheetEl.style.transform = 'rotateY(-175deg)';
+
+        setTimeout(() => {
+          currentPage = targetIdx;
+          isTurning = false;
+          renderNewspaper();
+        }, 560);
+      } else {
+        underSheetEl.innerHTML = buildNewsPageHTML(targetIdx);
+        underSheetEl.style.zIndex = '7';
+        underSheetEl.style.transition = 'none';
+        underSheetEl.style.transform = 'rotateY(-175deg)';
+
+        void underSheetEl.offsetWidth;
+
+        underSheetEl.style.transition = 'transform 0.56s var(--ease-paper)';
+        underSheetEl.style.transform = 'rotateY(0deg)';
+
+        setTimeout(() => {
+          currentPage = targetIdx;
+          isTurning = false;
+          renderNewspaper();
+        }, 560);
+      }
+    }
+
+    // Parmak / Fare ile Gerçek Zamanlı Gazete Yaprağı Sürükleme
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let dragDir = 0;
+
+    chassisEl.addEventListener('pointerdown', e => {
+      if (isTurning) return;
+      if (e.target.closest('input, select, textarea, button, a')) return;
+
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragDir = 0;
+    });
+
+    chassisEl.addEventListener('pointermove', e => {
+      if (!isDragging || isTurning) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (Math.abs(dy) > Math.abs(dx) && dragDir === 0) return;
+
+      const width = chassisEl.offsetWidth || 350;
+
+      if (dx < -8 && currentPage < TOTAL_PAGES - 1) {
+        if (dragDir !== 1) {
+          dragDir = 1;
+          underSheetEl.innerHTML = buildNewsPageHTML(currentPage + 1);
+          underSheetEl.style.zIndex = '2';
+          activeSheetEl.style.zIndex = '6';
+          activeSheetEl.style.transition = 'none';
+        }
+        const angle = Math.max(-175, (dx / width) * 175);
+        activeSheetEl.style.transform = `rotateY(${angle}deg)`;
+        const mask = activeSheetEl.querySelector('.turn-shadow-mask');
+        if (mask) mask.style.opacity = Math.min(0.85, Math.abs(angle) / 180).toFixed(2);
+      } else if (dx > 8 && currentPage > 0) {
+        if (dragDir !== -1) {
+          dragDir = -1;
+          underSheetEl.innerHTML = buildNewsPageHTML(currentPage - 1);
+          underSheetEl.style.zIndex = '7';
+          underSheetEl.style.transition = 'none';
+        }
+        const angle = Math.min(0, -175 + (dx / width) * 175);
+        underSheetEl.style.transform = `rotateY(${angle}deg)`;
+      }
+    });
+
+    chassisEl.addEventListener('pointerup', e => {
+      if (!isDragging) return;
+      isDragging = false;
+      const dx = e.clientX - startX;
+      const width = chassisEl.offsetWidth || 350;
+
+      if (Math.abs(dx) < 10) {
+        const rect = chassisEl.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        if (relX > rect.width * 0.35 && currentPage < TOTAL_PAGES - 1) {
+          turnToNewspaperPage(currentPage + 1);
+        } else if (relX <= rect.width * 0.35 && currentPage > 0) {
+          turnToNewspaperPage(currentPage - 1);
+        }
+        return;
+      }
+
+      if (dragDir === 1) {
+        if (dx < -width * 0.22) {
+          turnToNewspaperPage(currentPage + 1);
+        } else {
+          activeSheetEl.style.transition = 'transform 0.35s var(--ease-paper)';
+          activeSheetEl.style.transform = 'rotateY(0deg)';
+          const mask = activeSheetEl.querySelector('.turn-shadow-mask');
+          if (mask) mask.style.opacity = '0';
+        }
+      } else if (dragDir === -1) {
+        if (dx > width * 0.22) {
+          isTurning = true;
+          NewsprintAudio.playPaperRustle(-1);
+          underSheetEl.style.transition = 'transform 0.38s var(--ease-paper)';
+          underSheetEl.style.transform = 'rotateY(0deg)';
+          setTimeout(() => {
+            currentPage = currentPage - 1;
+            isTurning = false;
+            renderNewspaper();
+          }, 380);
+        } else {
+          underSheetEl.style.transition = 'transform 0.35s var(--ease-paper)';
+          underSheetEl.style.transform = 'rotateY(-175deg)';
+        }
+      }
+    });
+
+    // Sayfa İçi Etkileşimleri Bağla
+    function bindPageControls() {
+      const quickPhoto = activeSheetEl.querySelector('[data-action="quickPhoto"]');
+      if (quickPhoto) {
+        quickPhoto.addEventListener('click', e => {
+          e.stopPropagation();
+          openDrawerTab('panePhoto');
+          document.getElementById('newsPhotoFileInput').click();
+        });
+      }
+
+      const nextTurn = activeSheetEl.querySelector('[data-turn="next"]');
+      if (nextTurn) {
+        nextTurn.addEventListener('click', () => turnToNewspaperPage(1));
+      }
+
+      const icsBtn = activeSheetEl.querySelector('[data-action="ics"]');
+      if (icsBtn) {
+        icsBtn.addEventListener('click', downloadCalendarIcs);
+      }
+
+      const ibanToggle = activeSheetEl.querySelector('[data-action="toggleIban"]');
+      if (ibanToggle) {
+        ibanToggle.addEventListener('click', () => {
+          showIbanPanel = !showIbanPanel;
+          renderNewspaper();
+        });
+      }
+
+      const copyIban = activeSheetEl.querySelector('[data-action="copyIban"]');
+      if (copyIban) {
+        copyIban.addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = state.ibanNumber.trim();
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          NewsprintAudio.playTypewriterDing();
+          showToast('IBAN panoya kopyalandı 📋');
+        });
+      }
+
+      const rsvpForm = activeSheetEl.querySelector('#newsRsvpForm');
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = activeSheetEl.querySelector('#rsvpReaderName').value.trim();
+          const status = activeSheetEl.querySelector('#rsvpReaderStatus').value;
+          const guests = activeSheetEl.querySelector('#rsvpReaderGuests').value;
+          const note = activeSheetEl.querySelector('#rsvpReaderNote').value.trim();
+          if (!name || !note) return;
+
+          state.letters.unshift({ name, status, guests, note });
+          NewsprintAudio.playTypewriterDing();
+          renderNewspaper();
+          showToast(`📰 Teşekkürler ${name}, tebrik notunuz okur köşesinde yayınlandı!`);
+        });
+      }
+    }
+
+    function updateCountdownClock() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+      document.querySelectorAll('[data-cd="days"]').forEach(el => (el.textContent = d));
+      document.querySelectorAll('[data-cd="hours"]').forEach(el => (el.textContent = h));
+      document.querySelectorAll('[data-cd="mins"]').forEach(el => (el.textContent = m));
+      document.querySelectorAll('[data-cd="secs"]').forEach(el => (el.textContent = s));
+    }
+
+    function downloadCalendarIcs() {
+      const start = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Ozel Baski Gazete Davetiye//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${state.names} - ${state.masthead}`,
+        `LOCATION:${state.venueName}, ${state.venueAddress}`,
+        `DESCRIPTION:${state.leadStory}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Gazete-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    }
+
+    // =========================================================================
+    // 6. STÜDYO ÖZELLEŞTİRME ÇEKMECESİ & STANDALONE HTML DIŞA AKTARMA
+    // =========================================================================
+    function renderDrawerLists() {
+      // 3 Gazete Baskı Teması
+      const thGrid = document.getElementById('printThemeGrid');
+      thGrid.innerHTML = NEWSPAPER_THEMES.map(t => {
+        const active = t.id === state.themeId;
+        return `
+          <button type="button" data-thid="${t.id}" style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:9px; text-align:left; cursor:pointer; border:1px solid ${active ? '#E8C984' : 'rgba(255,255,255,0.14)'}; background:${active ? 'rgba(232,201,132,0.18)' : 'rgba(0,0,0,0.42)'}; color:#FFFFFF;">
+            <span style="width:22px; height:22px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); flex-shrink:0; background:linear-gradient(135deg, ${t.bg} 55%, ${t.accent} 55%);"></span>
+            <div>
+              <span style="display:block; font-size:11px; font-weight:700;">${t.name}</span>
+              <span style="display:block; font-size:9px; color:rgba(255,255,255,0.66);">${t.desc}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+      thGrid.querySelectorAll('[data-thid]').forEach(btn => btn.addEventListener('click', () => {
+        state.themeId = btn.dataset.thid;
+        renderDrawerLists();
+        renderNewspaper();
+        showToast('Gazete baskı teması güncellendi 📰');
+      }));
+
+      // 3 Gazete Baskı Fotoğraf Filtresi
+      const fltGrid = document.getElementById('photoFilterGrid');
+      fltGrid.innerHTML = PHOTO_FILTERS.map(f => {
+        const active = f.id === state.photoFilterId;
+        return `
+          <button type="button" data-fltid="${f.id}" class="choice-pill ${active ? 'is-active' : ''}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+      fltGrid.querySelectorAll('[data-fltid]').forEach(btn => btn.addEventListener('click', () => {
+        state.photoFilterId = btn.dataset.fltid;
+        renderDrawerLists();
+        renderNewspaper();
+      }));
+
+      // 8 Küratörlü Arşiv Fotoğrafı
+      const phGrid = document.getElementById('curatedPhotosGrid');
+      phGrid.innerHTML = CURATED_PHOTOS.map(ph => {
+        const active = !state.customPhotoUrl && state.photoId === ph.id;
+        return `
+          <button type="button" data-phid="${ph.id}" style="background:none; border:none; text-align:left; cursor:pointer; color:#FFFFFF;">
+            <div style="aspect-ratio:4/3; border-radius:8px; overflow:hidden; border:2px solid ${active ? '#E8C984' : 'rgba(255,255,255,0.14)'};">
+              <img src="${ph.uri}" alt="${ph.title}" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <span style="display:block; font-size:9px; color:rgba(255,255,255,0.75); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ph.title}</span>
+          </button>
+        `;
+      }).join('');
+      phGrid.querySelectorAll('[data-phid]').forEach(btn => btn.addEventListener('click', () => {
+        state.customPhotoUrl = '';
+        state.photoId = btn.dataset.phid;
+        document.getElementById('inpCustomPhotoUrl').value = '';
+        if (currentPage !== 0) currentPage = 0;
+        renderDrawerLists();
+        renderNewspaper();
+        showToast('Manşet fotoğrafı güncellendi 📷');
+      }));
+
+      // 4 Program Bülteni Satırı
+      const schEd = document.getElementById('scheduleRowsEditor');
+      schEd.innerHTML = state.schedule.map((row, idx) => `
+        <div style="padding:8px; border-radius:9px; background:rgba(0,0,0,0.42); border:1px solid rgba(232,201,132,0.16); display:flex; flex-direction:column; gap:5px;">
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:5px;">
+            <input type="text" id="sT${idx}" data-stime="${idx}" value="${row.time}" class="dinp" />
+            <input type="text" id="sN${idx}" data-stitle="${idx}" value="${row.title}" class="dinp" />
+          </div>
+          <input type="text" data-sdet="${idx}" value="${row.detail}" class="dinp" />
+        </div>
+      `).join('');
+      schEd.querySelectorAll('[data-stime]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stime)].time = e.target.value;
+        renderNewspaper();
+      }));
+      schEd.querySelectorAll('[data-stitle]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stitle)].title = e.target.value;
+        renderNewspaper();
+      }));
+      schEd.querySelectorAll('[data-sdet]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.sdet)].detail = e.target.value;
+        renderNewspaper();
+      }));
+    }
+
+    function hydrateDrawerInputs() {
+      document.getElementById('inpMasthead').value = state.masthead;
+      document.getElementById('inpEdition').value = state.edition;
+      document.getElementById('inpHeadline').value = state.headline;
+      document.getElementById('inpSubDeck').value = state.subDeck;
+      document.getElementById('inpNames').value = state.names;
+      document.getElementById('inpLeadStory').value = state.leadStory;
+      document.getElementById('inpDate').value = state.date;
+      document.getElementById('inpTime').value = state.time;
+
+      document.getElementById('inpCustomPhotoUrl').value = state.customPhotoUrl.startsWith('http') ? state.customPhotoUrl : '';
+      document.getElementById('inpPhotoCaption').value = state.photoCaption;
+      document.getElementById('rngPhotoPosY').value = state.photoPosY;
+      document.getElementById('lblPhotoPosY').textContent = `${state.photoPosY}%`;
+      document.getElementById('rngPhotoZoom').value = state.photoZoom;
+      document.getElementById('lblPhotoZoom').textContent = `${state.photoZoom}%`;
+
+      document.getElementById('inpFam1Role').value = state.fam1Role;
+      document.getElementById('inpFam1Name').value = state.fam1Name;
+      document.getElementById('inpFam2Role').value = state.fam2Role;
+      document.getElementById('inpFam2Name').value = state.fam2Name;
+      document.getElementById('inpStoryBody').value = state.storyBody;
+      document.getElementById('inpPullQuote').value = state.pullQuote;
+
+      document.getElementById('inpVenueName').value = state.venueName;
+      document.getElementById('inpVenueCity').value = state.venueCity;
+      document.getElementById('inpVenueAddress').value = state.venueAddress;
+      document.getElementById('inpVenueMapUrl').value = state.venueMapUrl || '';
+      document.getElementById('inpDressCode').value = state.dressCode;
+      document.getElementById('chkShowIban').checked = state.showIban;
+      document.getElementById('inpIbanOwner').value = state.ibanOwner;
+      document.getElementById('inpIbanNumber').value = state.ibanNumber;
+    }
+
+    function openDrawerTab(tabId) {
+      drawerBackdrop.classList.add('is-open');
+      document.querySelectorAll('.dtab').forEach(t => {
+        if (t.dataset.dtab === tabId) t.classList.add('is-active');
+        else t.classList.remove('is-active');
+      });
+      document.querySelectorAll('.dpane').forEach(p => p.classList.add('hidden'));
+      const pane = document.getElementById(tabId);
+      if (pane) pane.classList.remove('hidden');
+    }
+
+    // Alt Gezinti & Klavye Ok Tuşları
+    document.getElementById('prevNewsBtn').addEventListener('click', () => turnToNewspaperPage(currentPage - 1));
+    document.getElementById('firstNewsBtn').addEventListener('click', () => turnToNewspaperPage(0));
+    document.getElementById('nextNewsBtn').addEventListener('click', () => turnToNewspaperPage(currentPage + 1));
+
+    window.addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') turnToNewspaperPage(currentPage + 1);
+      if (e.key === 'ArrowLeft') turnToNewspaperPage(currentPage - 1);
+    });
+
+    // Etkinlik Türü Switcher
+    document.querySelectorAll('.ev-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.evmode;
+        const preset = EVENT_MODE_PRESETS[mode];
+        if (!preset) return;
+        state.eventMode = mode;
+        Object.assign(state, JSON.parse(JSON.stringify(preset)));
+        state.customPhotoUrl = '';
+        currentPage = 0;
+        hydrateDrawerInputs();
+        renderDrawerLists();
+        renderNewspaper();
+        showToast(`${mode === 'wedding' ? '💍 Düğün' : mode === 'sunnet' ? '👑 Sünnet' : '🎂 Doğum Günü'} özel baskısı hazır`);
+      });
+    });
+
+    // Ses Aç/Kapat
+    document.getElementById('toggleSoundBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      updateBottomNavigation();
+      saveState();
+      if (state.soundEnabled) NewsprintAudio.playTypewriterDing();
+      showToast(state.soundEnabled ? 'Matbaa sesi açık 🔊' : 'Sessiz mod 🔇');
+    });
+
+    // Çekmece Kontrolleri
+    const drawerBackdrop = document.getElementById('studioDrawerBackdrop');
+    document.getElementById('openDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Değişiklikler kaydedildi ✓');
+    });
+
+    document.querySelectorAll('.dtab').forEach(tab => {
+      tab.addEventListener('click', () => openDrawerTab(tab.dataset.dtab));
+    });
+
+    // Canlı Input Bağlamaları
+    const bindField = (id, key, isBool = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(isBool ? 'change' : 'input', e => {
+        state[key] = isBool ? e.target.checked : e.target.value;
+        renderNewspaper();
+      });
+    };
+    bindField('inpMasthead', 'masthead');
+    bindField('inpEdition', 'edition');
+    bindField('inpHeadline', 'headline');
+    bindField('inpSubDeck', 'subDeck');
+    bindField('inpNames', 'names');
+    bindField('inpLeadStory', 'leadStory');
+    bindField('inpDate', 'date');
+    bindField('inpTime', 'time');
+    bindField('inpPhotoCaption', 'photoCaption');
+    bindField('inpFam1Role', 'fam1Role');
+    bindField('inpFam1Name', 'fam1Name');
+    bindField('inpFam2Role', 'fam2Role');
+    bindField('inpFam2Name', 'fam2Name');
+    bindField('inpStoryBody', 'storyBody');
+    bindField('inpPullQuote', 'pullQuote');
+    bindField('inpVenueName', 'venueName');
+    bindField('inpVenueCity', 'venueCity');
+    bindField('inpVenueAddress', 'venueAddress');
+    bindField('inpVenueMapUrl', 'venueMapUrl');
+    bindField('inpDressCode', 'dressCode');
+    bindField('chkShowIban', 'showIban', true);
+    bindField('inpIbanOwner', 'ibanOwner');
+    bindField('inpIbanNumber', 'ibanNumber');
+
+    document.getElementById('inpCustomPhotoUrl').addEventListener('input', e => {
+      state.customPhotoUrl = e.target.value.trim();
+      renderDrawerLists();
+      renderNewspaper();
+    });
+
+    document.getElementById('rngPhotoPosY').addEventListener('input', e => {
+      state.photoPosY = Number(e.target.value);
+      document.getElementById('lblPhotoPosY').textContent = `${state.photoPosY}%`;
+      renderNewspaper();
+    });
+
+    document.getElementById('rngPhotoZoom').addEventListener('input', e => {
+      state.photoZoom = Number(e.target.value);
+      document.getElementById('lblPhotoZoom').textContent = `${state.photoZoom}%`;
+      renderNewspaper();
+    });
+
+    // Cihazdan Manşet Fotoğrafı Yükleme
+    document.getElementById('uploadNewsPhotoBtn').addEventListener('click', () => {
+      document.getElementById('newsPhotoFileInput').click();
+    });
+    document.getElementById('newsPhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customPhotoUrl = ev.target.result;
+          if (currentPage !== 0) currentPage = 0;
+          renderDrawerLists();
+          renderNewspaper();
+          showToast('Manşet fotoğrafınız eklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // Misafir Gör & Sıfırla & Tek Dosya HTML İndir
+    function enterGuestPreview() {
+      drawerBackdrop.classList.remove('is-open');
+      document.body.classList.add('guest-preview');
+      showToast('Misafir görünümü aktif');
+    }
+    document.getElementById('topGuestBtn').addEventListener('click', enterGuestPreview);
+    document.getElementById('drawerGuestBtn').addEventListener('click', enterGuestPreview);
+    document.getElementById('exitGuestPreviewBtn').addEventListener('click', () => {
+      document.body.classList.remove('guest-preview');
+    });
+
+    document.getElementById('resetStudioBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      currentPage = 0;
+      hydrateDrawerInputs();
+      renderDrawerLists();
+      renderNewspaper();
+      showToast('Varsayılana sıfırlandı ⟲');
+    });
+
+    function exportStandaloneHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.add('guest-preview');
+      const exitBar = clone.querySelector('.guest-return-bar');
+      if (exitBar) exitBar.remove();
+
+      const scriptTag = clone.ownerDocument.createElement('script');
+      scriptTag.textContent = `try { localStorage.setItem('${STORAGE_KEY}', ${JSON.stringify(JSON.stringify(state))}); } catch(e) {}`;
+      clone.querySelector('head').appendChild(scriptTag);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([htmlOut], { type: 'text/html;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Gazete-Davetiye.html`;
+      a.click();
+      showToast('Hazır Misafir Gazete Davetiyesi HTML indirildi ⬇️');
+    }
+    document.getElementById('topExportBtn').addEventListener('click', exportStandaloneHtml);
+    document.getElementById('drawerExportBtn').addEventListener('click', exportStandaloneHtml);
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+    }
+
+    // Başlat
+    hydrateDrawerInputs();
+    renderDrawerLists();
+    renderNewspaper();
+    setInterval(updateCountdownClock, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "applyBtn": "saveCloseDrawerBtn", "openBtn": "openDrawerBtn", "coverSlot": "cover", "eventType": false, "themeAttrs": ["data-thid", "data-fltid", "data-phid", "data-evmode"], "files": {"cover": "newsPhotoFileInput"}, "rsvp": {"form": "newsRsvpForm", "name": "rsvpReaderName", "status": "rsvpReaderStatus", "count": "rsvpReaderGuests", "note": "rsvpReaderNote"}, "stateWishes": {"arr": "letters", "render": "renderNewspaper"}, "hide": ["openDrawerBtn", "exitGuestPreviewBtn", "topGuestBtn", "topExportBtn"], "hideSel": ["div:has(> .ev-btn)"], "titleIds": ["inpNames"], "metaIds": ["inpDate", "inpVenueName"], "id": "gazete"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

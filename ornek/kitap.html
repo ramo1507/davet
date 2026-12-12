@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Mühür &amp; İz — Sayfa Çevirmeli Kitap Davetiye Stüdyosu</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ease-page: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Masaüstü & Mobil Arka Plan */
+      --desk-bg-1: #1E1B18;
+      --desk-bg-2: #0F0D0B;
+
+      /* Varsayılan Tema: Keten Fildişi & Altın */
+      --cover-bg-1: #F7F2E7;
+      --cover-bg-2: #E4D9C2;
+      --cover-ink: #221E17;
+      --paper-bg: #FFFDF8;
+      --paper-surface: rgba(184, 146, 74, 0.08);
+      --ink-main: #1C1B18;
+      --ink-muted: #5C584F;
+      --accent-gold: #B8924A;
+      --accent-gold-bright: #E6C786;
+      --accent-secondary: #5B6E5C;
+      --btn-bg: #1C1B18;
+      --btn-ink: #FAF7F0;
+      --border-soft: rgba(184, 146, 74, 0.32);
+
+      /* Kapak & İç Fotoğraf Kadraj Değişkenleri */
+      --cover-focus-y: 35%;
+      --cover-zoom: 1.04;
+      --cover-scrim: 0.46;
+      --photo-pos-y: 38%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, var(--desk-bg-1) 0%, var(--desk-bg-2) 100%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-main);
+      user-select: none;
+    }
+
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+
+    /* ===================================================================== */
+    /* ANA TELEFON SAHNESİ (100dvh TAM SIĞAN KİTAP ÇERÇEVESİ)                */
+    /* ===================================================================== */
+    .app-viewport {
+      width: 100%;
+      height: 100dvh;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top, 8px) 10px env(safe-area-inset-bottom, 10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* ===================================================================== */
+    /* ÜST YÜZEN STÜDYO ARAÇ ÇUBUĞU                                          */
+    /* ===================================================================== */
+    .top-studio-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: rgba(18, 17, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 199, 134, 0.34);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      z-index: 30;
+    }
+
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .mode-btn.is-active {
+      background: linear-gradient(135deg, #EBD094, #B58E43);
+      color: #181714;
+    }
+
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-pill-btn {
+      border: 1px solid rgba(230, 199, 134, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF7F0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .icon-pill-btn:active { transform: scale(0.94); }
+
+    .icon-pill-gold {
+      background: linear-gradient(135deg, #EBD094, #B0893D);
+      color: #181714;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Misafir Önizleme Modu Üst Çıkış Hapı */
+    .guest-exit-bar {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 45;
+    }
+    body.guest-mode .top-studio-bar { display: none !important; }
+    body.guest-mode .guest-exit-bar { display: block !important; }
+    body.guest-mode .cover-quick-photo-badge { display: none !important; }
+
+    /* ===================================================================== */
+    /* 3B KİTAP / DEFTER GÖVDESİ (EKRANA %100 SIĞAN ESNEK ORTA ALAN)          */
+    /* ===================================================================== */
+    .book-stage {
+      flex: 1;
+      height: calc(100dvh - 104px);
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding-right: 10px;
+    }
+
+    .book-chassis {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1800px;
+      border-radius: 8px 20px 20px 8px;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(230, 199, 134, 0.25);
+    }
+
+    /* Sağ Kenardaki Katmanlı Pamuklu Kağıt Yaprak Kalınlığı */
+    .book-pages-thickness {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      right: -10px;
+      width: 12px;
+      border-radius: 0 12px 12px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #F4EFE4 0px,
+        #DFD6C3 1.5px,
+        #FFFDF8 3px
+      );
+      border-top: 1px solid #C6BA9F;
+      border-right: 2px solid var(--accent-gold);
+      border-bottom: 1px solid #C6BA9F;
+      box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.5);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Altın Saten Ayraç Kurdelesi */
+    .book-ribbon-bookmark {
+      position: absolute;
+      bottom: -14px;
+      right: 28px;
+      width: 14px;
+      height: 20px;
+      background: linear-gradient(180deg, #B8924A 0%, #E6C786 65%, #966F28 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ===================================================================== */
+    /* KİTAP SAYFALARI & 3B DÖNÜŞ KATMANLARI                                 */
+    /* ===================================================================== */
+    .book-sheet {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 20px 20px 8px;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform;
+    }
+
+    /* Sol Cilt Sırtı Gölgesi & Ezme Oluk */
+    .spine-binding-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 22px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.28) 0%,
+        rgba(255, 255, 255, 0.16) 45%,
+        rgba(0, 0, 0, 0.14) 82%,
+        transparent 100%
+      );
+      border-right: 1px solid rgba(184, 146, 74, 0.28);
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    /* Sayfa Dönüşünde Dinamik Işık/Gölge Perdesi */
+    .flip-shade-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(255, 255, 255, 0.16) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* SAYFA 0: SERT CİLTLİ ÖN KAPAK + 4 KAPAK FOTOĞRAFI DÜZENİ              */
+    /* --------------------------------------------------------------------- */
+    .cover-sheet {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 3px),
+        linear-gradient(150deg, var(--cover-bg-1) 0%, var(--cover-bg-2) 100%);
+      border: 1.5px solid rgba(184, 146, 74, 0.62);
+      color: var(--cover-ink);
+      padding: 15px 15px 15px 26px;
+    }
+
+    /* Kapak Sağ Üst Hızlı Fotoğraf Ekle/Değiştir Rozeti */
+    .cover-quick-photo-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 18;
+      border: 1px solid rgba(230, 199, 134, 0.65);
+      background: rgba(18, 17, 15, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #F8E3AE;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+      transition: transform 0.16s ease;
+    }
+    .cover-quick-photo-badge:active { transform: scale(0.93); }
+
+    .cover-gold-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+      box-shadow: inset 0 0 0 4px rgba(184, 146, 74, 0.14);
+    }
+
+    @keyframes sealGlow {
+      0%, 100% {
+        box-shadow: 0 8px 20px rgba(130, 96, 30, 0.35), 0 0 0 0 rgba(230, 199, 134, 0.65);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 12px 26px rgba(130, 96, 30, 0.48), 0 0 0 9px rgba(230, 199, 134, 0);
+        transform: scale(1.03);
+      }
+    }
+
+    .embossed-monogram-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, #F8E3AE 0%, #CFA653 54%, #8F6924 100%);
+      border: 2px solid #FFF5D6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #241D11;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      animation: sealGlow 2.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* DÜZEN 1: TAM KAPAK FOTOĞRAF (EDİTORYAL) */
+    .cover-full-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .cover-full-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--cover-focus-y);
+      transform: scale(var(--cover-zoom));
+      transition: transform 0.25s ease, object-position 0.25s ease;
+    }
+    .cover-full-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 10, 8, calc(var(--cover-scrim) * 1.15)) 0%,
+        rgba(12, 10, 8, calc(var(--cover-scrim) * 0.38)) 46%,
+        rgba(12, 10, 8, calc(var(--cover-scrim) * 1.45)) 100%
+      );
+      pointer-events: none;
+    }
+    .cover-sheet.layout-full {
+      color: #FAF6EE;
+    }
+    .cover-sheet.layout-full .cover-gold-frame {
+      border-color: rgba(230, 199, 134, 0.85);
+      box-shadow: inset 0 0 0 4px rgba(230, 199, 134, 0.22);
+    }
+    .cover-sheet.layout-full .cover-open-prompt {
+      background: rgba(18, 16, 13, 0.65);
+      backdrop-filter: blur(6px);
+      color: #F8E3AE;
+      border-color: rgba(230, 199, 134, 0.78);
+    }
+
+    /* DÜZEN 2: MADALYON / KEMER ÇERÇEVE (CAMEO) */
+    .cameo-arch-window {
+      position: relative;
+      width: clamp(148px, 42vw, 178px);
+      height: clamp(185px, 28dvh, 224px);
+      border-radius: 999px 999px 18px 18px;
+      padding: 4px;
+      background: linear-gradient(145deg, #F5DC9F, #A87E32);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .cameo-arch-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px 999px 14px 14px;
+      overflow: hidden;
+      background: #1B1916;
+      position: relative;
+    }
+    .cameo-arch-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--cover-focus-y);
+      transform: scale(var(--cover-zoom));
+    }
+    .cameo-mini-crest {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, #F8E3AE 0%, #CFA653 60%, #8F6924 100%);
+      border: 1.5px solid #FFF5D6;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #221A0E;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+    }
+
+    /* DÜZEN 3: ÜST VİTRİN FOTOĞRAF */
+    .cover-top-showcase {
+      padding: 0 0 14px 22px;
+    }
+    .showcase-photo-box {
+      position: relative;
+      width: 100%;
+      height: 55%;
+      overflow: hidden;
+      border-bottom: 2px solid var(--accent-gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .showcase-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--cover-focus-y);
+      transform: scale(var(--cover-zoom));
+    }
+    .showcase-photo-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.32) 0%, transparent 45%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none;
+    }
+    .showcase-lower-box {
+      flex: 1;
+      padding: 10px 14px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-open-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(184, 146, 74, 0.16);
+      border: 1px solid var(--accent-gold);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cover-ink);
+      cursor: pointer;
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* İÇ PAMUKLU DEFTER SAYFALARI (SAYFA 1 - 6)                             */
+    /* --------------------------------------------------------------------- */
+    .paper-sheet {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(184, 146, 74, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(184, 146, 74, 0.04) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+      border: 1px solid var(--border-soft);
+      color: var(--ink-main);
+      padding: 14px 16px 14px 26px;
+    }
+
+    /* Altın Varak Köşe Süsleri */
+    .foil-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--accent-gold);
+      border-style: solid;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .fc-tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .fc-br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Sağ Alt Kıvrık Sayfa Köşesi İpucu */
+    .curled-page-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, transparent 48%, rgba(184, 146, 74, 0.24) 50%, rgba(255, 255, 255, 0.85) 100%);
+      border-top-left-radius: 8px;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Sayfa Üst Başlığı */
+    .page-header-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    /* Sayfa Orta İçerik Alanı */
+    .page-content-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+
+    .page-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(32px, 7.5vw, 42px);
+      line-height: 1.05;
+      color: var(--ink-main);
+      text-align: center;
+    }
+
+    /* Sayfa 1: Çerçeveli Fotoğraf (Ken Burns) + Davet Sözü */
+    .framed-couple-photo {
+      position: relative;
+      width: 100%;
+      height: clamp(145px, 27dvh, 210px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--accent-gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    @keyframes subtleKenBurns {
+      0% { transform: scale(1.02); }
+      50% { transform: scale(1.09); }
+      100% { transform: scale(1.02); }
+    }
+
+    .framed-couple-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center var(--photo-pos-y);
+      animation: subtleKenBurns 18s ease-in-out infinite;
+    }
+
+    /* Sayfa 2: Aile Kartları & Hikâyemiz */
+    .families-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .soft-info-card {
+      padding: 10px 9px;
+      border-radius: 14px;
+      background: var(--paper-surface);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    /* Sayfa 3: Geri Sayım & Takvim */
+    .countdown-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cd-box {
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: var(--paper-surface);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .cd-val {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-tag {
+      display: block;
+      margin-top: 3px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+
+    /* Sayfa 4: Program Akışı */
+    .program-list {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .program-step {
+      position: relative;
+    }
+
+    .program-step::before {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--paper-bg);
+    }
+
+    /* Sayfa 5: Mekân & Harita */
+    .venue-banner-box {
+      position: relative;
+      height: clamp(100px, 18dvh, 140px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: #EAE4D7;
+    }
+
+    /* Sayfa 6: LCV, Anı Defteri & Tek Tık IBAN */
+    .compact-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--paper-surface);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 12px;
+      user-select: text;
+    }
+    .compact-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .primary-book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .primary-book-btn:active { transform: scale(0.96); }
+
+    .wishes-mini-feed {
+      max-height: 76px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 2px;
+    }
+
+    .wish-pill {
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--paper-surface);
+      border: 1px solid var(--border-soft);
+      font-size: 11px;
+    }
+
+    /* ===================================================================== */
+    /* ALT KİTAP GEZİNTİ ÇUBUĞU (← ÖNCEKİ · KAPAK · NOKTALAR · SONRAKİ →)    */
+    /* ===================================================================== */
+    .book-bottom-nav {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(18, 17, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(230, 199, 134, 0.32);
+      z-index: 30;
+    }
+
+    .nav-turn-btn {
+      border: 1px solid rgba(230, 199, 134, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF7F0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-turn-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+    .nav-turn-btn.nav-next-primary {
+      background: linear-gradient(135deg, #EBD094, #B58E43);
+      color: #181714;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .nav-turn-btn:not(:disabled):active { transform: scale(0.94); }
+
+    .page-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pdot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .pdot.is-current {
+      width: 16px;
+      background: #E6C786;
+    }
+
+    /* ===================================================================== */
+    /* SAĞDAN AÇILAN 5 SEKMELİ STÜDYO ÖZELLEŞTİRME ÇEKMECESİ                 */
+    /* ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      height: 100dvh;
+      background: #151412;
+      border-left: 1px solid rgba(230, 199, 134, 0.25);
+      color: #FAF7F0;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s var(--ease-page);
+    }
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(230, 199, 134, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.48);
+      border-bottom: 1px solid rgba(230, 199, 134, 0.16);
+    }
+
+    .dtab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 7px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .dtab-btn.is-active {
+      background: rgba(230, 199, 134, 0.22);
+      color: #E6C786;
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .dtab-pane.hidden { display: none !important; }
+
+    .d-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(230, 199, 134, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .d-inp {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(230, 199, 134, 0.25);
+      background: rgba(0, 0, 0, 0.5);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      user-select: text;
+    }
+
+    .layout-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .layout-choice-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.42);
+      color: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .layout-choice-btn.is-active {
+      border-color: #E6C786;
+      background: rgba(230, 199, 134, 0.18);
+    }
+
+    .drawer-foot {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(230, 199, 134, 0.16);
+      background: #0E0D0C;
+    }
+
+    /* Toast Bildirimi */
+    #toastMsg {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(20, 19, 17, 0.96);
+      border: 1px solid rgba(230, 199, 134, 0.5);
+      color: #E6C786;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    #toastMsg.is-shown { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Gizli Kapak & İç Fotoğraf Yükleyicileri -->
+  <input type="file" id="coverPhotoFileInput" accept="image/*" style="display:none;" />
+  <input type="file" id="innerPhotoFileInput" accept="image/*" style="display:none;" />
+
+  <!-- Misafir Önizleme Modundan Çıkış Düğmesi -->
+  <div class="guest-exit-bar">
+    <button type="button" id="exitGuestModeBtn" class="icon-pill-btn" style="background:rgba(18,17,15,0.92); color:#E6C786;">
+      ✎ Düzenlemeye Dön
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELEFON EKRANINA %100 SIĞAN ANA KİTAP SAHNESİ (100dvh)                -->
+  <!-- ===================================================================== -->
+  <div class="app-viewport">
+
+    <!-- 1. YÜZEN STÜDYO ÜST ÇUBUĞU -->
+    <header class="top-studio-bar">
+      <div class="mode-pills">
+        <button type="button" data-evmode="wedding" class="mode-btn is-active">💍 Düğün</button>
+        <button type="button" data-evmode="sunnet" class="mode-btn">👑 Sünnet</button>
+        <button type="button" data-evmode="birthday" class="mode-btn">🎂 Doğum Günü</button>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" id="toggleAudioBtn" class="icon-pill-btn" aria-label="Sesi Aç veya Kapat">
+          <span id="audioIcon">🔊</span>
+        </button>
+        <button type="button" id="topGuestBtn" class="icon-pill-btn" title="Misafir Görünümü">
+          👁️
+        </button>
+        <button type="button" id="openStudioDrawerBtn" class="icon-pill-btn icon-pill-gold">
+          ⚙️ <span>Özelleştir</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. 3B SAYFA ÇEVİRMELİ KİTAP / DEFTER GÖVDESİ -->
+    <main class="book-stage">
+      <div id="bookChassis" class="book-chassis">
+        <div class="book-pages-thickness"></div>
+        <div class="book-ribbon-bookmark"></div>
+
+        <!-- Alt Sayfa (Çevirme sırasında altta görünen hedef sayfa) -->
+        <div id="underSheet" class="book-sheet paper-sheet" style="z-index: 2;"></div>
+
+        <!-- Üst Sayfa (Aktif sayfa - Sürüklenebilir ve 3B döner) -->
+        <div id="activeSheet" class="book-sheet cover-sheet" style="z-index: 5;"></div>
+      </div>
+    </main>
+
+    <!-- 3. ALT SAYFA GEZİNTİ ÇUBUĞU -->
+    <nav class="book-bottom-nav" aria-label="Kitap Sayfa Gezintisi">
+      <div style="display:flex; align-items:center; gap:4px;">
+        <button type="button" id="prevPageBtn" class="nav-turn-btn" disabled>← Önceki</button>
+        <button type="button" id="jumpCoverBtn" class="nav-turn-btn" style="padding:7px 9px;" title="Kapağa Dön">Kapak</button>
+      </div>
+
+      <div id="pageDotsContainer" class="page-dots-row"></div>
+
+      <button type="button" id="nextPageBtn" class="nav-turn-btn nav-next-primary">Sonraki →</button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SAĞDAN AÇILAN 5 SEKMELİ STÜDYO ÖZELLEŞTİRME ÇEKMECESİ                 -->
+  <!-- ===================================================================== -->
+  <div id="studioDrawerBackdrop" class="drawer-backdrop">
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span style="font-size:9px; font-weight:700; letter-spacing:0.22em; color:#E6C786;">MÜHÜR &amp; İZ · KİTAP STÜDYOSU</span>
+          <h2 class="font-serif" style="font-style:italic; font-size:22px; color:#FFFFFF;">Davetiye Özelleştirme</h2>
+        </div>
+        <button type="button" id="closeStudioDrawerBtn" class="icon-pill-btn">✕</button>
+      </div>
+
+      <!-- 5 Sekme -->
+      <div class="drawer-tabs-grid">
+        <button type="button" data-dtab="paneCoverPhoto" class="dtab-btn is-active">Kapak<br/>Resmi</button>
+        <button type="button" data-dtab="paneInnerTheme" class="dtab-btn">İç Foto<br/>&amp; Tema</button>
+        <button type="button" data-dtab="paneNamesDate" class="dtab-btn">İsimler<br/>&amp; Tarih</button>
+        <button type="button" data-dtab="paneProgVenue" class="dtab-btn">Program<br/>&amp; Mekân</button>
+        <button type="button" data-dtab="paneIbanExport" class="dtab-btn">IBAN &amp;<br/>Dışa Aktar</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <!-- SEKME 1: KAPAK RESMİ & YERLEŞİM STİLİ -->
+        <div id="paneCoverPhoto" class="dtab-pane" style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="uploadCoverPhotoBtn" class="icon-pill-btn icon-pill-gold" style="width:100%; justify-content:center; padding:11px;">
+            📷 Kapak Resmi Ekle / Değiştir (Cihazdan)
+          </button>
+
+          <input type="url" id="inpCoverPhotoUrl" placeholder="Veya Kapak Resmi URL Yapıştır..." class="d-inp" />
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">4 KAPAK FOTOĞRAFI DÜZENİ</span>
+            <div id="coverLayoutGrid" class="layout-choice-grid"></div>
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">KAPAK FOTOĞRAFI KADRAJ AYARLARI</span>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>Dikey Odak Noktası</span>
+                <span id="lblCoverFocusY">35%</span>
+              </div>
+              <input type="range" id="rngCoverFocusY" min="0" max="100" value="35" style="width:100%; accent-color:#E6C786;" />
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>Yakınlaştırma (Zoom)</span>
+                <span id="lblCoverZoom">104%</span>
+              </div>
+              <input type="range" id="rngCoverZoom" min="100" max="150" value="104" style="width:100%; accent-color:#E6C786;" />
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>Yazı Okunabilirlik Gölgesi</span>
+                <span id="lblCoverScrim">46%</span>
+              </div>
+              <input type="range" id="rngCoverScrim" min="20" max="85" value="46" style="width:100%; accent-color:#E6C786;" />
+            </div>
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">8 KÜRATÖRLÜ KAPAK FOTOĞRAFI</span>
+            <div id="coverCuratedGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: İÇ FOTOĞRAF & CİLT PALETİ -->
+        <div id="paneInnerTheme" class="dtab-pane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">SAYFA 1 İÇ FOTOĞRAFI</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button type="button" id="uploadInnerPhotoBtn" class="icon-pill-btn" style="justify-content:center; padding:9px; border-style:dashed; color:#E6C786;">
+                📷 Cihazdan Yükle
+              </button>
+              <button type="button" id="syncInnerWithCoverBtn" class="icon-pill-btn" style="justify-content:center; padding:9px;">
+                🔗 Kapak Resmini Kullan
+              </button>
+            </div>
+            <input type="url" id="inpCustomPhotoUrl" placeholder="İç Fotoğraf URL..." class="d-inp" />
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:3px;">
+                <span>İç Fotoğraf Dikey Odak</span>
+                <span id="lblPosY">38%</span>
+              </div>
+              <input type="range" id="rngPosY" min="0" max="100" value="38" style="width:100%; accent-color:#E6C786;" />
+            </div>
+            <div id="curatedPhotosGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">4 LÜKS CİLT &amp; KAĞIT PALETİ</span>
+            <div id="palettesListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: İSİMLER, AİLELER & TARİH -->
+        <div id="paneNamesDate" class="dtab-pane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">KAPAK &amp; DAVET METİNLERİ</span>
+            <input type="text" id="inpSubtitle" placeholder="Üst Başlık (Örn: DÜĞÜN DAVETİYESİ)" class="d-inp" />
+            <input type="text" id="inpNames" placeholder="İsimler (Örn: Zeynep & Kerem)" class="d-inp" />
+            <input type="text" id="inpQuote" placeholder="Şiirsel Davet Alıntısı" class="d-inp" />
+            <textarea id="inpFormalText" rows="3" placeholder="Resmi Davet Metni" class="d-inp" style="resize:none;"></textarea>
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">TARİH &amp; SAAT</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="date" id="inpDate" class="d-inp" />
+              <input type="time" id="inpTime" class="d-inp" />
+            </div>
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">AİLE BİLGİLERİ &amp; HİKÂYEMİZ</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <input type="text" id="inpFam1Role" class="d-inp" />
+              <input type="text" id="inpFam1Name" class="d-inp" />
+              <input type="text" id="inpFam2Role" class="d-inp" />
+              <input type="text" id="inpFam2Name" class="d-inp" />
+            </div>
+            <textarea id="inpStoryText" rows="3" placeholder="Kısa Hikâyemiz" class="d-inp" style="resize:none;"></textarea>
+          </div>
+        </div>
+
+        <!-- SEKME 4: PROGRAM & MEKÂN -->
+        <div id="paneProgVenue" class="dtab-pane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">DAVET MEKÂNI &amp; KIYAFET KODU</span>
+            <input type="text" id="inpVenueName" placeholder="Mekân Adı" class="d-inp" />
+            <input type="text" id="inpVenueAddress" placeholder="Açık Adres" class="d-inp" />
+            <input type="url" id="inpVenueMapUrl" placeholder="Özel Google Haritalar Linki (İsteğe Bağlı)" class="d-inp" />
+            <input type="text" id="inpDressCode" placeholder="Kıyafet Kodu" class="d-inp" />
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">4 ADIMLI PROGRAM AKIŞI</span>
+            <div id="scheduleInputsContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 5: IBAN & DIŞA AKTAR -->
+        <div id="paneIbanExport" class="dtab-pane hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="d-card">
+            <label style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+              <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">TAKI &amp; HEDİYE IBAN KARTI</span>
+              <input type="checkbox" id="chkShowIban" style="accent-color:#E6C786; width:16px; height:16px;" />
+            </label>
+            <input type="text" id="inpIbanOwner" placeholder="Hesap Sahibi" class="d-inp" />
+            <input type="text" id="inpIbanNumber" placeholder="TR00 ..." class="d-inp" style="font-family:monospace;" />
+          </div>
+
+          <div class="d-card">
+            <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; color:#E6C786;">PAYLAŞIM &amp; DIŞA AKTARMA</span>
+            <button type="button" id="exportHtmlBtn" class="icon-pill-btn" style="width:100%; justify-content:center; padding:11px; background:#14704C; color:#FFFFFF; border-color:rgba(167,243,208,0.4);">
+              ⬇️ Hazır Kitap HTML İndir
+            </button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" id="drawerGuestBtn" class="icon-pill-btn" style="justify-content:center; padding:9px;">
+                👁️ Misafir Gör
+              </button>
+              <button type="button" id="resetDefaultsBtn" class="icon-pill-btn" style="justify-content:center; padding:9px; color:#FDA4AF;">
+                ⟲ Sıfırla
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button type="button" id="saveCloseDrawerBtn" class="icon-pill-btn icon-pill-gold" style="width:100%; justify-content:center; padding:11px;">
+          ✓ Kaydet &amp; Kitaba Dön
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toastMsg">Güncellendi</div>
+
+  <script>
+    // =========================================================================
+    // 1. VERİ MODELİ: 4 CİLT PALETİ, 4 KAPAK DÜZENİ, 8 FOTOĞRAF & 3 MOD
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_kitap_davetiye_v2';
+    const TOTAL_PAGES = 7;
+
+    const BOOK_PALETTES = [
+      {
+        id: 'linenGold',
+        name: 'Keten Fildişi & Altın',
+        desc: 'Krem keten kapak, pamuklu fildişi sayfalar ve şampanya altını',
+        cover1: '#F7F2E7',
+        cover2: '#E3D7BE',
+        coverInk: '#221E17',
+        paperBg: '#FFFDF8',
+        paperSurface: 'rgba(184, 146, 74, 0.08)',
+        inkMain: '#1C1B18',
+        inkMuted: '#5C584F',
+        accentGold: '#B8924A',
+        accentSecondary: '#5B6E5C',
+        btnBg: '#1C1B18',
+        btnInk: '#FAF7F0',
+        borderSoft: 'rgba(184, 146, 74, 0.34)'
+      },
+      {
+        id: 'emeraldBrass',
+        name: 'Zümrüt Kadife & Pirinç',
+        desc: 'Saray zümrüdü kadife cilt, sıcak krem parşömen ve parlatılmış pirinç',
+        cover1: '#173B2D',
+        cover2: '#0C2219',
+        coverInk: '#FAF5E8',
+        paperBg: '#FBF8F1',
+        paperSurface: 'rgba(23, 59, 45, 0.07)',
+        inkMain: '#13241D',
+        inkMuted: '#4A5D54',
+        accentGold: '#B68E42',
+        accentSecondary: '#1B4937',
+        btnBg: '#173B2D',
+        btnInk: '#FAF5E8',
+        borderSoft: 'rgba(182, 142, 66, 0.36)'
+      },
+      {
+        id: 'midnightChampagne',
+        name: 'Gece Laciverti & Şampanya',
+        desc: 'Kraliyet laciverti cilt, inci beyazı sayfalar ve şampanya altını',
+        cover1: '#1A263E',
+        cover2: '#0E1525',
+        coverInk: '#F4F7FC',
+        paperBg: '#F9FAFC',
+        paperSurface: 'rgba(26, 38, 62, 0.07)',
+        inkMain: '#141B29',
+        inkMuted: '#4F5A6E',
+        accentGold: '#C5A25D',
+        accentSecondary: '#2C3E63',
+        btnBg: '#1A263E',
+        btnInk: '#F4F7FC',
+        borderSoft: 'rgba(197, 162, 93, 0.36)'
+      },
+      {
+        id: 'burgundyRoseGold',
+        name: 'Bordo Kadife & Gül Altın',
+        desc: 'Bordo kadife kapak, ipek krem sayfalar ve gül altını varak',
+        cover1: '#591D2B',
+        cover2: '#360F18',
+        coverInk: '#FDF6F7',
+        paperBg: '#FFFBF9',
+        paperSurface: 'rgba(89, 29, 43, 0.07)',
+        inkMain: '#2A181D',
+        inkMuted: '#694F56',
+        accentGold: '#C48F65',
+        accentSecondary: '#6E2637',
+        btnBg: '#591D2B',
+        btnInk: '#FDF6F7',
+        borderSoft: 'rgba(196, 143, 101, 0.36)'
+      }
+    ];
+
+    const COVER_LAYOUTS = [
+      { id: 'cameo', title: 'Madalyon / Kemer', desc: 'Cilt ortasında altın kemer çerçeve' },
+      { id: 'full', title: 'Tam Kapak Fotoğraf', desc: 'Tüm kapağı kaplayan editoryal fotoğraf' },
+      { id: 'showcase', title: 'Üst Vitrin Fotoğraf', desc: 'Üstte fotoğraf, altta kabartmalı isimler' },
+      { id: 'classic', title: 'Klasik Cilt & Mühür', desc: 'Fotoğrafsız saf dokulu cilt kapağı' }
+    ];
+
+    const CURATED_PHOTOS = [
+      { id: 'p-01', title: 'Romantik Çift & Gün Batımı', uri: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-02', title: 'Klasik Gelin Arabası & Çiçek', uri: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-03', title: 'Tarihi Saray & Avlu Töreni', uri: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-04', title: 'İlk Dans & Işıltılı Gece', uri: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-05', title: 'İstanbul Boğazı Manzarası', uri: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-06', title: 'Bahçe Nikâhı & Çiçek Kemeri', uri: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-07', title: 'Klasik Otomobil & Gelin Damat', uri: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85' },
+      { id: 'p-08', title: 'Kutlama & Altın Konfeti', uri: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=85' }
+    ];
+
+    const EVENT_PRESETS = {
+      wedding: {
+        paletteId: 'linenGold',
+        coverLayout: 'cameo',
+        coverPhotoId: 'p-01',
+        photoId: 'p-04',
+        subtitle: 'DÜĞÜN DAVETİYESİ',
+        names: 'Zeynep & Kerem',
+        quote: '“İki kalbin tek bir ritimde buluştuğu, ömür boyu sürecek en güzel yolculuğumuz başlıyor...”',
+        formalText: 'Birlikteliğimizi sevgi ve saygıyla taçlandırdığımız bu özel günde, mutluluğumuza tanıklık etmenizi gönülden dileriz.',
+        fam1Role: 'GELİN AİLESİ',
+        fam1Name: 'Selma & Ahmet Yılmaz',
+        fam2Role: 'DAMAT AİLESİ',
+        fam2Name: 'Nalan & Mustafa Kaya',
+        storyText: '2021 sonbaharında İstanbul’da başlayan dostluğumuz, yıllar içinde birbirimizin en güvenli limanına dönüştü. Şimdi bu güzel hikâyeyi siz sevdiklerimizin huzurunda evlilikle taçlandırıyoruz.',
+        dressCode: 'Klasik & Gala Şıklığı',
+        schedule: [
+          { time: '19:00', title: 'Karşılama & Kokteyl', detail: 'Boğaz terasında canlı müzik ve ikramlar' },
+          { time: '20:00', title: 'Nikâh Töreni', detail: 'Çiçek kemeri altında nikâh merasimi' },
+          { time: '20:45', title: 'İlk Dans & Gala Yemeği', detail: 'Akşam yemeği ve kutlama başlangıcı' },
+          { time: '21:30', title: 'Kutlama & Pasta', detail: 'Gece boyu müzik ve eğlence' }
+        ]
+      },
+      sunnet: {
+        paletteId: 'emeraldBrass',
+        coverLayout: 'cameo',
+        coverPhotoId: 'p-03',
+        photoId: 'p-05',
+        subtitle: 'SÜNNET DÜĞÜNÜ DAVETİYESİ',
+        names: 'Halis Çınar',
+        quote: '“Oğlumuzun bu ilk mürüvvetinde, sevincimizi siz kıymetli dostlarımızla paylaşıyoruz...”',
+        formalText: 'Oğlumuz Halis Çınar’ın sünnet düğünü merasiminde siz değerli aile büyüklerimizi ve dostlarımızı aramızda görmekten onur duyarız.',
+        fam1Role: 'ANNESİ',
+        fam1Name: 'Elif Arslan',
+        fam2Role: 'BABASI',
+        fam2Name: 'Burak Arslan',
+        storyText: 'Ailemizin neşesi, gözbebeğimiz Halis Çınar büyüdü ve delikanlılığa ilk adımını atıyor. Bu gururlu günümüzde tüm sevdiklerimizle bir arada olmayı diliyoruz.',
+        dressCode: 'Klasik & Gece Şıklığı',
+        schedule: [
+          { time: '17:00', title: 'Sünnet Konvoyu', detail: 'Davul-zurna eşliğinde şehir turu' },
+          { time: '19:00', title: 'Karşılama & Salona Giriş', detail: 'Meşaleler ve müzik eşliğinde açılış' },
+          { time: '20:15', title: 'Kına & Takı Merasimi', detail: 'Aile ve dostların tebrik töreni' },
+          { time: '21:30', title: 'Pasta Kesimi & Eğlence', detail: 'Canlı orkestra ve kutlama' }
+        ]
+      },
+      birthday: {
+        paletteId: 'burgundyRoseGold',
+        coverLayout: 'full',
+        coverPhotoId: 'p-08',
+        photoId: 'p-06',
+        subtitle: 'DOĞUM GÜNÜ DAVETİYESİ',
+        names: "Elif'in 25. Yaş Galası",
+        quote: '“Yeni yaşıma yıldızların altında, en sevdiğim dostlarımla birlikte merhaba diyorum...”',
+        formalText: 'Yeni yaşımın ilk akşamını unutulmaz bir kutlamayla taçlandırıyoruz. O masada senin de yerin hazır; gel, birlikte kutlayalım!',
+        fam1Role: 'EV SAHİBİ',
+        fam1Name: 'Elif Demir',
+        fam2Role: 'KONSEPT',
+        fam2Name: '25. Yaş Gala Gecesi',
+        storyText: 'Geride bıraktığım 25 yılın en güzel hatıraları hep sizinle birikti. Yeni yaşımın ilk dileğini de en sevdiklerimle aynı sofrada tutmak istiyorum.',
+        dressCode: 'Gece & Kokteyl Şıklığı',
+        schedule: [
+          { time: '19:30', title: 'Karşılama & Aperitifler', detail: 'Teras lounge alanında buluşma' },
+          { time: '20:30', title: 'Kutlama Yemeği', detail: 'Özel tadım menüsü ve sohbet' },
+          { time: '22:00', title: 'Doğum Günü Pastası', detail: 'Mum üfleme ve dilek zamanı' },
+          { time: '22:45', title: 'Müzik & After Party', detail: 'Gece boyu DJ performansı' }
+        ]
+      }
+    };
+
+    const INITIAL_STATE = {
+      eventMode: 'wedding',
+      ...EVENT_PRESETS.wedding,
+      customCoverPhotoUrl: '',
+      coverFocusY: 35,
+      coverZoom: 104,
+      coverScrim: 46,
+      customPhotoUrl: '',
+      photoPosY: 38,
+      date: '2027-06-19',
+      time: '19:00',
+      venueName: 'Çırağan Sarayı Bahçesi',
+      venueAddress: 'Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul',
+      venueMapUrl: '',
+      showIban: true,
+      ibanOwner: 'Kerem Kaya',
+      ibanNumber: 'TR48 0006 2001 7890 0006 5432 10',
+      soundEnabled: true,
+      wishes: [
+        { name: 'Ece & Mert Demir', status: 'Geliyorum', guests: '2 Kişi', note: 'Ömür boyu mutluluklar dileriz, yanınızdayız!' },
+        { name: 'Deniz Aksoy', status: 'Geliyorum', guests: '1 Kişi', note: 'Bu özel günde şahitlik etmek için sabırsızlanıyorum.' }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = { ...state, ...JSON.parse(raw) };
+    } catch (e) {}
+
+    let currentPage = 0;
+    let isFlipping = false;
+    let showIbanBox = false;
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_MONTHS_TITLE = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const TR_DAYS_TITLE = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // =========================================================================
+    // 2. WEB AUDIO API: PAMUKLU KAĞIT HIŞIRTISI & YUMUŞAK ARP MELODİSİ
+    // =========================================================================
+    const BookAudio = (() => {
+      let ctx = null;
+
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      return {
+        playPageRustle(direction = 1) {
+          if (!state.soundEnabled) return;
+          try {
+            getCtx();
+            const now = ctx.currentTime;
+            const len = Math.floor(ctx.sampleRate * 0.28);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              ch[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(direction > 0 ? 1100 : 1900, now);
+            filter.frequency.exponentialRampToValueAtTime(direction > 0 ? 2500 : 1000, now + 0.24);
+            filter.Q.value = 1.5;
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.075, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(now);
+          } catch (e) {}
+        },
+        playHarpChime() {
+          if (!state.soundEnabled) return;
+          try {
+            getCtx();
+            const now = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const t = now + idx * 0.09;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(0.036, t + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 1.15);
+            });
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. YARDIMCI BİÇİMLENDİRME FONKSİYONLARI
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getMonogram(names) {
+      const clean = (names || '').trim();
+      if (clean.includes('&')) {
+        const parts = clean.split('&').map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) return `${parts[0][0]} & ${parts[1][0]}`.toUpperCase();
+      }
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (words.length >= 2 && !/^\d+$/.test(words[words.length - 1])) {
+        return `${words[0][0]} · ${words[words.length - 1][0]}`.toUpperCase();
+      }
+      return (clean[0] || 'M').toUpperCase();
+    }
+
+    function getFormattedDateParts() {
+      const d = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(d.getTime())) {
+        return { day: '19', monthUp: 'HAZİRAN', monthTitle: 'Haziran', year: '2027', weekday: 'Cumartesi', fullTr: '19 Haziran 2027 Cumartesi' };
+      }
+      const day = String(d.getDate());
+      const monthUp = TR_MONTHS[d.getMonth()];
+      const monthTitle = TR_MONTHS_TITLE[d.getMonth()];
+      const year = String(d.getFullYear());
+      const weekday = TR_DAYS_TITLE[d.getDay()];
+      return {
+        day,
+        monthUp,
+        monthTitle,
+        year,
+        weekday,
+        fullTr: `${day} ${monthTitle} ${year} ${weekday}`
+      };
+    }
+
+    function getCoverPhotoUri() {
+      if (state.customCoverPhotoUrl) return state.customCoverPhotoUrl;
+      const found = CURATED_PHOTOS.find(p => p.id === state.coverPhotoId) || CURATED_PHOTOS[0];
+      return found.uri;
+    }
+
+    function getInnerPhotoUri() {
+      if (state.customPhotoUrl) return state.customPhotoUrl;
+      const found = CURATED_PHOTOS.find(p => p.id === state.photoId) || CURATED_PHOTOS[3];
+      return found.uri;
+    }
+
+    function applyPaletteCSS() {
+      const pal = BOOK_PALETTES.find(p => p.id === state.paletteId) || BOOK_PALETTES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--cover-bg-1', pal.cover1);
+      r.setProperty('--cover-bg-2', pal.cover2);
+      r.setProperty('--cover-ink', pal.coverInk);
+      r.setProperty('--paper-bg', pal.paperBg);
+      r.setProperty('--paper-surface', pal.paperSurface);
+      r.setProperty('--ink-main', pal.inkMain);
+      r.setProperty('--ink-muted', pal.inkMuted);
+      r.setProperty('--accent-gold', pal.accentGold);
+      r.setProperty('--accent-secondary', pal.accentSecondary);
+      r.setProperty('--btn-bg', pal.btnBg);
+      r.setProperty('--btn-ink', pal.btnInk);
+      r.setProperty('--border-soft', pal.borderSoft);
+
+      r.setProperty('--cover-focus-y', `${state.coverFocusY}%`);
+      r.setProperty('--cover-zoom', (state.coverZoom / 100).toFixed(2));
+      r.setProperty('--cover-scrim', (state.coverScrim / 100).toFixed(2));
+      r.setProperty('--photo-pos-y', `${state.photoPosY}%`);
+    }
+
+    // =========================================================================
+    // 4. 7 KİTAP SAYFASININ HTML ÜRETİCİSİ (HER BİRİ 100dvh İÇİNE TAM SIĞAR)
+    // =========================================================================
+    function buildCoverHTML() {
+      const dt = getFormattedDateParts();
+      const mono = getMonogram(state.names);
+      const coverUri = getCoverPhotoUri();
+      const fallbackUri = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80';
+
+      const quickBadge = `
+        <button type="button" data-action="quickCoverPhoto" class="cover-quick-photo-badge">
+          📷 Kapak Resmi
+        </button>
+      `;
+
+      // DÜZEN 1: TAM KAPAK FOTOĞRAF (EDİTORYAL)
+      if (state.coverLayout === 'full') {
+        return `
+          <div class="spine-binding-shadow"></div>
+          <div class="flip-shade-overlay"></div>
+          ${quickBadge}
+          <div class="cover-full-bg">
+            <img src="${coverUri}" onerror="this.src='${fallbackUri}'" alt="${state.names}" />
+          </div>
+          <div class="cover-full-scrim"></div>
+          <div class="cover-gold-frame">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px;">
+              <span style="font-size:9.5px; font-weight:700; letter-spacing:0.28em; color:#F8E3AE; text-shadow:0 2px 8px rgba(0,0,0,0.6);">
+                ${state.subtitle}
+              </span>
+              <div class="embossed-monogram-seal" style="width:52px; height:52px; font-size:16px;">${mono}</div>
+            </div>
+
+            <div style="margin-top:auto; margin-bottom:10px; text-shadow:0 3px 14px rgba(0,0,0,0.72);">
+              <h1 class="font-script" style="font-size:clamp(38px, 9vw, 50px); line-height:1.06; color:#FFFDF8;">
+                ${state.names}
+              </h1>
+              <div style="width:46px; height:1px; background:#E6C786; margin:7px auto;"></div>
+              <p class="font-serif" style="font-size:16px; font-weight:600; letter-spacing:0.06em; color:#F8E3AE;">
+                ${dt.fullTr}
+              </p>
+              <p style="font-size:11px; color:rgba(255,253,248,0.88); margin-top:2px;">
+                ${state.venueName}
+              </p>
+            </div>
+
+            <div class="cover-open-prompt" data-turn="next">
+              <span>Sayfayı Çevir</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // DÜZEN 2: MADALYON / KEMER ÇERÇEVE (CAMEO)
+      if (state.coverLayout === 'cameo') {
+        return `
+          <div class="spine-binding-shadow"></div>
+          <div class="flip-shade-overlay"></div>
+          ${quickBadge}
+          <div class="cover-gold-frame">
+            <span style="font-size:9.5px; font-weight:700; letter-spacing:0.28em; color:var(--accent-gold); margin-top:2px;">
+              ${state.subtitle}
+            </span>
+
+            <div class="cameo-arch-window">
+              <div class="cameo-mini-crest">${mono}</div>
+              <div class="cameo-arch-inner">
+                <img src="${coverUri}" onerror="this.src='${fallbackUri}'" alt="${state.names}" />
+              </div>
+            </div>
+
+            <div>
+              <h1 class="font-script" style="font-size:clamp(34px, 8.2vw, 46px); line-height:1.04;">
+                ${state.names}
+              </h1>
+              <div style="width:42px; height:1px; background:var(--accent-gold); margin:5px auto;"></div>
+              <p class="font-serif" style="font-size:15px; font-weight:600; letter-spacing:0.05em;">
+                ${dt.fullTr}
+              </p>
+              <p style="font-size:10.5px; opacity:0.78; margin-top:1px;">
+                ${state.venueName}
+              </p>
+            </div>
+
+            <div class="cover-open-prompt" data-turn="next">
+              <span>Sayfayı Çevir</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // DÜZEN 3: ÜST VİTRİN FOTOĞRAF
+      if (state.coverLayout === 'showcase') {
+        return `
+          <div class="spine-binding-shadow"></div>
+          <div class="flip-shade-overlay"></div>
+          ${quickBadge}
+          <div class="showcase-photo-box">
+            <img src="${coverUri}" onerror="this.src='${fallbackUri}'" alt="${state.names}" />
+            <div class="showcase-photo-grad"></div>
+            <span style="position:absolute; top:14px; left:14px; font-size:9px; font-weight:700; letter-spacing:0.24em; color:#FFFDF8; text-shadow:0 2px 8px rgba(0,0,0,0.65);">
+              ${state.subtitle}
+            </span>
+          </div>
+          <div class="showcase-lower-box">
+            <div class="embossed-monogram-seal" style="width:48px; height:48px; font-size:15px; margin-top:-32px; z-index:8;">${mono}</div>
+            <div>
+              <h1 class="font-script" style="font-size:clamp(34px, 8.2vw, 44px); line-height:1.04;">
+                ${state.names}
+              </h1>
+              <p class="font-serif" style="font-size:15px; font-weight:600; margin-top:2px;">
+                ${dt.fullTr}
+              </p>
+              <p style="font-size:10.5px; opacity:0.78;">
+                ${state.venueName}
+              </p>
+            </div>
+            <div class="cover-open-prompt" data-turn="next">
+              <span>Sayfayı Çevir</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // DÜZEN 4: KLASİK CİLT & MONOGRAM (FOTOĞRAFSIZ)
+      return `
+        <div class="spine-binding-shadow"></div>
+        <div class="flip-shade-overlay"></div>
+        ${quickBadge}
+        <div class="cover-gold-frame">
+          <span style="font-size:10px; font-weight:700; letter-spacing:0.28em; color:var(--accent-gold);">
+            ${state.subtitle}
+          </span>
+
+          <div class="embossed-monogram-seal">${mono}</div>
+
+          <div>
+            <h1 class="font-script" style="font-size:clamp(38px, 9vw, 50px); line-height:1.08;">
+              ${state.names}
+            </h1>
+            <div style="width:44px; height:1px; background:var(--accent-gold); margin:8px auto;"></div>
+            <p class="font-serif" style="font-size:16px; font-weight:600; letter-spacing:0.06em;">
+              ${dt.fullTr}
+            </p>
+            <p style="font-size:11px; opacity:0.78; margin-top:2px;">
+              ${state.venueName}
+            </p>
+          </div>
+
+          <div class="cover-open-prompt" data-turn="next">
+            <span>Sayfayı Çevir</span>
+            <span>→</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildPageHTML(pageIndex) {
+      if (pageIndex === 0) return buildCoverHTML();
+
+      const dt = getFormattedDateParts();
+      const mapsHref = (state.venueMapUrl || '').trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venueName + ' ' + state.venueAddress)}`;
+
+      const startDt = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const endDt = new Date(startDt.getTime() + 4 * 3600000);
+      const fmtCal = x => isNaN(x.getTime()) ? '' : x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const gCalHref = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(state.names + ' - ' + state.subtitle)}&dates=${fmtCal(startDt)}/${fmtCal(endDt)}&details=${encodeURIComponent(state.formalText)}&location=${encodeURIComponent(state.venueName + ', ' + state.venueAddress)}`;
+
+      let headerLabel = '';
+      let bodyContent = '';
+
+      if (pageIndex === 1) {
+        headerLabel = 'DAVET & FOTOĞRAF';
+        bodyContent = `
+          <div class="framed-couple-photo">
+            <img src="${getInnerPhotoUri()}" onerror="this.src='https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80'" alt="${state.names}" />
+          </div>
+          <h2 class="page-title-script">${state.names}</h2>
+          <p class="font-serif" style="font-style:italic; font-size:16px; text-align:center; color:var(--accent-gold); line-height:1.35;">
+            ${state.quote}
+          </p>
+          <p style="font-size:12.5px; text-align:center; color:var(--ink-main); line-height:1.45;">
+            ${state.formalText}
+          </p>
+        `;
+      } else if (pageIndex === 2) {
+        headerLabel = 'AİLELER & HİKÂYEMİZ';
+        bodyContent = `
+          <div style="text-align:center;">
+            <span style="font-size:9px; font-weight:700; letter-spacing:0.24em; color:var(--accent-gold);">DEĞERLİ AİLELERİMİZ</span>
+            <h2 class="page-title-script" style="margin-top:2px;">Aileler &amp; Hikâyemiz</h2>
+          </div>
+
+          <div class="families-two-col">
+            <div class="soft-info-card">
+              <span style="display:block; font-size:8.5px; font-weight:700; letter-spacing:0.2em; color:var(--accent-gold);">${state.fam1Role}</span>
+              <p class="font-serif" style="font-size:15.5px; font-weight:600; margin-top:3px; line-height:1.25;">${state.fam1Name}</p>
+            </div>
+            <div class="soft-info-card">
+              <span style="display:block; font-size:8.5px; font-weight:700; letter-spacing:0.2em; color:var(--accent-gold);">${state.fam2Role}</span>
+              <p class="font-serif" style="font-size:15.5px; font-weight:600; margin-top:3px; line-height:1.25;">${state.fam2Name}</p>
+            </div>
+          </div>
+
+          <div class="soft-info-card" style="text-align:left; padding:12px;">
+            <span style="display:block; font-size:9px; font-weight:700; letter-spacing:0.2em; color:var(--accent-gold); margin-bottom:4px;">KISA HİKÂYEMİZ</span>
+            <p class="font-serif" style="font-size:15.5px; line-height:1.45; color:var(--ink-main);">
+              ${state.storyText}
+            </p>
+          </div>
+        `;
+      } else if (pageIndex === 3) {
+        headerLabel = 'BÜYÜK GÜN & GERİ SAYIM';
+        bodyContent = `
+          <div style="text-align:center;">
+            <span style="font-size:9px; font-weight:700; letter-spacing:0.24em; color:var(--accent-gold);">TARİHİ NOT EDİN</span>
+            <h2 class="page-title-script" style="margin-top:2px;">Büyük Gün</h2>
+          </div>
+
+          <div class="soft-info-card" style="padding:12px;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:14px;">
+              <span style="font-size:11px; font-weight:700; letter-spacing:0.22em; border-top:1px solid var(--accent-gold); border-bottom:1px solid var(--accent-gold); padding:4px 8px;">${dt.monthUp}</span>
+              <span class="font-serif" style="font-size:44px; font-weight:700; line-height:1;">${dt.day}</span>
+              <span style="font-size:11px; font-weight:700; letter-spacing:0.22em; border-top:1px solid var(--accent-gold); border-bottom:1px solid var(--accent-gold); padding:4px 8px;">${dt.year}</span>
+            </div>
+            <p style="margin-top:6px; font-size:11px; font-weight:700; letter-spacing:0.18em; color:var(--accent-gold);">
+              ${dt.weekday.toUpperCase()} · SAAT ${state.time}
+            </p>
+          </div>
+
+          <div>
+            <span style="display:block; text-align:center; font-size:9px; font-weight:700; letter-spacing:0.2em; color:var(--ink-muted); margin-bottom:6px;">KALAN SÜRE</span>
+            <div class="countdown-4col">
+              <div class="cd-box"><span class="cd-val" data-cd="days">00</span><span class="cd-tag">GÜN</span></div>
+              <div class="cd-box"><span class="cd-val" data-cd="hours">00</span><span class="cd-tag">SAAT</span></div>
+              <div class="cd-box"><span class="cd-val" data-cd="mins">00</span><span class="cd-tag">DAKİKA</span></div>
+              <div class="cd-box"><span class="cd-val" data-cd="secs" style="color:var(--accent-gold);">00</span><span class="cd-tag">SANİYE</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+            <button type="button" data-action="ics" class="primary-book-btn">📅 Takvime Ekle (.ics)</button>
+            <a href="${gCalHref}" target="_blank" rel="noopener noreferrer" class="primary-book-btn" style="background:transparent; color:var(--ink-main); border:1px solid var(--accent-gold);">Google Takvim</a>
+          </div>
+        `;
+      } else if (pageIndex === 4) {
+        headerLabel = 'DÜĞÜN AKIŞI / PROGRAM';
+        bodyContent = `
+          <div style="text-align:center;">
+            <span style="font-size:9px; font-weight:700; letter-spacing:0.24em; color:var(--accent-gold);">GÜNÜN PLANI</span>
+            <h2 class="page-title-script" style="margin-top:2px;">Program Akışı</h2>
+          </div>
+
+          <div class="program-list">
+            ${state.schedule.map(item => `
+              <div class="program-step">
+                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px;">
+                  <span class="font-serif" style="font-size:18px; font-weight:700; line-height:1.2;">${item.title}</span>
+                  <span style="font-size:11.5px; font-weight:700; color:var(--accent-gold); flex-shrink:0;">${item.time}</span>
+                </div>
+                <p style="font-size:11.5px; color:var(--ink-muted); margin-top:1px;">${item.detail}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (pageIndex === 5) {
+        headerLabel = 'MEKÂN & YOL TARİFİ';
+        bodyContent = `
+          <div style="text-align:center;">
+            <span style="font-size:9px; font-weight:700; letter-spacing:0.24em; color:var(--accent-gold);">DAVET YERİ</span>
+            <h2 class="page-title-script" style="margin-top:2px;">Mekân &amp; Konum</h2>
+          </div>
+
+          <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="venue-banner-box" style="display:block; text-decoration:none;">
+            <svg viewBox="0 0 360 130" preserveAspectRatio="none" style="width:100%; height:100%; display:block;">
+              <rect width="360" height="130" fill="#EFECE4" />
+              <path d="M0,32 L360,50 M0,95 L360,78 M84,0 L110,130 M255,0 L228,130" stroke="#FFFFFF" stroke-width="7" />
+              <path d="M0,64 Q180,50 360,70" fill="none" stroke="#B8924A" stroke-width="4" />
+            </svg>
+            <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;">
+              <span style="font-size:24px;">📍</span>
+              <span style="padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.95); color:#1C1B18; font-size:9px; font-weight:800; letter-spacing:0.16em; box-shadow:0 4px 12px rgba(0,0,0,0.14);">KONUMU GÖRÜNTÜLE</span>
+            </div>
+          </a>
+
+          <div style="text-align:center;">
+            <h3 class="font-serif" style="font-size:22px; font-weight:700; line-height:1.2;">${state.venueName}</h3>
+            <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${state.venueAddress}</p>
+            <span style="display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; background:var(--paper-surface); border:1px solid var(--border-soft); font-size:10px; font-weight:700; color:var(--accent-secondary);">
+              ✨ Kıyafet Kodu: ${state.dressCode}
+            </span>
+          </div>
+
+          <div style="text-align:center;">
+            <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="primary-book-btn" style="width:100%;">
+              📍 Haritada Aç / Yol Tarifi
+            </a>
+          </div>
+        `;
+      } else if (pageIndex === 6) {
+        headerLabel = 'LCV & ANI DEFTERİ';
+        bodyContent = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <h2 class="page-title-script" style="font-size:32px; text-align:left;">Katılım &amp; Tebrik</h2>
+            ${state.showIban ? `
+              <button type="button" data-action="toggleIban" style="padding:5px 10px; border-radius:999px; border:1px solid var(--accent-gold); background:var(--paper-surface); color:var(--ink-main); font-size:9.5px; font-weight:700; cursor:pointer; white-space:nowrap;">
+                🎁 ${showIbanBox ? 'IBAN Gizle' : 'Takı / IBAN'}
+              </button>
+            ` : ''}
+          </div>
+
+          ${(state.showIban && showIbanBox) ? `
+            <div class="soft-info-card" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left;">
+              <div style="min-width:0;">
+                <span style="display:block; font-size:8.5px; font-weight:700; color:var(--accent-gold);">${state.ibanOwner}</span>
+                <code style="font-size:10.5px; font-weight:700; word-break:break-all;">${state.ibanNumber}</code>
+              </div>
+              <button type="button" data-action="copyIban" class="primary-book-btn" style="padding:6px 10px; font-size:9.5px; flex-shrink:0;">Kopyala</button>
+            </div>
+          ` : ''}
+
+          <form id="bookRsvpForm" style="display:flex; flex-direction:column; gap:6px;">
+            <input type="text" id="rsvpGuestName" required placeholder="Adınız Soyadınız" class="compact-input" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <select id="rsvpAttendStatus" class="compact-input">
+                <option value="Geliyorum">✓ Geliyorum</option>
+                <option value="Gelemiyorum">✕ Gelemiyorum</option>
+              </select>
+              <select id="rsvpPersonCount" class="compact-input">
+                <option value="1 Kişi">1 Kişi</option>
+                <option value="2 Kişi" selected>2 Kişi</option>
+                <option value="3 Kişi">3 Kişi</option>
+                <option value="4 Kişi">4 Kişi</option>
+              </select>
+            </div>
+            <input type="text" id="rsvpWishNote" required placeholder="Tebrik & anı mesajınız..." class="compact-input" />
+            <button type="submit" class="primary-book-btn" style="width:100%;">
+              📖 LCV Gönder &amp; Deftere Yaz
+            </button>
+          </form>
+
+          <div>
+            <span style="display:block; font-size:8.5px; font-weight:700; letter-spacing:0.18em; color:var(--accent-gold); margin-bottom:4px;">
+              SON TEBRİK NOTLARI (${state.wishes.length})
+            </span>
+            <div class="wishes-mini-feed">
+              ${state.wishes.map(w => `
+                <div class="wish-pill">
+                  <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:700; color:var(--accent-gold);">
+                    <span>${w.name}</span>
+                    <span style="color:var(--ink-muted);">${w.status}${w.guests !== '' ? ' · ' + w.guests : ''}</span>
+                  </div>
+                  <p class="font-serif" style="font-style:italic; font-size:13.5px; line-height:1.25; margin-top:1px;">“${w.note}”</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="spine-binding-shadow"></div>
+        <div class="flip-shade-overlay"></div>
+        <div class="foil-corner fc-tr"></div>
+        <div class="foil-corner fc-br"></div>
+        ${pageIndex < TOTAL_PAGES - 1 ? '<div class="curled-page-corner"></div>' : ''}
+
+        <div class="page-header-strip">
+          <span>${headerLabel}</span>
+          <span>Sayfa ${pageIndex} / ${TOTAL_PAGES - 1}</span>
+        </div>
+
+        <div class="page-content-area">
+          ${bodyContent}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. GERÇEK ZAMANLI 3B SAYFA ÇEVİRME MOTORU
+    // =========================================================================
+    const bookChassis = document.getElementById('bookChassis');
+    const activeSheet = document.getElementById('activeSheet');
+    const underSheet = document.getElementById('underSheet');
+
+    function applySheetClass(el, pageIdx) {
+      if (pageIdx === 0) {
+        let cls = 'book-sheet cover-sheet';
+        if (state.coverLayout === 'full') cls += ' layout-full';
+        if (state.coverLayout === 'showcase') cls += ' cover-top-showcase';
+        el.className = cls;
+      } else {
+        el.className = 'book-sheet paper-sheet';
+      }
+    }
+
+    function renderBookPages() {
+      saveState();
+      applyPaletteCSS();
+
+      applySheetClass(activeSheet, currentPage);
+      activeSheet.innerHTML = buildPageHTML(currentPage);
+      activeSheet.style.transition = 'none';
+      activeSheet.style.transform = 'rotateY(0deg)';
+      activeSheet.style.zIndex = '5';
+
+      const nextIdx = Math.min(TOTAL_PAGES - 1, currentPage + 1);
+      applySheetClass(underSheet, nextIdx);
+      underSheet.innerHTML = buildPageHTML(nextIdx);
+      underSheet.style.transition = 'none';
+      underSheet.style.transform = 'rotateY(0deg)';
+      underSheet.style.zIndex = '2';
+
+      updateCountdownDigits();
+      updateNavigationBar();
+      bindPageInteractiveElements();
+    }
+
+    function updateNavigationBar() {
+      const prevBtn = document.getElementById('prevPageBtn');
+      const jumpCoverBtn = document.getElementById('jumpCoverBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+
+      prevBtn.disabled = currentPage === 0;
+      jumpCoverBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === TOTAL_PAGES - 1;
+      nextBtn.textContent = currentPage === 0 ? 'Kitabı Aç →' : (currentPage === TOTAL_PAGES - 1 ? 'Son Sayfa' : 'Sonraki →');
+
+      const dotsWrap = document.getElementById('pageDotsContainer');
+      dotsWrap.innerHTML = Array.from({ length: TOTAL_PAGES }, (_, idx) => `
+        <button type="button" data-goto="${idx}" class="pdot ${idx === currentPage ? 'is-current' : ''}" aria-label="Sayfa ${idx}"></button>
+      `).join('');
+
+      dotsWrap.querySelectorAll('[data-goto]').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const target = Number(dot.dataset.goto);
+          if (target !== currentPage && !isFlipping) {
+            turnToPage(target);
+          }
+        });
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        if (btn.dataset.evmode === state.eventMode) btn.classList.add('is-active');
+        else btn.classList.remove('is-active');
+      });
+
+      document.getElementById('audioIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function turnToPage(targetIdx) {
+      if (isFlipping || targetIdx < 0 || targetIdx >= TOTAL_PAGES || targetIdx === currentPage) return;
+      isFlipping = true;
+
+      const forward = targetIdx > currentPage;
+      BookAudio.playPageRustle(forward ? 1 : -1);
+      if (currentPage === 0 && forward) BookAudio.playHarpChime();
+
+      if (forward) {
+        applySheetClass(underSheet, targetIdx);
+        underSheet.innerHTML = buildPageHTML(targetIdx);
+        underSheet.style.zIndex = '2';
+
+        const shade = activeSheet.querySelector('.flip-shade-overlay');
+        if (shade) {
+          shade.style.transition = 'opacity 0.52s ease';
+          shade.style.opacity = '0.85';
+        }
+
+        activeSheet.style.zIndex = '6';
+        activeSheet.style.transition = 'transform 0.56s var(--ease-page)';
+        activeSheet.style.transform = 'rotateY(-175deg)';
+
+        setTimeout(() => {
+          currentPage = targetIdx;
+          isFlipping = false;
+          renderBookPages();
+        }, 560);
+      } else {
+        applySheetClass(underSheet, targetIdx);
+        underSheet.innerHTML = buildPageHTML(targetIdx);
+        underSheet.style.zIndex = '7';
+        underSheet.style.transition = 'none';
+        underSheet.style.transform = 'rotateY(-175deg)';
+
+        void underSheet.offsetWidth;
+
+        underSheet.style.transition = 'transform 0.56s var(--ease-page)';
+        underSheet.style.transform = 'rotateY(0deg)';
+
+        setTimeout(() => {
+          currentPage = targetIdx;
+          isFlipping = false;
+          renderBookPages();
+        }, 560);
+      }
+    }
+
+    // Parmak / Fare ile Gerçek Zamanlı Sayfa Sürükleme
+    let dragActive = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragDirection = 0;
+
+    bookChassis.addEventListener('pointerdown', e => {
+      if (isFlipping) return;
+      if (e.target.closest('input, select, textarea, button, a')) return;
+
+      dragActive = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragDirection = 0;
+    });
+
+    bookChassis.addEventListener('pointermove', e => {
+      if (!dragActive || isFlipping) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+
+      if (Math.abs(dy) > Math.abs(dx) && dragDirection === 0) return;
+
+      const width = bookChassis.offsetWidth || 340;
+
+      if (dx < -8 && currentPage < TOTAL_PAGES - 1) {
+        if (dragDirection !== 1) {
+          dragDirection = 1;
+          const nextIdx = currentPage + 1;
+          applySheetClass(underSheet, nextIdx);
+          underSheet.innerHTML = buildPageHTML(nextIdx);
+          underSheet.style.zIndex = '2';
+          activeSheet.style.zIndex = '6';
+          activeSheet.style.transition = 'none';
+        }
+        const angle = Math.max(-175, (dx / width) * 175);
+        activeSheet.style.transform = `rotateY(${angle}deg)`;
+        const shade = activeSheet.querySelector('.flip-shade-overlay');
+        if (shade) shade.style.opacity = Math.min(0.85, Math.abs(angle) / 180).toFixed(2);
+      } else if (dx > 8 && currentPage > 0) {
+        if (dragDirection !== -1) {
+          dragDirection = -1;
+          const prevIdx = currentPage - 1;
+          applySheetClass(underSheet, prevIdx);
+          underSheet.innerHTML = buildPageHTML(prevIdx);
+          underSheet.style.zIndex = '7';
+          underSheet.style.transition = 'none';
+        }
+        const angle = Math.min(0, -175 + (dx / width) * 175);
+        underSheet.style.transform = `rotateY(${angle}deg)`;
+      }
+    });
+
+    bookChassis.addEventListener('pointerup', e => {
+      if (!dragActive) return;
+      dragActive = false;
+      const dx = e.clientX - dragStartX;
+      const width = bookChassis.offsetWidth || 340;
+
+      if (Math.abs(dx) < 10) {
+        const rect = bookChassis.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        if (currentPage === 0 || relX > rect.width * 0.35) {
+          if (currentPage < TOTAL_PAGES - 1) turnToPage(currentPage + 1);
+        } else if (currentPage > 0) {
+          turnToPage(currentPage - 1);
+        }
+        return;
+      }
+
+      if (dragDirection === 1) {
+        if (dx < -width * 0.22) {
+          turnToPage(currentPage + 1);
+        } else {
+          activeSheet.style.transition = 'transform 0.35s var(--ease-page)';
+          activeSheet.style.transform = 'rotateY(0deg)';
+          const shade = activeSheet.querySelector('.flip-shade-overlay');
+          if (shade) shade.style.opacity = '0';
+        }
+      } else if (dragDirection === -1) {
+        if (dx > width * 0.22) {
+          isFlipping = true;
+          BookAudio.playPageRustle(-1);
+          underSheet.style.transition = 'transform 0.38s var(--ease-page)';
+          underSheet.style.transform = 'rotateY(0deg)';
+          setTimeout(() => {
+            currentPage = currentPage - 1;
+            isFlipping = false;
+            renderBookPages();
+          }, 380);
+        } else {
+          underSheet.style.transition = 'transform 0.35s var(--ease-page)';
+          underSheet.style.transform = 'rotateY(-175deg)';
+        }
+      }
+    });
+
+    // Sayfa İçi Düğme ve Form Bağlantıları
+    function bindPageInteractiveElements() {
+      const quickCoverBtn = activeSheet.querySelector('[data-action="quickCoverPhoto"]');
+      if (quickCoverBtn) {
+        quickCoverBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openDrawerOnTab('paneCoverPhoto');
+          document.getElementById('coverPhotoFileInput').click();
+        });
+      }
+
+      const turnPrompt = activeSheet.querySelector('[data-turn="next"]');
+      if (turnPrompt) {
+        turnPrompt.addEventListener('click', () => turnToPage(1));
+      }
+
+      const icsBtn = activeSheet.querySelector('[data-action="ics"]');
+      if (icsBtn) {
+        icsBtn.addEventListener('click', downloadIcsFile);
+      }
+
+      const ibanToggle = activeSheet.querySelector('[data-action="toggleIban"]');
+      if (ibanToggle) {
+        ibanToggle.addEventListener('click', () => {
+          showIbanBox = !showIbanBox;
+          renderBookPages();
+        });
+      }
+
+      const copyIban = activeSheet.querySelector('[data-action="copyIban"]');
+      if (copyIban) {
+        copyIban.addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = state.ibanNumber.trim();
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          BookAudio.playHarpChime();
+          showToast('IBAN panoya kopyalandı 📋');
+        });
+      }
+
+      const rsvpForm = activeSheet.querySelector('#bookRsvpForm');
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = activeSheet.querySelector('#rsvpGuestName').value.trim();
+          const status = activeSheet.querySelector('#rsvpAttendStatus').value;
+          const guests = activeSheet.querySelector('#rsvpPersonCount').value;
+          const note = activeSheet.querySelector('#rsvpWishNote').value.trim();
+          if (!name || !note) return;
+
+          state.wishes.unshift({ name, status, guests, note });
+          BookAudio.playHarpChime();
+          renderBookPages();
+          showToast(`📖 Teşekkürler ${name}, notunuz deftere eklendi!`);
+        });
+      }
+    }
+
+    function updateCountdownDigits() {
+      const target = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+      document.querySelectorAll('[data-cd="days"]').forEach(el => (el.textContent = d));
+      document.querySelectorAll('[data-cd="hours"]').forEach(el => (el.textContent = h));
+      document.querySelectorAll('[data-cd="mins"]').forEach(el => (el.textContent = m));
+      document.querySelectorAll('[data-cd="secs"]').forEach(el => (el.textContent = s));
+    }
+
+    function downloadIcsFile() {
+      const start = new Date(`${state.date}T${state.time || '19:00'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = x => x.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Kitap Davetiye Studyosu//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${state.names} - ${state.subtitle}`,
+        `LOCATION:${state.venueName}, ${state.venueAddress}`,
+        `DESCRIPTION:${state.formalText}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Kitap-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    }
+
+    // =========================================================================
+    // 6. STÜDYO ÖZELLEŞTİRME ÇEKMECESİ & KAPAK RESMİ STÜDYOSU
+    // =========================================================================
+    function renderDrawerLists() {
+      // 4 Kapak Fotoğrafı Yerleşim Stili
+      const layoutGrid = document.getElementById('coverLayoutGrid');
+      layoutGrid.innerHTML = COVER_LAYOUTS.map(l => {
+        const active = state.coverLayout === l.id;
+        return `
+          <button type="button" data-covlay="${l.id}" class="layout-choice-btn ${active ? 'is-active' : ''}">
+            <span style="display:block; font-size:11px; font-weight:700; color:${active ? '#E6C786' : '#FFFFFF'};">${l.title}</span>
+            <span style="display:block; font-size:9px; color:rgba(255,255,255,0.65); margin-top:2px; line-height:1.25;">${l.desc}</span>
+          </button>
+        `;
+      }).join('');
+      layoutGrid.querySelectorAll('[data-covlay]').forEach(btn => btn.addEventListener('click', () => {
+        state.coverLayout = btn.dataset.covlay;
+        if (currentPage !== 0) currentPage = 0;
+        renderDrawerLists();
+        renderBookPages();
+        showToast('Kapak fotoğrafı düzeni güncellendi ✨');
+      }));
+
+      // 8 Küratörlü Kapak Fotoğrafı
+      const covGrid = document.getElementById('coverCuratedGrid');
+      covGrid.innerHTML = CURATED_PHOTOS.map(ph => {
+        const active = !state.customCoverPhotoUrl && state.coverPhotoId === ph.id;
+        return `
+          <button type="button" data-covphid="${ph.id}" style="background:none; border:none; text-align:left; cursor:pointer; color:#FFFFFF;">
+            <div style="aspect-ratio:4/3; border-radius:9px; overflow:hidden; border:2px solid ${active ? '#E6C786' : 'rgba(255,255,255,0.14)'};">
+              <img src="${ph.uri}" alt="${ph.title}" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <span style="display:block; font-size:9px; color:rgba(255,255,255,0.75); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ph.title}</span>
+          </button>
+        `;
+      }).join('');
+      covGrid.querySelectorAll('[data-covphid]').forEach(btn => btn.addEventListener('click', () => {
+        state.customCoverPhotoUrl = '';
+        state.coverPhotoId = btn.dataset.covphid;
+        if (state.coverLayout === 'classic') state.coverLayout = 'cameo';
+        document.getElementById('inpCoverPhotoUrl').value = '';
+        if (currentPage !== 0) currentPage = 0;
+        renderDrawerLists();
+        renderBookPages();
+        showToast('Kapak fotoğrafı güncellendi 📷');
+      }));
+
+      // 8 Küratörlü İç Fotoğraf (Sayfa 1)
+      const phGrid = document.getElementById('curatedPhotosGrid');
+      phGrid.innerHTML = CURATED_PHOTOS.map(ph => {
+        const active = !state.customPhotoUrl && state.photoId === ph.id;
+        return `
+          <button type="button" data-phid="${ph.id}" style="background:none; border:none; text-align:left; cursor:pointer; color:#FFFFFF;">
+            <div style="aspect-ratio:4/3; border-radius:9px; overflow:hidden; border:2px solid ${active ? '#E6C786' : 'rgba(255,255,255,0.14)'};">
+              <img src="${ph.uri}" alt="${ph.title}" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <span style="display:block; font-size:9px; color:rgba(255,255,255,0.75); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${ph.title}</span>
+          </button>`;
+      }).join('');
+      phGrid.querySelectorAll('[data-phid]').forEach(btn => btn.addEventListener('click', () => {
+        state.customPhotoUrl = '';
+        state.photoId = btn.dataset.phid;
+        document.getElementById('inpCustomPhotoUrl').value = '';
+        renderDrawerLists();
+        renderBookPages();
+        showToast('İç sayfa fotoğrafı güncellendi 📷');
+      }));
+
+      // 4 Program Akışı Satırı
+      const schCont = document.getElementById('scheduleInputsContainer');
+      schCont.innerHTML = state.schedule.map((row, idx) => `
+        <div style="padding:8px; border-radius:10px; background:rgba(0,0,0,0.4); border:1px solid rgba(230,199,134,0.16); display:flex; flex-direction:column; gap:5px;">
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:5px;">
+            <input type="text" id="sT${idx}" data-stime="${idx}" value="${row.time}" class="d-inp" />
+            <input type="text" id="sN${idx}" data-stitle="${idx}" value="${row.title}" class="d-inp" />
+          </div>
+          <input type="text" data-sdet="${idx}" value="${row.detail}" class="d-inp" />
+        </div>
+      `).join('');
+      schCont.querySelectorAll('[data-stime]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stime)].time = e.target.value;
+        renderBookPages();
+      }));
+      schCont.querySelectorAll('[data-stitle]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.stitle)].title = e.target.value;
+        renderBookPages();
+      }));
+      schCont.querySelectorAll('[data-sdet]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.sdet)].detail = e.target.value;
+        renderBookPages();
+      }));
+
+      // 4 Cilt & Kağıt Paleti
+      const palList = document.getElementById('palettesListContainer');
+      palList.innerHTML = BOOK_PALETTES.map(p => {
+        const active = p.id === state.paletteId;
+        return `
+          <button type="button" data-palid="${p.id}" style="display:flex; align-items:center; gap:10px; padding:9px; border-radius:11px; text-align:left; cursor:pointer; border:1px solid ${active ? '#E6C786' : 'rgba(255,255,255,0.12)'}; background:${active ? 'rgba(230,199,134,0.18)' : 'rgba(0,0,0,0.4)'}; color:#FFFFFF;">
+            <span style="width:24px; height:24px; border-radius:999px; border:1px solid rgba(255,255,255,0.3); flex-shrink:0; background:linear-gradient(135deg, ${p.cover1} 50%, ${p.accentGold} 50%);"></span>
+            <div>
+              <span style="display:block; font-size:11.5px; font-weight:700;">${p.name}</span>
+              <span style="display:block; font-size:9.5px; color:rgba(255,255,255,0.68);">${p.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      palList.querySelectorAll('[data-palid]').forEach(btn => btn.addEventListener('click', () => {
+        state.paletteId = btn.dataset.palid;
+        renderDrawerLists();
+        renderBookPages();
+        showToast('Kitap cilt paleti güncellendi 🎨');
+      }));
+    }
+
+    function hydrateDrawerInputs() {
+      document.getElementById('inpCoverPhotoUrl').value = state.customCoverPhotoUrl.startsWith('http') ? state.customCoverPhotoUrl : '';
+      document.getElementById('rngCoverFocusY').value = state.coverFocusY;
+      document.getElementById('lblCoverFocusY').textContent = `${state.coverFocusY}%`;
+      document.getElementById('rngCoverZoom').value = state.coverZoom;
+      document.getElementById('lblCoverZoom').textContent = `${state.coverZoom}%`;
+      document.getElementById('rngCoverScrim').value = state.coverScrim;
+      document.getElementById('lblCoverScrim').textContent = `${state.coverScrim}%`;
+
+      document.getElementById('inpCustomPhotoUrl').value = state.customPhotoUrl.startsWith('http') ? state.customPhotoUrl : '';
+      document.getElementById('rngPosY').value = state.photoPosY;
+      document.getElementById('lblPosY').textContent = `${state.photoPosY}%`;
+
+      document.getElementById('inpSubtitle').value = state.subtitle;
+      document.getElementById('inpNames').value = state.names;
+      document.getElementById('inpQuote').value = state.quote;
+      document.getElementById('inpFormalText').value = state.formalText;
+      document.getElementById('inpDate').value = state.date;
+      document.getElementById('inpTime').value = state.time;
+
+      document.getElementById('inpFam1Role').value = state.fam1Role;
+      document.getElementById('inpFam1Name').value = state.fam1Name;
+      document.getElementById('inpFam2Role').value = state.fam2Role;
+      document.getElementById('inpFam2Name').value = state.fam2Name;
+      document.getElementById('inpStoryText').value = state.storyText;
+
+      document.getElementById('inpVenueName').value = state.venueName;
+      document.getElementById('inpVenueAddress').value = state.venueAddress;
+      document.getElementById('inpVenueMapUrl').value = state.venueMapUrl || '';
+      document.getElementById('inpDressCode').value = state.dressCode;
+      document.getElementById('chkShowIban').checked = state.showIban;
+      document.getElementById('inpIbanOwner').value = state.ibanOwner;
+      document.getElementById('inpIbanNumber').value = state.ibanNumber;
+    }
+
+    function openDrawerOnTab(tabId) {
+      drawerBackdrop.classList.add('is-open');
+      document.querySelectorAll('.dtab-btn').forEach(b => {
+        if (b.dataset.dtab === tabId) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+      document.querySelectorAll('.dtab-pane').forEach(p => p.classList.add('hidden'));
+      const pane = document.getElementById(tabId);
+      if (pane) pane.classList.remove('hidden');
+    }
+
+    // Alt Gezinti Düğmeleri & Klavye Ok Tuşları
+    document.getElementById('prevPageBtn').addEventListener('click', () => turnToPage(currentPage - 1));
+    document.getElementById('jumpCoverBtn').addEventListener('click', () => turnToPage(0));
+    document.getElementById('nextPageBtn').addEventListener('click', () => turnToPage(currentPage + 1));
+
+    window.addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') turnToPage(currentPage + 1);
+      if (e.key === 'ArrowLeft') turnToPage(currentPage - 1);
+    });
+
+    // Etkinlik Türü Switcher
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.evmode;
+        const preset = EVENT_PRESETS[mode];
+        if (!preset) return;
+        state.eventMode = mode;
+        Object.assign(state, JSON.parse(JSON.stringify(preset)));
+        state.customCoverPhotoUrl = '';
+        state.customPhotoUrl = '';
+        currentPage = 0;
+        hydrateDrawerInputs();
+        renderDrawerLists();
+        renderBookPages();
+        showToast(`${mode === 'wedding' ? '💍 Düğün' : mode === 'sunnet' ? '👑 Sünnet' : '🎂 Doğum Günü'} kitabı hazır`);
+      });
+    });
+
+    // Ses Aç/Kapat
+    document.getElementById('toggleAudioBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      updateNavigationBar();
+      saveState();
+      if (state.soundEnabled) BookAudio.playHarpChime();
+      showToast(state.soundEnabled ? 'Ses açık 🔊' : 'Sessiz mod 🔇');
+    });
+
+    // Çekmece Kontrolleri
+    const drawerBackdrop = document.getElementById('studioDrawerBackdrop');
+    document.getElementById('openStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Değişiklikler kaydedildi ✓');
+    });
+
+    document.querySelectorAll('.dtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => openDrawerOnTab(btn.dataset.dtab));
+    });
+
+    // Canlı Input Bağlamaları
+    const bindField = (id, key, isBool = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(isBool ? 'change' : 'input', e => {
+        state[key] = isBool ? e.target.checked : e.target.value;
+        renderBookPages();
+      });
+    };
+    bindField('inpSubtitle', 'subtitle');
+    bindField('inpNames', 'names');
+    bindField('inpQuote', 'quote');
+    bindField('inpFormalText', 'formalText');
+    bindField('inpDate', 'date');
+    bindField('inpTime', 'time');
+    bindField('inpFam1Role', 'fam1Role');
+    bindField('inpFam1Name', 'fam1Name');
+    bindField('inpFam2Role', 'fam2Role');
+    bindField('inpFam2Name', 'fam2Name');
+    bindField('inpStoryText', 'storyText');
+    bindField('inpVenueName', 'venueName');
+    bindField('inpVenueAddress', 'venueAddress');
+    bindField('inpVenueMapUrl', 'venueMapUrl');
+    bindField('inpDressCode', 'dressCode');
+    bindField('chkShowIban', 'showIban', true);
+    bindField('inpIbanOwner', 'ibanOwner');
+    bindField('inpIbanNumber', 'ibanNumber');
+
+    // Kapak Resmi URL & Kadraj Kaydırıcıları
+    document.getElementById('inpCoverPhotoUrl').addEventListener('input', e => {
+      state.customCoverPhotoUrl = e.target.value.trim();
+      if (state.customCoverPhotoUrl && state.coverLayout === 'classic') state.coverLayout = 'cameo';
+      if (currentPage !== 0) currentPage = 0;
+      renderDrawerLists();
+      renderBookPages();
+    });
+
+    document.getElementById('rngCoverFocusY').addEventListener('input', e => {
+      state.coverFocusY = Number(e.target.value);
+      document.getElementById('lblCoverFocusY').textContent = `${state.coverFocusY}%`;
+      renderBookPages();
+    });
+
+    document.getElementById('rngCoverZoom').addEventListener('input', e => {
+      state.coverZoom = Number(e.target.value);
+      document.getElementById('lblCoverZoom').textContent = `${state.coverZoom}%`;
+      renderBookPages();
+    });
+
+    document.getElementById('rngCoverScrim').addEventListener('input', e => {
+      state.coverScrim = Number(e.target.value);
+      document.getElementById('lblCoverScrim').textContent = `${state.coverScrim}%`;
+      renderBookPages();
+    });
+
+    // İç Fotoğraf URL & Odak Kaydırıcısı
+    document.getElementById('inpCustomPhotoUrl').addEventListener('input', e => {
+      state.customPhotoUrl = e.target.value.trim();
+      renderDrawerLists();
+      renderBookPages();
+    });
+
+    document.getElementById('rngPosY').addEventListener('input', e => {
+      state.photoPosY = Number(e.target.value);
+      document.getElementById('lblPosY').textContent = `${state.photoPosY}%`;
+      renderBookPages();
+    });
+
+    document.getElementById('syncInnerWithCoverBtn').addEventListener('click', () => {
+      state.customPhotoUrl = state.customCoverPhotoUrl;
+      state.photoId = state.coverPhotoId;
+      document.getElementById('inpCustomPhotoUrl').value = state.customPhotoUrl.startsWith('http') ? state.customPhotoUrl : '';
+      renderDrawerLists();
+      renderBookPages();
+      showToast('Sayfa 1 iç fotoğrafı kapak resmiyle eşlendi 🔗');
+    });
+
+    // Cihazdan Kapak Fotoğrafı Yükleme
+    document.getElementById('uploadCoverPhotoBtn').addEventListener('click', () => {
+      document.getElementById('coverPhotoFileInput').click();
+    });
+    document.getElementById('coverPhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customCoverPhotoUrl = ev.target.result;
+          if (state.coverLayout === 'classic') state.coverLayout = 'cameo';
+          if (currentPage !== 0) currentPage = 0;
+          renderDrawerLists();
+          renderBookPages();
+          showToast('Kapak fotoğrafınız eklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // Cihazdan İç Sayfa Fotoğrafı Yükleme
+    document.getElementById('uploadInnerPhotoBtn').addEventListener('click', () => {
+      document.getElementById('innerPhotoFileInput').click();
+    });
+    document.getElementById('innerPhotoFileInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customPhotoUrl = ev.target.result;
+          renderDrawerLists();
+          renderBookPages();
+          showToast('İç sayfa fotoğrafınız yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // Misafir Gör & Sıfırla & Tek Dosya HTML İndir
+    function enterGuestPreview() {
+      drawerBackdrop.classList.remove('is-open');
+      document.body.classList.add('guest-mode');
+      showToast('Misafir görünümü aktif');
+    }
+    document.getElementById('topGuestBtn').addEventListener('click', enterGuestPreview);
+    document.getElementById('drawerGuestBtn').addEventListener('click', enterGuestPreview);
+    document.getElementById('exitGuestModeBtn').addEventListener('click', () => {
+      document.body.classList.remove('guest-mode');
+    });
+
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      currentPage = 0;
+      hydrateDrawerInputs();
+      renderDrawerLists();
+      renderBookPages();
+      showToast('Varsayılana sıfırlandı ⟲');
+    });
+
+    document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.add('guest-mode');
+      const exitBar = clone.querySelector('.guest-exit-bar');
+      if (exitBar) exitBar.remove();
+
+      const scriptTag = clone.ownerDocument.createElement('script');
+      scriptTag.textContent = `try { localStorage.setItem('${STORAGE_KEY}', ${JSON.stringify(JSON.stringify(state))}); } catch(e) {}`;
+      clone.querySelector('head').appendChild(scriptTag);
+
+      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([htmlString], { type: 'text/html;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Kitap-Davetiye.html`;
+      a.click();
+      showToast('Hazır Misafir Kitap Davetiyesi HTML indirildi ⬇️');
+    });
+
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = text;
+      el.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-shown'), 2600);
+    }
+
+    // Başlat
+    hydrateDrawerInputs();
+    renderDrawerLists();
+    renderBookPages();
+    setInterval(updateCountdownDigits, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "applyBtn": "saveCloseDrawerBtn", "openBtn": "openStudioDrawerBtn", "coverSlot": "cover", "eventType": false, "themeAttrs": ["data-covlay", "data-covphid", "data-palid", "data-phid", "data-evmode"], "files": {"cover": "coverPhotoFileInput", "inner": "innerPhotoFileInput"}, "rsvp": {"form": "bookRsvpForm", "name": "rsvpGuestName", "status": "rsvpAttendStatus", "count": "rsvpPersonCount", "note": "rsvpWishNote"}, "stateWishes": {"arr": "wishes", "render": "renderBookPages"}, "hide": ["openStudioDrawerBtn", "exitGuestModeBtn", "topGuestBtn"], "hideSel": ["div:has(> .mode-btn)"], "titleIds": ["inpNames"], "metaIds": ["inpDate", "inpVenueName"], "id": "kitap"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

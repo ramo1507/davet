@@ -158,7 +158,16 @@
     el.textContent = /\d/.test(el.textContent) ? el.textContent.replace(/\d+/, n) : String(n);
   }
   var wishes = [], wallObs = null;
+  function syncStateWishes() {
+    var S = A.stateWishes; if (!S || MODE !== 'view') return;
+    try {
+      var st = (0, eval)('state');
+      st[S.arr] = wishes.map(function (w) { return { name: w.name, status: 'Tebrik notu', guests: '', note: w.wish }; });
+      if (typeof window[S.render] === 'function') window[S.render]();
+    } catch (e) {}
+  }
   function renderWall() {
+    if (A.stateWishes) { syncStateWishes(); return; }
     var wall = A.rsvp && $(A.rsvp.wall); if (!wall) return;
     if (wallObs) wallObs.disconnect();
     wall.textContent = '';

@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mekanik Cep Saati &amp; Zaman Çarkları — Mühür &amp; İz Stüdyosu</title>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-horology: cubic-bezier(0.22, 1, 0.36, 1);
+      --page-bg: #F6F2E9;
+      --card-bg: rgba(255, 253, 248, 0.94);
+      --ink-main: #211B15;
+      --ink-muted: #6C5D4F;
+      --accent-gold: #B6883B;
+      --accent-gold-soft: #F3D58D;
+      --primary-btn: #162844;
+      --primary-btn-text: #FAF6EE;
+      --border-luxury: rgba(182, 136, 59, 0.32);
+      --scrim-opacity: 0.60;
+      --cover-pos-y: 44%;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--page-bg);
+      color: var(--ink-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* ===================================================================== */
+    /* 1. CEP SAATİ KAPAK SAHNESİ & MENTEŞELİ KAPAK ANİMASYONU              */
+    /* ===================================================================== */
+    #pocketWatchStage {
+      transition: opacity 0.95s var(--ease-horology), visibility 0.95s;
+      will-change: opacity;
+    }
+
+    #pocketWatchStage.watch-stage-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Menteşeli Ön Kapak Kapağı */
+    #watchHingedLid {
+      transform-origin: left center;
+      transform: perspective(1400px) rotateY(0deg);
+      transition: transform 0.92s var(--ease-horology), opacity 0.7s ease;
+      will-change: transform;
+    }
+
+    #watchHingedLid.lid-snapped-open {
+      transform: perspective(1400px) rotateY(-128deg);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.03) translate3d(0, 0, 0); }
+      50% { transform: scale(1.10) translate3d(-1.2%, -1%, 0); }
+      100% { transform: scale(1.03) translate3d(0, 0, 0); }
+    }
+
+    .kenburns-motion {
+      animation: kenBurnsSlow 22s ease-in-out infinite;
+    }
+
+    @keyframes latchPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(243, 213, 141, 0.55);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 0 14px rgba(243, 213, 141, 0);
+      }
+    }
+
+    .latch-pulse {
+      animation: latchPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes cueFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .cue-float {
+      animation: cueFloat 2.2s ease-in-out infinite;
+    }
+
+    /* ===================================================================== */
+    /* 2. YÜKSEK OKUNABİLİRLİK SCRIM & EDİTORYAL DAVETİYE KARTLARI          */
+    /* ===================================================================== */
+    .watch-hero-banner {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-color: #110E0B;
+    }
+
+    #heroPhotoEl {
+      object-position: center var(--cover-pos-y);
+    }
+
+    #heroScrimEl {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 10, 8, calc(var(--scrim-opacity) * 0.86)) 0%,
+        rgba(14, 11, 8, calc(var(--scrim-opacity) * 0.62)) 45%,
+        rgba(10, 8, 6, min(0.95, calc(var(--scrim-opacity) + 0.28))) 100%
+      );
+      transition: background 0.3s ease;
+    }
+
+    .hero-glass-crest {
+      background: rgba(16, 13, 10, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 213, 141, 0.36);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    .horology-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-luxury);
+      box-shadow: 0 20px 46px -24px rgba(20, 15, 10, 0.18);
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .horology-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-luxury);
+      color: var(--ink-main);
+      transition: border-color 0.25s ease;
+    }
+    .horology-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent-gold);
+    }
+
+    /* Çekmece */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-sheet {
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease-horology);
+    }
+    .drawer-backdrop.is-open .drawer-sheet {
+      transform: translateX(0);
+    }
+
+    /* Misafir Görünümü */
+    body.guest-view-active #studioTopBar {
+      display: none !important;
+    }
+    body.guest-view-active #exitGuestBar {
+      display: flex !important;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); }
+    ::-webkit-scrollbar-thumb { background: rgba(182, 136, 59, 0.42); border-radius: 99px; }
+  </style>
+</head>
+<body class="selection:bg-amber-400/25">
+
+  <!-- Gizli Yerel Kapak Fotoğrafı Yükleyici -->
+  <input type="file" id="localWatchPhotoInput" accept="image/*" class="hidden" />
+
+  <!-- Misafir Görünümü Çıkış Şeridi -->
+  <div id="exitGuestBar" class="hidden fixed top-3.5 left-3.5 z-50">
+    <button type="button" id="exitGuestViewBtn"
+            class="px-4 py-2 rounded-full bg-[#131722]/90 backdrop-blur-md border border-amber-200/40 text-xs font-bold text-[#F3D58D] shadow-xl">
+      ✎ Stüdyo Düzenlemeye Dön
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- YÜZEN STÜDYO ÜST KONTROL ÇUBUĞU                                       -->
+  <!-- ===================================================================== -->
+  <header id="studioTopBar" class="fixed top-3 left-3 right-3 z-40 max-w-2xl mx-auto flex items-center justify-between gap-2 pointer-events-none">
+    <!-- Sol: Marka & Etkinlik Türü Switcher -->
+    <div class="pointer-events-auto flex items-center gap-1 bg-[#131722]/90 backdrop-blur-md border border-amber-200/30 rounded-full p-1 shadow-xl">
+      <span class="pl-2.5 pr-1 text-[10px] font-display font-bold tracking-[0.14em] text-[#F3D58D] hidden sm:inline">
+        MÜHÜR &amp; İZ
+      </span>
+      <button type="button" data-emode="wedding" class="emode-pill px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        💍 Düğün &amp; Nişan
+      </button>
+      <button type="button" data-emode="sunnet" class="emode-pill px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        👑 Sünnet Düğünü
+      </button>
+      <button type="button" data-emode="birthday" class="emode-pill px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+        🎂 Doğum Günü
+      </button>
+    </div>
+
+    <!-- Sağ: Saat Çarklarını Tekrar İzle, Ses & Özelleştir -->
+    <div class="pointer-events-auto flex items-center gap-1.5">
+      <button type="button" id="replayGearsBtn" title="Saat Çarklarını Tekrar İzle"
+              class="px-3 py-2 rounded-full bg-[#131722]/90 backdrop-blur-md border border-amber-200/35 text-[11px] font-bold text-[#F3D58D] shadow-xl hover:brightness-110 transition active:scale-95">
+        ↺ <span class="hidden sm:inline">Saat Çarklarını Tekrar İzle</span>
+      </button>
+
+      <button type="button" id="toggleClockSoundBtn" aria-label="Saat Sesini Aç veya Kapat"
+              class="w-9 h-9 rounded-full bg-[#131722]/90 backdrop-blur-md border border-amber-200/35 text-[#F3D58D] flex items-center justify-center text-xs shadow-xl transition active:scale-90">
+        <span id="clockSoundIcon">🔊</span>
+      </button>
+
+      <button type="button" id="openDrawerBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#DFBA71] to-[#A67B33] text-[#131722] text-xs font-bold shadow-xl hover:brightness-105 transition active:scale-95">
+        <span>✦</span>
+        <span>Özelleştir</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. MEKANİK CEP SAATİ & ZAMAN ÇARKLARI AÇILIŞ SAHNESİ                   -->
+  <!-- ===================================================================== -->
+  <section id="pocketWatchStage" class="fixed inset-0 z-30 flex flex-col items-center justify-between px-4 pt-20 pb-8 sm:pb-10 overflow-hidden select-none bg-[#0D0B09] text-[#FAF6EE]">
+    <!-- Arka Plan Fotoğrafı & Karartma Perdesi -->
+    <img id="stageBgPhoto"
+         src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85"
+         alt="Saat Sahnesi Arka Plan"
+         class="kenburns-motion absolute inset-0 w-full h-full object-cover opacity-35" />
+    <div id="stageScrimOverlay" class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/85 pointer-events-none"></div>
+
+    <!-- Üst Başlık & GEÇ Düğmesi -->
+    <div class="relative z-20 w-full max-w-xl flex items-center justify-between">
+      <div class="text-left">
+        <span id="stageOverlineBadge" class="block text-[10px] font-display font-bold tracking-[0.28em] uppercase text-[#F3D58D]">
+          SÜNNETİMİZ VAR
+        </span>
+        <p id="stageNamesTitle" class="font-script text-3xl sm:text-4xl text-white drop-shadow">
+          Halis Çınar
+        </p>
+      </div>
+
+      <button type="button" id="skipWatchStageBtn"
+              class="px-4 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-[0.22em] uppercase text-white shadow-lg transition active:scale-95">
+        GEÇ
+      </button>
+    </div>
+
+    <!-- MERKEZ: İŞLEMELİ ANTİK CEP SAATİ + CANLI DİŞLİ ÇARK CANVAS + SVG -->
+    <div class="relative z-20 my-auto flex flex-col items-center justify-center">
+      <div class="relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] flex items-center justify-center">
+
+        <!-- Üst Tepe Kurma Kolu (Crown & Bow Ring) -->
+        <div class="absolute -top-8 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+          <div class="w-9 h-9 rounded-full border-[3px] border-[#E8C372] shadow-lg"></div>
+          <div class="w-6 h-5 -mt-1 rounded-t-md bg-gradient-to-b from-[#F5D892] via-[#C69642] to-[#7D581D] border border-[#F8E2A8]/60"></div>
+        </div>
+
+        <!-- Saat Kasası İç Çerçevesi & Canlı HTML5 Canvas Dişli Mekanizması -->
+        <div id="watchDialContainer"
+             class="relative w-full h-full rounded-full border-[6px] border-[#DFB662] bg-[#14110E]/95 shadow-[0_24px_70px_rgba(0,0,0,0.85),inset_0_0_36px_rgba(0,0,0,0.9)] overflow-hidden flex items-center justify-center">
+
+          <!-- Canlı Dişli Çarklar, Denge Çarkı & Altın Işık Tozları -->
+          <canvas id="horologyGearCanvas" class="w-full h-full block"></canvas>
+
+          <!-- SVG Kadran İnce İşlemeleri, Roma/Saat İşaretleri & Akrep/Yelkovan/Saniye -->
+          <svg id="watchHandsSvg" viewBox="0 0 360 360" class="absolute inset-0 w-full h-full pointer-events-none">
+            <!-- Dış Altın Kadran Çemberi -->
+            <circle cx="180" cy="180" r="162" fill="none" stroke="rgba(243,213,141,0.45)" stroke-width="1.5" stroke-dasharray="3 5" />
+            <circle cx="180" cy="180" r="144" fill="none" stroke="rgba(243,213,141,0.25)" stroke-width="1" />
+
+            <!-- 12 Saat İşareti -->
+            <g id="dialHourTicks" stroke="#F3D58D" stroke-linecap="round"></g>
+
+            <!-- Hedef Zaman Rozeti (Kadran Alt Kısmında) -->
+            <rect x="136" y="232" width="88" height="24" rx="12" fill="rgba(16,13,10,0.85)" stroke="rgba(243,213,141,0.55)" stroke-width="1" />
+            <text id="dialTargetTimeLabel" x="180" y="248" text-anchor="middle" fill="#F3D58D" font-size="11" font-weight="700" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">19:30</text>
+
+            <!-- Akrep (Hour Hand) -->
+            <g id="hourHandGroup" transform="translate(180,180)">
+              <line x1="0" y1="14" x2="0" y2="-74" stroke="#FFF4D6" stroke-width="6" stroke-linecap="round" />
+              <circle cx="0" cy="-54" r="5" fill="#E5BE6B" />
+            </g>
+
+            <!-- Yelkovan (Minute Hand) -->
+            <g id="minuteHandGroup" transform="translate(180,180)">
+              <line x1="0" y1="18" x2="0" y2="-108" stroke="#F3D58D" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- Saniye İbresi (Second Hand) -->
+            <g id="secondHandGroup" transform="translate(180,180)">
+              <line x1="0" y1="24" x2="0" y2="-122" stroke="#E05A47" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+
+            <!-- Merkez Pirinç Pim -->
+            <circle cx="180" cy="180" r="8" fill="#E5BE6B" stroke="#1A1510" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- MENTEŞELİ ÖN KAPAK KAPAĞI (Tıklandığında Mekanik Tık ile Açılır) -->
+        <div id="watchHingedLid"
+             role="button"
+             tabindex="0"
+             aria-label="Cep Saati Kapağını Aç"
+             class="absolute inset-0 rounded-full border-[6px] border-[#E8C372] bg-gradient-to-br from-[#3A2D19] via-[#1E1810] to-[#110E0A] shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center cursor-pointer overflow-hidden">
+          <!-- İşlemeli Antik Pirinç/Altın Gravür Halkaları -->
+          <div class="w-[86%] h-[86%] rounded-full border border-[#F3D58D]/45 flex flex-col items-center justify-center p-4 text-center relative">
+            <div class="w-[90%] h-[90%] rounded-full border border-dashed border-[#F3D58D]/30 flex flex-col items-center justify-center">
+              <span class="text-[10px] font-display font-bold tracking-[0.28em] uppercase text-[#F3D58D]/85">
+                MÜHÜR &amp; İZ
+              </span>
+              <span id="lidMonogramText" class="font-display text-3xl sm:text-4xl font-bold tracking-[0.18em] text-[#F5D892] my-1.5 drop-shadow">
+                H.Ç
+              </span>
+              <span id="lidDateStamp" class="text-[10px] font-bold tracking-[0.22em] uppercase text-[#FAF6EE]/80">
+                11 EYLÜL 2027
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Durum Mesajı (Zaman kilitlendiğinde güncellenir) -->
+      <p id="watchStatusReadout" class="mt-4 text-xs font-semibold tracking-[0.16em] uppercase text-[#F3D58D] min-h-[1.25rem]">
+        Kapağa dokunun veya aşağıdaki düğmeye basın
+      </p>
+    </div>
+
+    <!-- Alt Eylem Düğmesi: "Saati Aç & Zamanı Kilitle" -->
+    <div class="relative z-20 flex flex-col items-center gap-2">
+      <button type="button" id="openWatchLockTimeBtn"
+              class="latch-pulse inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E6C174] via-[#C89943] to-[#9E7227] text-[#14110E] text-xs sm:text-sm font-display font-bold tracking-[0.18em] uppercase shadow-2xl hover:brightness-105 transition transform hover:scale-105 active:scale-95 cursor-pointer">
+        <span>🕰️</span>
+        <span>Saati Aç &amp; Zamanı Kilitle</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ANA EDİTORYAL DAVETİYE SAYFASI (YÜKSEK OKUNABİLİRLİK)              -->
+  <!-- ===================================================================== -->
+  <main id="mainHorologyInvitation" class="relative z-10">
+
+    <!-- BÖLÜM A: TAM EKRAN KAPAK SAHNESİ -->
+    <section class="watch-hero-banner px-5 sm:px-8 pt-24 pb-10 text-center text-white">
+      <img id="heroPhotoEl"
+           src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85"
+           alt="Davetiye Kapak Fotoğrafı"
+           class="kenburns-motion absolute inset-0 w-full h-full object-cover" />
+      <div id="heroScrimEl"></div>
+
+      <div class="relative z-10 h-2"></div>
+
+      <!-- Cam/Kadife Yüksek Kontrast Başlık Kartı -->
+      <div class="relative z-10 max-w-lg mx-auto w-full hero-glass-crest rounded-3xl px-6 py-8 sm:px-9 sm:py-10 space-y-4">
+        <div id="heroThemeBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-[#F3D58D]/35 text-[10px] font-bold tracking-[0.2em] uppercase text-[#F3D58D]">
+          <span>🕰️</span>
+          <span id="heroThemeNameText">Antik Pirinç &amp; Kadife Lacivert</span>
+        </div>
+
+        <p id="heroOverlineEl" class="text-[11px] sm:text-xs font-display font-bold tracking-[0.32em] uppercase text-[#F3D58D]">
+          SÜNNETİMİZ VAR
+        </p>
+
+        <h1 id="heroNamesEl" class="font-script text-5xl sm:text-7xl leading-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+          Halis Çınar
+        </h1>
+
+        <p id="heroTaglineEl" class="font-serif italic text-lg sm:text-xl text-[#F7EFE2]/95">
+          Zamanın en güzel anında, bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız
+        </p>
+
+        <!-- Tarih & Saat Kilidi -->
+        <div class="pt-2 space-y-1.5">
+          <div class="flex items-center justify-center gap-4 sm:gap-5">
+            <span id="heroMonthEl" class="py-1.5 px-3 border-y border-[#F3D58D]/55 text-xs font-bold tracking-[0.26em] uppercase text-[#FAF6EE]">
+              EYLÜL
+            </span>
+            <span id="heroDayEl" class="font-serif text-5xl sm:text-6xl font-semibold leading-none text-white">
+              11
+            </span>
+            <span id="heroYearEl" class="py-1.5 px-3 border-y border-[#F3D58D]/55 text-xs font-bold tracking-[0.26em] uppercase text-[#FAF6EE]">
+              2027
+            </span>
+          </div>
+          <p id="heroWeekdayTimeEl" class="text-[11px] font-bold tracking-[0.28em] uppercase text-[#F3D58D]">
+            CUMARTESİ · SAAT 19:30
+          </p>
+        </div>
+
+        <!-- Takvim Düğmeleri -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" id="downloadIcsBtn"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-amber-200/45 text-xs font-bold tracking-[0.14em] text-white transition active:scale-95">
+            <span>📅</span>
+            <span>Takvime Ekle (.ics)</span>
+          </button>
+          <a id="googleCalLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-black/35 hover:bg-black/55 border border-white/20 text-xs font-bold tracking-[0.12em] text-[#F3D58D] transition">
+            <span>Google Takvim</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Alt Aşağı Kaydır İşareti -->
+      <div class="relative z-10 pt-6">
+        <a href="#horologyBodySection" class="cue-float inline-flex flex-col items-center gap-1 text-[10px] font-bold tracking-[0.3em] uppercase text-[#F5E6C8]">
+          <span>AŞAĞI KAYDIRINIZ</span>
+          <span class="text-sm">⌄</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- BÖLÜM B: EDİTORYAL DAVETİYE KARTLARI -->
+    <div id="horologyBodySection" class="max-w-xl mx-auto px-5 sm:px-7 py-14 sm:py-16 space-y-10">
+
+      <!-- 1. DAVET SÖZÜ & AİLE KARTLARI -->
+      <section class="horology-card rounded-3xl p-7 sm:p-9 text-center space-y-5">
+        <span id="bodySalutationEl" class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">
+          SEVGİLİ DOSTLARIMIZ,
+        </span>
+        <p id="bodyMessageEl" class="font-serif text-2xl sm:text-[27px] leading-relaxed text-[var(--ink-main)]">
+          Oğlumuzun bu ilk mürüvvetinde, sevincimizi ve heyecanımızı siz değerli dostlarımızla paylaşmaktan onur duyarız.
+        </p>
+        <p id="bodySubNoteEl" class="text-xs sm:text-sm text-[var(--ink-muted)]">
+          Şık ve rahat bir kıyafetle teşriflerinizi bekleriz.
+        </p>
+
+        <div id="familyCardsBox" class="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border-luxury)]">
+          <div class="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)] space-y-1">
+            <span id="fam1RoleEl" class="block text-[9px] font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">ANNE</span>
+            <p id="fam1NameEl" class="font-serif text-lg font-semibold text-[var(--ink-main)]">Fatoş Aydın</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)] space-y-1">
+            <span id="fam2RoleEl" class="block text-[9px] font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">BABA</span>
+            <p id="fam2NameEl" class="font-serif text-lg font-semibold text-[var(--ink-main)]">Yunus Aydın</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CANLI GERİ SAYIM -->
+      <section class="horology-card rounded-3xl p-7 sm:p-8 text-center space-y-4">
+        <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">BÜYÜK GÜNE KALAN SÜRE</span>
+        <h2 id="countdownDateLabel" class="font-serif text-xl sm:text-2xl font-semibold text-[var(--ink-main)]">
+          11 Eylül 2027 Cumartesi · 19:30
+        </h2>
+
+        <div class="grid grid-cols-4 gap-2.5 pt-1">
+          <div class="p-3 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)]">
+            <span id="cdDays" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">GÜN</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)]">
+            <span id="cdHours" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">SAAT</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)]">
+            <span id="cdMinutes" class="block font-serif text-3xl font-bold text-[var(--ink-main)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">DAKİKA</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)]">
+            <span id="cdSeconds" class="block font-serif text-3xl font-bold text-[var(--accent-gold)] tabular-nums">00</span>
+            <span class="text-[9px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)]">SANİYE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ETKİNLİK PROGRAMI -->
+      <section class="horology-card rounded-3xl p-7 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">ZAMAN AKIŞI</span>
+          <h2 class="font-script text-4xl sm:text-5xl text-[var(--ink-main)]">Etkinlik Programı</h2>
+        </div>
+        <div id="timelineContainer" class="divide-y divide-[var(--border-luxury)]"></div>
+      </section>
+
+      <!-- 4. MEKÂN & HARİTA YOL TARİFİ -->
+      <section class="horology-card rounded-3xl overflow-hidden text-center">
+        <a id="mapCardLink" href="https://www.google.com/maps/search/?api=1&query=Buyukkaristiran+Yazlik+Dugun+Salonu" target="_blank" rel="noopener noreferrer"
+           class="group relative block h-40 bg-[#EAE4D8] border-b border-[var(--border-luxury)] overflow-hidden">
+          <svg viewBox="0 0 400 160" preserveAspectRatio="none" class="w-full h-full">
+            <rect width="400" height="160" fill="#F0ECE3" />
+            <path d="M0,42 L400,62 M0,114 L400,98 M95,0 L125,160 M280,0 L250,160" stroke="#FFFFFF" stroke-width="8" />
+            <path d="M0,78 Q200,64 400,84" fill="none" stroke="#E5BE6B" stroke-width="5" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl drop-shadow transform group-hover:-translate-y-1 transition">📍</span>
+            <span class="mt-1 px-4 py-1 rounded-full bg-white/95 shadow text-[10px] font-bold tracking-[0.2em] uppercase text-[#162844]">
+              HARİTADA AÇ
+            </span>
+          </div>
+        </a>
+
+        <div class="p-7 space-y-2.5">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">DAVET YERİ</span>
+          <h3 id="venueTitleEl" class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ink-main)]">
+            Büyükkarıştıran Yazlık Düğün Salonu
+          </h3>
+          <p id="venueAddressEl" class="text-xs sm:text-sm text-[var(--ink-muted)]">
+            Yeni, 39750 Büyükkarıştıran / Lüleburgaz / Kırklareli
+          </p>
+          <div class="pt-3">
+            <a id="directionsBtnEl" href="https://www.google.com/maps/search/?api=1&query=Buyukkaristiran+Yazlik+Dugun+Salonu" target="_blank" rel="noopener noreferrer"
+               style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+               class="inline-block px-8 py-3 rounded-full text-xs font-bold tracking-[0.18em] uppercase shadow-md hover:opacity-95 transition">
+              YOL TARİFİ AL
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HEDİYE / TAKI IBAN KARTI -->
+      <section id="ibanCardSection" class="horology-card rounded-3xl p-6 sm:p-7 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-display font-bold tracking-[0.25em] uppercase text-[var(--accent-gold)]">HEDİYE &amp; TAKI IBAN</span>
+          <span id="ibanHolderEl" class="text-xs font-semibold text-[var(--ink-muted)]">Yunus Aydın</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)]">
+          <code id="ibanCodeEl" class="text-xs sm:text-sm font-mono font-bold tracking-wider break-all">TR64 0006 2001 3480 0006 9182 34</code>
+          <button type="button" id="copyIbanBtn"
+                  style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+                  class="shrink-0 px-4 py-2 rounded-xl text-[11px] font-bold tracking-wider uppercase hover:opacity-90 transition active:scale-95">
+            📋 IBAN Kopyala
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. LCV & ANI DEFTERİ -->
+      <section class="horology-card rounded-3xl p-7 sm:p-8 space-y-6">
+        <div class="text-center space-y-1">
+          <span class="block text-[10px] font-display font-bold tracking-[0.3em] uppercase text-[var(--accent-gold)]">LCV &amp; ANI DEFTERİ</span>
+          <h2 id="rsvpHeadingEl" class="font-script text-4xl sm:text-5xl text-[var(--ink-main)]">
+            Halis Çınar için bir not bırakın
+          </h2>
+        </div>
+
+        <form id="horologyRsvpForm" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1">AD SOYAD</label>
+              <input type="text" id="rsvpName" required placeholder="Adınız Soyadınız"
+                     class="horology-input w-full py-2.5 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1">KATILIM</label>
+                <select id="rsvpStatus" class="horology-input w-full py-2.5 text-xs">
+                  <option value="Katılıyoruz">Katılıyoruz</option>
+                  <option value="Katılamıyoruz">Katılamıyoruz</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1">KİŞİ</label>
+                <select id="rsvpGuests" class="horology-input w-full py-2.5 text-xs">
+                  <option value="1 Kişi">1 Kişi</option>
+                  <option value="2 Kişi" selected>2 Kişi</option>
+                  <option value="3 Kişi">3 Kişi</option>
+                  <option value="4 Kişi">4 Kişi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1">TEBRİK MESAJINIZ</label>
+            <textarea id="rsvpMsg" rows="2" required placeholder="İyi dileklerinizi buraya yazabilirsiniz..."
+                      class="horology-input w-full py-2 text-sm resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+                  style="background-color: var(--primary-btn); color: var(--primary-btn-text);"
+                  class="w-full py-3.5 rounded-full text-xs font-bold tracking-[0.22em] uppercase shadow-lg hover:opacity-95 transition active:scale-[0.98]">
+            ✦ Yanıtı Gönder &amp; Anı Defterine Ekle
+          </button>
+        </form>
+
+        <div id="guestbookWall" class="space-y-2.5 max-h-64 overflow-y-auto pt-3 border-t border-[var(--border-luxury)]"></div>
+      </section>
+
+      <footer class="text-center text-[11px] text-[var(--ink-muted)] pt-2 pb-8 space-y-1">
+        <p id="footerMonogramEl" class="font-display text-xl font-semibold tracking-[0.22em] text-[var(--accent-gold)]">H.Ç</p>
+        <p class="font-bold tracking-[0.22em] uppercase">Mühür &amp; İz — Mekanik Cep Saati Davetiye Stüdyosu</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SAĞDAN AÇILAN SEKMELİ "ÖZELLEŞTİR" ÇEKMECESİ                      -->
+  <!-- ===================================================================== -->
+  <div id="studioDrawerBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex justify-end">
+    <aside class="drawer-sheet w-full max-w-md h-full bg-[#121622] border-l border-amber-200/25 text-[#FAF6EE] flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-amber-200/15 flex items-center justify-between">
+        <div>
+          <span class="text-[9px] font-display font-bold tracking-[0.26em] uppercase text-[#F3D58D]">MÜHÜR &amp; İZ · HOROLOJİ STÜDYO</span>
+          <h3 class="font-serif italic text-2xl text-white">Davetiye Özelleştirme</h3>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white">✕</button>
+      </div>
+
+      <!-- 4 Sekme -->
+      <div class="grid grid-cols-4 gap-1 p-2 bg-black/40 border-b border-amber-200/15 text-[10px] font-bold">
+        <button type="button" data-htab="tabTheme" class="htab-btn py-2 px-1 rounded-xl bg-amber-300/20 text-[#F3D58D]">🕰️ Tema</button>
+        <button type="button" data-htab="tabPhoto" class="htab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">🖼️ Fotoğraf</button>
+        <button type="button" data-htab="tabTexts" class="htab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">✍️ Metin</button>
+        <button type="button" data-htab="tabEvent" class="htab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white">📅 Etkinlik</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+
+        <!-- SEKME 1: 3 HOROLOJİK TEMA & ETKİNLİK MODU -->
+        <div id="tabTheme" class="htab-panel space-y-4">
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Etkinlik Modu</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-emode="wedding" class="emode-pill p-2 rounded-xl border text-[10px] font-bold">💍 Düğün</button>
+              <button type="button" data-emode="sunnet" class="emode-pill p-2 rounded-xl border text-[10px] font-bold">👑 Sünnet</button>
+              <button type="button" data-emode="birthday" class="emode-pill p-2 rounded-xl border text-[10px] font-bold">🎂 Doğum Günü</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">3 Saat &amp; Editoryal Tema</label>
+            <div id="horologyThemesList" class="grid grid-cols-1 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: FOTOĞRAF, YÜKLEME, URL, KEN BURNS & SCRIM -->
+        <div id="tabPhoto" class="htab-panel hidden space-y-4">
+          <button type="button" id="uploadPhotoBtn"
+                  class="w-full py-3 px-4 rounded-2xl bg-amber-300/15 hover:bg-amber-300/25 border border-dashed border-amber-200/45 text-[#F3D58D] font-bold transition">
+            📷 Cihazdan Fotoğraf Yükle
+          </button>
+
+          <div>
+            <span class="block text-[10px] text-amber-100/75 mb-1">Veya Fotoğraf URL Yapıştır</span>
+            <input type="url" id="inpCustomUrl" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-3 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Ken Burns Hafif Hareket</span>
+              <input type="checkbox" id="chkKenBurns" class="w-4 h-4 accent-[#DFBA71]" />
+            </label>
+
+            <div>
+              <div class="flex justify-between text-[10px] text-amber-100/80 mb-1">
+                <span>Okunabilirlik Perdesi (Scrim)</span>
+                <span id="scrimValText">60%</span>
+              </div>
+              <input type="range" id="rngScrim" min="35" max="92" value="60" class="w-full accent-[#DFBA71]" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[10px] text-amber-100/80 mb-1">
+                <span>Dikey Odak Noktası</span>
+                <span id="focusYValText">44%</span>
+              </div>
+              <input type="range" id="rngFocusY" min="0" max="100" value="44" class="w-full accent-[#DFBA71]" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Küratörlü Yüksek Çözünürlüklü Fotoğraflar</label>
+            <div id="curatedPhotosGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: METİNLER & AİLE KARTLARI -->
+        <div id="tabTexts" class="htab-panel hidden space-y-4">
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Başlık &amp; Davet Sözleri</label>
+            <input type="text" id="inpOverline" placeholder="Üst Başlık" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpNames" placeholder="İsimler" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpTagline" placeholder="Kapak Sloganı" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpSalutation" placeholder="Hitap" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <textarea id="inpMessage" rows="3" placeholder="Davet Metni" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white resize-none"></textarea>
+            <input type="text" id="inpSubNote" placeholder="Alt Not" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Aile Kartlarını Göster</span>
+              <input type="checkbox" id="chkShowFamily" class="w-4 h-4 accent-[#DFBA71]" />
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="inpFam1Role" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam1Name" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam2Role" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="text" id="inpFam2Name" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: TARİH, SAAT, MEKÂN, PROGRAM & IBAN -->
+        <div id="tabEvent" class="htab-panel hidden space-y-4">
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Tarih, Saat &amp; Mekân</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="inpDate" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+              <input type="time" id="inpTime" class="px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            </div>
+            <input type="text" id="inpVenue" placeholder="Mekân Adı" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpAddress" placeholder="Açık Adres" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          </div>
+
+          <div class="space-y-2 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">Etkinlik Programı</label>
+            <div id="scheduleEditorList" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/[0.04] border border-amber-200/15">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#F3D58D]">IBAN Kartını Göster</span>
+              <input type="checkbox" id="chkShowIban" class="w-4 h-4 accent-[#DFBA71]" />
+            </label>
+            <input type="text" id="inpIbanHolder" placeholder="Hesap Sahibi" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+            <input type="text" id="inpIbanCode" placeholder="TR00 ..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs font-mono text-white" />
+          </div>
+        </div>
+
+        <!-- MİSAFİR GÖR & HAZIR DAVETİYE HTML İNDİR -->
+        <div class="pt-3 border-t border-amber-200/15 space-y-2">
+          <button type="button" id="exportGuestHtmlBtn"
+                  class="w-full py-3 px-4 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold transition">
+            ⬇️ Hazır Davetiye HTML İndir
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="enterGuestViewBtn"
+                    class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold transition">
+              👁 Misafir Gör
+            </button>
+            <button type="button" id="resetHorologyBtn"
+                    class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 font-semibold transition">
+              ⟲ Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-200/15 bg-[#0C0F18]">
+        <button type="button" id="saveCloseDrawerBtn"
+                class="w-full py-3 rounded-full bg-gradient-to-r from-[#DFBA71] to-[#A67B33] text-[#131722] text-xs font-bold tracking-[0.18em] uppercase shadow-lg">
+          ✓ Kaydet &amp; Kapat
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="horologyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#131722]/95 border border-amber-200/45 text-[#F3D58D] text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Güncellendi
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERİ MODELİ: 3 HOROLOJİK TEMA, ETKİNLİK MODLARI & KÜRATED FOTOĞRAFLAR
+    // =========================================================================
+    const STORAGE_KEY = 'muhur_ve_iz_mekanik_cep_saati_v1';
+
+    const HOROLOGY_THEMES = [
+      {
+        id: 'brassNavy',
+        name: 'Antik Pirinç & Kadife Lacivert',
+        desc: 'Sıcak pirinç dişliler, altın ibreler ve lacivert-krem editoryal kâğıt',
+        gearPrimary: '#E5BE6B',
+        gearSteel: '#B8C4D4',
+        pageBg: '#F6F2E9',
+        cardBg: 'rgba(255, 253, 248, 0.94)',
+        inkMain: '#211B15',
+        inkMuted: '#6C5D4F',
+        accentGold: '#B6883B',
+        primaryBtn: '#162844',
+        primaryBtnText: '#FAF6EE',
+        border: 'rgba(182, 136, 59, 0.32)'
+      },
+      {
+        id: 'ottomanEmerald',
+        name: 'Osmanlı Altını & Zümrüt',
+        desc: '24K altın çarklar, zümrüt yeşili derinlik ve zarif fildişi kartlar',
+        gearPrimary: '#F2C96B',
+        gearSteel: '#9EC5B2',
+        pageBg: '#F2F6F3',
+        cardBg: 'rgba(253, 255, 253, 0.94)',
+        inkMain: '#162820',
+        inkMuted: '#546B60',
+        accentGold: '#9A7833',
+        primaryBtn: '#173A2B',
+        primaryBtnText: '#F7FAF8',
+        border: 'rgba(154, 120, 51, 0.30)'
+      },
+      {
+        id: 'silverIvory',
+        name: 'Gümüş Saat & Fildişi',
+        desc: 'Klasik gümüş çelik çarklar, soğuk altın tonları ve gece kadifesi kontrasti',
+        gearPrimary: '#E2C688',
+        gearSteel: '#D6DCE5',
+        pageBg: '#10141D',
+        cardBg: 'rgba(22, 28, 40, 0.94)',
+        inkMain: '#F8F4EC',
+        inkMuted: '#B7C2D6',
+        accentGold: '#E4C072',
+        primaryBtn: '#DFBA71',
+        primaryBtnText: '#111622',
+        border: 'rgba(228, 192, 114, 0.32)'
+      }
+    ];
+
+    const CURATED_PHOTOS = [
+      { id: 'watch-palace', title: 'Saray & Tören Salonu', uri: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'watch-bride-groom', title: 'Klasik Düğün Portresi', uri: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'watch-bosphorus', title: 'İstanbul Boğazı', uri: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'watch-rings', title: 'Altın Yüzük & Zaman', uri: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'watch-candles', title: 'Mum Işığı & Akşam', uri: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=85' },
+      { id: 'watch-birthday', title: 'Kutlama & Maytap', uri: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=85' }
+    ];
+
+    const EVENT_PRESETS = {
+      sunnet: {
+        themeId: 'brassNavy',
+        photoId: 'watch-palace',
+        overline: 'SÜNNETİMİZ VAR',
+        names: 'Halis Çınar',
+        tagline: 'Zamanın en güzel anında, bu ilk mürüvvet günümüzde sizleri de aramızda görmekten mutluluk duyarız',
+        salutation: 'SEVGİLİ DOSTLARIMIZ,',
+        message: 'Oğlumuzun bu ilk mürüvvetinde, sevincimizi ve heyecanımızı siz değerli dostlarımızla paylaşmaktan onur duyarız.',
+        subNote: 'Kına ve takı merasimimize teşriflerinizi bekleriz.',
+        showFamily: true,
+        fam1Role: 'ANNE',
+        fam1Name: 'Fatoş Aydın',
+        fam2Role: 'BABA',
+        fam2Name: 'Yunus Aydın',
+        schedule: [
+          { time: '18:00', title: 'Sünnet Konvoyu & Şehir Turu' },
+          { time: '19:30', title: 'Saat Çalarken Salona Giriş' },
+          { time: '20:30', title: 'Kına & Takı Merasimi' },
+          { time: '21:30', title: 'Pasta Kesimi & Eğlence' }
+        ]
+      },
+      wedding: {
+        themeId: 'ottomanEmerald',
+        photoId: 'watch-bride-groom',
+        overline: 'EVLENİYORUZ',
+        names: 'Defne & Kerem',
+        tagline: 'Zamanın sonsuzluğa karıştığı bu özel günde mutluluğumuza tanıklık etmenizi dileriz',
+        salutation: 'DEĞERLİ AİLEMİZ VE DOSTLARIMIZ,',
+        message: 'Birlikteliğimizi sevgi ve saygıyla taçlandırdığımız bu özel akşamda, siz değerli sevdiklerimizi de aramızda görmekten onur duyarız.',
+        subNote: 'Kokteyl ve akşam yemeğimizde görüşmek dileğiyle.',
+        showFamily: true,
+        fam1Role: 'GELİN AİLESİ',
+        fam1Name: 'Selma & Ahmet Yılmaz',
+        fam2Role: 'DAMAT AİLESİ',
+        fam2Name: 'Nalan & Mustafa Kaya',
+        schedule: [
+          { time: '19:00', title: 'Karşılama Kokteyli' },
+          { time: '20:00', title: 'Nikâh Töreni' },
+          { time: '20:45', title: 'İlk Dans & Akşam Yemeği' },
+          { time: '22:30', title: 'Pasta Kesimi & Kutlama' }
+        ]
+      },
+      birthday: {
+        themeId: 'silverIvory',
+        photoId: 'watch-candles',
+        overline: 'DOĞUM GÜNÜM',
+        names: 'Mert · 30',
+        tagline: 'Yeni bir yaşın ilk saatlerinde sevdiklerimle birlikte kutlayalım',
+        salutation: 'SEVGİLİ DOSTLARIM,',
+        message: 'Yeni yaşıma en sevdiğim insanlarla merhaba diyorum. O masada senin de yerin hazır; gel, birlikte kutlayalım.',
+        subNote: 'Şık ve rahat bir kıyafetle teşriflerinizi beklerim.',
+        showFamily: false,
+        fam1Role: 'EV SAHİBİ',
+        fam1Name: 'Mert Demir',
+        fam2Role: 'KONSEPT',
+        fam2Name: 'Akşam Yemeği & Müzik',
+        schedule: [
+          { time: '19:30', title: 'Karşılama Kokteyli' },
+          { time: '20:15', title: 'Akşam Yemeği' },
+          { time: '21:45', title: 'Doğum Günü Pastası & Mumlar' },
+          { time: '22:15', title: 'Sohbet ve Müzik' }
+        ]
+      }
+    };
+
+    const DEFAULT_STATE = {
+      eventMode: 'sunnet',
+      ...EVENT_PRESETS.sunnet,
+      customPhotoUrl: '',
+      kenBurns: true,
+      scrimOpacity: 60,
+      focusY: 44,
+      date: '2027-09-11',
+      time: '19:30',
+      venue: 'Büyükkarıştıran Yazlık Düğün Salonu',
+      address: 'Yeni, 39750 Büyükkarıştıran / Lüleburgaz / Kırklareli',
+      showIban: true,
+      ibanHolder: 'Yunus Aydın',
+      ibanCode: 'TR64 0006 2001 3480 0006 9182 34',
+      soundEnabled: true,
+      guestbook: [
+        { name: 'Ahmet & Selin Yılmaz', status: 'Katılıyoruz', guests: '3 Kişi', message: 'Maşallah! Bu güzel günde zamanı birlikte paylaşmak için sabırsızlanıyoruz.' },
+        { name: 'Zeynep Demir', status: 'Katılıyoruz', guests: '2 Kişi', message: 'En içten dileklerimizle tebrik ediyor, nice mutlu yıllar diliyoruz.' }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    const TR_MONTHS = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const TR_MONTHS_TITLE = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const TR_DAYS = ['PAZAR', 'PAZARTESİ', 'SALI', 'ÇARŞAMBA', 'PERŞEMBE', 'CUMA', 'CUMARTESİ'];
+    const TR_DAYS_TITLE = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // =========================================================================
+    // 2. WEB AUDIO API MEKANİK SAAT TİKİ, YAY KİLİDİ, ÇARK VIZILDAMASI & TINI
+    // =========================================================================
+    const HorologyAudioEngine = (() => {
+      let ctx = null;
+      let tickTimer = null;
+      let tickActive = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function triggerTick(isTock = false) {
+        if (!state.soundEnabled) return;
+        try {
+          ensureCtx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(isTock ? 1480 : 1820, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.025);
+          g.gain.setValueAtTime(0.028, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+        } catch (e) {}
+      }
+
+      return {
+        startTicks() {
+          if (tickActive || !state.soundEnabled) return;
+          tickActive = true;
+          let flip = false;
+          const step = () => {
+            if (!tickActive) return;
+            triggerTick(flip);
+            flip = !flip;
+            tickTimer = setTimeout(step, 500);
+          };
+          step();
+        },
+        stopTicks() {
+          tickActive = false;
+          clearTimeout(tickTimer);
+        },
+        playLatchClick() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            // Yaylı kilit çıtırtısı
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(920, now);
+            osc.frequency.exponentialRampToValueAtTime(240, now + 0.07);
+            g.gain.setValueAtTime(0.06, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.085);
+          } catch (e) {}
+        },
+        playGearWhir() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.linearRampToValueAtTime(290, now + 0.55);
+            osc.frequency.linearRampToValueAtTime(195, now + 1.05);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.035, now + 0.25);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.15);
+          } catch (e) {}
+        },
+        playLockChime() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const chord = [523.25, 659.25, 783.99, 1046.50];
+            chord.forEach((f, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now + idx * 0.12);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.12);
+              g.gain.linearRampToValueAtTime(0.045, now + idx * 0.12 + 0.04);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 1.6);
+              osc.connect(g);
+              g.connect(ctx.destination);
+              osc.start(now + idx * 0.12);
+              osc.stop(now + idx * 0.12 + 1.65);
+            });
+          } catch (e) {}
+        },
+        playSoftChime() {
+          if (!state.soundEnabled) return;
+          try {
+            ensureCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            g.gain.setValueAtTime(0.03, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.85);
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. HTML5 CANVAS DİŞLİ ÇARK MEKANİZMASI & İBRE KİLİTLEME ANİMASYONU
+    // =========================================================================
+    const gearCanvas = document.getElementById('horologyGearCanvas');
+    const gCtx = gearCanvas.getContext('2d');
+    const G_SIZE = 360;
+    const gDpr = Math.min(window.devicePixelRatio || 1, 2);
+    gearCanvas.width = G_SIZE * gDpr;
+    gearCanvas.height = G_SIZE * gDpr;
+    gCtx.setTransform(gDpr, 0, 0, gDpr, 0, 0);
+
+    // Kadran 12 Saat Çizgisi SVG Oluşturma
+    const ticksGroup = document.getElementById('dialHourTicks');
+    ticksGroup.innerHTML = Array.from({ length: 12 }, (_, i) => {
+      const ang = (i * 30 * Math.PI) / 180;
+      const r1 = i % 3 === 0 ? 146 : 151;
+      const r2 = 160;
+      const x1 = 180 + Math.sin(ang) * r1;
+      const y1 = 180 - Math.cos(ang) * r1;
+      const x2 = 180 + Math.sin(ang) * r2;
+      const y2 = 180 - Math.cos(ang) * r2;
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${i % 3 === 0 ? 3 : 1.5}" />`;
+    }).join('');
+
+    let watchOpened = false;
+    let lockAnimProgress = 0; // 0 -> 1 hedef saate kilitlenme ilerlemesi
+    let gearAngleBase = 0;
+    let dustMotes = Array.from({ length: 24 }, () => ({
+      x: 50 + Math.random() * 260,
+      y: 50 + Math.random() * 260,
+      r: 1 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.25 - Math.random() * 0.45,
+      a: 0.3 + Math.random() * 0.6
+    }));
+
+    function drawEngravedGear(ctx, cx, cy, outerR, innerR, teeth, angle, fillStyle, strokeStyle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      const step = (Math.PI * 2) / teeth;
+      for (let i = 0; i < teeth; i++) {
+        const a0 = i * step;
+        const a1 = a0 + step * 0.25;
+        const a2 = a0 + step * 0.5;
+        const a3 = a0 + step * 0.75;
+        const rIn = outerR - 6;
+        if (i === 0) ctx.moveTo(Math.cos(a0) * rIn, Math.sin(a0) * rIn);
+        else ctx.lineTo(Math.cos(a0) * rIn, Math.sin(a0) * rIn);
+        ctx.lineTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+        ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+        ctx.lineTo(Math.cos(a3) * rIn, Math.sin(a3) * rIn);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // İç oyuk & jant telleri
+      ctx.fillStyle = '#14110E';
+      ctx.beginPath();
+      ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = fillStyle;
+      ctx.lineWidth = 2;
+      for (let s = 0; s < 4; s++) {
+        const sa = (s * Math.PI) / 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(sa) * 8, Math.sin(sa) * 8);
+        ctx.lineTo(Math.cos(sa) * innerR, Math.sin(sa) * innerR);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function getTargetTimeAngles() {
+      const parts = (state.time || '19:30').split(':');
+      const hh = Number(parts[0] || 19) % 12;
+      const mm = Number(parts[1] || 30) % 60;
+      const minDeg = mm * 6;
+      const hourDeg = (hh + mm / 60) * 30;
+      return { hourDeg, minDeg };
+    }
+
+    function renderHorologyLoop() {
+      const speedMult = watchOpened ? 3.2 : 1.0;
+      gearAngleBase += 0.012 * speedMult;
+
+      if (watchOpened && lockAnimProgress < 1) {
+        lockAnimProgress = Math.min(1, lockAnimProgress + 0.018);
+      }
+
+      gCtx.clearRect(0, 0, G_SIZE, G_SIZE);
+      const theme = HOROLOGY_THEMES.find(t => t.id === state.themeId) || HOROLOGY_THEMES[0];
+
+      // Birbirine geçen dişli oranları (z1 * w1 = -z2 * w2)
+      drawEngravedGear(gCtx, 132, 148, 54, 34, 18, gearAngleBase, theme.gearPrimary, 'rgba(255,244,210,0.45)');
+      drawEngravedGear(gCtx, 214, 136, 38, 22, 12, -gearAngleBase * (18 / 12), theme.gearSteel, 'rgba(255,255,255,0.35)');
+      drawEngravedGear(gCtx, 198, 216, 44, 26, 14, -gearAngleBase * (18 / 14), theme.gearPrimary, 'rgba(255,244,210,0.4)');
+      // Denge Çarkı (Balance Wheel)
+      drawEngravedGear(gCtx, 128, 218, 28, 15, 10, Math.sin(gearAngleBase * 6) * 0.75, theme.gearSteel, 'rgba(255,255,255,0.4)');
+
+      // Altın toz zerrecikleri
+      dustMotes.forEach(m => {
+        m.x += m.vx * speedMult;
+        m.y += m.vy * speedMult;
+        if (m.y < 35) m.y = 320;
+        if (m.x < 35) m.x = 320;
+        if (m.x > 325) m.x = 40;
+        gCtx.fillStyle = `rgba(245, 216, 146, ${m.a})`;
+        gCtx.beginPath();
+        gCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        gCtx.fill();
+      });
+
+      // İbre Açıları: Hedef saate süpürülerek kilitlenir
+      const { hourDeg, minDeg } = getTargetTimeAngles();
+      const eased = 1 - Math.pow(1 - lockAnimProgress, 3);
+      const curHourDeg = (gearAngleBase * 18) % 360 * (1 - eased) + hourDeg * eased;
+      const curMinDeg = (gearAngleBase * 54) % 360 * (1 - eased) + minDeg * eased;
+      const curSecDeg = (gearAngleBase * 180) % 360;
+
+      document.getElementById('hourHandGroup').setAttribute('transform', `translate(180,180) rotate(${curHourDeg.toFixed(2)})`);
+      document.getElementById('minuteHandGroup').setAttribute('transform', `translate(180,180) rotate(${curMinDeg.toFixed(2)})`);
+      document.getElementById('secondHandGroup').setAttribute('transform', `translate(180,180) rotate(${curSecDeg.toFixed(2)})`);
+
+      requestAnimationFrame(renderHorologyLoop);
+    }
+
+    // =========================================================================
+    // 4. CEP SAATİ KAPAĞINI AÇMA & ZAMAN KİLİTLEME AKIŞI
+    // =========================================================================
+    let chimePlayedForLock = false;
+
+    function openWatchAndLockTime() {
+      if (watchOpened) return;
+      watchOpened = true;
+      lockAnimProgress = 0;
+      chimePlayedForLock = false;
+
+      HorologyAudioEngine.playLatchClick();
+      setTimeout(() => HorologyAudioEngine.playGearWhir(), 160);
+      HorologyAudioEngine.startTicks();
+
+      document.getElementById('watchHingedLid').classList.add('lid-snapped-open');
+      document.getElementById('watchStatusReadout').textContent = `Çarklar dönüyor · ${state.time || '19:30'} saatine kilitleniyor...`;
+
+      setTimeout(() => {
+        if (!chimePlayedForLock) {
+          chimePlayedForLock = true;
+          HorologyAudioEngine.stopTicks();
+          HorologyAudioEngine.playLockChime();
+          document.getElementById('watchStatusReadout').textContent = `✦ Saat ${state.time || '19:30'} olarak kilitlendi — Davetiye açılıyor`;
+        }
+      }, 1150);
+
+      setTimeout(() => {
+        document.getElementById('pocketWatchStage').classList.add('watch-stage-hidden');
+      }, 2250);
+    }
+
+    function replayWatchGearsAnimation() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      watchOpened = false;
+      lockAnimProgress = 0;
+      chimePlayedForLock = false;
+      HorologyAudioEngine.stopTicks();
+      document.getElementById('watchHingedLid').classList.remove('lid-snapped-open');
+      document.getElementById('watchStatusReadout').textContent = 'Kapağa dokunun veya "Saati Aç & Zamanı Kilitle" düğmesine basın';
+      document.getElementById('pocketWatchStage').classList.remove('watch-stage-hidden');
+    }
+
+    // =========================================================================
+    // 5. TÜM UI SENKRONİZASYONU & GERİ SAYIM
+    // =========================================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getMonogram(str) {
+      const words = str.trim().split(/\s+/).filter(Boolean);
+      if (words.length >= 2) {
+        return `${words[0][0]}.${words[words.length - 1][0]}`.toUpperCase();
+      }
+      return (str.trim()[0] || 'M').toUpperCase();
+    }
+
+    function applyThemeAndCss() {
+      const th = HOROLOGY_THEMES.find(t => t.id === state.themeId) || HOROLOGY_THEMES[0];
+      const r = document.documentElement.style;
+      r.setProperty('--page-bg', th.pageBg);
+      r.setProperty('--card-bg', th.cardBg);
+      r.setProperty('--ink-main', th.inkMain);
+      r.setProperty('--ink-muted', th.inkMuted);
+      r.setProperty('--accent-gold', th.accentGold);
+      r.setProperty('--primary-btn', th.primaryBtn);
+      r.setProperty('--primary-btn-text', th.primaryBtnText);
+      r.setProperty('--border-luxury', th.border);
+      r.setProperty('--scrim-opacity', (state.scrimOpacity / 100).toFixed(2));
+      r.setProperty('--cover-pos-y', `${state.focusY}%`);
+
+      const heroImg = document.getElementById('heroPhotoEl');
+      const stageImg = document.getElementById('stageBgPhoto');
+      if (state.kenBurns) {
+        heroImg.classList.add('kenburns-motion');
+        stageImg.classList.add('kenburns-motion');
+      } else {
+        heroImg.classList.remove('kenburns-motion');
+        stageImg.classList.remove('kenburns-motion');
+      }
+    }
+
+    function syncAllUI() {
+      saveState();
+      applyThemeAndCss();
+
+      const th = HOROLOGY_THEMES.find(t => t.id === state.themeId) || HOROLOGY_THEMES[0];
+      let photoUrl = state.customPhotoUrl;
+      if (!photoUrl) {
+        const found = CURATED_PHOTOS.find(p => p.id === state.photoId) || CURATED_PHOTOS[0];
+        photoUrl = found.uri;
+      }
+
+      document.getElementById('stageBgPhoto').src = photoUrl;
+      document.getElementById('heroPhotoEl').src = photoUrl;
+
+      const mono = getMonogram(state.names);
+      document.getElementById('lidMonogramText').textContent = mono;
+      document.getElementById('footerMonogramEl').textContent = mono;
+
+      document.getElementById('stageOverlineBadge').textContent = state.overline.toUpperCase();
+      document.getElementById('stageNamesTitle').textContent = state.names;
+      document.getElementById('dialTargetTimeLabel').textContent = state.time || '19:30';
+
+      document.getElementById('heroThemeNameText').textContent = th.name;
+      document.getElementById('heroOverlineEl').textContent = state.overline.toUpperCase();
+      document.getElementById('heroNamesEl').textContent = state.names;
+      document.getElementById('heroTaglineEl').textContent = state.tagline;
+
+      const d = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      if (!isNaN(d.getTime())) {
+        const mUp = TR_MONTHS[d.getMonth()];
+        const mTitle = TR_MONTHS_TITLE[d.getMonth()];
+        const dayNum = d.getDate();
+        const yearNum = d.getFullYear();
+        const wUp = TR_DAYS[d.getDay()];
+        const wTitle = TR_DAYS_TITLE[d.getDay()];
+
+        document.getElementById('lidDateStamp').textContent = `${dayNum} ${mUp} ${yearNum}`;
+        document.getElementById('heroMonthEl').textContent = mUp;
+        document.getElementById('heroDayEl').textContent = String(dayNum);
+        document.getElementById('heroYearEl').textContent = String(yearNum);
+        document.getElementById('heroWeekdayTimeEl').textContent = `${wUp} · SAAT ${state.time}`;
+        document.getElementById('countdownDateLabel').textContent = `${dayNum} ${mTitle} ${yearNum} ${wTitle} · ${state.time}`;
+
+        const endDt = new Date(d.getTime() + 4 * 3600000);
+        const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        document.getElementById('googleCalLink').href =
+          `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(state.names + ' - ' + state.overline)}&dates=${fmt(d)}/${fmt(endDt)}&details=${encodeURIComponent(state.message)}&location=${encodeURIComponent(state.venue + ', ' + state.address)}`;
+      }
+
+      document.getElementById('bodySalutationEl').textContent = state.salutation.toUpperCase();
+      document.getElementById('bodyMessageEl').textContent = state.message;
+      document.getElementById('bodySubNoteEl').textContent = state.subNote;
+
+      const famBox = document.getElementById('familyCardsBox');
+      if (state.showFamily) {
+        famBox.classList.remove('hidden');
+        document.getElementById('fam1RoleEl').textContent = state.fam1Role;
+        document.getElementById('fam1NameEl').textContent = state.fam1Name;
+        document.getElementById('fam2RoleEl').textContent = state.fam2Role;
+        document.getElementById('fam2NameEl').textContent = state.fam2Name;
+      } else {
+        famBox.classList.add('hidden');
+      }
+
+      document.getElementById('timelineContainer').innerHTML = state.schedule.map(row => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <span class="font-serif text-lg sm:text-xl font-medium text-[var(--ink-main)]">${row.title}</span>
+          <span class="text-xs font-bold tracking-wider text-[var(--accent-gold)] shrink-0">${row.time}</span>
+        </div>
+      `).join('');
+
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venue + ' ' + state.address)}`;
+      document.getElementById('venueTitleEl').textContent = state.venue;
+      document.getElementById('venueAddressEl').textContent = state.address;
+      document.getElementById('mapCardLink').href = mapsUrl;
+      document.getElementById('directionsBtnEl').href = mapsUrl;
+
+      const ibanSec = document.getElementById('ibanCardSection');
+      if (state.showIban) {
+        ibanSec.classList.remove('hidden');
+        document.getElementById('ibanHolderEl').textContent = state.ibanHolder;
+        document.getElementById('ibanCodeEl').textContent = state.ibanCode;
+      } else {
+        ibanSec.classList.add('hidden');
+      }
+
+      document.getElementById('rsvpHeadingEl').textContent = `${state.names} için bir not bırakın`;
+      document.getElementById('guestbookWall').innerHTML = state.guestbook.map(item => `
+        <div class="p-3.5 rounded-2xl bg-[var(--page-bg)] border border-[var(--border-luxury)] space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-[var(--accent-gold)]">✦ ${item.name}</span>
+            <span class="text-[var(--ink-muted)]">${item.status}${item.guests !== '' ? ' · ' + item.guests : ''}</span>
+          </div>
+          <p class="font-serif italic text-base leading-snug text-[var(--ink-main)]">“${item.message}”</p>
+        </div>
+      `).join('');
+
+      document.getElementById('clockSoundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      document.querySelectorAll('.emode-pill').forEach(btn => {
+        const active = btn.dataset.emode === state.eventMode;
+        btn.className = `emode-pill px-2.5 py-1 rounded-full text-[11px] font-bold transition ${active ? 'bg-[#DFBA71] text-[#131722]' : 'text-white/80 hover:text-white'}`;
+      });
+    }
+
+    function updateCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      if (isNaN(target.getTime())) return;
+      const diff = Math.max(0, target.getTime() - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 6. ÇEKMECE LİSTELERİ & OLAY DİNLEYİCİLERİ
+    // =========================================================================
+    function renderDrawerLists() {
+      const tList = document.getElementById('horologyThemesList');
+      tList.innerHTML = HOROLOGY_THEMES.map(t => {
+        const active = t.id === state.themeId;
+        return `
+          <button type="button" data-tid="${t.id}" class="p-3 rounded-2xl text-left border transition flex items-center gap-3 ${active ? 'bg-amber-300/20 border-[#F3D58D]' : 'bg-black/45 border-white/10 hover:border-amber-200/35'}">
+            <span class="w-7 h-7 rounded-full border border-white/30 shrink-0" style="background:linear-gradient(135deg, ${t.gearPrimary} 50%, ${t.primaryBtn} 50%);"></span>
+            <div class="min-w-0">
+              <span class="block text-xs font-bold text-white">${t.name}</span>
+              <span class="block text-[10px] text-amber-100/70 truncate">${t.desc}</span>
+            </div>
+          </button>`;
+      }).join('');
+      tList.querySelectorAll('[data-tid]').forEach(btn => btn.addEventListener('click', () => {
+        state.themeId = btn.dataset.tid;
+        renderDrawerLists();
+        syncAllUI();
+      }));
+
+      const pGrid = document.getElementById('curatedPhotosGrid');
+      pGrid.innerHTML = CURATED_PHOTOS.map(ph => {
+        const active = !state.customPhotoUrl && state.photoId === ph.id;
+        return `
+          <button type="button" data-pid="${ph.id}" class="text-left group space-y-1">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden border ${active ? 'ring-2 ring-[#F3D58D] border-[#F3D58D]' : 'border-white/15 opacity-80 group-hover:opacity-100'}">
+              <img src="${ph.uri}" alt="${ph.title}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[9px] text-amber-100/75 truncate">${ph.title}</span>
+          </button>`;
+      }).join('');
+      pGrid.querySelectorAll('[data-pid]').forEach(btn => btn.addEventListener('click', () => {
+        state.customPhotoUrl = '';
+        state.photoId = btn.dataset.pid;
+        document.getElementById('inpCustomUrl').value = '';
+        renderDrawerLists();
+        syncAllUI();
+      }));
+
+      const schList = document.getElementById('scheduleEditorList');
+      schList.innerHTML = state.schedule.map((row, idx) => `
+        <div class="grid grid-cols-3 gap-1.5">
+          <input type="text" id="rT${idx}" data-rtime="${idx}" value="${row.time}" class="px-2.5 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+          <input type="text" id="rN${idx}" data-rtitle="${idx}" value="${row.title}" class="col-span-2 px-2.5 py-2 rounded-xl bg-black/50 border border-amber-200/25 text-xs text-white" />
+        </div>
+      `).join('');
+      schList.querySelectorAll('[data-rtime]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.rtime)].time = e.target.value;
+        syncAllUI();
+      }));
+      schList.querySelectorAll('[data-rtitle]').forEach(inp => inp.addEventListener('input', e => {
+        state.schedule[Number(e.target.dataset.rtitle)].title = e.target.value;
+        syncAllUI();
+      }));
+    }
+
+    function hydrateInputs() {
+      document.getElementById('inpCustomUrl').value = state.customPhotoUrl.startsWith('http') ? state.customPhotoUrl : '';
+      document.getElementById('chkKenBurns').checked = state.kenBurns;
+      document.getElementById('rngScrim').value = state.scrimOpacity;
+      document.getElementById('scrimValText').textContent = `${state.scrimOpacity}%`;
+      document.getElementById('rngFocusY').value = state.focusY;
+      document.getElementById('focusYValText').textContent = `${state.focusY}%`;
+
+      document.getElementById('inpOverline').value = state.overline;
+      document.getElementById('inpNames').value = state.names;
+      document.getElementById('inpTagline').value = state.tagline;
+      document.getElementById('inpSalutation').value = state.salutation;
+      document.getElementById('inpMessage').value = state.message;
+      document.getElementById('inpSubNote').value = state.subNote;
+      document.getElementById('chkShowFamily').checked = state.showFamily;
+      document.getElementById('inpFam1Role').value = state.fam1Role;
+      document.getElementById('inpFam1Name').value = state.fam1Name;
+      document.getElementById('inpFam2Role').value = state.fam2Role;
+      document.getElementById('inpFam2Name').value = state.fam2Name;
+
+      document.getElementById('inpDate').value = state.date;
+      document.getElementById('inpTime').value = state.time;
+      document.getElementById('inpVenue').value = state.venue;
+      document.getElementById('inpAddress').value = state.address;
+      document.getElementById('chkShowIban').checked = state.showIban;
+      document.getElementById('inpIbanHolder').value = state.ibanHolder;
+      document.getElementById('inpIbanCode').value = state.ibanCode;
+    }
+
+    // Saat Kapağı & Açılış Düğmeleri
+    document.getElementById('watchHingedLid').addEventListener('click', openWatchAndLockTime);
+    document.getElementById('openWatchLockTimeBtn').addEventListener('click', openWatchAndLockTime);
+    document.getElementById('skipWatchStageBtn').addEventListener('click', () => {
+      HorologyAudioEngine.stopTicks();
+      document.getElementById('pocketWatchStage').classList.add('watch-stage-hidden');
+    });
+    document.getElementById('replayGearsBtn').addEventListener('click', replayWatchGearsAnimation);
+
+    // Etkinlik Modu Switcher
+    document.querySelectorAll('.emode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.emode;
+        const preset = EVENT_PRESETS[mode];
+        if (!preset) return;
+        state.eventMode = mode;
+        Object.assign(state, JSON.parse(JSON.stringify(preset)));
+        state.customPhotoUrl = '';
+        hydrateInputs();
+        renderDrawerLists();
+        syncAllUI();
+        replayWatchGearsAnimation();
+        showToast(`${mode === 'wedding' ? '💍 Düğün & Nişan' : mode === 'sunnet' ? '👑 Sünnet Düğünü' : '🎂 Doğum Günü'} modu yüklendi`);
+      });
+    });
+
+    // Ses Aç/Kapat
+    document.getElementById('toggleClockSoundBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (!state.soundEnabled) HorologyAudioEngine.stopTicks();
+      syncAllUI();
+      if (state.soundEnabled) HorologyAudioEngine.playSoftChime();
+      showToast(state.soundEnabled ? 'Saat sesleri açık 🔊' : 'Sessiz mod 🔇');
+    });
+
+    // Çekmece Sekmeleri & Aç/Kapa
+    document.querySelectorAll('.htab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.htab-btn').forEach(b => b.className = 'htab-btn py-2 px-1 rounded-xl text-white/70 hover:text-white');
+        btn.className = 'htab-btn py-2 px-1 rounded-xl bg-amber-300/20 text-[#F3D58D]';
+        document.querySelectorAll('.htab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(btn.dataset.htab).classList.remove('hidden');
+      });
+    });
+
+    const drawerBackdrop = document.getElementById('studioDrawerBackdrop');
+    document.getElementById('openDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('is-open'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('is-open'));
+    document.getElementById('saveCloseDrawerBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      showToast('Kaydedildi ✓');
+    });
+
+    // Canlı Alan Bağlamaları
+    const bindInput = (id, key, isCheck = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(isCheck ? 'change' : 'input', e => {
+        state[key] = isCheck ? e.target.checked : e.target.value;
+        syncAllUI();
+      });
+    };
+    bindInput('chkKenBurns', 'kenBurns', true);
+    bindInput('inpOverline', 'overline');
+    bindInput('inpNames', 'names');
+    bindInput('inpTagline', 'tagline');
+    bindInput('inpSalutation', 'salutation');
+    bindInput('inpMessage', 'message');
+    bindInput('inpSubNote', 'subNote');
+    bindInput('chkShowFamily', 'showFamily', true);
+    bindInput('inpFam1Role', 'fam1Role');
+    bindInput('inpFam1Name', 'fam1Name');
+    bindInput('inpFam2Role', 'fam2Role');
+    bindInput('inpFam2Name', 'fam2Name');
+    bindInput('inpDate', 'date');
+    bindInput('inpTime', 'time');
+    bindInput('inpVenue', 'venue');
+    bindInput('inpAddress', 'address');
+    bindInput('chkShowIban', 'showIban', true);
+    bindInput('inpIbanHolder', 'ibanHolder');
+    bindInput('inpIbanCode', 'ibanCode');
+
+    document.getElementById('inpCustomUrl').addEventListener('input', e => {
+      state.customPhotoUrl = e.target.value.trim();
+      renderDrawerLists();
+      syncAllUI();
+    });
+    document.getElementById('rngScrim').addEventListener('input', e => {
+      state.scrimOpacity = Number(e.target.value);
+      document.getElementById('scrimValText').textContent = `${state.scrimOpacity}%`;
+      syncAllUI();
+    });
+    document.getElementById('rngFocusY').addEventListener('input', e => {
+      state.focusY = Number(e.target.value);
+      document.getElementById('focusYValText').textContent = `${state.focusY}%`;
+      syncAllUI();
+    });
+
+    document.getElementById('uploadPhotoBtn').addEventListener('click', () => document.getElementById('localWatchPhotoInput').click());
+    document.getElementById('localWatchPhotoInput').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f && f.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customPhotoUrl = ev.target.result;
+          renderDrawerLists();
+          syncAllUI();
+          showToast('Özel fotoğraf yüklendi 📷');
+        };
+        reader.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    // .ICS Takvim İndir
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const start = new Date(`${state.date}T${state.time || '19:30'}:00`);
+      const end = new Date(start.getTime() + 4 * 3600000);
+      const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Muhur ve Iz//Mekanik Cep Saati Davetiye//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${state.names} - ${state.overline}`,
+        `LOCATION:${state.venue}, ${state.address}`,
+        `DESCRIPTION:${state.message}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Saat-Davetiye.ics`;
+      a.click();
+      showToast('Takvim dosyası (.ics) indirildi 📅');
+    });
+
+    // IBAN Kopyala
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = state.ibanCode.trim();
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      HorologyAudioEngine.playSoftChime();
+      showToast('IBAN panoya kopyalandı 📋');
+    });
+
+    // LCV & Anı Defteri
+    document.getElementById('horologyRsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpName').value.trim();
+      const status = document.getElementById('rsvpStatus').value;
+      const guests = document.getElementById('rsvpGuests').value;
+      const message = document.getElementById('rsvpMsg').value.trim();
+      if (!name || !message) return;
+
+      state.guestbook.unshift({ name, status, guests, message });
+      syncAllUI();
+      e.target.reset();
+      HorologyAudioEngine.playSoftChime();
+      showToast(`✦ Teşekkürler ${name}, yanıtınız kaydedildi!`);
+    });
+
+    // Misafir Gör & Sıfırla & Hazır Davetiye HTML İndir
+    document.getElementById('enterGuestViewBtn').addEventListener('click', () => {
+      drawerBackdrop.classList.remove('is-open');
+      document.body.classList.add('guest-view-active');
+      showToast('Misafir görünümü aktif');
+    });
+    document.getElementById('exitGuestViewBtn').addEventListener('click', () => {
+      document.body.classList.remove('guest-view-active');
+    });
+    document.getElementById('resetHorologyBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      hydrateInputs();
+      renderDrawerLists();
+      syncAllUI();
+      showToast('Varsayılana sıfırlandı ⟲');
+    });
+    document.getElementById('exportGuestHtmlBtn').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.add('guest-view-active');
+      const exitBar = clone.querySelector('#exitGuestBar');
+      if (exitBar) exitBar.remove();
+
+      const inject = clone.ownerDocument.createElement('script');
+      inject.textContent = `try { localStorage.setItem('${STORAGE_KEY}', ${JSON.stringify(JSON.stringify(state))}); } catch(e) {}`;
+      clone.querySelector('head').appendChild(inject);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([htmlOut], { type: 'text/html;charset=utf-8' }));
+      a.download = `${state.names.replace(/\s+/g, '-')}-Cep-Saati-Davetiye.html`;
+      a.click();
+      showToast('Hazır Davetiye HTML dosyası indirildi ⬇️');
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('horologyToast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // Başlat
+    renderHorologyLoop();
+    hydrateInputs();
+    renderDrawerLists();
+    syncAllUI();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "applyBtn": "saveCloseDrawerBtn", "openBtn": "openDrawerBtn", "coverSlot": "cover", "eventType": false, "themeAttrs": ["data-tid", "data-pid", "data-emode"], "files": {"cover": "localWatchPhotoInput"}, "rsvp": {"form": "horologyRsvpForm", "name": "rsvpName", "status": "rsvpStatus", "count": "rsvpGuests", "note": "rsvpMsg", "wall": "guestbookWall"}, "hide": ["openDrawerBtn", "exitGuestViewBtn"], "hideSel": ["div:has(> .emode-pill)"], "titleIds": ["inpNames"], "metaIds": ["inpDate", "inpVenue"], "id": "cep-saati"};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>
