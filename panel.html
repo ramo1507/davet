@@ -46,12 +46,17 @@
     <div id="who" class="who hidden"><span id="whoEmail"></span><button id="logoutBtn" class="ghost" type="button">Çıkış</button></div>
   </header>
 
-  <section id="loginCard" class="card hidden">
-    <h2 style="font-size:24px">Giriş yap</h2>
-    <p class="meta">E-posta adresinizi yazın, size tek kullanımlık bir giriş linki gönderelim. Şifre gerekmez.</p>
-    <input id="email" type="email" autocomplete="email" placeholder="E-posta adresiniz">
-    <div class="row" style="margin-top:12px"><button id="sendBtn" type="button">Giriş linki gönder</button></div>
-    <div id="loginMsg" class="msg"></div>
+  <section id="loginCard" class="card hidden" style="max-width:440px">
+    <h2 style="font-size:24px">Giriş yap veya üye ol</h2>
+    <p class="meta">Davetiyelerini ve katılım yanıtlarını görmek için hesabınla gir.</p>
+    <div id="authBox"></div>
+  </section>
+
+  <section id="resetCard" class="card hidden" style="max-width:440px">
+    <h2 style="font-size:24px">Yeni şifre belirle</h2>
+    <input id="newPass" type="password" autocomplete="new-password" placeholder="Yeni şifre (en az 8 karakter)" style="width:100%;height:46px;padding:0 14px;border:1px solid #EAD3B8;border-radius:12px;font:inherit;margin-top:8px">
+    <div class="row" style="margin-top:12px"><button id="newPassBtn" type="button">Şifreyi kaydet</button></div>
+    <div id="resetMsg" class="msg"></div>
   </section>
 
   <section id="app" class="hidden">
@@ -80,23 +85,22 @@
 
   if (!A || !A.ready) { $('setupMsg').classList.remove('hidden'); return; }
 
-  function showLogin() { $('loginCard').classList.remove('hidden'); $('app').classList.add('hidden'); $('who').classList.add('hidden'); }
+  function showLogin() { mountLogin(); $('loginCard').classList.remove('hidden'); $('app').classList.add('hidden'); $('who').classList.add('hidden'); }
 
-  $('sendBtn').addEventListener('click', async () => {
-    const email = $('email').value.trim();
-    const msg = $('loginMsg');
-    if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Geçerli bir e-posta adresi yazın.'; msg.className = 'msg err'; return; }
-    $('sendBtn').disabled = true;
-    try {
-      await A.sendLink(email, location.href.split('#')[0]);
-      msg.className = 'msg';
-      msg.textContent = 'Giriş linki gönderildi. Mailinizi (gerekirse spam klasörünü) kontrol edin ve linke tıklayın.';
-    } catch (e) {
-      msg.className = 'msg err';
-      msg.textContent = 'Gönderilemedi: ' + (e.message || e);
-    }
-    $('sendBtn').disabled = false;
-  });
+  function mountLogin() { A.mountForm($('authBox'), { dark: false, redirectTo: location.href.split('#')[0], onDone: () => location.reload() }); }
+  async function resetFlow() {
+    let need = false; try { need = sessionStorage.getItem('davet_sifre_yenile') === '1'; } catch (e) {}
+    if (!need || !(await A.session())) return false;
+    $('resetCard').classList.remove('hidden');
+    $('newPassBtn').addEventListener('click', async () => {
+      const pw = $('newPass').value, m = $('resetMsg');
+      if (pw.length < 8) { m.textContent = 'Şifre en az 8 karakter olmalı.'; m.className = 'msg err'; return; }
+      try { await A.setPassword(pw); m.textContent = 'Şifren güncellendi.'; m.className = 'msg'; setTimeout(() => location.reload(), 900); }
+      catch (e) { m.textContent = e.message || 'Kaydedilemedi.'; m.className = 'msg err'; }
+    });
+    return true;
+  }
+
   $('logoutBtn').addEventListener('click', () => { A.signOut(); location.reload(); });
   A.onChange(() => location.reload());
 
@@ -195,7 +199,8 @@
   async function init() {
     const s = await A.session();
     if (!s) { showLogin(); return; }
-    $('whoEmail').textContent = s.email || '';
+    $('whoEmail').textContent = (s.name ? s.name + ' · ' : '') + (s.email || '');
+    if (await resetFlow()) { /* şifre formu üstte, liste altta devam eder */ }
     $('who').classList.remove('hidden');
     $('app').classList.remove('hidden');
     const list = $('list');

@@ -240,7 +240,7 @@
     ov.innerHTML = '<div style="width:100%;max-width:400px;max-height:92vh;overflow:auto;background:#1c1613;color:#f3ece4;border:1px solid #4a3f37;border-radius:18px;padding:20px">' +
       '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">' + (EDIT_ID ? 'Değişiklikleri kaydet' : 'Davetiyeni yayınla') + '</b><button type="button" id="dvClose" style="background:none;border:0;color:#bfae9c;font-size:22px;cursor:pointer">×</button></div>' +
       '<p style="font-size:12px;color:#bfae9c;margin:8px 0 0;line-height:1.5">Önce “Özelleştir” bölümünden isimleri, tarihi, fotoğrafları ve müziği düzenle. Sonra burada yayınla.</p>' +
-      '<div id="dvLogin"><input id="dvEmail" type="email" autocomplete="email" placeholder="E-posta adresin" style="' + inp + '"><button type="button" id="dvSend" style="' + pb + '">Giriş linki gönder</button><p style="font-size:11px;color:#bfae9c;margin:6px 0 0">Şifre yok. Mailine bir giriş linki gelir.</p></div>' +
+      '<div id="dvLogin"><div id="dvAuthBox"></div></div>' +
       '<div id="dvAuthed" hidden style="margin-top:12px;font-size:12px;color:#bfae9c;display:flex;justify-content:space-between;gap:8px"><span>Giriş: <b id="dvWho" style="color:#EAD39C"></b></span><button type="button" id="dvOut" style="background:none;border:0;color:#EAD39C;cursor:pointer;font-size:12px">Çıkış</button></div>' +
       '<div id="dvCodeWrap"><input id="dvCode" type="text" autocomplete="off" placeholder="Yayın kodun (yoksa boş bırak)" style="' + inp + '"></div>' +
       '<button type="button" id="dvGo" style="' + pb + '">' + (EDIT_ID ? 'Kaydet' : 'Davetiyemi yayınla') + '</button>' +
@@ -261,18 +261,20 @@
       if (!sbReady) { $('dvLogin').hidden = true; return; }
       var s = await AUTH.session();
       $('dvLogin').hidden = !!s; $('dvAuthed').hidden = !s;
-      if (s) $('dvWho').textContent = s.email || 'giriş yapıldı';
+      if (s) $('dvWho').textContent = s.name || s.email || 'giriş yapıldı';
     }
     if (sbReady) AUTH.onChange(refreshAuth);
-    $('dvSend').onclick = async function () {
-      var email = $('dvEmail').value.trim();
-      if (!/^\S+@\S+\.\S+$/.test(email)) { st('Geçerli bir e-posta adresi yaz.', true); return; }
-      try {
-        await AUTH.sendLink(email, new URL((location.pathname.indexOf('/ornek/') >= 0 ? '../' : '') + 'panel.html', location.href).href);
-        st(email + ' adresine giriş linki gönderildi. Maildeki linke tıkla, sonra bu sekmeye dön (bu sekmeyi kapatma, fotoğrafların kaybolmasın).');
-        var iv = setInterval(async function () { if (await AUTH.session()) { clearInterval(iv); refreshAuth(); st('Giriş yapıldı. Şimdi yayınlayabilirsin.'); } }, 2000);
-      } catch (e) { st('Giriş linki gönderilemedi: ' + (e.message || e), true); }
-    };
+    if (sbReady && AUTH.mountForm) {
+      AUTH.mountForm($('dvAuthBox'), {
+        dark: true,
+        redirectTo: new URL((location.pathname.indexOf('/ornek/') >= 0 ? '../' : '') + 'panel.html', location.href).href,
+        onDone: function () { refreshAuth(); st('Giriş yapıldı. Şimdi yayınlayabilirsin.'); },
+        onLink: function () {
+          st('Giriş linki gönderildi. Maildeki linke tıkla, sonra bu sekmeye dön (bu sekmeyi kapatma, fotoğrafların kaybolmasın).');
+          var iv = setInterval(async function () { if (await AUTH.session()) { clearInterval(iv); refreshAuth(); st('Giriş yapıldı. Şimdi yayınlayabilirsin.'); } }, 2000);
+        }
+      });
+    }
     $('dvOut').onclick = function () { AUTH.signOut(); refreshAuth(); };
     $('dvCopy').onclick = async function () {
       try { await navigator.clipboard.writeText($('dvLink').value); toast('Link kopyalandı'); } catch (e) { $('dvLink').select(); toast('Linki seçili hâlde kopyalayabilirsin'); }
