@@ -5,6 +5,17 @@
     for (var i = 0; i < el.childNodes.length; i++) if (el.childNodes[i].nodeType === 1) return false;
     return (el.textContent || '').trim().length > 0;
   }
+  function frameWidth(el) {
+    var p = el.parentElement;
+    while (p && p !== document.documentElement) {
+      var c = getComputedStyle(p);
+      if (/(hidden|clip|auto|scroll)/.test(c.overflowX) && p.clientWidth > 240) {
+        return (p.clientWidth - (parseFloat(c.paddingLeft) || 0) - (parseFloat(c.paddingRight) || 0)) * 0.9;
+      }
+      p = p.parentElement;
+    }
+    return document.documentElement.clientWidth * 0.9;
+  }
   function run() {
     if (running) return; running = true;
     try {
@@ -22,10 +33,9 @@
       }
       list.forEach(function (x) { if (x[1]) x[0].style.fontSize = x[1]; else x[0].style.removeProperty('font-size'); });
       list.forEach(function (x) {
-        var el = x[0], avail = el.clientWidth;
+        var el = x[0], avail = frameWidth(el);
         if (!avail) return;
         var cs = getComputedStyle(el);
-        avail -= (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
         var r = document.createRange(); r.selectNodeContents(el);
         var w = r.getBoundingClientRect().width;
         if (w > avail + 0.5 && avail > 0) {
