@@ -303,6 +303,56 @@
     };
   }
 
+  // ---------- etkinlik türü (Düğün / Nişan / Kına / Nikâh) ----------
+  var EVT = {
+    dugun: { n: 'Düğün', ceremony: 'Nikah Töreni', day: 'Düğün Günü', inv: 'Düğün Davetiyesi', bare: 'Nikah' },
+    nisan: { n: 'Nişan', ceremony: 'Nişan Töreni', day: 'Nişan Günü', inv: 'Nişan Davetiyesi', bare: 'Nişan' },
+    kina: { n: 'Kına', ceremony: 'Kına Gecesi', day: 'Kına Günü', inv: 'Kına Davetiyesi', bare: 'Kına' },
+    nikah: { n: 'Nikâh', ceremony: 'Nikâh Töreni', day: 'Nikâh Günü', inv: 'Nikâh Davetiyesi', bare: 'Nikâh' }
+  };
+  function evtText(str, T) {
+    return str
+      .replace(/(Nikah|Nikâh|Nişan|Kına|Düğün) Töreni/g, T.ceremony)
+      .replace(/(Düğün|Nişan|Kına|Nikah|Nikâh) Günü/g, T.day)
+      .replace(/(Düğün|Nişan|Kına|Nikah|Nikâh) Davetiyesi/g, T.inv)
+      .replace(/(Düğün|Nişan|Kına|Nikah|Nikâh) Gecesi/g, T.ceremony)
+      .replace(/(Düğün|Nişan|Kına|Nikâh) (Yemeği|Salonu|Fotoğrafı|Kapak Fotoğrafı)/g, function (m, w, x) { return T.n + ' ' + x; });
+  }
+  function applyEvent(key) {
+    var T = EVT[key]; if (!T) return;
+    drawerFields().forEach(function (el) {
+      if (el.id === 'dvEventType' || el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'range') return;
+      var v = evtText(el.value || '', T);
+      if (v !== el.value) { el.value = v; fire(el, 'input'); fire(el, 'change'); }
+    });
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) {
+      var p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.tagName) || p.closest('#dvModal,#' + A.drawer)) continue;
+      list.push(n);
+    }
+    list.forEach(function (n) {
+      var v = evtText(n.nodeValue, T);
+      if (v === n.nodeValue && /^\s*(Nikah|Nikâh|Nişan|Kına|Düğün)\s*$/.test(n.nodeValue)) v = n.nodeValue.replace(/(Nikah|Nikâh|Nişan|Kına|Düğün)/, T.bare);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    });
+    if (A.applyBtn && $(A.applyBtn) && MODE !== 'view') $(A.applyBtn).click();
+  }
+  function buildEventSelect() {
+    var d = $(A.drawer); if (!d || A.eventType === false || $('dvEventType')) return;
+    if (ATTRS.some(function (a) { return /ev/.test(a); })) return;
+    var first = d.querySelector('input:not([type=file]):not([type=button]), textarea, select'); if (!first) return;
+    var row = document.createElement('div');
+    row.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.14);font:600 12px system-ui,sans-serif';
+    var lb = document.createElement('label'); lb.setAttribute('for', 'dvEventType'); lb.textContent = 'Etkinlik türü'; lb.style.cssText = 'display:block;margin-bottom:6px;opacity:.85';
+    var sel = document.createElement('select'); sel.id = 'dvEventType';
+    sel.style.cssText = 'width:100%;padding:9px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:rgba(255,255,255,.92);color:#222;font:inherit';
+    Object.keys(EVT).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = EVT[k].n; sel.appendChild(o); });
+    sel.addEventListener('change', function () { if (!applying) applyEvent(sel.value); });
+    row.appendChild(lb); row.appendChild(sel);
+    var host = first.closest('div,section,label') || first; if (host.parentElement) host.parentElement.insertBefore(row, host); else d.prepend(row);
+    var want = QS.get('tur'); if (want && EVT[want]) { sel.value = want; setTimeout(function () { applyEvent(want); }, 300); }
+  }
+
   // ---------- başlat ----------
   async function init() {
     if (MODE === 'view') {
@@ -313,9 +363,11 @@
         var cfg = await rpc('get_invite', { p_id: VIEW_ID }, true);
         if (!cfg) { toast('Davetiye bulunamadı'); return; }
         await applyConfig(VIEW_ID, cfg);
+        if (cfg.fields && cfg.fields.dvEventType) applyEvent(cfg.fields.dvEventType);
         loadWishes(VIEW_ID);
       } catch (e) { toast('Davetiye yüklenemedi'); }
     } else if (!embedded) {
+      buildEventSelect();
       buildPublishUI();
       if (MODE === 'edit' && sbReady) {
         try {

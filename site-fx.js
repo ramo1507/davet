@@ -60,8 +60,7 @@
     { id: 'acik', tr: 'Açık ve zarif', en: 'Light & elegant', de: 'Hell & elegant' },
     { id: 'koyu', tr: 'Koyu ve gösterişli', en: 'Dark & dramatic', de: 'Dunkel & dramatisch' },
     { id: 'doga', tr: 'Doğa ve deniz', en: 'Nature & sea', de: 'Natur & Meer' },
-    { id: 'nostalji', tr: 'Nostaljik', en: 'Nostalgic', de: 'Nostalgisch' },
-    { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }
+    { id: 'nostalji', tr: 'Nostaljik', en: 'Nostalgic', de: 'Nostalgisch' }
   ];
   var TAGS = {
     'yaprak': 'doga', 'muhurlu-zarf': 'acik nostalji', 'davetiye': 'doga', 'nisan': 'nisan', 'sonsuz-iplik': 'acik', 'sakli-hatira': 'koyu',
@@ -70,12 +69,27 @@
   };
   var sec = document.getElementById('temalar');
   if (sec && cards.length) {
-    var grid = cards[0].parentNode, bar = document.createElement('div'), cur = 'all';
+    var grid = cards[0].parentNode, bar = document.createElement('div'), cur = 'all', ev = 'dugun';
+    var tabs = document.createElement('div'); tabs.style.cssText = 'display:flex;gap:8px;margin:0 0 10px';
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px';
-    grid.parentNode.insertBefore(bar, grid);
+    grid.parentNode.insertBefore(tabs, grid); grid.parentNode.insertBefore(bar, grid);
+    var EV = [{ id: 'dugun', tr: 'Düğün', en: 'Wedding', de: 'Hochzeit' }, { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }];
+    var hrefOf = function (a) { return a.getAttribute('href') || ''; };
+    cards.forEach(function (a) { a.setAttribute('data-h0', hrefOf(a)); });
     var tagOf = function (a) { var m = /([a-z-]+)\.html/.exec(a.getAttribute('href') || ''); return (m && TAGS[m[1]]) || ''; };
     var lg = function () { return (window.I18N && window.I18N.lang) || 'tr'; };
+    var paintTabs = function () {
+      tabs.textContent = '';
+      EV.forEach(function (f) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = f[lg()];
+        var on = f.id === ev;
+        b.style.cssText = 'height:42px;padding:0 24px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:2px solid ' + (on ? '#2B1B14' : '#EAD3B8') + ';background:' + (on ? '#2B1B14' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2B1B14');
+        b.addEventListener('click', function () { ev = f.id; cur = 'all'; paintTabs(); paint(); apply(); });
+        tabs.appendChild(b);
+      });
+    };
     var paint = function () {
+      bar.style.display = ev === 'nisan' ? 'none' : 'flex';
       bar.textContent = '';
       FILTERS.forEach(function (f) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = f[lg()];
@@ -88,12 +102,15 @@
     var apply = function () {
       cards.forEach(function (a) {
         var show = cur === 'all' || (' ' + tagOf(a) + ' ').indexOf(' ' + cur + ' ') >= 0 || (cur === 'all');
-        if (a.getAttribute('href').indexOf('studyo') >= 0) show = cur === 'all';
+        var h0 = a.getAttribute('data-h0'), plain = /(studyo|davetiye)\.html/.test(h0);
+        if (h0.indexOf('studyo') >= 0) show = cur === 'all';
+        if (ev === 'nisan') { show = !plain; a.setAttribute('href', h0.indexOf('nisan.html') >= 0 ? h0 : h0 + '?tur=nisan'); a.style.order = h0.indexOf('nisan.html') >= 0 ? '-1' : ''; }
+        else { if (h0.indexOf('nisan.html') >= 0) show = false; a.setAttribute('href', h0); a.style.order = ''; }
         a.style.display = show ? '' : 'none';
       });
     };
-    paint(); apply();
-    window.FX_RERENDER = paint;
+    paintTabs(); paint(); apply();
+    window.FX_RERENDER = function () { paintTabs(); paint(); };
   }
 
   // 4) Kaydırınca beliren öğeler
