@@ -4,7 +4,7 @@
 (function () {
   var A = window.DAVET_ADAPTER;
   if (!A) return;
-  try { var fs = document.createElement('script'); fs.src = '../fit-names.js'; document.head.appendChild(fs); } catch (e) {}
+  try { var fs = document.createElement('script'); fs.src = '../fit-names.js'; document.head.appendChild(fs); var ms = document.createElement('script'); ms.src = '../muzik.js'; document.head.appendChild(ms); } catch (e) {}
   var AUTH = window.Auth || null;
   var sbReady = !!(AUTH && AUTH.ready);
   var SB = sbReady ? AUTH.url : '';
@@ -81,7 +81,7 @@
     var f = e.target.files && e.target.files[0];
     if (!f) return;
     if (slotByInput[e.target.id]) files[slotByInput[e.target.id]] = f;
-    else if (e.target.id === A.music) { song = f; songRemoved = false; }
+    else if (e.target.id === A.music) { song = f; songRemoved = false; window.DAVET_HAS_SONG = true; try { window.dispatchEvent(new Event('davet-song')); } catch (er) {} }
   }, true);
   if (ATTRS.length) {
     document.addEventListener('click', function (e) {
@@ -133,6 +133,7 @@
           jobs.push(urlToFile(base + slot + '.jpg' + q, slot + '.jpg').then(function (f) { setFile(A.files[slot], f); if (MODE === 'edit') files[slot] = { server: true }; }).catch(function () {}));
         }
       });
+      if (p.song) { window.DAVET_HAS_SONG = true; try { window.dispatchEvent(new Event('davet-song')); } catch (e) {} }
       if (p.song && A.music) {
         jobs.push(urlToFile(base + p.song + q, p.song).then(function (f) { setFile(A.music, f); if (MODE === 'edit') song = { server: true }; }).catch(function () {}));
       }
