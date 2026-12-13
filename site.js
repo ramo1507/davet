@@ -1,6 +1,6 @@
 // Sitenin değişebilir bilgileri. Yalnızca bu dosyayı düzenleyin.
 window.SITE = {
-  brand: "[MARKA ADI]",
+  brand: "Linkdavet",
   price: "699",
   priceFull: "699",
   whatsapp: "90XXXXXXXXXX",
