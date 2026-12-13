@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Yönetim</title>
+<style>
+:root{--bg:#FFF8EE;--card:#fff;--ink:#2B1B14;--mut:#6B5B52;--line:#F3DFC8;--acc:#C93E16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+.w{max-width:1000px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.m{color:var(--mut);font-size:12px}
+button{border:0;border-radius:9px;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--acc);color:#fff}button.g{background:#eadfd2;color:var(--ink)}
+input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;width:100%;max-width:300px}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.b{display:inline-block;padding:2px 8px;border-radius:99px;background:#fde7de;color:var(--acc);font-size:12px;font-weight:600}
+</style></head><body><div class="w">
+<h1>Yönetim</h1><div class="m" id="who"></div>
+<div id="login" class="c" style="max-width:420px;margin-top:16px"></div>
+<div id="app" hidden>
+<h2>Bekleyen ödeme bildirimleri <span class="b" id="nb">0</span></h2><div id="talep"></div>
+<h2>Üyeler</h2><input id="q" placeholder="Ara: ad veya e-posta"><div class="t c" style="margin-top:10px"><table><thead><tr><th>Ad</th><th>E-posta</th><th>Kalan hak</th><th>Davetiye</th><th>Kayıt</th><th></th></tr></thead><tbody id="uy"></tbody></table></div>
+</div><p id="err" class="m" style="color:#b00020"></p>
+<script src="config.js"></script><script src="auth.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},data=null;
+function mk(t,tx,cl){var n=document.createElement(t);if(tx!=null)n.textContent=tx;if(cl)n.className=cl;return n}
+function fmt(d){try{return new Date(d).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}}
+async function rpc(fn,a){var r=await fetch(Auth.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:await Auth.headers({'Content-Type':'application/json'}),body:JSON.stringify(a||{})});
+ if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||('rpc:'+r.status))}var t=await r.text();return t?JSON.parse(t):null}
+async function load(){
+ $('err').textContent='';
+ try{data=await rpc('admin_liste')}catch(e){ $('app').hidden=true; $('err').textContent=/not_admin/.test(e.message)?'Bu hesap yönetici değil.':('Hata: '+e.message); return}
+ $('app').hidden=false;draw();
+}
+function draw(){
+ var pend=data.talepler.filter(function(t){return t.durum==='beklemede'});$('nb').textContent=pend.length;
+ var bx=$('talep');bx.textContent='';
+ if(!pend.length)bx.appendChild(mk('div','Bekleyen bildirim yok.','m'));
+ pend.forEach(function(t){var c=mk('div',null,'c r'),l=mk('div');l.appendChild(mk('b',(t.ad||'(adsız)')+' — '+t.email));l.appendChild(mk('div','Bildirim: '+fmt(t.created_at),'m'));c.appendChild(l);
+  var a=mk('div');a.style.cssText='display:flex;gap:8px';
+  var ok=mk('button','Onayla (+1 hak)');ok.onclick=async function(){ok.disabled=true;try{await rpc('admin_onayla',{p_talep:t.id,p_adet:1});await load()}catch(e){$('err').textContent=e.message;ok.disabled=false}};
+  var no=mk('button','Reddet','g');no.onclick=async function(){no.disabled=true;try{await rpc('admin_reddet',{p_talep:t.id});await load()}catch(e){$('err').textContent=e.message;no.disabled=false}};
+  a.appendChild(ok);a.appendChild(no);c.appendChild(a);bx.appendChild(c)});
+ var q=($('q').value||'').toLowerCase(),tb=$('uy');tb.textContent='';
+ data.uyeler.filter(function(u){return !q||((u.ad||'')+' '+(u.email||'')).toLowerCase().indexOf(q)>=0}).forEach(function(u){
+  var tr=mk('tr');[u.ad||'—',u.email,String(u.kalan),String(u.davetiye),fmt(u.created_at)].forEach(function(x){tr.appendChild(mk('td',x))});
+  var td=mk('td'),b=mk('button','+1 hak ver','g');b.onclick=async function(){b.disabled=true;try{await rpc('admin_hak_ver',{p_user:u.id,p_adet:1});await load()}catch(e){$('err').textContent=e.message;b.disabled=false}};
+  td.appendChild(b);tr.appendChild(td);tb.appendChild(tr)});
+}
+$('q').oninput=function(){if(data)draw()};
+async function boot(){
+ if(!Auth.ready){$('err').textContent='Supabase ayarı yok.';return}
+ var s=await Auth.session();
+ if(!s){$('login').hidden=false;$('app').hidden=true;return}
+ $('login').hidden=true;$('who').textContent='Giriş: '+(s.email||'')+' ';
+ var o=mk('button','Çıkış','g');o.onclick=function(){Auth.signOut();location.reload()};$('who').appendChild(o);load();setInterval(function(){if(!document.hidden)load()},30000);
+}
+if(Auth.ready)Auth.mountForm($('login'),{onDone:boot,onLink:function(){},redirectTo:location.href});
+boot();
+})();
+</script></div></body></html>
