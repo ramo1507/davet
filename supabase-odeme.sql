@@ -1,6 +1,6 @@
 -- ÖDEME (IBAN) + YÖNETİCİ SİSTEMİ
 -- Supabase > SQL Editor'da bir kez çalıştırın. Tekrar çalıştırmak zararsızdır.
--- 1) Aşağıdaki YONETICI_EPOSTASI yerine kendi e-posta adresinizi yazın (siteye bu adresle üye olmuş olmalısınız).
+-- 1) Yönetici e-postası rmznkrts15@gmail.com olarak ayarlandı (siteye bu adresle üye olmuş olmalısınız).
 -- 2) Müşteriden ödeme istemek için en alttaki 'kodsuz' ayarını 'hayir' yapın.
 
 create table if not exists public.ayarlar (anahtar text primary key, deger text);
@@ -8,7 +8,7 @@ alter table public.ayarlar enable row level security;
 
 create table if not exists public.yoneticiler (email text primary key);
 alter table public.yoneticiler enable row level security;
-insert into public.yoneticiler (email) values ('YONETICI_EPOSTASI') on conflict do nothing;
+insert into public.yoneticiler (email) values ('rmznkrts15@gmail.com') on conflict do nothing;
 
 create table if not exists public.haklar (
   user_id uuid primary key,
