@@ -141,6 +141,9 @@
         jobs.push(urlToFile(base + p.song + q, p.song).then(function (f) { setFile(A.music, f); if (MODE === 'edit') song = { server: true }; }).catch(function () {}));
       }
       await Promise.all(jobs);
+      if (cfg.gallery && HK.gallery && HK.gallery.set) {
+        try { HK.gallery.set(cfg.gallery.map(function (g) { return { src: g.p ? base + g.p + q : g.s, caption: g.c, meta: g.m }; })); } catch (e) {}
+      }
       if (MODE === 'edit') themes = JSON.parse(JSON.stringify(TH));
       return p;
     } finally { applying = false; }
@@ -354,6 +357,20 @@
             photos.slots[slots[i]] = true;
           } else if (f && f.server) photos.slots[slots[i]] = true;
         }
+        var gallery = null;
+        if (HK.gallery && HK.gallery.get) {
+          var gi = HK.gallery.get() || [], mx = HK.gallery.max || 8;
+          gallery = []; var gn = 0;
+          for (var k = 0; k < gi.length && gallery.length < mx; k++) {
+            var it = gi[k], src = it.src || '';
+            if (/^data:image\/svg/.test(src) || (/^https?:/.test(src) && src.indexOf(SB) !== 0)) { gallery.push({ c: String(it.caption || '').slice(0, 200), m: it.meta || null, s: src }); continue; }
+            gn++; st('Galeri fotoğrafı yükleniyor (' + gn + ')...');
+            var gb = await (await fetch(src)).blob();
+            var gname = 'g' + gallery.length + '.jpg';
+            await upload(publishId + '/' + gname, await compress(gb, 1200, 0.8));
+            gallery.push({ c: String(it.caption || '').slice(0, 200), m: it.meta || null, p: gname });
+          }
+        }
         if (song && !song.server) {
           if (song.size > 8 * 1024 * 1024) throw new Error('Şarkı dosyası 8 MB’ı geçemez.');
           st('Şarkı yükleniyor...');
@@ -365,7 +382,7 @@
         var fields = {};
         drawerFields().forEach(function (el) { fields[el.id] = el.type === 'checkbox' ? (el.checked ? '__on' : '__off') : el.value; });
         var gv = function (id) { var e = $(id); return e ? (e.value || '').trim() : ''; };
-        var cfg = { v: 2, snap: (HK.snapshot ? HK.snapshot() : undefined), template: A.id, fields: fields, theme: themes[ATTRS[0]] || null, themes: themes, photos: photos, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
+        var cfg = { v: 2, snap: (HK.snapshot ? HK.snapshot() : undefined), template: A.id, fields: fields, theme: themes[ATTRS[0]] || null, themes: themes, photos: photos, gallery: gallery || undefined, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
         st('Davetiye kaydediliyor...');
         if (EDIT_ID) await rpc('update_invite', { p_id: publishId, p_config: cfg });
         else await rpc('publish_invite', { p_code: code, p_id: publishId, p_config: cfg });
