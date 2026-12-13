@@ -464,7 +464,7 @@
         if (HK.view) { try { HK.view(); } catch (e) {} }
         if (!embedded) {
           var bs = document.createElement('a'); bs.href = '../index.html'; bs.target = '_blank'; bs.rel = 'noopener';
-          bs.textContent = ((window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.MARKA) || 'Linkdavet') + ' ile hazırlandı';
+          bs.textContent = 'linkdavet.com ile hazırlandı';
           bs.style.cssText = 'position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,14,12,.55);padding:5px 10px;border-radius:99px;text-decoration:none;opacity:.7;white-space:nowrap;backdrop-filter:blur(4px)';
           document.body.appendChild(bs);
         }

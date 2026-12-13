@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('frame.html?u='+encodeURIComponent(''+location.pathname.split('/').pop()+location.search));</script>
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('frame.html?u='+encodeURIComponent(''+location.pathname.split('/').pop()+location.search));</script>
 <meta charset="utf-8"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>window.__files = {}; window.__songFile = null;</script>
@@ -2704,7 +2704,7 @@
 
     if (VIEW_ID && !(self !== top && !/[?&]fr=1/.test(location.search))) {
       const bs = document.createElement('a'); bs.href = 'index.html'; bs.target = '_blank'; bs.rel = 'noopener';
-      bs.textContent = 'Linkdavet ile hazırlandı';
+      bs.textContent = 'linkdavet.com ile hazırlandı';
       bs.style.cssText = 'position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,14,12,.55);padding:5px 10px;border-radius:99px;text-decoration:none;opacity:.7;white-space:nowrap';
       document.body.appendChild(bs);
     }
@@ -2717,8 +2717,8 @@
       const body = {
         invite_id: VIEW_ID,
         name: name.slice(0, 80),
-        status: document.getElementById('guestStatus').value,
-        guests: parseInt(document.getElementById('guestCount').value, 10) || 1,
+        status: (/katılam|katilam|gelemem|hayır|hayir|no/i.test(document.getElementById('guestStatus').value) ? 'Katılamıyorum' : 'Katılıyorum'),
+        guests: Math.max(0, Math.min(100, parseInt(document.getElementById('guestCount').value, 10) || 1)),
         wish: document.getElementById('guestWish').value.trim().slice(0, 500)
       };
       try {
@@ -2727,7 +2727,7 @@
           headers: { apikey: AUTH.key, Authorization: 'Bearer ' + AUTH.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
           body: JSON.stringify(body)
         });
-        if (!r.ok) showToast('Yanıtınız kaydedilemedi, lütfen tekrar deneyin');
+        if (!r.ok) { let t=''; try{ t=(await r.json()).message||''; }catch(_){} console.warn('rsvp',r.status,t); showToast('Yanıtınız kaydedilemedi (' + r.status + '). ' + t); }
       } catch (e) { showToast('Yanıtınız kaydedilemedi, lütfen tekrar deneyin'); }
     }, true);
 
