@@ -21,9 +21,11 @@
     fr.addEventListener('load', function () { setTimeout(function () { wrap.style.opacity = '1'; }, 400); });
   }
   var cards = Array.prototype.slice.call(document.querySelectorAll('#temalar a[href]'));
-  if ('IntersectionObserver' in window) {
+  var conn = navigator.connection || {};
+  var heavy = innerWidth < 820 || conn.saveData || /2g/.test(conn.effectiveType || '');
+  if (!heavy && 'IntersectionObserver' in window) {
     var q = [], busy = 0;
-    var next = function () { while (busy < 2 && q.length) { busy++; var c = q.shift(); mountPreview(c); setTimeout(function () { busy--; next(); }, 1200); } };
+    var next = function () { while (busy < 1 && q.length) { busy++; var c = q.shift(); mountPreview(c); setTimeout(function () { busy--; next(); }, 1500); } };
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); q.push(e.target); next(); } }); }, { rootMargin: '200px' });
     cards.forEach(function (c) { io.observe(c); });
   }

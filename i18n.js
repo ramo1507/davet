@@ -141,7 +141,16 @@
       n.nodeValue = lead + (lang === 'en' ? EN[key] : lang === 'de' ? (DEd[key] != null ? DEd[key] : EN[key]) : key) + trail;
     });
   }
+  var deLoading = false;
+  function loadDe(cb) {
+    if (window.I18N_DE) { cb(); return; }
+    if (deLoading) return; deLoading = true;
+    var sc = document.createElement('script'); sc.src = 'i18n-de.js';
+    sc.onload = function () { deLoading = false; cb(); }; sc.onerror = function () { deLoading = false; window.I18N_DE = {}; cb(); };
+    document.head.appendChild(sc);
+  }
   function apply() {
+    if (lang === 'de' && !window.I18N_DE) { loadDe(apply); return; }
     document.documentElement.lang = lang;
     walk();
     document.querySelectorAll('[data-lang-btn]').forEach(function (b) {

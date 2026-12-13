@@ -130,7 +130,7 @@
     var box = $('quotes'); box.textContent = '';
     var Q = (window.I18N && window.I18N.quotes) || [];
     Q.forEach(function (q) {
-      var txt = L() === 'de' ? (window.I18N_DE_QUOTES[Q.indexOf(q)] || q.en) : en() ? q.en : q.tr;
+      var txt = L() === 'de' ? ((window.I18N_DE_QUOTES || [])[Q.indexOf(q)] || q.en) : en() ? q.en : q.tr;
       var row = document.createElement('div'); row.style.cssText = 'background:#FFF8EE;border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px';
       var tt = document.createElement('div'); tt.style.cssText = 'flex:1 1 260px;min-width:0;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.4'; tt.textContent = txt;
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t('Kopyala', 'Copy', 'Kopieren');
