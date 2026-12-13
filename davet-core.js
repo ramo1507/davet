@@ -485,5 +485,66 @@
       }
     }
   }
+
+  // ---- Haritada aç + Takvime ekle (şablonda yoksa eklenir) ----
+  function addActions() {
+    try {
+      if (window.__dvActs || (A.id === 'kart-davetiye' && false)) return; window.__dvActs = 1;
+      var html = document.documentElement.innerHTML;
+      var needMap = !/maps\/search|maps\/dir|api=1&(amp;)?query/.test(html);
+      var needCal = !/VCALENDAR|calendar\.google\.com/.test(html);
+      if (!needMap && !needCal) return;
+      var ids = A.metaIds || [];
+      var dateEl = ids[0] && $(ids[0]), venEl = ids[1] && $(ids[1]);
+      var MON = { ocak:1, subat:2, şubat:2, mart:3, nisan:4, mayis:5, mayıs:5, haziran:6, temmuz:7, agustos:8, ağustos:8, eylul:9, eylül:9, ekim:10, kasim:11, kasım:11, aralik:12, aralık:12,
+        january:1, february:2, march:3, april:4, may:5, june:6, july:7, august:8, september:9, october:10, november:11, december:12 };
+      function parseDate(t) {
+        t = (t || '').toLowerCase(); var y, m, d, hh = 18, mi = 0, x;
+        if ((x = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +x[1]; m = +x[2]; d = +x[3]; }
+        else if ((x = t.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/))) { d = +x[1]; m = +x[2]; y = +x[3]; }
+        else if ((x = t.match(/(\d{1,2})\s+([a-zçğıöşü]+)\.?,?\s+(\d{4})/)) && MON[x[2]]) { d = +x[1]; m = MON[x[2]]; y = +x[3]; }
+        else if ((x = t.match(/([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/)) && MON[x[1]]) { m = MON[x[1]]; d = +x[2]; y = +x[3]; }
+        else return null;
+        if ((x = t.match(/(\d{1,2})[:.](\d{2})(?!\d)/)) && +x[1] < 24 && !/\d{1,2}[.\/]\d{1,2}[.\/]\d{4}/.test(x[0])) { hh = +x[1]; mi = +x[2]; }
+        return { y: y, m: m, d: d, hh: hh, mi: mi };
+      }
+      var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      var stamp = function (o, addH) { var dt = new Date(Date.UTC(o.y, o.m - 1, o.d, o.hh + (addH || 0), o.mi)); return dt.getUTCFullYear() + p2(dt.getUTCMonth() + 1) + p2(dt.getUTCDate()) + 'T' + p2(dt.getUTCHours()) + p2(dt.getUTCMinutes()) + '00'; };
+      function info() {
+        var title = ((A.titleIds || []).map(function (i) { var e = $(i); return e ? (e.value || '').trim() : ''; }).filter(Boolean).join(' & ')) || document.title || 'Davetiye';
+        var dt = dateEl ? dateEl.value : '', vn = venEl ? (venEl.value || '').trim() : '';
+        if (!dateEl && $('dugunDate')) { dt = $('dugunDate').value + ' ' + ($('dugunTime') ? $('dugunTime').value : ''); vn = (($('dugunVenue') || {}).value || '') + ' ' + (($('dugunAddr') || {}).value || ''); }
+        if (dateEl && dateEl.type === 'date' && $('inpTime')) dt += ' ' + $('inpTime').value;
+        return { title: title, venue: vn.trim(), date: parseDate(dt) };
+      }
+      var wrap = document.createElement('div');
+      wrap.id = 'dvActions';
+      wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto;padding:0 12px;max-width:520px;position:relative;z-index:5';
+      var bcss = 'display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(160,120,60,.55);background:rgba(255,255,255,.92);color:#3a2a14;font:600 12px/1 system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)';
+      if (needMap) {
+        var a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = bcss; a.textContent = '📍 Google Haritalar’da aç';
+        a.addEventListener('click', function () { var v = info().venue; a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v || ''); });
+        a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info().venue || ''); wrap.appendChild(a);
+      }
+      if (needCal) {
+        var b = document.createElement('button'); b.type = 'button'; b.style.cssText = bcss; b.textContent = '📅 Takvime ekle';
+        b.addEventListener('click', function () {
+          var o = info(); if (!o.date) { toast('Tarih okunamadı; tarih alanını “14 Haziran 2027 18:00” biçiminde yazın'); return; }
+          var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//linkdavet.com//TR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@linkdavet.com', 'DTSTAMP:' + stamp({ y: 2000, m: 1, d: 1, hh: 0, mi: 0 }), 'DTSTART:' + stamp(o.date), 'DTEND:' + stamp(o.date, 4),
+            'SUMMARY:' + o.title.replace(/[,;\n]/g, ' '), 'LOCATION:' + o.venue.replace(/[,;\n]/g, ' '), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+          var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+          var l = document.createElement('a'); l.href = url; l.download = 'davetiye.ics'; document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          toast('Takvim dosyası indirildi');
+        });
+        wrap.appendChild(b);
+      }
+      var frs = Array.prototype.slice.call(document.querySelectorAll('iframe[src*="maps.google"], iframe[src*="google.com/maps"]'));
+      var fr = null; frs.forEach(function (f) { if (!fr && f.getBoundingClientRect().width > 50 && f.offsetParent) fr = f; });
+      if (fr && fr.parentElement) fr.parentElement.insertAdjacentElement('afterend', wrap);
+      else { wrap.style.cssText += ';position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:29;margin:0'; document.body.appendChild(wrap); }
+    } catch (e) {}
+  }
+  setTimeout(function () { if (!embedded || true) addActions(); }, 2200);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
