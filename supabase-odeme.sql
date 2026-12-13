@@ -100,14 +100,14 @@ begin
   if not public.is_admin() then raise exception 'not_admin'; end if;
   return jsonb_build_object(
     'talepler', coalesce((select jsonb_agg(t order by t.created_at desc) from (
-        select id, user_id, email, ad, durum, created_at from public.odeme_talepleri order by created_at desc limit 300) t), '[]'::jsonb),
+        select id, user_id, email, ad, durum, created_at, islem_at from public.odeme_talepleri order by created_at desc limit 300) t), '[]'::jsonb),
     'uyeler', coalesce((select jsonb_agg(u order by u.created_at desc) from (
         select a.id, a.email, coalesce(a.raw_user_meta_data ->> 'full_name', '') as ad, a.created_at, a.last_sign_in_at,
                coalesce(h.kalan, 0) as kalan, coalesce(h.toplam, 0) as toplam,
                (select count(*) from public.invitations i where i.owner = a.id) as davetiye
           from auth.users a left join public.haklar h on h.user_id = a.id order by a.created_at desc limit 1000) u), '[]'::jsonb),
     'davetiyeler', coalesce((select jsonb_agg(d order by d.created_at desc) from (
-        select id, owner, config ->> 'title' as baslik, config ->> 'page' as sayfa, created_at from public.invitations order by created_at desc limit 1000) d), '[]'::jsonb));
+        select id, owner, config ->> 'title' as baslik, config ->> 'template' as sayfa, created_at from public.invitations order by created_at desc limit 1000) d), '[]'::jsonb));
 end $$;
 
 create or replace function public.admin_onayla(p_talep bigint, p_adet int default 1) returns void
