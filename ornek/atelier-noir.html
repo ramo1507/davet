@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Noir &amp; Champagne — Dijital Davetiye Stüdyosu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --alabaster: #f7f3ec;
+    --alabaster-card: #fffdf9;
+    --espresso: #1e1412;
+    --burgundy: #4a1c24;
+    --champagne: #c89d54;
+    --champagne-soft: #e7cfa0;
+    --ink: #231816;
+    --muted: #6e5c57;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(160deg, #160f0e 0%, #241715 55%, #120c0b 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-serif-ed { font-family: 'Cormorant Garamond', serif; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  /* Açılış Işık & Çizgi Sahnesi */
+  .intro-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: radial-gradient(circle at 50% 35%, #341a1f 0%, #19100f 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+  }
+
+  .intro-curtain.is-dismissed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-frame {
+    width: 100%;
+    max-width: 420px;
+    background: var(--alabaster);
+    border: 1px solid rgba(200, 157, 84, 0.55);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    animation: floatIn 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Davetiye Kağıdı */
+  .invitation-sheet {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--alabaster);
+    border-radius: 28px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(231, 207, 160, 0.25);
+    overflow: hidden;
+  }
+
+  body.is-published .invitation-sheet {
+    max-width: 600px;
+  }
+
+  .ed-card {
+    background: var(--alabaster-card);
+    border: 1px solid rgba(74, 28, 36, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(30, 20, 18, 0.04);
+  }
+
+  .studio-input {
+    width: 100%;
+    background: #140e0d;
+    border: 1px solid rgba(231, 207, 160, 0.25);
+    border-radius: 10px;
+    padding: 9px 12px;
+    color: #f7f3ec;
+    font-size: 0.82rem;
+    outline: none;
+  }
+
+  .studio-input:focus {
+    border-color: var(--champagne);
+  }
+
+  /* Taslak Filigranı */
+  .draft-watermark {
+    position: fixed;
+    inset: -35%;
+    z-index: 41;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    transform: rotate(-24deg);
+    overflow: hidden;
+  }
+
+  .draft-watermark-line {
+    white-space: nowrap;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: rgba(122, 24, 38, 0.19);
+    padding: 20px 0;
+  }
+</style>
+</head>
+<body class="flex flex-col">
+
+  <!-- ÜST STÜDYO ÇUBUĞU -->
+  <header id="studioHeader" class="bg-[#18100f]/95 text-[#f7f3ec] border-b border-amber-200/15 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-3 sticky top-0 z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#e7cfa0] to-[#b6893e] text-[#1e1412] flex items-center justify-center font-serif-ed font-bold text-lg shrink-0">
+        A
+      </div>
+      <div class="truncate">
+        <h1 class="text-xs sm:text-sm font-bold tracking-tight text-[#f7f3ec] truncate">
+          Atelier Noir &amp; Champagne — Dijital Davetiye Stüdyosu
+        </h1>
+        <p class="text-[10px] text-stone-400 hidden sm:block">Sıcak Alabaster &amp; Bordo Editoryal Tasarım • Zaman Çizelgesi, Harita, IBAN &amp; LCV</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="btnReplayIntro" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-[#e7cfa0] border border-amber-200/20 text-[11px] font-semibold items-center gap-1 cursor-pointer">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Girişi İzle</span>
+      </button>
+
+      <button type="button" id="btnOpenDrawer" class="px-3 py-1.5 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-[#e7cfa0] border border-amber-200/35 text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+        <span>Özelleştir</span>
+      </button>
+
+      <div id="memberBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#2a1c1a] border border-amber-200/25 text-xs text-[#e7cfa0]">
+        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+        <span id="memberNameText" class="font-semibold max-w-[100px] truncate"></span>
+      </div>
+
+      <button type="button" id="btnPublishFlow" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#ebd3a4] to-[#c89d54] text-[#1e1412] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer shadow">
+        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+        <span>Yayınla</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- YAYINLANDIKTAN SONRA FİNAL PAYLAŞIM ÇUBUĞU -->
+  <div id="publishedTopBar" class="hidden bg-[#18100f] text-[#f7f3ec] border-b border-amber-200/20 px-4 py-2.5 sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 text-[11px] font-bold flex items-center gap-1.5">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        <span>YAYINLANDI • FİLİGRANSIZ FİNAL GÖRÜNÜM</span>
+      </span>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="flex items-center bg-[#100b0a] border border-amber-200/30 rounded-lg px-2.5 py-1 max-w-xs w-full sm:w-auto">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-[#e7cfa0] mr-1.5 shrink-0"></i>
+          <input type="text" id="finalUrlInput" readonly value="https://ateliernoir.tr/d/defne-bora" class="bg-transparent text-xs text-stone-200 focus:outline-none w-full font-mono">
+          <button type="button" id="btnCopyFinalUrl" class="ml-2 px-2 py-0.5 rounded bg-[#e7cfa0] text-[#1e1412] text-[11px] font-bold shrink-0 cursor-pointer">
+            Kopyala
+          </button>
+        </div>
+
+        <button type="button" id="btnBackToDraft" class="px-3 py-1.5 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-stone-200 border border-stone-700 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#e7cfa0]"></i>
+          <span>Düzenle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEKRARLANAN ÇAPRAZ "ÖRNEKTİR" TASLAK FİLİGRANI -->
+  <div id="draftWatermarkLayer" class="draft-watermark" aria-hidden="true">
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+    <div class="draft-watermark-line">ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR &nbsp;&nbsp;&nbsp;&nbsp; ÖRNEKTİR</div>
+  </div>
+
+  <!-- AÇILIŞ SAHNESİ -->
+  <div id="introCurtain" class="intro-curtain">
+    <div class="intro-frame space-y-5">
+      <div class="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#6e5c57]">
+        ATELIER NOIR &amp; CHAMPAGNE
+      </div>
+
+      <!-- Özel Geometrik Şampanya & Kemer Svg -->
+      <svg viewBox="0 0 120 72" class="w-24 h-14 mx-auto" fill="none">
+        <path d="M20 62 C20 26 100 26 100 62" stroke="#4a1c24" stroke-width="1.5"/>
+        <path d="M32 62 C32 36 88 36 88 62" stroke="#c89d54" stroke-width="1.2"/>
+        <circle cx="60" cy="34" r="5" stroke="#c89d54" stroke-width="1.4"/>
+      </svg>
+
+      <div>
+        <div id="introHeading" class="text-[11px] tracking-[0.22em] uppercase text-[#4a1c24] font-semibold">
+          DÜĞÜN DAVETİYESİ
+        </div>
+        <h2 id="introCoupleTitle" class="font-serif-ed text-4xl sm:text-5xl font-semibold text-[#1e1412] mt-1">
+          Defne &amp; Bora
+        </h2>
+        <p id="introDateSub" class="font-serif-ed italic text-lg text-[#6e5c57] mt-1">
+          18 Temmuz 2027 • Alaçatı
+        </p>
+      </div>
+
+      <button type="button" id="btnEnterInvitation" class="w-full py-3.5 px-5 rounded-full bg-[#4a1c24] hover:bg-[#5e242e] text-[#f7f3ec] text-xs font-bold tracking-[0.18em] uppercase transition cursor-pointer shadow-lg">
+        Davetiyeyi Aç
+      </button>
+    </div>
+  </div>
+
+  <!-- ÖZELLEŞTİRME ÇEKMECESİ -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 bg-black/70 z-50"></div>
+  <aside id="customizerDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#1b1211] text-[#f7f3ec] border-l border-amber-200/20 shadow-2xl p-5 overflow-y-auto space-y-5">
+    <div class="flex items-center justify-between border-b border-stone-800 pb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#e7cfa0]"></i>
+        <h2 class="text-sm font-bold text-[#e7cfa0]">Davetiye Özelleştirme</h2>
+      </div>
+      <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-stone-300 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="space-y-3">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#e7cfa0]">Çift &amp; Tören Bilgileri</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-stone-400 mb-1">Gelin Adı</label>
+          <input type="text" id="inpBride" value="Defne" class="studio-input">
+        </div>
+        <div>
+          <label class="block text-[10px] text-stone-400 mb-1">Damat Adı</label>
+          <input type="text" id="inpGroom" value="Bora" class="studio-input">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">Davet Metni</label>
+        <textarea id="inpInviteNote" rows="3" class="studio-input">Hayatımızın en anlamlı gününde, şampanya kadehlerimizi ve mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan mutluluk duyarız.</textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-stone-400 mb-1">Tarih</label>
+          <input type="date" id="inpDate" value="2027-07-18" class="studio-input">
+        </div>
+        <div>
+          <label class="block text-[10px] text-stone-400 mb-1">Saat</label>
+          <input type="time" id="inpTime" value="18:30" class="studio-input">
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-3 pt-3 border-t border-stone-800">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#e7cfa0]">Fotoğraf, Mekan &amp; IBAN</div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">Çift Fotoğrafı Yükle</label>
+        <input type="file" id="inpCouplePhotoFile" accept="image/*" class="studio-input text-[11px] cursor-pointer">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">Mekan Adı</label>
+        <input type="text" id="inpVenue" value="Taş Avlu Konağı — Zeytinlik Bahçe" class="studio-input">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">Adres &amp; Harita Sorgusu</label>
+        <input type="text" id="inpAddress" value="Hacı Memiş Mah. 1018 Sok. No:14, Alaçatı / Çeşme" class="studio-input">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">Alıcı Ad Soyad</label>
+        <input type="text" id="inpAccountHolder" value="Defne Aksoy &amp; Bora Demir" class="studio-input">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-stone-400 mb-1">IBAN Numarası</label>
+        <input type="text" id="inpIban" value="TR91 0006 2000 5810 0006 4921 18" class="studio-input font-mono">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ANA EDİTORYAL DAVETİYE İÇERİĞİ -->
+  <main class="flex-1 py-6 px-3 sm:px-5">
+    <article class="invitation-sheet">
+
+      <!-- Üst Bordo Şerit & Hero -->
+      <section class="bg-[#4a1c24] text-[#f7f3ec] px-6 py-10 text-center space-y-5">
+        <div class="text-[11px] tracking-[0.28em] uppercase text-[#e7cfa0]">
+          DÜĞÜN TÖRENİNE DAVET
+        </div>
+
+        <h2 id="viewCoupleNames" class="font-serif-ed text-5xl sm:text-6xl font-semibold leading-tight">
+          Defne <span class="italic font-normal text-[#e7cfa0]">&amp;</span> Bora
+        </h2>
+
+        <p id="viewInviteNote" class="font-serif-ed italic text-lg sm:text-xl text-stone-200/95 max-w-md mx-auto leading-relaxed">
+          Hayatımızın en anlamlı gününde, şampanya kadehlerimizi ve mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan mutluluk duyarız.
+        </p>
+
+        <div class="inline-block px-4 py-1.5 rounded-full border border-[#e7cfa0]/40 bg-black/20 text-xs tracking-[0.16em] uppercase text-[#e7cfa0]" id="viewDateBadge">
+          18 TEMMUZ 2027 • 18:30
+        </div>
+      </section>
+
+      <!-- Çift Fotoğrafı & Canlı Geri Sayım -->
+      <section class="px-5 sm:px-7 py-7 space-y-6">
+        <div class="ed-card p-4 text-center space-y-3">
+          <div class="w-44 h-52 mx-auto rounded-2xl overflow-hidden border border-[#c89d54]/45 bg-[#efe8da] flex items-center justify-center">
+            <img id="viewCouplePhoto" src="" alt="Çift Fotoğrafı" class="hidden w-full h-full object-cover">
+            <div id="viewPhotoPlaceholder" class="p-4 text-center space-y-2">
+              <svg viewBox="0 0 80 60" class="w-14 h-11 mx-auto" fill="none">
+                <rect x="10" y="10" width="60" height="40" rx="8" stroke="#4a1c24" stroke-width="1.5"/>
+                <circle cx="30" cy="25" r="5" stroke="#c89d54" stroke-width="1.5"/>
+                <path d="M18 44 L36 30 L50 40 L60 32 L68 44" stroke="#4a1c24" stroke-width="1.5"/>
+              </svg>
+              <div class="font-serif-ed italic text-sm text-[#6e5c57]">Çift fotoğrafı eklemek için Özelleştir panelini kullanın</div>
+            </div>
+          </div>
+          <div id="viewCoupleCaption" class="font-serif-ed italic text-lg text-[#4a1c24]">
+            Defne &amp; Bora — Birlikte Yeni Bir Sayfa
+          </div>
+        </div>
+
+        <!-- Geri Sayım -->
+        <div class="ed-card p-5 text-center space-y-3">
+          <div class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#6e5c57]">
+            BÜYÜK GÜNE KALAN SÜRE
+          </div>
+          <div class="grid grid-cols-4 gap-2 tabular-nums">
+            <div class="bg-[#f7f3ec] rounded-xl py-2.5 px-1 border border-[#4a1c24]/10">
+              <span id="cdDays" class="font-serif-ed text-2xl font-bold text-[#4a1c24] block">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-[#6e5c57]">Gün</span>
+            </div>
+            <div class="bg-[#f7f3ec] rounded-xl py-2.5 px-1 border border-[#4a1c24]/10">
+              <span id="cdHours" class="font-serif-ed text-2xl font-bold text-[#4a1c24] block">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-[#6e5c57]">Saat</span>
+            </div>
+            <div class="bg-[#f7f3ec] rounded-xl py-2.5 px-1 border border-[#4a1c24]/10">
+              <span id="cdMins" class="font-serif-ed text-2xl font-bold text-[#4a1c24] block">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-[#6e5c57]">Dakika</span>
+            </div>
+            <div class="bg-[#f7f3ec] rounded-xl py-2.5 px-1 border border-[#4a1c24]/10">
+              <span id="cdSecs" class="font-serif-ed text-2xl font-bold text-[#4a1c24] block">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-[#6e5c57]">Saniye</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- İnteraktif Akşam Zaman Çizelgesi -->
+        <div class="ed-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-ed text-2xl font-semibold text-[#1e1412]">Akşam Akışı</h3>
+            <span class="text-[11px] text-[#6e5c57]">Adıma dokunun</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" data-note="Zeytinlik avluda karşılama kokteyli ve akustik müzik" class="timeline-item-btn w-full text-left p-3 rounded-xl bg-[#f7f3ec] hover:bg-[#efe8da] border border-[#c89d54]/35 flex items-center justify-between cursor-pointer">
+              <div>
+                <span class="text-xs font-bold text-[#4a1c24]">18:30 • Karşılama &amp; Şampanya</span>
+                <p id="timelineDetailText" class="text-[11px] text-[#6e5c57] mt-0.5">Zeytinlik avluda karşılama kokteyli ve akustik müzik</p>
+              </div>
+              <i data-lucide="wine" class="w-4 h-4 text-[#c89d54] shrink-0"></i>
+            </button>
+
+            <button type="button" data-note="Açık hava taş kürsüde nikah merasimi" class="timeline-item-btn w-full text-left p-3 rounded-xl bg-[#f7f3ec] hover:bg-[#efe8da] border border-[#4a1c24]/10 flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold text-[#1e1412]">19:15 • Nikah Töreni</span>
+              <i data-lucide="heart" class="w-4 h-4 text-[#4a1c24] shrink-0"></i>
+            </button>
+
+            <button type="button" data-note="Akşam yemeği, ilk dans ve gece kutlaması" class="timeline-item-btn w-full text-left p-3 rounded-xl bg-[#f7f3ec] hover:bg-[#efe8da] border border-[#4a1c24]/10 flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-bold text-[#1e1412]">20:15 • Yemek &amp; Kutlama</span>
+              <i data-lucide="music" class="w-4 h-4 text-[#4a1c24] shrink-0"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mekan & Google Harita -->
+        <div class="ed-card p-5 space-y-3.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#4a1c24]"></i>
+            <h3 class="font-serif-ed text-2xl font-semibold text-[#1e1412]">Mekan &amp; Konum</h3>
+          </div>
+
+          <div>
+            <div id="viewVenueName" class="text-sm font-bold text-[#4a1c24]">Taş Avlu Konağı — Zeytinlik Bahçe</div>
+            <p id="viewVenueAddress" class="text-xs text-[#6e5c57] mt-0.5">Hacı Memiş Mah. 1018 Sok. No:14, Alaçatı / Çeşme</p>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-[#4a1c24]/15 h-44 bg-stone-200">
+            <iframe
+              id="viewMapFrame"
+              title="Mekan Haritası"
+              src="https://maps.google.com/maps?q=Alacati%20Cesme%20Izmir&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <a id="viewMapDirectionsLink" href="https://maps.google.com/?q=Alacati+Cesme+Izmir" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#4a1c24] hover:bg-[#5e242e] text-[#f7f3ec] text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 no-underline">
+            <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#e7cfa0]"></i>
+            <span>Yol Tarifi Al</span>
+          </a>
+        </div>
+
+        <!-- Tek Tıkla Kopyalanabilir IBAN Kartı -->
+        <div class="ed-card p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="wallet" class="w-4 h-4 text-[#4a1c24]"></i>
+            <h3 class="font-serif-ed text-2xl font-semibold text-[#1e1412]">Takı &amp; Hediye Kesesi</h3>
+          </div>
+          <p id="viewAccountHolder" class="text-xs font-semibold text-[#6e5c57]">Defne Aksoy &amp; Bora Demir</p>
+          <div class="bg-[#f7f3ec] border border-[#c89d54]/35 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <code id="viewIbanCode" class="text-xs font-mono font-bold text-[#1e1412] select-all">
+              TR91 0006 2000 5810 0006 4921 18
+            </code>
+          </div>
+          <button type="button" id="btnCopyIban" class="w-full py-2.5 px-4 rounded-xl bg-[#c89d54] hover:bg-[#b88c44] text-[#1e1412] text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyIbanText">IBAN Kopyala</span>
+          </button>
+        </div>
+
+        <!-- LCV Katılım Formu & Tebrik Defteri -->
+        <div class="ed-card p-5 space-y-4">
+          <div>
+            <h3 class="font-serif-ed text-2xl font-semibold text-[#1e1412]">LCV &amp; Tebrik Defteri</h3>
+            <p class="text-xs text-[#6e5c57]">Katılım durumunuzu ve dileklerinizi iletin.</p>
+          </div>
+
+          <form id="rsvpSubmitForm" class="space-y-3">
+            <input type="text" id="rsvpNameField" required placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f3ec] border border-[#4a1c24]/20 text-xs text-[#1e1412] focus:outline-none focus:border-[#4a1c24]">
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="rsvpStatusField" class="w-full px-3 py-2.5 rounded-xl bg-[#f7f3ec] border border-[#4a1c24]/20 text-xs text-[#1e1412] focus:outline-none focus:border-[#4a1c24]">
+                <option value="Katılıyorum">Katılıyorum</option>
+                <option value="Katılamıyorum">Katılamıyorum</option>
+              </select>
+              <select id="rsvpGuestField" class="w-full px-3 py-2.5 rounded-xl bg-[#f7f3ec] border border-[#4a1c24]/20 text-xs text-[#1e1412] focus:outline-none focus:border-[#4a1c24]">
+                <option value="1">1 Kişi</option>
+                <option value="2" selected>2 Kişi</option>
+                <option value="3">3 Kişi</option>
+              </select>
+            </div>
+
+            <textarea id="rsvpWishField" rows="2" required placeholder="Çiftimize tebrik mesajınız..." class="w-full px-3.5 py-2 rounded-xl bg-[#f7f3ec] border border-[#4a1c24]/20 text-xs text-[#1e1412] focus:outline-none focus:border-[#4a1c24]"></textarea>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#4a1c24] hover:bg-[#5e242e] text-[#f7f3ec] text-xs font-bold tracking-widest uppercase cursor-pointer">
+              Katılımı Gönder
+            </button>
+          </form>
+
+          <div id="guestbookList" class="space-y-2 pt-1"></div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ADIM 1: ÜYE GİRİŞİ / YENİ KAYIT MODALI -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1b1211] text-[#f7f3ec] border border-amber-200/30 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between border-b border-stone-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#e7cfa0] bg-amber-400/15 px-2 py-0.5 rounded">Adım 1 / 2 • Üyelik</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Yayınlamak İçin Giriş Yapın</h2>
+        </div>
+        <button type="button" id="btnCloseAuth" class="w-8 h-8 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-stone-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#120c0b] rounded-xl border border-stone-800">
+        <button type="button" id="tabLogin" class="py-2 rounded-lg bg-[#e7cfa0] text-[#1e1412] text-xs font-bold cursor-pointer">Üye Girişi</button>
+        <button type="button" id="tabRegister" class="py-2 rounded-lg text-stone-400 text-xs font-semibold cursor-pointer">Yeni Kayıt</button>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div id="registerFields" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-300 mb-1">Ad Soyad</label>
+            <input type="text" id="regFullName" placeholder="Örn: Defne Aksoy" class="studio-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-300 mb-1">Telefon</label>
+            <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" class="studio-input">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-300 mb-1">E-Posta</label>
+          <input type="email" id="authEmail" required placeholder="ornek@eposta.com" class="studio-input">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-300 mb-1">Şifre</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="studio-input">
+        </div>
+
+        <button type="submit" id="btnAuthContinue" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ebd3a4] to-[#c89d54] text-[#1e1412] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span>Devam Et &amp; Ödeme Ekranına Geç</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADIM 2: PAKET & ÖDEME MODALI -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#1b1211] text-[#f7f3ec] border border-amber-200/30 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between border-b border-stone-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-950 border border-emerald-700/60 px-2 py-0.5 rounded">Adım 2 / 2 • Ödeme</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Paket Seçimi &amp; Yayınlama</h2>
+        </div>
+        <button type="button" id="btnClosePayment" class="w-8 h-8 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-stone-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#120c0b] border border-stone-800 text-xs text-stone-300">
+        <span>Hesap: <strong id="payEmailLabel" class="text-[#e7cfa0]"></strong></span>
+        <button type="button" id="btnChangeAccount" class="text-amber-300 font-semibold underline cursor-pointer">Hesap Değiştir</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-pkg="standard" data-price="349" class="pkg-btn p-3 rounded-xl border border-stone-800 bg-[#120c0b] text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Standart</span>
+            <span class="text-sm font-extrabold text-[#e7cfa0]">349 ₺</span>
+          </div>
+          <p class="text-[11px] text-stone-400 mt-1">Filigransız tam ekran dijital davetiye.</p>
+        </button>
+
+        <button type="button" data-pkg="vip" data-price="549" class="pkg-btn active p-3 rounded-xl border-2 border-[#e7cfa0] bg-amber-400/10 text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">VIP + Özel Link</span>
+            <span class="text-sm font-extrabold text-[#e7cfa0]">549 ₺</span>
+          </div>
+          <p class="text-[11px] text-stone-300 mt-1">Filigransız final + Özel paylaşım linki + LCV.</p>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#120c0b] border border-stone-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-stone-300">İndirim Kuponu</label>
+          <span class="text-[10px] text-stone-400">Kupon: <strong class="font-mono text-[#e7cfa0]">YENI100</strong></span>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="inpCoupon" placeholder="Kupon kodu (YENI100)" class="studio-input uppercase font-mono">
+          <button type="button" id="btnApplyCoupon" class="px-4 py-2 rounded-lg bg-[#2a1c1a] hover:bg-[#382522] text-[#e7cfa0] text-xs font-bold shrink-0 cursor-pointer">
+            Uygula
+          </button>
+        </div>
+        <div id="couponStatus" class="hidden text-[11px] font-semibold"></div>
+      </div>
+
+      <form id="paymentForm" class="space-y-3">
+        <input type="text" id="cardHolder" required placeholder="Kart Üzerindeki Ad Soyad" class="studio-input">
+        <input type="text" id="cardNumber" required maxlength="19" placeholder="0000 0000 0000 0000" class="studio-input font-mono">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="cardExpiry" required maxlength="5" placeholder="AA/YY" class="studio-input font-mono">
+          <input type="text" id="cardCvc" required maxlength="4" placeholder="CVC" class="studio-input font-mono">
+        </div>
+
+        <div class="pt-2 border-t border-stone-800 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-stone-400">Ödenecek Tutar:</span>
+            <div>
+              <span id="strikeTotal" class="hidden text-xs text-stone-500 line-through mr-1.5">549 ₺</span>
+              <span id="finalTotal" class="text-base font-extrabold text-[#e7cfa0]">549 ₺</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#ebd3a4] to-[#c89d54] text-[#1e1412] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="payButtonLabel">549 ₺ Öde ve Filigranı Kaldır</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM KUTUSU -->
+  <div id="toastMsg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1b1211]/95 border border-[#e7cfa0] text-[#e7cfa0] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center">
+    Hazır
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  const state = {
+    isLoggedIn: false,
+    userEmail: '',
+    userName: '',
+    isPaid: false,
+    isPublished: false,
+    pkg: 'vip',
+    basePrice: 549,
+    discount: 0,
+
+    bride: 'Defne',
+    groom: 'Bora',
+    inviteNote: 'Hayatımızın en anlamlı gününde, şampanya kadehlerimizi ve mutluluğumuzu siz değerli sevdiklerimizle paylaşmaktan mutluluk duyarız.',
+    date: '2027-07-18',
+    time: '18:30',
+    photo: '',
+    venue: 'Taş Avlu Konağı — Zeytinlik Bahçe',
+    address: 'Hacı Memiş Mah. 1018 Sok. No:14, Alaçatı / Çeşme',
+    holder: 'Defne Aksoy & Bora Demir',
+    iban: 'TR91 0006 2000 5810 0006 4921 18',
+
+    guestbook: [
+      { name: 'Ece & Kaan Aksoy', status: 'Katılıyorum', guests: 2, wish: 'Bir ömür boyu mutluluklar dileriz!' }
+    ]
+  };
+
+  function showMsg(text) {
+    const el = document.getElementById('toastMsg');
+    el.textContent = text;
+    el.classList.remove('opacity-0');
+    setTimeout(() => el.classList.add('opacity-0'), 2600);
+  }
+
+  function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function slug(s) {
+    return (s || '')
+      .toLowerCase()
+      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+      .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Taslak modunda sağ tık koruması
+  document.addEventListener('contextmenu', (e) => {
+    if (!state.isPublished) {
+      e.preventDefault();
+      showMsg('Taslak modunda sağ tıklama kapalıdır.');
+    }
+  });
+
+  // Giriş perdesi
+  const introCurtain = document.getElementById('introCurtain');
+  document.getElementById('btnEnterInvitation').addEventListener('click', () => {
+    introCurtain.classList.add('is-dismissed');
+  });
+  if(!/[?&]d=/.test(location.search)&&(self===top||/fr=1/.test(location.search)))introCurtain.classList.add('is-dismissed');
+  document.getElementById('btnReplayIntro').addEventListener('click', () => {
+    introCurtain.classList.remove('is-dismissed');
+  });
+
+  // Zaman çizelgesi etkileşimi
+  document.querySelectorAll('.timeline-item-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.timeline-item-btn').forEach(b => {
+        b.classList.remove('border-[#c89d54]/60', 'bg-[#efe8da]');
+        b.classList.add('border-[#4a1c24]/10', 'bg-[#f7f3ec]');
+      });
+      btn.classList.add('border-[#c89d54]/60', 'bg-[#efe8da]');
+      btn.classList.remove('border-[#4a1c24]/10', 'bg-[#f7f3ec]');
+      document.getElementById('timelineDetailText').textContent = btn.getAttribute('data-note');
+    });
+  });
+
+  // Görünüm senkronizasyonu
+  function formatTrDate(dStr) {
+    const months = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const p = (dStr || '').split('-');
+    if (p.length !== 3) return dStr;
+    return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1]} ${p[0]}`;
+  }
+
+  function syncView() {
+    const pair = `${state.bride} & ${state.groom}`;
+    document.getElementById('introCoupleTitle').textContent = pair;
+    document.getElementById('introDateSub').textContent = `${formatTrDate(state.date)} • ${state.address.split('/').pop().trim()}`;
+    document.getElementById('viewCoupleNames').innerHTML =
+      `${esc(state.bride)} <span class="italic font-normal text-[#e7cfa0]">&amp;</span> ${esc(state.groom)}`;
+    document.getElementById('viewInviteNote').textContent = state.inviteNote;
+    document.getElementById('viewDateBadge').textContent = `${formatTrDate(state.date)} • ${state.time}`;
+    document.getElementById('viewCoupleCaption').textContent = `${pair} — Birlikte Yeni Bir Sayfa`;
+
+    const imgEl = document.getElementById('viewCouplePhoto');
+    const phEl = document.getElementById('viewPhotoPlaceholder');
+    if (state.photo) {
+      imgEl.src = state.photo;
+      imgEl.classList.remove('hidden');
+      phEl.classList.add('hidden');
+    } else {
+      imgEl.classList.add('hidden');
+      phEl.classList.remove('hidden');
+    }
+
+    document.getElementById('viewVenueName').textContent = state.venue;
+    document.getElementById('viewVenueAddress').textContent = state.address;
+    const q = encodeURIComponent(`${state.venue} ${state.address}`);
+    document.getElementById('viewMapFrame').src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+    document.getElementById('viewMapDirectionsLink').href = `https://maps.google.com/?q=${q}`;
+
+    document.getElementById('viewAccountHolder').textContent = state.holder;
+    document.getElementById('viewIbanCode').textContent = state.iban;
+  }
+
+  function tickCountdown() {
+    const target = new Date(`${state.date}T${state.time || '18:30'}:00`).getTime();
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  setInterval(tickCountdown, 1000);
+
+  // IBAN kopyala
+  document.getElementById('btnCopyIban').addEventListener('click', () => {
+    const clean = state.iban.replace(/\s+/g, '');
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyIbanText').textContent = 'Kopyalandı ✓';
+    showMsg('IBAN kopyalandı!');
+    setTimeout(() => {
+      document.getElementById('copyIbanText').textContent = 'IBAN Kopyala';
+    }, 2200);
+  });
+
+  // LCV & Tebrik Defteri
+  function renderGuestbook() {
+    const list = document.getElementById('guestbookList');
+    list.innerHTML = state.guestbook.map(g => `
+      <div class="p-3 rounded-xl bg-[#f7f3ec] border border-[#4a1c24]/10 text-xs space-y-0.5">
+        <div class="flex items-center justify-between font-bold text-[#1e1412]">
+          <span>${esc(g.name)}</span>
+          <span class="text-[11px] text-[#4a1c24]">${esc(g.status)}${g.status==='Tebrik notu'?'':' • '+g.guests+' Kişi'}</span>
+        </div>
+        <p class="font-serif-ed italic text-sm text-[#6e5c57]">“${esc(g.wish)}”</p>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('rsvpSubmitForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rsvpNameField').value.trim();
+    const status = document.getElementById('rsvpStatusField').value;
+    const guests = parseInt(document.getElementById('rsvpGuestField').value, 10) || 1;
+    const wish = document.getElementById('rsvpWishField').value.trim();
+    if (!name || !wish) return;
+
+    state.guestbook.unshift({ name, status, guests, wish });
+    renderGuestbook();
+    document.getElementById('rsvpNameField').value = '';
+    document.getElementById('rsvpWishField').value = '';
+    showMsg('Katılım bildiriminiz deftere eklendi!');
+  });
+
+  // Özelleştirme çekmecesi
+  const drawer = document.getElementById('customizerDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  function setDrawer(open) {
+    drawer.classList.toggle('hidden', !open);
+    backdrop.classList.toggle('hidden', !open);
+  }
+  document.getElementById('btnOpenDrawer').addEventListener('click', () => setDrawer(true));
+  document.getElementById('btnCloseDrawer').addEventListener('click', () => setDrawer(false));
+  backdrop.addEventListener('click', () => setDrawer(false));
+
+  const mapInputs = [
+    ['inpBride', 'bride'],
+    ['inpGroom', 'groom'],
+    ['inpInviteNote', 'inviteNote'],
+    ['inpDate', 'date'],
+    ['inpTime', 'time'],
+    ['inpVenue', 'venue'],
+    ['inpAddress', 'address'],
+    ['inpAccountHolder', 'holder'],
+    ['inpIban', 'iban']
+  ];
+  mapInputs.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      state[key] = e.target.value;
+      syncView();
+      tickCountdown();
+    });
+  });
+
+  document.getElementById('inpCouplePhotoFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.photo = ev.target.result;
+      syncView();
+      showMsg('Çift fotoğrafı eklendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Yayınla -> Üye Girişi / Kayıt -> Paket & Ödeme
+  const authModal = document.getElementById('authModal');
+  const paymentModal = document.getElementById('paymentModal');
+  let registerMode = false;
+
+  document.getElementById('btnPublishFlow').addEventListener('click', () => {
+    if (state.isPaid) {
+      activatePublished();
+      return;
+    }
+    if (!state.isLoggedIn) {
+      authModal.classList.remove('hidden');
+    } else {
+      openPayment();
+    }
+  });
+
+  document.getElementById('btnCloseAuth').addEventListener('click', () => authModal.classList.add('hidden'));
+  document.getElementById('btnClosePayment').addEventListener('click', () => paymentModal.classList.add('hidden'));
+
+  document.getElementById('tabLogin').addEventListener('click', () => {
+    registerMode = false;
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg bg-[#e7cfa0] text-[#1e1412] text-xs font-bold cursor-pointer';
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg text-stone-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.add('hidden');
+  });
+
+  document.getElementById('tabRegister').addEventListener('click', () => {
+    registerMode = true;
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg bg-[#e7cfa0] text-[#1e1412] text-xs font-bold cursor-pointer';
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg text-stone-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.remove('hidden');
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const fullName = document.getElementById('regFullName').value.trim();
+    if (!email) return;
+
+    state.isLoggedIn = true;
+    state.userEmail = email;
+    state.userName = registerMode && fullName ? fullName : email.split('@')[0];
+
+    const badge = document.getElementById('memberBadge');
+    document.getElementById('memberNameText').textContent = state.userName;
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+
+    authModal.classList.add('hidden');
+    openPayment();
+  });
+
+  document.getElementById('btnChangeAccount').addEventListener('click', () => {
+    paymentModal.classList.add('hidden');
+    authModal.classList.remove('hidden');
+  });
+
+  function openPayment() {
+    document.getElementById('payEmailLabel').textContent = state.userEmail;
+    updatePriceSummary();
+    paymentModal.classList.remove('hidden');
+  }
+
+  function updatePriceSummary() {
+    const total = Math.max(0, state.basePrice - state.discount);
+    const strike = document.getElementById('strikeTotal');
+    if (state.discount > 0) {
+      strike.textContent = `${state.basePrice} ₺`;
+      strike.classList.remove('hidden');
+    } else {
+      strike.classList.add('hidden');
+    }
+    document.getElementById('finalTotal').textContent = `${total} ₺`;
+    document.getElementById('payButtonLabel').textContent = `${total} ₺ Öde ve Filigranı Kaldır`;
+  }
+
+  document.querySelectorAll('.pkg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#e7cfa0]', 'bg-amber-400/10');
+        b.classList.add('border', 'border-stone-800', 'bg-[#120c0b]');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#e7cfa0]', 'bg-amber-400/10');
+      btn.classList.remove('border', 'border-stone-800', 'bg-[#120c0b]');
+      state.pkg = btn.getAttribute('data-pkg');
+      state.basePrice = parseInt(btn.getAttribute('data-price'), 10) || 349;
+      updatePriceSummary();
+    });
+  });
+
+  document.getElementById('btnApplyCoupon').addEventListener('click', () => {
+    const code = document.getElementById('inpCoupon').value.trim().toUpperCase();
+    const status = document.getElementById('couponStatus');
+    status.classList.remove('hidden');
+    if (code === 'YENI100') {
+      state.discount = 100;
+      status.textContent = '✓ YENI100 uygulandı: 100 ₺ indirim.';
+      status.className = 'text-[11px] font-semibold text-emerald-400';
+    } else {
+      state.discount = 0;
+      status.textContent = 'Geçersiz kupon. (Örnek: YENI100)';
+      status.className = 'text-[11px] font-semibold text-rose-400';
+    }
+    updatePriceSummary();
+  });
+
+  document.getElementById('cardNumber').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('cardExpiry').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+    e.target.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+  });
+
+  document.getElementById('paymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.isPaid = true;
+    paymentModal.classList.add('hidden');
+    activatePublished();
+    showMsg('Ödeme tamamlandı! Filigran kaldırıldı ve davetiye yayınlandı.');
+  });
+
+  function activatePublished() {
+    state.isPublished = true;
+    document.body.classList.add('is-published');
+    document.getElementById('draftWatermarkLayer').classList.add('hidden');
+    document.getElementById('studioHeader').classList.add('hidden');
+    document.getElementById('publishedTopBar').classList.remove('hidden');
+    document.getElementById('finalUrlInput').value =
+      `https://ateliernoir.tr/d/${slug(state.bride || 'defne')}-${slug(state.groom || 'bora')}`;
+  }
+
+  document.getElementById('btnBackToDraft').addEventListener('click', () => {
+    state.isPublished = false;
+    document.body.classList.remove('is-published');
+    document.getElementById('publishedTopBar').classList.add('hidden');
+    document.getElementById('studioHeader').classList.remove('hidden');
+    showMsg('Düzenleme görünümüne dönüldü.');
+  });
+
+  document.getElementById('btnCopyFinalUrl').addEventListener('click', () => {
+    const inp = document.getElementById('finalUrlInput');
+    inp.select();
+    document.execCommand('copy');
+    showMsg('Paylaşım linki kopyalandı!');
+  });
+
+  syncView();
+  tickCountdown();
+  renderGuestbook();
+</script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawer", "openBtn": "btnOpenDrawer", "publishBtn": "btnPublishFlow", "coverSlot": "cover", "eventType": true, "files": {"cover": "inpCouplePhotoFile"}, "rsvp": {"form": "rsvpSubmitForm", "name": "rsvpNameField", "status": "rsvpStatusField", "count": "rsvpGuestField", "note": "rsvpWishField", "wall": "guestbookList"}, "stateWishes": {"arr": "guestbook", "render": "renderGuestbook"}, "hide": ["btnOpenDrawer", "studioHeader", "publishedTopBar", "memberBadge", "authModal", "paymentModal", "draftWatermarkLayer"], "titleIds": ["inpBride", "inpGroom"], "metaIds": ["inpDate", "inpVenue"], "id": "atelier-noir"};</script>
+<script>window.DAVET_HOOKS={wishes:function(w){state.guestbook=w.map(function(x){return{name:x.name,status:'Tebrik notu',guests:'',wish:x.wish}});renderGuestbook();},view:function(){activatePublished();}};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

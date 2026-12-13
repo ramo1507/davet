@@ -5,6 +5,7 @@
   var A = window.DAVET_ADAPTER;
   if (!A) return;
   try { var fs = document.createElement('script'); fs.src = '../fit-names.js'; document.head.appendChild(fs); var ms = document.createElement('script'); ms.src = '../muzik.js'; document.head.appendChild(ms); } catch (e) {}
+  var HK = window.DAVET_HOOKS || {};
   var AUTH = window.Auth || null;
   var sbReady = !!(AUTH && AUTH.ready);
   var SB = sbReady ? AUTH.url : '';
@@ -123,9 +124,11 @@
       var F = cfg.fields || {};
       Object.keys(F).forEach(function (fid) {
         var el = $(fid); if (!el) return;
+        if (el.type === 'checkbox') { el.checked = F[fid] === '__on'; fire(el, 'change'); return; }
         el.value = F[fid]; fire(el, 'input'); fire(el, 'change');
       });
       if (A.applyBtn && $(A.applyBtn)) $(A.applyBtn).click();
+      if (cfg.snap && HK.restore) { try { HK.restore(cfg.snap); } catch (e) {} }
       var p = cfg.photos || {}, q = p.v ? '?v=' + p.v : '';
       var jobs = [];
       Object.keys(p.slots || {}).forEach(function (slot) {
@@ -161,6 +164,7 @@
   var wishes = [], wallObs = null;
   function syncStateWishes() {
     var S = A.stateWishes; if (!S || MODE !== 'view') return;
+    if (HK.wishes) { try { HK.wishes(wishes); } catch (e) {} return; }
     try {
       var st = (0, eval)('state');
       st[S.arr] = wishes.map(function (w) { return { name: w.name, status: 'Tebrik notu', guests: '', note: w.wish }; });
@@ -231,6 +235,10 @@
     btn.textContent = EDIT_ID ? 'Kaydet' : 'Yayınla';
     btn.style.cssText = 'position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#EAD39C,#C5A059);color:#1c1410;font:700 13px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)';
     document.body.appendChild(btn);
+    if (A.publishBtn && $(A.publishBtn)) {
+      btn.style.display = 'none';
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#' + A.publishBtn)) { e.preventDefault(); e.stopImmediatePropagation(); btn.onclick(); } }, true);
+    }
 
     var ov = document.createElement('div');
     ov.id = 'dvModal'; ov.hidden = true;
@@ -243,6 +251,7 @@
       '<div id="dvLogin"><div id="dvAuthBox"></div></div>' +
       '<div id="dvAuthed" hidden style="margin-top:12px;font-size:12px;color:#bfae9c;display:flex;justify-content:space-between;gap:8px"><span>Giriş: <b id="dvWho" style="color:#EAD39C"></b></span><button type="button" id="dvOut" style="background:none;border:0;color:#EAD39C;cursor:pointer;font-size:12px">Çıkış</button></div>' +
       '<div id="dvCodeWrap"><input id="dvCode" type="text" autocomplete="off" placeholder="Yayın kodun (yoksa boş bırak)" style="' + inp + '"></div>' +
+      '<div id="dvPay" hidden style="margin-top:12px;border:1px solid #4a3f37;border-radius:12px;padding:14px;background:#241c18;font-size:13px;line-height:1.55"></div>' +
       '<button type="button" id="dvGo" style="' + pb + '">' + (EDIT_ID ? 'Kaydet' : 'Davetiyemi yayınla') + '</button>' +
       '<p id="dvStatus" style="font-size:12px;color:#d8cbbd;margin:10px 0 0;line-height:1.5"></p>' +
       '<div id="dvResult" hidden style="margin-top:8px"><input id="dvLink" readonly style="' + inp + ';margin-top:0"><button type="button" id="dvCopy" style="' + pb + '">Linki kopyala</button></div>' +
@@ -279,13 +288,59 @@
     $('dvCopy').onclick = async function () {
       try { await navigator.clipboard.writeText($('dvLink').value); toast('Link kopyalandı'); } catch (e) { $('dvLink').select(); toast('Linki seçili hâlde kopyalayabilirsin'); }
     };
+    var payTimer = null;
+    function stopPay() { if (payTimer) { clearInterval(payTimer); payTimer = null; } }
+    $('dvClose').addEventListener('click', stopPay);
+    function showPay(h) {
+      var O = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.ODEME) || {};
+      var box = $('dvPay'); box.hidden = false; box.textContent = '';
+      var mk = function (tag, css, text) { var n = document.createElement(tag); if (css) n.style.cssText = css; if (text) n.textContent = text; return n; };
+      var ok = !/^\[/.test(O.IBAN || '[');
+      box.appendChild(mk('div', 'font-weight:700;font-size:14px;color:#EAD39C', 'Ödeme: ' + (A.price || O.FIYAT || '699 TL (KDV dahil)')));
+      box.appendChild(mk('div', 'margin-top:6px;color:#d8cbbd', 'Davetiyeni yayınlamak için aşağıdaki hesaba havale / EFT yap.'));
+      var ib = mk('div', 'margin-top:8px;padding:10px;border-radius:8px;background:#1c1613;border:1px dashed #4a3f37;word-break:break-all');
+      ib.appendChild(mk('div', 'color:#bfae9c;font-size:11px', 'IBAN'));
+      ib.appendChild(mk('div', 'font-weight:700;color:#fff;font-size:14px', ok ? O.IBAN : 'IBAN bilgisi yakında eklenecek'));
+      ib.appendChild(mk('div', 'color:#bfae9c;font-size:11px;margin-top:6px', 'Hesap sahibi'));
+      ib.appendChild(mk('div', 'color:#fff', ok ? O.SAHIP : '—'));
+      box.appendChild(ib);
+      if (ok) { var cp = mk('button', 'margin-top:8px;background:none;border:1px solid #4a3f37;border-radius:8px;color:#EAD39C;padding:7px 12px;cursor:pointer;font-size:12px', 'IBAN’ı kopyala'); cp.type = 'button';
+        cp.onclick = async function () { try { await navigator.clipboard.writeText(String(O.IBAN).replace(/\s+/g, '')); cp.textContent = 'Kopyalandı'; } catch (e) { cp.textContent = 'Kopyalanamadı'; } }; box.appendChild(cp); }
+      AUTH.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px;color:#d8cbbd', 'Havale açıklamasına üyelik e-postanı yaz: ' + ((s && s.email) || ''))); });
+      var msg = mk('div', 'margin-top:10px;color:#d8cbbd');
+      var btn = mk('button', 'width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(135deg,#EAD39C,#C5A059);color:#1c1410', 'Ödemeyi yaptım');
+      btn.type = 'button';
+      function waiting() {
+        btn.style.display = 'none';
+        msg.textContent = 'Ödeme bildirimin alındı. Kontrol edilip onaylanınca davetiyen bu pencerede otomatik yayınlanır. Pencereyi ve sekmeyi kapatma (fotoğrafların kaybolmasın). Onay genelde kısa sürede yapılır.';
+        stopPay();
+        payTimer = setInterval(async function () {
+          try { var d = await rpc('hak_durumu', {}); if (d && d.kalan > 0) { stopPay(); box.hidden = true; st('Ödemen onaylandı. Davetiyen yayınlanıyor...'); $('dvGo').click(); } } catch (e) {}
+        }, 8000);
+      }
+      btn.onclick = async function () {
+        btn.disabled = true;
+        try { await rpc('odeme_bildir', {}); waiting(); } catch (e) { msg.textContent = 'Bildirim gönderilemedi: ' + (e.message || e); }
+        btn.disabled = false;
+      };
+      box.appendChild(btn); box.appendChild(msg);
+      if (h && h.bekleyen) waiting();
+      st('Yayınlamak için önce ödeme yapman gerekiyor.');
+    }
     $('dvGo').onclick = async function () {
       var go = $('dvGo');
       if (!sbReady) { st('Yayın sistemi kurulu değil.', true); return; }
       if (!(await AUTH.session())) { st('Önce e-posta ile giriş yap.', true); return; }
-      var code = $('dvCode').value.trim() || 'ACIK';
+      var code = $('dvCode').value.trim();
       go.disabled = true; go.style.opacity = '.6';
       try {
+        if (!EDIT_ID && !code) {
+          var h = null;
+          try { h = await rpc('hak_durumu', {}); } catch (e0) { h = null; }
+          if (!h || h.kodsuz === 'evet') code = 'ACIK';
+          else if (h.kalan > 0) code = 'HAK';
+          else { showPay(h); return; }
+        }
         publishId = EDIT_ID || publishId || randomId(10);
         if (!EDIT_ID) { st('Kod doğrulanıyor...'); await rpc('reserve_invite', { p_code: code, p_id: publishId }); }
         var photos = (EDIT_ID && existing) ? JSON.parse(JSON.stringify(existing)) : { slots: {}, song: null };
@@ -308,9 +363,9 @@
         }
         photos.v = Date.now();
         var fields = {};
-        drawerFields().forEach(function (el) { fields[el.id] = el.value; });
+        drawerFields().forEach(function (el) { fields[el.id] = el.type === 'checkbox' ? (el.checked ? '__on' : '__off') : el.value; });
         var gv = function (id) { var e = $(id); return e ? (e.value || '').trim() : ''; };
-        var cfg = { v: 2, template: A.id, fields: fields, theme: themes[ATTRS[0]] || null, themes: themes, photos: photos, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
+        var cfg = { v: 2, snap: (HK.snapshot ? HK.snapshot() : undefined), template: A.id, fields: fields, theme: themes[ATTRS[0]] || null, themes: themes, photos: photos, title: (A.titleIds || []).map(gv).filter(Boolean).join(' & '), meta: (A.metaIds || []).map(gv).filter(Boolean).join(' • '), page: (location.pathname.indexOf('/ornek/') >= 0 ? 'ornek/' : '') + location.pathname.split('/').pop() };
         st('Davetiye kaydediliyor...');
         if (EDIT_ID) await rpc('update_invite', { p_id: publishId, p_config: cfg });
         else await rpc('publish_invite', { p_code: code, p_id: publishId, p_config: cfg });
@@ -320,6 +375,7 @@
       } catch (e) {
         var m = String(e.message || e), t = 'Yayınlanamadı: ' + m;
         if (m.indexOf('invalid_code') >= 0) t = 'Bu yayın kodu geçersiz ya da daha önce kullanılmış. Kodsuz yayın şu an kapalıysa kod gerekir.';
+        else if (m.indexOf('no_credit') >= 0) t = 'Yayın hakkın bulunmuyor. Ödeme onaylandıktan sonra tekrar dene.';
         else if (m.indexOf('limit') >= 0) t = 'Kodsuz yayın için hesap başına davetiye sınırına ulaşıldı.';
         else if (m.indexOf('login_required') >= 0) t = 'Oturumun kapanmış, lütfen yeniden giriş yap.';
         else if (m.indexOf('not_owner') >= 0) t = 'Bu davetiye bu hesaba ait değil.';
@@ -388,9 +444,12 @@
         var cfg = await rpc('get_invite', { p_id: VIEW_ID }, true);
         if (!cfg) { toast('Davetiye bulunamadı'); return; }
         await applyConfig(VIEW_ID, cfg);
+        if (HK.view) { try { HK.view(); } catch (e) {} }
         if (cfg.fields && cfg.fields.dvEventType) applyEvent(cfg.fields.dvEventType);
         loadWishes(VIEW_ID);
       } catch (e) { toast('Davetiye yüklenemedi'); }
+    } else if (embedded) {
+      if (A.publishBtn && $(A.publishBtn)) $(A.publishBtn).style.display = 'none';
     } else if (!embedded) {
       buildEventSelect();
       buildPublishUI();
