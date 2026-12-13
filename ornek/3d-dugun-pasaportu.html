@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D Düğün Pasaportu &amp; Biniş Kartı Dijital Davetiye Stüdyosu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --cover-bg: #0B192C;
+    --cover-bg-deep: #060E1A;
+    --gold: #E4C374;
+    --gold-dark: #B68B38;
+    --paper: #FAF5EA;
+    --paper-edge: #EAE0CC;
+    --ink: #1A222E;
+    --muted: #5C6573;
+  }
+
+  body[data-cover="navy"] {
+    --cover-bg: #0B192C;
+    --cover-bg-deep: #060E1A;
+    --gold: #E4C374;
+    --gold-dark: #B68B38;
+  }
+
+  body[data-cover="burgundy"] {
+    --cover-bg: #4A1220;
+    --cover-bg-deep: #290811;
+    --gold: #EBC98B;
+    --gold-dark: #B88A44;
+  }
+
+  body[data-cover="emerald"] {
+    --cover-bg: #0F2E26;
+    --cover-bg-deep: #071914;
+    --gold: #E6C77A;
+    --gold-dark: #B28A38;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 25%, #122036 0%, #060B14 100%);
+    color: #F8F3E8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+  .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  #atmosphereCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== TASLAK FİLİGRANI ("ÖRNEKTİR • TASLAK ÖNİZLEME") ==================== */
+  .draft-watermark-grid {
+    position: fixed;
+    inset: -35%;
+    z-index: 42;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    transform: rotate(-24deg);
+    overflow: hidden;
+  }
+
+  .draft-watermark-line {
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(220, 68, 68, 0.22);
+    padding: 18px 0;
+  }
+
+  /* ==================== 3D PASAPORT KİTAPÇIK SAHNESİ ==================== */
+  .passport-viewport {
+    perspective: 2200px;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .passport-book {
+    position: relative;
+    width: 100%;
+    min-height: 640px;
+    transform-style: preserve-3d;
+    border-radius: 10px 26px 26px 10px;
+    box-shadow:
+      0 34px 80px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(228, 195, 116, 0.28);
+  }
+
+  /* Dikişli Pasaport Sırtı (Spine) */
+  .passport-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    z-index: 35;
+    border-radius: 10px 0 0 10px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.45) 100%);
+    pointer-events: none;
+  }
+
+  .passport-spine::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    border-left: 1.5px dashed rgba(228, 195, 116, 0.45);
+  }
+
+  /* 3D Sayfa Yaprakları */
+  .passport-leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.25, 0.85, 0.3, 1), opacity 0.45s ease;
+    border-radius: 10px 26px 26px 10px;
+    will-change: transform;
+  }
+
+  .passport-leaf.is-flipped {
+    transform: rotateY(-172deg);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Ön Kapak Deri/Keten Dokusu & Altın Varak Kabartma */
+  .passport-cover-face {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    border-radius: 10px 26px 26px 10px;
+    background-color: var(--cover-bg);
+    background-image:
+      radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 4px),
+      linear-gradient(155deg, var(--cover-bg) 0%, var(--cover-bg-deep) 100%);
+    border: 1.5px solid rgba(228, 195, 116, 0.48);
+    box-shadow: inset 0 0 0 8px rgba(228, 195, 116, 0.08), inset 0 0 50px rgba(0, 0, 0, 0.55);
+    padding: 30px 24px 26px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    color: var(--gold);
+    transition: background-color 0.45s ease;
+  }
+
+  .gold-foil-emboss {
+    background: linear-gradient(135deg, #F8E5A8 0%, #D6AE54 45%, #FFF1C2 70%, #B38632 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+  }
+
+  /* İç Pasaport Sayfası (Fildişi Güvenlik Filigranlı Kağıt) */
+  .passport-inner-page {
+    width: 100%;
+    height: 100%;
+    min-height: 640px;
+    border-radius: 10px 26px 26px 10px;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 82% 18%, rgba(228, 195, 116, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(11, 25, 44, 0.06) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, rgba(182, 139, 56, 0.03) 0px, rgba(182, 139, 56, 0.03) 1px, transparent 1px, transparent 8px);
+    color: var(--ink);
+    border: 1px solid rgba(182, 139, 56, 0.45);
+    box-shadow:
+      inset 14px 0 24px -12px rgba(11, 25, 44, 0.25),
+      inset -4px 0 0 var(--paper-edge);
+    padding: 20px 20px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+
+  /* Etkileşimli Mürekkep Vize Damgası */
+  .visa-ink-stamp {
+    transform: rotate(-11deg) scale(1.35);
+    opacity: 0;
+    transition: transform 0.36s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .visa-ink-stamp.is-stamped {
+    transform: rotate(-11deg) scale(1);
+    opacity: 0.92;
+  }
+
+  /* Koparılabilir Perfore VIP Biniş Kartı Koçanı */
+  .boarding-stub {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    transform-origin: left top;
+  }
+
+  .boarding-stub.is-detached {
+    transform: translateY(14px) rotate(3.5deg);
+    box-shadow: 0 18px 34px rgba(11, 25, 44, 0.22);
+  }
+
+  .studio-inp {
+    width: 100%;
+    background: #091322;
+    border: 1px solid rgba(228, 195, 116, 0.28);
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: #F8F3E8;
+    font-size: 0.8rem;
+    outline: none;
+  }
+
+  .studio-inp:focus {
+    border-color: #E4C374;
+  }
+</style>
+</head>
+<body data-cover="navy" class="flex flex-col">
+
+  <!-- ARKA PLAN SİNEMATİK ATMOSFER KANVASI -->
+  <canvas id="atmosphereCanvas"></canvas>
+
+  <!-- ÇAPRAZ TEKRARLANAN "ÖRNEKTİR • TASLAK ÖNİZLEME" FİLİGRANI -->
+  <div id="draftWatermarkLayer" class="draft-watermark-grid" aria-hidden="true">
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+  </div>
+
+  <!-- ÜST STÜDYO ÇUBUĞU (SADECE + ÖZELLEŞTİR VE YAYINLA — HTML İNDİRME YOK) -->
+  <header id="studioHeader" class="bg-[#07101E]/95 text-[#F8F3E8] border-b border-amber-200/15 backdrop-blur-md px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F8E5A8] to-[#B68B38] text-[#07101E] flex items-center justify-center font-serif-lux font-bold text-sm shrink-0">
+        3D
+      </div>
+      <div class="truncate">
+        <h1 class="text-xs sm:text-sm font-bold tracking-tight text-[#F8F3E8] truncate">
+          3D Düğün Pasaportu &amp; Biniş Kartı Stüdyosu
+        </h1>
+        <p class="text-[10px] text-slate-400 hidden sm:block">Etkileşimli Sayfa Çevirme • Vize Mührü • Koparılabilir VIP Biniş Kartı</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="btnOpenDrawer" class="px-3 py-1.5 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-[#E4C374] border border-amber-200/35 text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        <span>Özelleştir</span>
+      </button>
+
+      <div id="memberBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#10213A] border border-amber-200/25 text-xs text-[#E4C374]">
+        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+        <span id="memberNameLabel" class="font-semibold max-w-[105px] truncate"></span>
+      </div>
+
+      <button type="button" id="btnPublishOpen" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F8E5A8] to-[#B68B38] text-[#07101E] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer shadow">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Yayınla</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- YAYINLANDIKTAN SONRA GÖRÜNEN FİNAL PAYLAŞIM ÇUBUĞU -->
+  <div id="publishedTopBar" class="hidden bg-[#07101E] text-[#F8F3E8] border-b border-amber-200/25 px-4 py-2.5 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 text-[11px] font-bold flex items-center gap-1.5">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        <span>YAYINDA • FİLİGRANSIZ CANLI PASAPORT</span>
+      </span>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="flex items-center bg-[#040912] border border-amber-200/35 rounded-lg px-2.5 py-1 max-w-xs w-full sm:w-auto">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-[#E4C374] mr-1.5 shrink-0"></i>
+          <input type="text" id="finalUrlInput" readonly value="https://askpasaportu.tr/d/elif-deniz" class="bg-transparent text-xs text-slate-200 focus:outline-none w-full font-mono-code">
+          <button type="button" id="btnCopyFinalUrl" class="ml-2 px-2 py-0.5 rounded bg-[#E4C374] text-[#07101E] text-[11px] font-bold shrink-0 cursor-pointer">
+            Linki Kopyala
+          </button>
+        </div>
+
+        <button type="button" id="btnReturnDraft" class="px-3 py-1.5 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#E4C374]"></i>
+          <span>Düzenle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ==================== -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 bg-black/75 z-50"></div>
+  <aside id="customizerDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#081220] text-[#F8F3E8] border-l border-amber-200/25 shadow-2xl p-5 overflow-y-auto space-y-5">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#E4C374]"></i>
+        <h2 class="font-serif-lux text-lg font-bold text-[#E4C374]">Pasaport Stüdyosu Özelleştirme</h2>
+      </div>
+      <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-slate-300 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Kapak Rengi Teması -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E4C374]">Pasaport Kapak Dokusu</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-cover-theme="navy" class="cover-theme-btn active p-2.5 rounded-xl border-2 border-[#E4C374] bg-[#0B192C] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Gece Laciverti</div>
+          <div class="text-[10px] text-amber-200/75">Klasik VIP</div>
+        </button>
+        <button type="button" data-cover-theme="burgundy" class="cover-theme-btn p-2.5 rounded-xl border border-slate-800 bg-[#4A1220] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Kraliyet Bordosu</div>
+          <div class="text-[10px] text-amber-200/75">Altın Kabartma</div>
+        </button>
+        <button type="button" data-cover-theme="emerald" class="cover-theme-btn p-2.5 rounded-xl border border-slate-800 bg-[#0F2E26] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Zümrüt Kadife</div>
+          <div class="text-[10px] text-amber-200/75">Saray Yeşili</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Çift İsimleri, Rota & Tarih -->
+    <div class="space-y-3 pt-3 border-t border-slate-800">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E4C374]">Yolcu Çift &amp; Uçuş Rotası</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Gelin Adı</label>
+          <input type="text" id="inpBride" value="Elif" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Damat Adı</label>
+          <input type="text" id="inpGroom" value="Deniz" class="studio-inp">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Kalkış Şehri &amp; Kodu</label>
+          <input type="text" id="inpOrigin" value="İSTANBUL (IST)" class="studio-inp uppercase">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Varış Şehri &amp; Kodu</label>
+          <input type="text" id="inpDest" value="BODRUM (BJV)" class="studio-inp uppercase">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Düğün Tarihi</label>
+          <input type="date" id="inpDate" value="2027-07-24" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Uçuş / Tören Saati</label>
+          <input type="time" id="inpTime" value="18:30" class="studio-inp">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Karşılama &amp; Hikâye Notu</label>
+        <textarea id="inpStory" rows="2" class="studio-inp">Birlikte keşfedeceğimiz yeni ufukların ilk durağında, Ege'nin en güzel koyunda bizimle bu yolculuğa eşlik etmenizden mutluluk duyarız.</textarea>
+      </div>
+    </div>
+
+    <!-- Fotoğraf, Mekan, IBAN & Fon Müziği -->
+    <div class="space-y-3 pt-3 border-t border-slate-800">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E4C374]">Fotoğraf, Varış Mekanı &amp; IBAN</div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Çift Vize Fotoğrafı Yükle</label>
+        <input type="file" id="inpPhotoFile" accept="image/*" class="studio-inp text-[11px] cursor-pointer">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Varış Mekanı Adı</label>
+        <input type="text" id="inpVenue" value="Mandarin Oriental — Cennet Koyu" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Açık Adres &amp; Harita Sorgusu</label>
+        <input type="text" id="inpAddress" value="Gölköy Mah. 314. Sok. No:10, Göltürkbükü, Bodrum / Muğla" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">IBAN Alıcı Ad Soyad</label>
+        <input type="text" id="inpHolder" value="Elif Karahan &amp; Deniz Aksoy" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">IBAN Numarası</label>
+        <input type="text" id="inpIban" value="TR48 0006 2000 9130 0006 7248 15" class="studio-inp font-mono-code">
+      </div>
+
+      <button type="button" id="btnToggleMusic" class="w-full py-2.5 px-3 rounded-xl bg-[#10213A] hover:bg-[#172E50] text-[#E4C374] border border-amber-200/30 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="music" class="w-4 h-4"></i>
+        <span id="musicBtnLabel">Ambiyans Piyano Müziğini Aç</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ANA 3D PASAPORT SAHNESİ ==================== -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center py-5 px-3 sm:px-5">
+    <div class="passport-viewport">
+      <div class="passport-book">
+        <div class="passport-spine"></div>
+
+        <!-- YAPRAK 0: PASAPORT ÖN KAPAĞI (GOLD-FOIL EMBOSSED COVER) -->
+        <article id="leaf-0" class="passport-leaf" style="z-index: 20;">
+          <div class="passport-cover-face">
+            <div class="space-y-1.5">
+              <div class="font-mono-code text-[10px] tracking-[0.28em] uppercase opacity-90">
+                TÜRKİYE CUMHURİYETİ • ÖZEL DAVET
+              </div>
+              <div class="font-serif-lux text-2xl sm:text-3xl font-bold tracking-[0.14em] gold-foil-emboss">
+                AŞK PASAPORTU
+              </div>
+              <div class="font-mono-code text-[10px] tracking-[0.34em] uppercase opacity-75">
+                WEDDING PASSPORT
+              </div>
+            </div>
+
+            <!-- Altın Varak Kabartmalı Arma & Çift Monogramı -->
+            <div class="my-auto py-4 space-y-4">
+              <div class="w-32 h-32 mx-auto rounded-full border border-amber-200/45 flex items-center justify-center relative shadow-inner bg-black/20">
+                <svg viewBox="0 0 120 120" class="w-28 h-28" fill="none">
+                  <circle cx="60" cy="60" r="52" stroke="#E4C374" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="60" cy="60" r="44" stroke="#E4C374" stroke-width="1.2"/>
+                  <ellipse cx="60" cy="60" rx="22" ry="44" stroke="#E4C374" stroke-width="0.9" opacity="0.7"/>
+                  <ellipse cx="60" cy="60" rx="44" ry="18" stroke="#E4C374" stroke-width="0.9" opacity="0.7"/>
+                  <path d="M24 84 Q60 104 96 84" stroke="#E4C374" stroke-width="1.6" fill="none"/>
+                </svg>
+                <span id="coverMonogram" class="absolute font-serif-lux text-2xl font-bold tracking-widest gold-foil-emboss">
+                  E&amp;D
+                </span>
+              </div>
+
+              <div>
+                <h2 id="coverCoupleNames" class="font-serif-lux text-4xl sm:text-5xl font-bold tracking-wide gold-foil-emboss">
+                  Elif &amp; Deniz
+                </h2>
+                <p id="coverRouteSub" class="font-mono-code text-xs tracking-[0.2em] uppercase mt-2 text-amber-100/85">
+                  İSTANBUL (IST) → BODRUM (BJV)
+                </p>
+                <p id="coverDateSub" class="font-serif-lux italic text-lg text-amber-200/80 mt-0.5">
+                  24 Temmuz 2027
+                </p>
+              </div>
+            </div>
+
+            <!-- Pasaportu Aç Butonu & Biyometrik Çip İkonu -->
+            <div class="space-y-3">
+              <button type="button" id="btnOpenPassport" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#F8E5A8] via-[#E4C374] to-[#B68B38] text-[#07101E] font-mono-code text-xs font-extrabold tracking-[0.22em] uppercase shadow-xl hover:brightness-105 transition cursor-pointer flex items-center justify-center gap-2">
+                <span>PASAPORTU AÇ</span>
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </button>
+
+              <div class="flex items-center justify-center gap-2 opacity-75">
+                <span class="w-6 h-4 rounded-sm border border-amber-300/70 inline-flex items-center justify-center">
+                  <span class="w-2.5 h-2.5 rounded-full border border-amber-300/70"></span>
+                </span>
+                <span class="font-mono-code text-[9px] tracking-[0.25em] uppercase">E-PASAPORT • VIP DAVETİYE</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- YAPRAK 1: SAYFA 1 — KİMLİK & VİZE SAYFASI (VİZE MÜHRÜ BAS) -->
+        <article id="leaf-1" class="passport-leaf" style="z-index: 19;">
+          <div class="passport-inner-page">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-amber-800/20 pb-2">
+                <span class="font-mono-code text-[10px] font-bold tracking-widest uppercase text-slate-600">SAYFA 01 • KİMLİK &amp; VİZE</span>
+                <span class="font-mono-code text-[10px] font-bold text-amber-800">TUR / TR-2027</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 items-start pt-1">
+                <!-- Altın Çerçeveli Çift Vize Fotoğrafı -->
+                <div class="col-span-5">
+                  <div class="aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#B68B38] bg-slate-200 shadow-md relative">
+                    <img id="viewVisaPhoto" src="" alt="Çift Vize Fotoğrafı" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 inset-x-0 bg-black/55 text-[8px] font-mono-code text-amber-200 text-center py-0.5 tracking-widest">
+                      VIP COUPLE
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pasaport Kimlik Bilgileri -->
+                <div class="col-span-7 space-y-2 text-left">
+                  <div>
+                    <div class="text-[9px] font-mono-code uppercase text-slate-500">YOLCU ÇİFT / COUPLE</div>
+                    <div id="p1CoupleNames" class="font-serif-lux text-2xl font-bold text-slate-900 leading-tight">Elif &amp; Deniz</div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                      <div class="text-[8px] font-mono-code uppercase text-slate-500">KALKIŞ / FROM</div>
+                      <div id="p1Origin" class="font-mono-code text-[11px] font-bold text-slate-800">İSTANBUL (IST)</div>
+                    </div>
+                    <div>
+                      <div class="text-[8px] font-mono-code uppercase text-slate-500">VARIŞ / TO</div>
+                      <div id="p1Dest" class="font-mono-code text-[11px] font-bold text-slate-800">BODRUM (BJV)</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="text-[8px] font-mono-code uppercase text-slate-500">TÖREN TARİHİ &amp; SAATİ</div>
+                    <div id="p1DateTime" class="font-mono-code text-xs font-bold text-amber-900">24 TEMMUZ 2027 • 18:30</div>
+                  </div>
+
+                  <p id="p1Story" class="font-serif-lux italic text-sm text-slate-700 leading-snug pt-0.5">
+                    Birlikte keşfedeceğimiz yeni ufukların ilk durağında, Ege'nin en güzel koyunda bizimle bu yolculuğa eşlik etmenizden mutluluk duyarız.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Etkileşimli Vize Mührü Alanı -->
+              <div class="relative rounded-xl border border-dashed border-amber-800/35 bg-amber-50/70 p-3 flex items-center justify-between gap-2">
+                <div class="text-left">
+                  <div class="font-mono-code text-[10px] font-bold uppercase text-slate-700">DÜĞÜN GİRİŞ VİZESİ</div>
+                  <div class="text-[11px] text-slate-600">Onaylamak için vize mührünü basın:</div>
+                  <button type="button" id="btnStampVisa" class="mt-2 px-3.5 py-1.5 rounded-lg bg-[#0B192C] hover:bg-[#152D4D] text-[#E4C374] font-mono-code text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-1.5 cursor-pointer shadow">
+                    <i data-lucide="stamp" class="w-3.5 h-3.5"></i>
+                    <span id="stampBtnLabel">VİZE MÜHRÜ BAS</span>
+                  </button>
+                </div>
+
+                <!-- Gerçekçi Mürekkep Vize Damgası -->
+                <div id="visaInkStamp" class="visa-ink-stamp shrink-0 w-24 h-24 rounded-full border-2 border-rose-800/85 text-rose-800 flex flex-col items-center justify-center p-1.5 text-center select-none bg-rose-900/5">
+                  <span class="font-mono-code text-[7px] font-extrabold tracking-widest uppercase">APPROVED • VIP</span>
+                  <span id="stampRouteCode" class="font-mono-code text-[11px] font-extrabold my-0.5">IST → BJV</span>
+                  <span id="stampDateText" class="font-mono-code text-[8px] font-bold">24.07.2027</span>
+                  <span class="font-mono-code text-[7px] tracking-wider uppercase mt-0.5">AŞK VİZESİ</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alt MRZ (Machine Readable Zone) Kodu -->
+            <div class="pt-2 border-t border-amber-800/20">
+              <div id="mrzCodeBox" class="font-mono-code text-[9.5px] leading-tight tracking-wider text-slate-600 bg-white/75 p-2 rounded-lg border border-slate-300/70 select-all overflow-hidden">
+                P&lt;TURELIF&lt;&lt;DENIZ&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                202707249TUR8807244F2707248VIP&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- YAPRAK 2: SAYFA 2 — UÇUŞ PLANI & GERİ SAYIM -->
+        <article id="leaf-2" class="passport-leaf" style="z-index: 18;">
+          <div class="passport-inner-page">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-amber-800/20 pb-2">
+                <span class="font-mono-code text-[10px] font-bold tracking-widest uppercase text-slate-600">SAYFA 02 • UÇUŞ PLANI &amp; SAYAÇ</span>
+                <span class="font-mono-code text-[10px] font-bold text-amber-800">FLIGHT #ED2027</span>
+              </div>
+
+              <!-- Havalimanı Kalkış Panosu Tarzında Canlı Geri Sayım -->
+              <div class="rounded-2xl bg-[#0B192C] text-[#F8F3E8] p-4 border border-amber-300/35 shadow-lg space-y-2.5">
+                <div class="flex items-center justify-between text-[10px] font-mono-code text-[#E4C374]">
+                  <span>KALKIŞA KALAN SÜRE</span>
+                  <span>GATE: LOVE-01</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center tabular-nums">
+                  <div class="bg-black/40 border border-amber-200/20 rounded-xl py-2">
+                    <span id="cdDays" class="font-mono-code text-xl font-extrabold text-[#E4C374] block">00</span>
+                    <span class="text-[9px] uppercase text-slate-400">Gün</span>
+                  </div>
+                  <div class="bg-black/40 border border-amber-200/20 rounded-xl py-2">
+                    <span id="cdHours" class="font-mono-code text-xl font-extrabold text-[#E4C374] block">00</span>
+                    <span class="text-[9px] uppercase text-slate-400">Saat</span>
+                  </div>
+                  <div class="bg-black/40 border border-amber-200/20 rounded-xl py-2">
+                    <span id="cdMins" class="font-mono-code text-xl font-extrabold text-[#E4C374] block">00</span>
+                    <span class="text-[9px] uppercase text-slate-400">Dakika</span>
+                  </div>
+                  <div class="bg-black/40 border border-amber-200/20 rounded-xl py-2">
+                    <span id="cdSecs" class="font-mono-code text-xl font-extrabold text-[#E4C374] block">00</span>
+                    <span class="text-[9px] uppercase text-slate-400">Saniye</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Etkinlik Zaman Çizelgesi -->
+              <div class="space-y-2.5">
+                <div class="font-serif-lux text-xl font-bold text-slate-900">Yolculuk &amp; Tören Programı</div>
+
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20 flex items-center gap-3">
+                  <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded bg-[#0B192C] text-[#E4C374]">18:30</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Karşılama Kokteyli &amp; Check-In</div>
+                    <div class="text-[11px] text-slate-600">Gün batımı eşliğinde karşılama ikramları</div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20 flex items-center gap-3">
+                  <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded bg-[#0B192C] text-[#E4C374]">19:30</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Nikah Töreni</div>
+                    <div class="text-[11px] text-slate-600">Deniz kıyısında sonsuzluğa "Evet" anı</div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20 flex items-center gap-3">
+                  <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded bg-[#0B192C] text-[#E4C374]">20:30</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Gala Yemeği &amp; İlk Dans</div>
+                    <div class="text-[11px] text-slate-600">Yıldızlar altında kutlama yemeği</div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20 flex items-center gap-3">
+                  <span class="font-mono-code text-xs font-extrabold px-2.5 py-1 rounded bg-[#0B192C] text-[#E4C374]">23:00</span>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">After Party</div>
+                    <div class="text-[11px] text-slate-600">Gece yarısı sürprizleri ve dans</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center font-mono-code text-[10px] text-slate-500 pt-2">
+              BOARDING PASS &amp; MAP ON NEXT PAGES →
+            </div>
+          </div>
+        </article>
+
+        <!-- YAPRAK 3: SAYFA 3 — VARIŞ NOKTASI & KONAKLAMA HARİTASI -->
+        <article id="leaf-3" class="passport-leaf" style="z-index: 17;">
+          <div class="passport-inner-page">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between border-b border-amber-800/20 pb-2">
+                <span class="font-mono-code text-[10px] font-bold tracking-widest uppercase text-slate-600">SAYFA 03 • VARIŞ NOKTASI &amp; HARİTA</span>
+                <span class="font-mono-code text-[10px] font-bold text-amber-800">DESTINATION</span>
+              </div>
+
+              <div>
+                <h3 id="p3VenueName" class="font-serif-lux text-2xl font-bold text-slate-900">Mandarin Oriental — Cennet Koyu</h3>
+                <p id="p3VenueAddress" class="text-xs text-slate-600 mt-0.5">Gölköy Mah. 314. Sok. No:10, Göltürkbükü, Bodrum / Muğla</p>
+              </div>
+
+              <!-- Gömülü Etkileşimli Google Haritası -->
+              <div class="rounded-xl overflow-hidden border border-amber-800/35 h-48 bg-slate-200 shadow-inner">
+                <iframe
+                  id="p3MapFrame"
+                  title="Varış Noktası Haritası"
+                  src="https://maps.google.com/maps?q=Mandarin%20Oriental%20Bodrum&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+
+              <a id="p3DirectionsBtn" href="https://maps.google.com/?q=Mandarin+Oriental+Bodrum" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-[#0B192C] hover:bg-[#142A47] text-[#E4C374] font-mono-code text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 no-underline shadow">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                <span>HARİTADA YOL TARİFİ AL</span>
+              </a>
+
+              <!-- Kıyafet Kodu & Konaklama Notu -->
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20">
+                  <div class="font-mono-code text-[9px] font-bold uppercase text-amber-900">KIYAFET KODU</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">Resort Chic / Kokteyl</div>
+                  <div class="text-[10px] text-slate-600 mt-0.5">Keten ve yazlık şıklık</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/80 border border-amber-800/20">
+                  <div class="font-mono-code text-[9px] font-bold uppercase text-amber-900">TRANSFER &amp; OTEL</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">VIP Shuttle Servisi</div>
+                  <div class="text-[10px] text-slate-600 mt-0.5">Havalimanı &amp; Otel ulaşımı</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center font-mono-code text-[10px] text-slate-500 pt-2">
+              VIP BOARDING PASS ON PAGE 04 →
+            </div>
+          </div>
+        </article>
+
+        <!-- YAPRAK 4: SAYFA 4 — VIP BİNİŞ KARTI & TAKI / IBAN KESESİ -->
+        <article id="leaf-4" class="passport-leaf" style="z-index: 16;">
+          <div class="passport-inner-page">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between border-b border-amber-800/20 pb-2">
+                <span class="font-mono-code text-[10px] font-bold tracking-widest uppercase text-slate-600">SAYFA 04 • VIP BİNİŞ KARTI</span>
+                <span class="font-mono-code text-[10px] font-bold text-amber-800">FIRST CLASS</span>
+              </div>
+
+              <!-- Perfore Koparılabilir VIP Biniş Kartı -->
+              <div class="rounded-2xl overflow-hidden border border-amber-700/40 bg-white shadow-md">
+                <div class="bg-[#0B192C] text-[#E4C374] px-4 py-2.5 flex items-center justify-between">
+                  <span class="font-mono-code text-[11px] font-extrabold tracking-widest uppercase">VIP BOARDING PASS</span>
+                  <span class="font-mono-code text-[10px] bg-amber-300/15 px-2 py-0.5 rounded">SEAT: VIP-01</span>
+                </div>
+
+                <div class="p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-[9px] font-mono-code text-slate-500">ONUR KONUĞU / PASSENGER</div>
+                      <div class="font-serif-lux text-xl font-bold text-slate-900">Değerli Misafirimiz</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[9px] font-mono-code text-slate-500">ROTA</div>
+                      <div id="p4RouteShort" class="font-mono-code text-xs font-extrabold text-amber-900">IST → BJV</div>
+                    </div>
+                  </div>
+
+                  <!-- Perfore Kesik Çizgi & Koçan Koparma Butonu -->
+                  <div id="boardingStubBox" class="boarding-stub pt-2.5 border-t-2 border-dashed border-slate-300 flex items-center justify-between gap-2">
+                    <div class="flex-1">
+                      <!-- Dekoratif Barkod -->
+                      <div class="h-7 w-full bg-[repeating-linear-gradient(90deg,#1a222e_0px,#1a222e_2px,transparent_2px,transparent_5px,#1a222e_5px,#1a222e_6px,transparent_6px,transparent_9px)] opacity-85"></div>
+                      <div class="font-mono-code text-[9px] text-slate-500 mt-1">PASS-ID: ED-2027-VIP</div>
+                    </div>
+
+                    <button type="button" id="btnDetachStub" class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 font-mono-code text-[10px] font-extrabold uppercase cursor-pointer shrink-0">
+                      KOÇANI KOPAR
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tek Tıkla Kopyalanabilir Dijital Takı & IBAN Kesesi -->
+              <div class="rounded-2xl bg-amber-50/90 border border-amber-800/30 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-code text-[10px] font-extrabold uppercase text-amber-950 flex items-center gap-1.5">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                    <span>DİJİTAL TAKI &amp; HEDİYE IBAN</span>
+                  </span>
+                </div>
+                <div id="p4HolderName" class="text-xs font-bold text-slate-800">Elif Karahan &amp; Deniz Aksoy</div>
+                <div class="bg-white border border-amber-800/25 rounded-lg px-3 py-2">
+                  <code id="p4IbanCode" class="font-mono-code text-[11px] font-bold text-slate-900 select-all">
+                    TR48 0006 2000 9130 0006 7248 15
+                  </code>
+                </div>
+                <button type="button" id="btnCopyIban" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F8E5A8] to-[#B68B38] text-[#07101E] font-mono-code text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer shadow">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span id="copyIbanText">IBAN KOPYALA</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center font-mono-code text-[10px] text-slate-500 pt-2">
+              CHECK-IN &amp; WISHBOOK ON PAGE 05 →
+            </div>
+          </div>
+        </article>
+
+        <!-- YAPRAK 5: SAYFA 5 — CHECK-IN / LCV KATILIM & ANI DEFTERİ -->
+        <article id="leaf-5" class="passport-leaf" style="z-index: 15;">
+          <div class="passport-inner-page">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-amber-800/20 pb-2">
+                <span class="font-mono-code text-[10px] font-bold tracking-widest uppercase text-slate-600">SAYFA 05 • CHECK-IN &amp; ANI DEFTERİ</span>
+                <span id="checkinBadge" class="hidden font-mono-code text-[9px] font-extrabold px-2 py-0.5 rounded bg-emerald-700 text-white">CHECK-IN ONAYLANDI ✓</span>
+              </div>
+
+              <form id="rsvpCheckinForm" class="space-y-2">
+                <input type="text" id="rsvpName" required placeholder="Adınız Soyadınız" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#0B192C]">
+
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="rsvpStatus" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none">
+                    <option value="Katılıyorum">Katılıyorum</option>
+                    <option value="Katılamıyorum">Katılamıyorum</option>
+                  </select>
+                  <select id="rsvpGuests" class="w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none">
+                    <option value="1">1 Yolcu</option>
+                    <option value="2" selected>2 Yolcu</option>
+                    <option value="3">3 Yolcu</option>
+                    <option value="4">4 Yolcu</option>
+                  </select>
+                </div>
+
+                <input type="text" id="rsvpTransfer" placeholder="Uçuş / Transfer Notu (Opsiyonel)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#0B192C]">
+
+                <textarea id="rsvpMessage" rows="2" required placeholder="Çiftimize tebrik ve iyi dilek mesajınız..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#0B192C]"></textarea>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0B192C] hover:bg-[#142A47] text-[#E4C374] font-mono-code text-xs font-extrabold tracking-widest uppercase cursor-pointer shadow">
+                  CHECK-IN YAP &amp; MESAJI KAYDET
+                </button>
+              </form>
+
+              <!-- Canlı Yolcu Anı & Tebrik Listesi -->
+              <div id="passengerWishesList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="text-center font-mono-code text-[10px] text-slate-500 pt-1">
+              SON SAYFA • BON VOYAGE
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3D SAYFA GEÇİŞ KONTROLLERİ & GÖSTERGE NOKTALARI -->
+      <div class="mt-4 flex items-center justify-between gap-2 px-1">
+        <button type="button" id="btnPrevPage" class="px-3.5 py-2 rounded-xl bg-[#10213A]/90 hover:bg-[#172E50] text-[#E4C374] border border-amber-200/30 font-mono-code text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Önceki Sayfa</span>
+        </button>
+
+        <div id="pageDotsContainer" class="flex items-center gap-1.5">
+          <button type="button" data-page="0" class="page-dot w-2.5 h-2.5 rounded-full bg-[#E4C374] cursor-pointer" title="Kapak"></button>
+          <button type="button" data-page="1" class="page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer" title="Sayfa 1: Kimlik & Vize"></button>
+          <button type="button" data-page="2" class="page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer" title="Sayfa 2: Uçuş Planı & Sayaç"></button>
+          <button type="button" data-page="3" class="page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer" title="Sayfa 3: Harita"></button>
+          <button type="button" data-page="4" class="page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer" title="Sayfa 4: VIP Biniş Kartı & IBAN"></button>
+          <button type="button" data-page="5" class="page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer" title="Sayfa 5: Check-In & Anı Defteri"></button>
+        </div>
+
+        <button type="button" id="btnNextPage" class="px-3.5 py-2 rounded-xl bg-[#10213A]/90 hover:bg-[#172E50] text-[#E4C374] border border-amber-200/30 font-mono-code text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
+          <span>Sonraki Sayfa</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADIM 1: ÜYE GİRİŞİ / YENİ ÜYELİK MODALI -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#081220] text-[#F8F3E8] border border-amber-200/35 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#E4C374] bg-amber-400/15 px-2 py-0.5 rounded">Adım 1 / 2 • Üyelik</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Yayınlamak İçin Giriş Yapın</h2>
+        </div>
+        <button type="button" id="btnCloseAuth" class="w-8 h-8 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-slate-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#050B14] rounded-xl border border-slate-800">
+        <button type="button" id="tabLogin" class="py-2 rounded-lg bg-[#E4C374] text-[#07101E] text-xs font-bold cursor-pointer">Üye Girişi</button>
+        <button type="button" id="tabRegister" class="py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer">Yeni Üyelik</button>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div id="registerFields" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Ad Soyad</label>
+            <input type="text" id="regName" placeholder="Örn: Elif Karahan" class="studio-inp">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Telefon</label>
+            <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" class="studio-inp">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">E-Posta</label>
+          <input type="email" id="authEmail" required placeholder="ornek@eposta.com" class="studio-inp">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="studio-inp">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F8E5A8] to-[#B68B38] text-[#07101E] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span>Devam Et &amp; Paket Seçimine Geç</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADIM 2: PAKET SEÇİMİ & KARTLA ÖDEME MODALI -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#081220] text-[#F8F3E8] border border-amber-200/35 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-950 border border-emerald-700/60 px-2 py-0.5 rounded">Adım 2 / 2 • Güvenli Ödeme</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Paket Seçimi &amp; Yayınlama</h2>
+        </div>
+        <button type="button" id="btnClosePayment" class="w-8 h-8 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-slate-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#050B14] border border-slate-800 text-xs text-slate-300">
+        <span>Hesap: <strong id="payAccountEmail" class="text-[#E4C374]"></strong></span>
+        <button type="button" id="btnSwitchAccount" class="text-amber-300 font-semibold underline cursor-pointer">Hesap Değiştir</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-pkg="standard" data-price="499" class="pkg-choice-btn p-3 rounded-xl border border-slate-800 bg-[#050B14] text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Standart Pasaport</span>
+            <span class="text-sm font-extrabold text-[#E4C374]">499 ₺</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Filigransız 3D pasaport davetiye.</p>
+        </button>
+
+        <button type="button" data-pkg="vip" data-price="749" class="pkg-choice-btn active p-3 rounded-xl border-2 border-[#E4C374] bg-amber-400/10 text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">VIP Biniş Kartı + Özel Domain</span>
+            <span class="text-sm font-extrabold text-[#E4C374]">749 ₺</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-1">Filigransız final + Özel link + Check-in defteri.</p>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#050B14] border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-slate-300">İndirim Kuponu</label>
+          <span class="text-[10px] text-slate-400">Kupon: <strong class="font-mono-code text-[#E4C374]">YENI100</strong></span>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="inpCoupon" placeholder="Kupon kodu (YENI100)" class="studio-inp uppercase font-mono-code">
+          <button type="button" id="btnApplyCoupon" class="px-4 py-2 rounded-lg bg-[#10213A] hover:bg-[#172E50] text-[#E4C374] text-xs font-bold shrink-0 cursor-pointer">
+            Uygula
+          </button>
+        </div>
+        <div id="couponMessage" class="hidden text-[11px] font-semibold"></div>
+      </div>
+
+      <form id="paymentForm" class="space-y-3">
+        <input type="text" id="cardName" required placeholder="Kart Üzerindeki Ad Soyad" class="studio-inp">
+        <input type="text" id="cardNum" required maxlength="19" placeholder="0000 0000 0000 0000" class="studio-inp font-mono-code">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="cardExp" required maxlength="5" placeholder="AA/YY" class="studio-inp font-mono-code">
+          <input type="text" id="cardCvc" required maxlength="4" placeholder="CVC" class="studio-inp font-mono-code">
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Ödenecek Tutar:</span>
+            <div>
+              <span id="strikePrice" class="hidden text-xs text-slate-500 line-through mr-1.5">749 ₺</span>
+              <span id="finalPrice" class="text-base font-extrabold text-[#E4C374]">749 ₺</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F8E5A8] to-[#B68B38] text-[#07101E] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="payCtaText">749 ₺ Öde ve Filigranı Kaldır</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#07101E]/95 border border-[#E4C374] text-[#E4C374] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center">
+    Hazır
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  function createCoupleVisaAvatar(initials) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1A3358"/>
+          <stop offset="100%" stop-color="#0B192C"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="480" fill="url(#bg)"/>
+      <circle cx="180" cy="200" r="88" fill="none" stroke="#E4C374" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="180" y="216" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#F8E5A8">${initials}</text>
+      <text x="180" y="310" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#E4C374">VIP PASSPORT</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  const state = {
+    currentPage: 0,
+    maxPage: 5,
+    coverTheme: 'navy',
+    isLoggedIn: false,
+    userEmail: '',
+    userName: '',
+    isPaid: false,
+    isPublished: false,
+    pkg: 'vip',
+    basePrice: 749,
+    discount: 0,
+    musicPlaying: false,
+
+    bride: 'Elif',
+    groom: 'Deniz',
+    origin: 'İSTANBUL (IST)',
+    dest: 'BODRUM (BJV)',
+    date: '2027-07-24',
+    time: '18:30',
+    story: "Birlikte keşfedeceğimiz yeni ufukların ilk durağında, Ege'nin en güzel koyunda bizimle bu yolculuğa eşlik etmenizden mutluluk duyarız.",
+    photo: createCoupleVisaAvatar('E&D'),
+    venue: 'Mandarin Oriental — Cennet Koyu',
+    address: 'Gölköy Mah. 314. Sok. No:10, Göltürkbükü, Bodrum / Muğla',
+    holder: 'Elif Karahan & Deniz Aksoy',
+    iban: 'TR48 0006 2000 9130 0006 7248 15',
+
+    wishes: [
+      { name: 'Mert & Selin Kaya', status: 'Katılıyorum', guests: 2, transfer: 'TK2512 Bodrum Uçuşu', message: 'Yeni hayat yolculuğunuzda sonsuz mutluluklar dileriz!' }
+    ]
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.remove('opacity-0');
+    setTimeout(() => el.classList.add('opacity-0'), 2500);
+  }
+
+  function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function slugify(s) {
+    return (s || '')
+      .toLowerCase()
+      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+      .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Taslak modunda sağ tık koruması
+  document.addEventListener('contextmenu', (e) => {
+    if (!state.isPublished) {
+      e.preventDefault();
+      showToast('Taslak önizleme modunda sağ tıklama kapalıdır.');
+    }
+  });
+
+  // ==================== WEB AUDIO API SES EFEKTLERİ & AMBİYANS PİYANO ====================
+  let audioCtx = null;
+  let musicTimer = null;
+  const pianoNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+  let noteIdx = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (Ctor) audioCtx = new Ctor();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playPageFlipSound() {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.16);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  function playInkStampSound() {
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(135, now);
+    osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  }
+
+  function playPianoNote(freq) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.032, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 1.55);
+  }
+
+  document.getElementById('btnToggleMusic').addEventListener('click', () => {
+    if (!state.musicPlaying) {
+      ensureAudio();
+      state.musicPlaying = true;
+      playPianoNote(pianoNotes[noteIdx % pianoNotes.length]);
+      noteIdx++;
+      musicTimer = setInterval(() => {
+        playPianoNote(pianoNotes[noteIdx % pianoNotes.length]);
+        noteIdx++;
+      }, 980);
+      document.getElementById('musicBtnLabel').textContent = 'Ambiyans Müziği Kapat';
+      showToast('Ambiyans piyano müziği açıldı.');
+    } else {
+      state.musicPlaying = false;
+      if (musicTimer) clearInterval(musicTimer);
+      document.getElementById('musicBtnLabel').textContent = 'Ambiyans Piyano Müziğini Aç';
+      showToast('Ambiyans müziği kapatıldı.');
+    }
+  });
+
+  // ==================== ATMOSFER KANVASI (GÜNEŞ IŞIĞI, ALTIN TOZU & PUSULA GÜLÜ) ====================
+  const atmCanvas = document.getElementById('atmosphereCanvas');
+  const atmCtx = atmCanvas.getContext('2d');
+  let cw = window.innerWidth, ch = window.innerHeight;
+  let particles = [];
+
+  function resizeAtmCanvas() {
+    cw = window.innerWidth;
+    ch = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    atmCanvas.width = cw * dpr;
+    atmCanvas.height = ch * dpr;
+    atmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initAtmParticles() {
+    particles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: 1.1 + Math.random() * 2.2,
+      vy: -7 - Math.random() * 12,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  let prevTs = performance.now();
+  function renderAtmLoop(now) {
+    requestAnimationFrame(renderAtmLoop);
+    const dt = Math.min(0.05, (now - prevTs) / 1000);
+    prevTs = now;
+    const t = now / 1000;
+
+    atmCtx.clearRect(0, 0, cw, ch);
+
+    // Sıcak altın güneş hüzmesi
+    const beam = atmCtx.createRadialGradient(cw * 0.5, ch * 0.12, 20, cw * 0.5, ch * 0.4, Math.max(cw, ch) * 0.72);
+    beam.addColorStop(0, 'rgba(228, 195, 116, 0.15)');
+    beam.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    atmCtx.fillStyle = beam;
+    atmCtx.fillRect(0, 0, cw, ch);
+
+    // Zarif dünya haritası / pusula gülü çizgileri
+    atmCtx.save();
+    atmCtx.translate(cw * 0.5, ch * 0.5);
+    atmCtx.rotate(t * 0.025);
+    atmCtx.strokeStyle = 'rgba(228, 195, 116, 0.08)';
+    atmCtx.lineWidth = 1;
+    const rad = Math.min(cw, ch) * 0.42;
+    atmCtx.beginPath();
+    atmCtx.arc(0, 0, rad, 0, Math.PI * 2);
+    atmCtx.moveTo(-rad * 1.15, 0); atmCtx.lineTo(rad * 1.15, 0);
+    atmCtx.moveTo(0, -rad * 1.15); atmCtx.lineTo(0, rad * 1.15);
+    atmCtx.stroke();
+    atmCtx.restore();
+
+    // Altın tozu parçacıkları
+    particles.forEach(p => {
+      p.y += p.vy * dt;
+      p.x += Math.sin(t * 1.1 + p.phase) * 9 * dt;
+      if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
+      const alpha = 0.3 + 0.45 * Math.sin(t * 2.2 + p.phase);
+      atmCtx.fillStyle = `rgba(228, 195, 116, ${alpha.toFixed(2)})`;
+      atmCtx.beginPath();
+      atmCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      atmCtx.fill();
+    });
+  }
+
+  // ==================== 3D PASAPORT SAYFA ÇEVİRME MEKANİĞİ ====================
+  function goToPassportPage(targetPage) {
+    const clamped = Math.max(0, Math.min(state.maxPage, targetPage));
+    if (clamped === state.currentPage) return;
+    state.currentPage = clamped;
+    playPageFlipSound();
+
+    for (let i = 0; i <= state.maxPage; i++) {
+      const leaf = document.getElementById(`leaf-${i}`);
+      if (!leaf) continue;
+      if (i < state.currentPage) {
+        leaf.classList.add('is-flipped');
+      } else {
+        leaf.classList.remove('is-flipped');
+      }
+    }
+
+    document.querySelectorAll('.page-dot').forEach(dot => {
+      const p = parseInt(dot.getAttribute('data-page'), 10);
+      dot.className = p === state.currentPage
+        ? 'page-dot w-3 h-3 rounded-full bg-[#E4C374] cursor-pointer transition-all'
+        : 'page-dot w-2.5 h-2.5 rounded-full bg-slate-600 cursor-pointer transition-all';
+    });
+
+    document.getElementById('btnPrevPage').disabled = state.currentPage === 0;
+    document.getElementById('btnNextPage').disabled = state.currentPage === state.maxPage;
+  }
+
+  document.getElementById('btnOpenPassport').addEventListener('click', () => goToPassportPage(1));
+  document.getElementById('btnPrevPage').addEventListener('click', () => goToPassportPage(state.currentPage - 1));
+  document.getElementById('btnNextPage').addEventListener('click', () => goToPassportPage(state.currentPage + 1));
+
+  document.querySelectorAll('.page-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      goToPassportPage(parseInt(dot.getAttribute('data-page'), 10));
+    });
+  });
+
+  // Etkileşimli Vize Mührü Basma Butonu
+  document.getElementById('btnStampVisa').addEventListener('click', () => {
+    const stamp = document.getElementById('visaInkStamp');
+    stamp.classList.remove('is-stamped');
+    void stamp.offsetWidth;
+    stamp.classList.add('is-stamped');
+    playInkStampSound();
+    document.getElementById('stampBtnLabel').textContent = 'VİZE ONAYLANDI ✓';
+    showToast('Düğün giriş vizeniz başarıyla mühürlendi!');
+  });
+
+  // VIP Biniş Kartı Koçanı Koparma Animasyonu
+  document.getElementById('btnDetachStub').addEventListener('click', (e) => {
+    const stub = document.getElementById('boardingStubBox');
+    const detached = stub.classList.toggle('is-detached');
+    playPageFlipSound();
+    e.currentTarget.textContent = detached ? 'KOÇAN KOPARILDI ✓' : 'KOÇANI KOPAR';
+    if (detached) showToast('VIP Biniş Kartı koçanınız ayrıldı!');
+  });
+
+  // ==================== GÖRÜNÜM SENKRONİZASYONU & GERİ SAYIM ====================
+  function formatTrDate(dStr) {
+    const months = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const p = (dStr || '').split('-');
+    if (p.length !== 3) return dStr;
+    return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1]} ${p[0]}`;
+  }
+
+  function extractAirportCode(label, fallback) {
+    const m = (label || '').match(/\(([A-Z]{3})\)/i);
+    return m ? m[1].toUpperCase() : fallback;
+  }
+
+  function syncPassportData() {
+    const initials = `${(state.bride || 'E')[0].toUpperCase()}&${(state.groom || 'D')[0].toUpperCase()}`;
+    document.getElementById('coverMonogram').textContent = initials;
+    document.getElementById('coverCoupleNames').textContent = `${state.bride} & ${state.groom}`;
+    document.getElementById('coverRouteSub').textContent = `${state.origin} → ${state.dest}`;
+    document.getElementById('coverDateSub').textContent = formatTrDate(state.date);
+
+    document.getElementById('viewVisaPhoto').src = state.photo;
+    document.getElementById('p1CoupleNames').textContent = `${state.bride} & ${state.groom}`;
+    document.getElementById('p1Origin').textContent = state.origin;
+    document.getElementById('p1Dest').textContent = state.dest;
+    document.getElementById('p1DateTime').textContent = `${formatTrDate(state.date)} • ${state.time}`;
+    document.getElementById('p1Story').textContent = state.story;
+
+    const oCode = extractAirportCode(state.origin, 'IST');
+    const dCode = extractAirportCode(state.dest, 'BJV');
+    document.getElementById('stampRouteCode').textContent = `${oCode} → ${dCode}`;
+    document.getElementById('p4RouteShort').textContent = `${oCode} → ${dCode}`;
+
+    const dp = (state.date || '2027-07-24').split('-');
+    if (dp.length === 3) {
+      document.getElementById('stampDateText').textContent = `${dp[2]}.${dp[1]}.${dp[0]}`;
+    }
+
+    // MRZ Kodu güncelleme
+    const mrzNames = `${slugify(state.bride).toUpperCase()}<<${slugify(state.groom).toUpperCase()}`.padEnd(36, '<').slice(0, 36);
+    const mrzDate = (state.date || '2027-07-24').replace(/-/g, '');
+    document.getElementById('mrzCodeBox').innerHTML =
+      `P&lt;TUR${mrzNames}<br>${mrzDate}9TUR8807244F${mrzDate.slice(2)}8VIP&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04`;
+
+    document.getElementById('p3VenueName').textContent = state.venue;
+    document.getElementById('p3VenueAddress').textContent = state.address;
+    const q = encodeURIComponent(`${state.venue} ${state.address}`);
+    document.getElementById('p3MapFrame').src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+    document.getElementById('p3DirectionsBtn').href = `https://maps.google.com/?q=${q}`;
+
+    document.getElementById('p4HolderName').textContent = state.holder;
+    document.getElementById('p4IbanCode').textContent = state.iban;
+  }
+
+  function updateCountdown() {
+    const target = new Date(`${state.date}T${state.time || '18:30'}:00`).getTime();
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  setInterval(updateCountdown, 1000);
+
+  // Tek Tıkla IBAN Kopyala
+  document.getElementById('btnCopyIban').addEventListener('click', () => {
+    const clean = state.iban.replace(/\s+/g, '');
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyIbanText').textContent = 'KOPYALANDI ✓';
+    showToast('IBAN numarası panoya kopyalandı!');
+    setTimeout(() => {
+      document.getElementById('copyIbanText').textContent = 'IBAN KOPYALA';
+    }, 2200);
+  });
+
+  // ==================== CHECK-IN / LCV & YOLCU ANI DEFTERİ ====================
+  function renderPassengerWishes() {
+    const list = document.getElementById('passengerWishesList');
+    list.innerHTML = state.wishes.map(w => `
+      <div class="p-2.5 rounded-xl bg-white/85 border border-amber-800/20 text-xs space-y-0.5">
+        <div class="flex items-center justify-between font-bold text-slate-900">
+          <span>${esc(w.name)}</span>
+          <span class="font-mono-code text-[10px] text-emerald-800">${esc(w.status)}${w.status==='Tebrik notu'?'':' • '+w.guests+' Yolcu'}</span>
+        </div>
+        ${w.transfer ? `<div class="font-mono-code text-[9.5px] text-amber-900">✈ ${esc(w.transfer)}</div>` : ''}
+        <p class="font-serif-lux italic text-sm text-slate-700">“${esc(w.message)}”</p>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('rsvpCheckinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rsvpName').value.trim();
+    const status = document.getElementById('rsvpStatus').value;
+    const guests = parseInt(document.getElementById('rsvpGuests').value, 10) || 1;
+    const transfer = document.getElementById('rsvpTransfer').value.trim();
+    const message = document.getElementById('rsvpMessage').value.trim();
+    if (!name || !message) return;
+
+    state.wishes.unshift({ name, status, guests, transfer, message });
+    renderPassengerWishes();
+    document.getElementById('checkinBadge').classList.remove('hidden');
+    playInkStampSound();
+
+    document.getElementById('rsvpName').value = '';
+    document.getElementById('rsvpTransfer').value = '';
+    document.getElementById('rsvpMessage').value = '';
+    showToast('Check-in onaylandı ve mesajınız anı defterine eklendi!');
+  });
+
+  // ==================== ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ====================
+  const drawer = document.getElementById('customizerDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  function setDrawerOpen(open) {
+    drawer.classList.toggle('hidden', !open);
+    backdrop.classList.toggle('hidden', !open);
+  }
+  document.getElementById('btnOpenDrawer').addEventListener('click', () => setDrawerOpen(true));
+  document.getElementById('btnCloseDrawer').addEventListener('click', () => setDrawerOpen(false));
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  document.querySelectorAll('.cover-theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cover-theme-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#E4C374]');
+        b.classList.add('border', 'border-slate-800');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#E4C374]');
+      btn.classList.remove('border', 'border-slate-800');
+      state.coverTheme = btn.getAttribute('data-cover-theme');
+      document.body.setAttribute('data-cover', state.coverTheme);
+    });
+  });
+
+  const bindings = [
+    ['inpBride', 'bride'],
+    ['inpGroom', 'groom'],
+    ['inpOrigin', 'origin'],
+    ['inpDest', 'dest'],
+    ['inpDate', 'date'],
+    ['inpTime', 'time'],
+    ['inpStory', 'story'],
+    ['inpVenue', 'venue'],
+    ['inpAddress', 'address'],
+    ['inpHolder', 'holder'],
+    ['inpIban', 'iban']
+  ];
+  bindings.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      state[key] = e.target.value;
+      syncPassportData();
+      updateCountdown();
+    });
+  });
+
+  document.getElementById('inpPhotoFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.photo = ev.target.result;
+      syncPassportData();
+      showToast('Çift vize fotoğrafı güncellendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ==================== TİCARİ YAYIN AKIŞI (ÜYE GİRİŞİ -> PAKET & ÖDEME) ====================
+  const authModal = document.getElementById('authModal');
+  const paymentModal = document.getElementById('paymentModal');
+  let registerTab = false;
+
+  document.getElementById('btnPublishOpen').addEventListener('click', () => {
+    if (state.isPaid) {
+      activatePublishedState();
+      return;
+    }
+    if (!state.isLoggedIn) {
+      authModal.classList.remove('hidden');
+    } else {
+      openPaymentModal();
+    }
+  });
+
+  document.getElementById('btnCloseAuth').addEventListener('click', () => authModal.classList.add('hidden'));
+  document.getElementById('btnClosePayment').addEventListener('click', () => paymentModal.classList.add('hidden'));
+
+  document.getElementById('tabLogin').addEventListener('click', () => {
+    registerTab = false;
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg bg-[#E4C374] text-[#07101E] text-xs font-bold cursor-pointer';
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.add('hidden');
+  });
+
+  document.getElementById('tabRegister').addEventListener('click', () => {
+    registerTab = true;
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg bg-[#E4C374] text-[#07101E] text-xs font-bold cursor-pointer';
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.remove('hidden');
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const fullName = document.getElementById('regName').value.trim();
+    if (!email) return;
+
+    state.isLoggedIn = true;
+    state.userEmail = email;
+    state.userName = registerTab && fullName ? fullName : email.split('@')[0];
+
+    const badge = document.getElementById('memberBadge');
+    document.getElementById('memberNameLabel').textContent = state.userName;
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+
+    authModal.classList.add('hidden');
+    openPaymentModal();
+  });
+
+  document.getElementById('btnSwitchAccount').addEventListener('click', () => {
+    paymentModal.classList.add('hidden');
+    authModal.classList.remove('hidden');
+  });
+
+  function openPaymentModal() {
+    document.getElementById('payAccountEmail').textContent = state.userEmail;
+    refreshPaymentSummary();
+    paymentModal.classList.remove('hidden');
+  }
+
+  function refreshPaymentSummary() {
+    const net = Math.max(0, state.basePrice - state.discount);
+    const strike = document.getElementById('strikePrice');
+    if (state.discount > 0) {
+      strike.textContent = `${state.basePrice} ₺`;
+      strike.classList.remove('hidden');
+    } else {
+      strike.classList.add('hidden');
+    }
+    document.getElementById('finalPrice').textContent = `${net} ₺`;
+    document.getElementById('payCtaText').textContent = `${net} ₺ Öde ve Filigranı Kaldır`;
+  }
+
+  document.querySelectorAll('.pkg-choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-choice-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#E4C374]', 'bg-amber-400/10');
+        b.classList.add('border', 'border-slate-800', 'bg-[#050B14]');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#E4C374]', 'bg-amber-400/10');
+      btn.classList.remove('border', 'border-slate-800', 'bg-[#050B14]');
+      state.pkg = btn.getAttribute('data-pkg');
+      state.basePrice = parseInt(btn.getAttribute('data-price'), 10) || 499;
+      refreshPaymentSummary();
+    });
+  });
+
+  document.getElementById('btnApplyCoupon').addEventListener('click', () => {
+    const code = document.getElementById('inpCoupon').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMessage');
+    msg.classList.remove('hidden');
+    if (code === 'YENI100') {
+      state.discount = 100;
+      msg.textContent = '✓ YENI100 kuponu uygulandı: 100 ₺ indirim.';
+      msg.className = 'text-[11px] font-semibold text-emerald-400';
+    } else {
+      state.discount = 0;
+      msg.textContent = 'Geçersiz kupon. (Örnek: YENI100)';
+      msg.className = 'text-[11px] font-semibold text-rose-400';
+    }
+    refreshPaymentSummary();
+  });
+
+  document.getElementById('cardNum').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('cardExp').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+    e.target.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+  });
+
+  document.getElementById('paymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.isPaid = true;
+    paymentModal.classList.add('hidden');
+    activatePublishedState();
+    showToast('Ödeme onaylandı! "ÖRNEKTİR" filigranı kalıcı olarak kaldırıldı.');
+  });
+
+  function activatePublishedState() {
+    state.isPublished = true;
+    document.getElementById('draftWatermarkLayer').classList.add('hidden');
+    document.getElementById('studioHeader').classList.add('hidden');
+    document.getElementById('publishedTopBar').classList.remove('hidden');
+    document.getElementById('finalUrlInput').value =
+      `https://askpasaportu.tr/d/${slugify(state.bride || 'elif')}-${slugify(state.groom || 'deniz')}`;
+  }
+
+  document.getElementById('btnReturnDraft').addEventListener('click', () => {
+    state.isPublished = false;
+    document.getElementById('publishedTopBar').classList.add('hidden');
+    document.getElementById('studioHeader').classList.remove('hidden');
+    showToast('Düzenleme görünümüne dönüldü.');
+  });
+
+  document.getElementById('btnCopyFinalUrl').addEventListener('click', () => {
+    const inp = document.getElementById('finalUrlInput');
+    inp.select();
+    document.execCommand('copy');
+    showToast('Canlı pasaport davetiyesi bağlantısı kopyalandı!');
+  });
+
+  window.addEventListener('resize', resizeAtmCanvas);
+  window.addEventListener('load', () => {
+    resizeAtmCanvas();
+    initAtmParticles();
+    syncPassportData();
+    updateCountdown();
+    renderPassengerWishes();
+    document.getElementById('btnPrevPage').disabled = true;
+    requestAnimationFrame(renderAtmLoop);
+  });
+</script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawer", "openBtn": "btnOpenDrawer", "publishBtn": "btnPublishOpen", "coverSlot": "photo", "themeAttr": "data-cover-theme", "files": {"photo": "inpPhotoFile"}, "rsvp": {"form": "rsvpCheckinForm", "name": "rsvpName", "status": "rsvpStatus", "count": "rsvpGuests", "note": "rsvpMessage", "wall": "passengerWishesList"}, "stateWishes": {"arr": "wishes", "render": "renderPassengerWishes"}, "hide": ["btnOpenDrawer", "studioHeader", "publishedTopBar", "memberBadge", "authModal", "paymentModal", "draftWatermarkLayer"], "titleIds": ["inpBride", "inpGroom"], "metaIds": ["inpDate", "inpVenue"], "id": "3d-dugun-pasaportu"};</script>
+<script>window.DAVET_HOOKS={wishes:function(w){state.wishes=w.map(function(x){return{name:x.name,status:'Tebrik notu',guests:'',transfer:'',message:x.wish}});renderPassengerWishes();},view:function(){activatePublishedState();}};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

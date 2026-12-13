@@ -66,7 +66,7 @@
   ];
   var TAGS = {
     'yaprak': 'doga', 'muhurlu-zarf': 'acik nostalji', 'davetiye': 'doga', 'nisan': 'nisan', 'sonsuz-iplik': 'acik', 'sakli-hatira': 'koyu',
-    'altin-kintsugi': 'koyu', 'sutun-perdesi': 'acik', 'denizde-tekne': 'koyu doga', 'istanbul-bogazi': 'koyu doga', 'mumlu-pasta': 'koyu', 'klasik-kapak': 'acik nostalji', 'gercek-goruntu': 'koyu', 'gazete': 'acik nostalji', 'beyaz-guvercin': 'acik doga', 'kristal-kar': 'koyu', 'cep-saati': 'koyu nostalji', 'kitap': 'nostalji', 'venedik-opera': 'koyu', 'atelier-noir': 'koyu', 'lumina': 'koyu doga', 'muhur-istanbul-bogazi': 'koyu doga', 'yildiz-yagmuru': 'koyu', 'kintsugi-mermer': 'acik',
+    'altin-kintsugi': 'koyu', 'sutun-perdesi': 'acik', 'denizde-tekne': 'koyu doga', 'istanbul-bogazi': 'koyu doga', 'mumlu-pasta': 'koyu', 'klasik-kapak': 'acik nostalji', 'gercek-goruntu': 'koyu', 'gazete': 'acik nostalji', 'beyaz-guvercin': 'acik doga', 'kristal-kar': 'koyu', 'cep-saati': 'koyu nostalji', 'kitap': 'nostalji', 'venedik-opera': 'koyu', 'atelier-noir': 'koyu', 'vintage-sinema': 'koyu nostalji', '3d-dugun-pasaportu': 'koyu', 'celestial-yildiz-haritasi': 'koyu', 'lumina': 'koyu doga', 'muhur-istanbul-bogazi': 'koyu doga', 'yildiz-yagmuru': 'koyu', 'kintsugi-mermer': 'acik',
     'polaroid-film': 'nostalji', 'aydinger-zarf': 'acik nostalji'
   };
   var sec = document.getElementById('temalar');

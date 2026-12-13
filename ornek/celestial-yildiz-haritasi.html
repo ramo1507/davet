@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Celestial Star Map — Gökyüzü Haritası &amp; Takımyıldızları Dijital Davetiye Stüdyosu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --space-deep: #050814;
+    --space-mid: #0B132B;
+    --card-bg: rgba(11, 19, 43, 0.84);
+    --card-border: rgba(212, 175, 55, 0.34);
+    --accent-gold: #D4AF37;
+    --accent-light: #F7E7CE;
+    --text-main: #FAF4E8;
+    --text-muted: #B8C2D8;
+  }
+
+  body[data-theme="midnight"] {
+    --space-deep: #050814;
+    --space-mid: #0B132B;
+    --card-bg: rgba(11, 19, 43, 0.84);
+    --card-border: rgba(212, 175, 55, 0.36);
+    --accent-gold: #D4AF37;
+    --accent-light: #F7E7CE;
+  }
+
+  body[data-theme="nebula"] {
+    --space-deep: #0D061A;
+    --space-mid: #1E0F38;
+    --card-bg: rgba(28, 14, 52, 0.85);
+    --card-border: rgba(226, 206, 255, 0.36);
+    --accent-gold: #E4D0FF;
+    --accent-light: #F8F3FF;
+  }
+
+  body[data-theme="emerald"] {
+    --space-deep: #04120F;
+    --space-mid: #0A2721;
+    --card-bg: rgba(10, 39, 33, 0.85);
+    --card-border: rgba(230, 199, 122, 0.36);
+    --accent-gold: #E6C77A;
+    --accent-light: #FAF2DF;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 18%, var(--space-mid) 0%, var(--space-deep) 80%);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+  }
+
+  .font-celestial { font-family: 'Cinzel Decorative', serif; }
+  .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+  .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  /* ==================== ARKA PLAN DERİN UZAY & YILDIZ TOZU KANVASI ==================== */
+  #cosmosCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== TASLAK FİLİGRANI ("ÖRNEKTİR • TASLAK ÖNİZLEME") ==================== */
+  .draft-watermark-layer {
+    position: fixed;
+    inset: -35%;
+    z-index: 44;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    transform: rotate(-24deg);
+    overflow: hidden;
+  }
+
+  .draft-watermark-line {
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(235, 80, 80, 0.22);
+    padding: 18px 0;
+  }
+
+  /* ==================== 1. SİNEMATİK USTURLAP & TAKIMYILDIZI AÇILIŞ SAHNESİ ==================== */
+  .celestial-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 46;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 28, 66, 0.94) 0%, rgba(4, 7, 18, 0.98) 82%);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+  }
+
+  .celestial-opening.is-zooming {
+    opacity: 0;
+    transform: scale(1.18);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .astrolabe-medallion {
+    width: min(92vw, 440px);
+    padding: 34px 24px 30px;
+    border-radius: 32px;
+    background: radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.12), rgba(5, 8, 20, 0.85));
+    border: 1.5px solid rgba(212, 175, 55, 0.52);
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.82),
+      0 0 55px rgba(212, 175, 55, 0.16),
+      inset 0 0 0 6px rgba(212, 175, 55, 0.1);
+    text-align: center;
+    position: relative;
+  }
+
+  .astrolabe-spin-slow {
+    animation: astrolabeRotate 38s linear infinite;
+    transform-origin: center;
+  }
+
+  .astrolabe-spin-rev {
+    animation: astrolabeRotateRev 26s linear infinite;
+    transform-origin: center;
+  }
+
+  @keyframes astrolabeRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes astrolabeRotateRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  /* ==================== EDİTORYAL GÖKYÜZÜ KARTLARI ==================== */
+  .astral-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 26px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    transition: background 0.45s ease, border-color 0.45s ease;
+  }
+
+  .gold-accent { color: var(--accent-gold); }
+  .champagne-text { color: var(--accent-light); }
+  .muted-astral { color: var(--text-muted); }
+
+  .studio-inp {
+    width: 100%;
+    background: #070C1D;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: #FAF4E8;
+    font-size: 0.8rem;
+    outline: none;
+  }
+
+  .studio-inp:focus {
+    border-color: #D4AF37;
+  }
+</style>
+</head>
+<body data-theme="midnight" class="flex flex-col">
+
+  <!-- ARKA PLAN ETKİLEŞİMLİ DERİN UZAY & YILDIZ TOZU KANVASI -->
+  <canvas id="cosmosCanvas"></canvas>
+
+  <!-- ÇAPRAZ TEKRARLANAN "ÖRNEKTİR • TASLAK ÖNİZLEME" FİLİGRANI -->
+  <div id="draftWatermarkLayer" class="draft-watermark-layer" aria-hidden="true">
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-line">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+  </div>
+
+  <!-- ÜST STÜDYO ÇUBUĞU (HTML İNDİR BUTONU YOK — SADECE + ÖZELLEŞTİR VE YAYINLA) -->
+  <header id="studioHeader" class="bg-[#050814]/95 text-[#FAF4E8] border-b border-amber-200/15 backdrop-blur-md px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F7E7CE] to-[#D4AF37] text-[#050814] flex items-center justify-center shrink-0">
+        <!-- Saf SVG 8 Köşeli Astronomik Yıldız Amblemi -->
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <h1 class="text-xs sm:text-sm font-bold tracking-tight text-[#FAF4E8] truncate">
+          Celestial Star Map — Gökyüzü Haritası &amp; Takımyıldızları Stüdyosu
+        </h1>
+        <p class="text-[10px] text-slate-400 hidden sm:block">Gerçek Koordinatlı Yıldız Haritası • İnteraktif Yıldız Tozu • Dilek Yıldızı</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button type="button" id="btnReplayOpening" class="px-2.5 py-1.5 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-[#D4AF37] border border-amber-200/20 text-[11px] font-semibold hidden md:flex items-center gap-1 cursor-pointer">
+        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+        <span>Açılışı Tekrar İzle</span>
+      </button>
+
+      <button type="button" id="btnAudioToggle" class="w-8 h-8 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-[#D4AF37] border border-amber-200/20 flex items-center justify-center cursor-pointer" title="Gökyüzü Arp Müziği Aç/Kapat">
+        <i data-lucide="volume-x" id="audioIcon" class="w-4 h-4"></i>
+      </button>
+
+      <button type="button" id="btnOpenDrawer" class="px-3 py-1.5 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-[#D4AF37] border border-amber-200/35 text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        <span>Özelleştir</span>
+      </button>
+
+      <div id="memberBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0E1836] border border-amber-200/25 text-xs text-[#D4AF37]">
+        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+        <span id="memberNameLabel" class="font-semibold max-w-[100px] truncate"></span>
+      </div>
+
+      <button type="button" id="btnPublishOpen" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer shadow">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Yayınla</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- YAYINLANDIKTAN SONRA GÖRÜNEN FİNAL PAYLAŞIM ÇUBUĞU -->
+  <div id="publishedTopBar" class="hidden bg-[#050814] text-[#FAF4E8] border-b border-amber-200/25 px-4 py-2.5 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 text-[11px] font-bold flex items-center gap-1.5">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        <span>YAYINDA • FİLİGRANSIZ CANLI DAVETİYE</span>
+      </span>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="flex items-center bg-[#03050D] border border-amber-200/35 rounded-lg px-2.5 py-1 max-w-xs w-full sm:w-auto">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-[#D4AF37] mr-1.5 shrink-0"></i>
+          <input type="text" id="finalUrlInput" readonly value="https://davetiye.studio/gokyuzu/defne-kerem" class="bg-transparent text-xs text-amber-100 focus:outline-none w-full font-mono-code">
+          <button type="button" id="btnCopyFinalUrl" class="ml-2 px-2 py-0.5 rounded bg-[#D4AF37] text-[#050814] text-[11px] font-bold shrink-0 cursor-pointer">
+            Kopyala
+          </button>
+        </div>
+
+        <button type="button" id="btnReturnDraft" class="px-3 py-1.5 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#D4AF37]"></i>
+          <span>Düzenle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. SİNEMATİK USTURLAP & GÖKYÜZÜ AÇILIŞ SAHNESİ ==================== -->
+  <section id="openingCurtain" class="celestial-opening" aria-label="Gökyüzü Haritası Açılış Sahnesi">
+    <button type="button" id="btnSkipOpening" class="fixed top-14 right-4 z-50 px-3.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-[#F7E7CE] border border-amber-200/35 font-mono-code text-[11px] font-bold tracking-widest uppercase cursor-pointer backdrop-blur-md">
+      GEÇ
+    </button>
+
+    <div class="astrolabe-medallion space-y-5">
+      <div id="introCoordText" class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#D4AF37]">
+        41°04'38.2"N 29°02'45.6"E • BOĞAZİÇİ GÖKYÜZÜ
+      </div>
+
+      <!-- Dönen Antik Usturlap Madalyonu & Saf SVG Göksel Amblemler (Soru işareti riski yok) -->
+      <div class="w-40 h-40 mx-auto relative flex items-center justify-center">
+        <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" aria-hidden="true">
+          <g class="astrolabe-spin-slow">
+            <circle cx="90" cy="90" r="82" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <circle cx="90" cy="90" r="71" stroke="#F7E7CE" stroke-width="0.9" stroke-opacity="0.65"/>
+            <!-- 4 Ana Yön Astronomik İşaretleri -->
+            <polygon points="90,8 94,20 86,20" fill="#D4AF37"/>
+            <polygon points="90,172 94,160 86,160" fill="#D4AF37"/>
+            <polygon points="8,90 20,86 20,94" fill="#D4AF37"/>
+            <polygon points="172,90 160,86 160,94" fill="#D4AF37"/>
+            <!-- Hilal ve Güneş Sembolleri (SVG Path) -->
+            <path d="M136 42 A8 8 0 1 0 144 50 A6.5 6.5 0 1 1 136 42 Z" fill="#F7E7CE"/>
+            <circle cx="42" cy="138" r="4.5" stroke="#D4AF37" stroke-width="1.2"/>
+            <circle cx="42" cy="138" r="1.5" fill="#D4AF37"/>
+          </g>
+          <g class="astrolabe-spin-rev">
+            <circle cx="90" cy="90" r="56" stroke="#D4AF37" stroke-width="1.3"/>
+            <ellipse cx="90" cy="90" rx="56" ry="22" transform="rotate(28 90 90)" stroke="#F7E7CE" stroke-width="0.85" stroke-opacity="0.55"/>
+            <ellipse cx="90" cy="90" rx="56" ry="22" transform="rotate(-28 90 90)" stroke="#F7E7CE" stroke-width="0.85" stroke-opacity="0.55"/>
+          </g>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4">
+          <!-- Üst Küçük 4 Köşeli SVG Yıldız -->
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#D4AF37] mb-0.5" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+          </svg>
+          <span id="introMonogram" class="font-celestial text-xl sm:text-2xl font-black tracking-wider text-[#F7E7CE] leading-tight">
+            D &amp; K
+          </span>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <h2 id="introCoupleNames" class="font-celestial text-3xl sm:text-4xl font-black text-[#FAF4E8]">
+          Defne &amp; Kerem
+        </h2>
+        <p id="introSiderealLine" class="font-serif-lux italic text-lg text-[#D4AF37]">
+          21 Ağustos 2027 • Yıldız Saati 20:30
+        </p>
+      </div>
+
+      <button type="button" id="btnExploreSky" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#F7E7CE] via-[#E5C675] to-[#D4AF37] text-[#050814] font-celestial text-xs sm:text-sm font-black tracking-[0.18em] uppercase shadow-2xl hover:brightness-105 transition cursor-pointer flex items-center justify-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>GÖKYÜZÜNÜ KEŞFET</span>
+      </button>
+
+      <div class="font-mono-code text-[9.5px] tracking-[0.2em] uppercase text-slate-400">
+        EKRANA DOKUNARAK YILDIZ TOZU SAÇABİLİRSİNİZ
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. STÜDYO ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ==================== -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 bg-black/75 z-50"></div>
+  <aside id="customizerDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#070D21] text-[#FAF4E8] border-l border-amber-200/25 shadow-2xl p-5 overflow-y-auto space-y-5">
+    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#D4AF37]"></i>
+        <h2 class="font-serif-lux text-lg font-bold text-[#D4AF37]">Gökyüzü Stüdyosu Özelleştirme</h2>
+      </div>
+      <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-slate-300 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Tema Seçici -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Kozmik Renk Paleti</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-theme-val="midnight" class="theme-btn active p-2.5 rounded-xl border-2 border-[#D4AF37] bg-[#0B132B] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Gece Laciverti</div>
+          <div class="text-[10px] text-amber-200/75">Antik Altın</div>
+        </button>
+        <button type="button" data-theme-val="nebula" class="theme-btn p-2.5 rounded-xl border border-slate-800 bg-[#1E0F38] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Nebüla Moru</div>
+          <div class="text-[10px] text-purple-200/75">Ay Gümüşü</div>
+        </button>
+        <button type="button" data-theme-val="emerald" class="theme-btn p-2.5 rounded-xl border border-slate-800 bg-[#0A2721] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Zümrüt Kozmos</div>
+          <div class="text-[10px] text-amber-200/75">Şampanya Işığı</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Çift İsimleri, Koordinatlar & Tarih -->
+    <div class="space-y-3 pt-3 border-t border-slate-800">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Çift İsimleri, Monogram, Koordinat &amp; Tarih</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Gelin Adı</label>
+          <input type="text" id="inpBride" value="Defne" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Damat Adı</label>
+          <input type="text" id="inpGroom" value="Kerem" class="studio-inp">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Usturlap Merkez Monogramı / Özel İsim</label>
+        <input type="text" id="inpMonogram" placeholder="Boş bırakılırsa baş harfler (Örn: D &amp; K)" class="studio-inp">
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Düğün Tarihi</label>
+          <input type="date" id="inpDate" value="2027-08-21" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Saat</label>
+          <input type="time" id="inpTime" value="20:30" class="studio-inp">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Şehir / Gökyüzü Bölgesi</label>
+          <input type="text" id="inpCity" value="İSTANBUL • BOĞAZİÇİ" class="studio-inp uppercase">
+        </div>
+        <div>
+          <label class="block text-[10px] text-slate-400 mb-1">Astronomik Koordinatlar</label>
+          <input type="text" id="inpCoords" value="41°04'38.2&quot;N 29°02'45.6&quot;E" class="studio-inp font-mono-code">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Gökyüzü Haritası İthaf Sözü</label>
+        <textarea id="inpDedication" rows="2" class="studio-inp">Yıldızların bizim için hizalandığı gece, sonsuzluğa birlikte yürürken gökyüzümüzün en parlak yıldızları olmanız dileğiyle...</textarea>
+      </div>
+    </div>
+
+    <!-- Fotoğraf, Mekan, IBAN & Müzik -->
+    <div class="space-y-3 pt-3 border-t border-slate-800">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Fotoğraf, Mekan &amp; IBAN Bilgileri</div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Çift Usturlap Portresi Yükle</label>
+        <input type="file" id="inpCouplePhoto" accept="image/*" class="studio-inp text-[11px] cursor-pointer">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Mekan Adı</label>
+        <input type="text" id="inpVenue" value="Çırağan Palace Kempinski — Boğaz Terası" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">Açık Adres &amp; Harita Sorgusu</label>
+        <input type="text" id="inpAddress" value="Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">IBAN Alıcı Ad Soyad</label>
+        <input type="text" id="inpHolder" value="Defne Kaya &amp; Kerem Arslan" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-slate-400 mb-1">IBAN Numarası</label>
+        <input type="text" id="inpIban" value="TR84 0006 2000 5190 0006 4920 18" class="studio-inp font-mono-code">
+      </div>
+
+      <button type="button" id="btnDrawerMusic" class="w-full py-2.5 px-3 rounded-xl bg-[#0E1836] hover:bg-[#162552] text-[#D4AF37] border border-amber-200/30 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="music" class="w-4 h-4"></i>
+        <span id="drawerMusicLabel">Gökyüzü Arp Müziğini Aç</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 2. EDİTORYAL CELESTIAL STAR MAP DAVETİYE BÖLÜMLERİ ==================== -->
+  <main class="relative z-10 flex-1 py-6 px-3 sm:px-5">
+    <div class="max-w-2xl mx-auto space-y-7">
+
+      <!-- BÖLÜM 1: HERO & ÖZEL GÖKYÜZÜ HARİTASI MADALYONU (CELESTIAL STAR MAP) -->
+      <section class="astral-card p-5 sm:p-8 text-center space-y-5 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-300/10 border border-amber-200/30 font-mono-code text-[10px] tracking-[0.22em] uppercase gold-accent">
+          <svg viewBox="0 0 24 24" class="w-3 h-3 shrink-0" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+          </svg>
+          <span id="viewCoordPill">41°04'38.2"N 29°02'45.6"E • İSTANBUL • BOĞAZİÇİ</span>
+        </div>
+
+        <!-- İnteraktif Dairesel Gökyüzü Haritası (Canvas) & Ortada Çift Portresi -->
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 mx-auto flex items-center justify-center">
+          <canvas id="starMapMedallionCanvas" class="w-full h-full rounded-full shadow-2xl"></canvas>
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-br from-[#F7E7CE] to-[#D4AF37] shadow-2xl absolute pointer-events-none">
+            <img id="viewCouplePhoto" src="" alt="Çift Portresi" class="w-full h-full rounded-full object-cover bg-[#050814]">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-mono-code text-[10px] tracking-[0.26em] uppercase champagne-text opacity-85">
+            GÖKYÜZÜ HARİTASI &amp; EVLİLİK DAVETİ
+          </div>
+          <h2 id="viewCoupleNames" class="font-celestial text-4xl sm:text-5xl font-black text-[#FAF4E8]">
+            Defne &amp; Kerem
+          </h2>
+          <div id="viewDateTimeLine" class="font-mono-code text-xs sm:text-sm font-bold tracking-[0.2em] uppercase gold-accent">
+            21 AĞUSTOS 2027 • 20:30
+          </div>
+          <p id="viewDedicationQuote" class="font-serif-lux italic text-lg sm:text-xl champagne-text leading-relaxed max-w-lg mx-auto pt-1">
+            “Yıldızların bizim için hizalandığı gece, sonsuzluğa birlikte yürürken gökyüzümüzün en parlak yıldızları olmanız dileğiyle...”
+          </p>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: ASTRONOMİK GÖZLEMEVİ GERİ SAYIM KRONOMETRESİ -->
+      <section class="astral-card p-6 text-center space-y-4">
+        <div class="font-mono-code text-[10px] font-bold tracking-[0.26em] uppercase gold-accent">
+          YILDIZLARIN HİZALANMASINA KALAN SÜRE
+        </div>
+        <div class="grid grid-cols-4 gap-2.5 tabular-nums">
+          <div class="rounded-2xl py-3 px-1 bg-black/35 border border-amber-200/20">
+            <span id="cdDays" class="font-mono-code text-2xl sm:text-3xl font-extrabold gold-accent block">00</span>
+            <span class="font-mono-code text-[10px] uppercase tracking-widest muted-astral">GÜN</span>
+          </div>
+          <div class="rounded-2xl py-3 px-1 bg-black/35 border border-amber-200/20">
+            <span id="cdHours" class="font-mono-code text-2xl sm:text-3xl font-extrabold gold-accent block">00</span>
+            <span class="font-mono-code text-[10px] uppercase tracking-widest muted-astral">SAAT</span>
+          </div>
+          <div class="rounded-2xl py-3 px-1 bg-black/35 border border-amber-200/20">
+            <span id="cdMins" class="font-mono-code text-2xl sm:text-3xl font-extrabold gold-accent block">00</span>
+            <span class="font-mono-code text-[10px] uppercase tracking-widest muted-astral">DAKİKA</span>
+          </div>
+          <div class="rounded-2xl py-3 px-1 bg-black/35 border border-amber-200/20">
+            <span id="cdSecs" class="font-mono-code text-2xl sm:text-3xl font-extrabold gold-accent block">00</span>
+            <span class="font-mono-code text-[10px] uppercase tracking-widest muted-astral">SANİYE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: KOZMİK HİKÂYEMİZ & ANI YILDIZLARI GALERİSİ -->
+      <section class="astral-card p-6 space-y-4">
+        <div class="text-center space-y-1">
+          <div class="font-mono-code text-[10px] tracking-[0.26em] uppercase gold-accent">CONSTELLATION TIMELINE</div>
+          <h3 class="font-serif-lux text-3xl font-bold">Kozmik Hikâyemiz &amp; Anı Yıldızları</h3>
+        </div>
+
+        <div id="starMilestonesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <form id="addMilestoneForm" class="p-3.5 rounded-2xl bg-black/30 border border-amber-200/20 space-y-2.5">
+          <div class="text-xs font-bold gold-accent flex items-center gap-1.5">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Anı Yıldızlarına Yeni Fotoğraf Ekle</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="file" id="inpStarPhoto" accept="image/*" required class="studio-inp text-[11px] cursor-pointer">
+            <input type="text" id="inpStarCaption" required placeholder="Koordinat veya anı başlığı..." class="studio-inp">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] font-mono-code text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+            Anı Yıldızı Olarak Ekle
+          </button>
+        </form>
+      </section>
+
+      <!-- BÖLÜM 4: TÖREN & KUTLAMA AKIŞI + GÖMÜLÜ GOOGLE HARİTASI + .ICS TAKVİM -->
+      <section class="astral-card p-6 space-y-5">
+        <div class="text-center">
+          <div class="font-mono-code text-[10px] tracking-[0.26em] uppercase gold-accent">GECE AKIŞI &amp; GÖZLEM NOKTASI</div>
+          <h3 class="font-serif-lux text-3xl font-bold mt-0.5">Tören Programı &amp; Konum</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3.5 rounded-2xl bg-black/30 border border-amber-200/20 flex items-start gap-3">
+            <span class="font-mono-code text-xs font-extrabold px-2 py-1 rounded bg-amber-300/15 gold-accent border border-amber-200/30">19:30</span>
+            <div>
+              <div class="text-xs font-bold">Gün Batımı Kokteyli</div>
+              <div class="text-[11px] muted-astral mt-0.5">Boğaz terasında karşılama ve müzik</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-black/30 border border-amber-200/20 flex items-start gap-3">
+            <span class="font-mono-code text-xs font-extrabold px-2 py-1 rounded bg-amber-300/15 gold-accent border border-amber-200/30">20:30</span>
+            <div>
+              <div class="text-xs font-bold">Yıldızlar Altında Nikah</div>
+              <div class="text-[11px] muted-astral mt-0.5">Gökyüzü haritamızın altında "Evet" anı</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-black/30 border border-amber-200/20 flex items-start gap-3">
+            <span class="font-mono-code text-xs font-extrabold px-2 py-1 rounded bg-amber-300/15 gold-accent border border-amber-200/30">21:30</span>
+            <div>
+              <div class="text-xs font-bold">Gala Yemeği</div>
+              <div class="text-[11px] muted-astral mt-0.5">Mehtap eşliğinde kutlama yemeği</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-black/30 border border-amber-200/20 flex items-start gap-3">
+            <span class="font-mono-code text-xs font-extrabold px-2 py-1 rounded bg-amber-300/15 gold-accent border border-amber-200/30">22:30</span>
+            <div>
+              <div class="text-xs font-bold">İlk Dans &amp; Gece Kutlaması</div>
+              <div class="text-[11px] muted-astral mt-0.5">Yıldız tozları altında dans</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-amber-200/20 pt-4 space-y-3">
+          <div>
+            <div id="viewVenueName" class="text-sm font-bold gold-accent">Çırağan Palace Kempinski — Boğaz Terası</div>
+            <p id="viewVenueAddress" class="text-xs muted-astral mt-0.5">Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul</p>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-amber-200/30 h-48 bg-black">
+            <iframe
+              id="viewMapFrame"
+              title="Düğün Mekanı Haritası"
+              src="https://maps.google.com/maps?q=Ciragan%20Palace%20Kempinski%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a id="viewMapDirections" href="https://maps.google.com/?q=Ciragan+Palace+Kempinski+Istanbul" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] font-mono-code text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 no-underline">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+              <span>HARİTADA AÇ</span>
+            </a>
+
+            <button type="button" id="btnAddToCalendar" class="py-3 px-4 rounded-xl bg-black/35 hover:bg-black/55 border border-amber-200/35 font-mono-code text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="calendar-plus" class="w-3.5 h-3.5 gold-accent"></i>
+              <span>TAKVİME EKLE (.ICS)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 5: DİJİTAL TAKI / IBAN KESESİ -->
+      <section class="astral-card p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="wallet" class="w-4 h-4 gold-accent"></i>
+            <h3 class="font-serif-lux text-2xl sm:text-3xl font-bold">Dijital Takı &amp; IBAN Kesesi</h3>
+          </div>
+          <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-amber-300/15 border border-amber-200/30 gold-accent">CELESTIAL GOLD</span>
+        </div>
+
+        <p id="viewHolderName" class="text-xs font-semibold muted-astral">Defne Kaya &amp; Kerem Arslan</p>
+
+        <div class="bg-black/35 border border-amber-200/30 rounded-xl px-4 py-3">
+          <code id="viewIbanCode" class="text-xs sm:text-sm font-mono-code font-bold gold-accent select-all">
+            TR84 0006 2000 5190 0006 4920 18
+          </code>
+        </div>
+
+        <button type="button" id="btnCopyIban" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] font-mono-code text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="copyIbanText">IBAN KOPYALA</span>
+        </button>
+      </section>
+
+      <!-- BÖLÜM 6: LCV & GÖKYÜZÜNE DİLEK YILDIZI BIRAK -->
+      <section class="astral-card p-6 space-y-4">
+        <div>
+          <div class="font-mono-code text-[10px] tracking-[0.26em] uppercase gold-accent">MAKE A WISH • STARLIGHT RSVP</div>
+          <h3 class="font-serif-lux text-3xl font-bold mt-0.5">LCV &amp; Gökyüzüne Dilek Yıldızı Bırak</h3>
+          <p class="text-xs muted-astral mt-0.5">Katılım bilginizi ve dileğinizi gönderdiğinizde gökyüzünde adınıza parlak bir kayan yıldız belirir.</p>
+        </div>
+
+        <form id="rsvpStarForm" class="space-y-3">
+          <input type="text" id="rsvpName" required placeholder="Adınız Soyadınız" class="studio-inp">
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="rsvpStatus" class="studio-inp">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+            <select id="rsvpGuests" class="studio-inp">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+
+          <textarea id="rsvpWish" rows="2" required placeholder="Çiftimize dilek mesajınız..." class="studio-inp"></textarea>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] font-mono-code text-xs font-extrabold tracking-widest uppercase flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+            <i data-lucide="sparkle" class="w-4 h-4"></i>
+            <span>DİLEK YILDIZINI GÖNDER &amp; LCV KAYDET</span>
+          </button>
+        </form>
+
+        <div id="wishStarsList" class="space-y-2.5 pt-1"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ANI LIGHTBOX MODALI -->
+  <div id="starLightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#070D21] border-2 border-[#D4AF37] rounded-2xl max-w-lg w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <span id="lightboxTitle" class="font-serif-lux italic text-lg text-[#F7E7CE] truncate">Anı Yıldızı</span>
+        <button type="button" id="btnCloseLightbox" class="w-8 h-8 rounded-lg bg-[#0E1836] text-slate-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-black/70 max-h-[65vh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Tam Ekran Anı" class="max-h-[64vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <!-- ADIM 1: ÜYE GİRİŞİ / YENİ ÜYELİK MODALI -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#070D21] text-[#FAF4E8] border border-amber-200/35 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37] bg-amber-400/15 px-2 py-0.5 rounded">Adım 1 / 2 • Üyelik</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Yayınlamak İçin Giriş Yapın</h2>
+        </div>
+        <button type="button" id="btnCloseAuth" class="w-8 h-8 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-slate-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#040714] rounded-xl border border-slate-800">
+        <button type="button" id="tabLogin" class="py-2 rounded-lg bg-[#D4AF37] text-[#050814] text-xs font-bold cursor-pointer">Üye Girişi</button>
+        <button type="button" id="tabRegister" class="py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer">Yeni Üyelik</button>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div id="registerFields" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Ad Soyad</label>
+            <input type="text" id="regName" placeholder="Örn: Defne Kaya" class="studio-inp">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Telefon</label>
+            <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" class="studio-inp">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">E-Posta</label>
+          <input type="email" id="authEmail" required placeholder="ornek@eposta.com" class="studio-inp">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="studio-inp">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span>Devam Et &amp; Paket Seçimine Geç</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADIM 2: PAKET SEÇİMİ & KARTLA ÖDEME MODALI -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#070D21] text-[#FAF4E8] border border-amber-200/35 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-950 border border-emerald-700/60 px-2 py-0.5 rounded">Adım 2 / 2 • Güvenli Ödeme</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Paket Seçimi &amp; Yayınlama</h2>
+        </div>
+        <button type="button" id="btnClosePayment" class="w-8 h-8 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-slate-300 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#040714] border border-slate-800 text-xs text-slate-300">
+        <span>Hesap: <strong id="payAccountEmail" class="text-[#D4AF37]"></strong></span>
+        <button type="button" id="btnSwitchAccount" class="text-amber-300 font-semibold underline cursor-pointer">Hesap Değiştir</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-pkg="standard" data-price="499" class="pkg-choice-btn p-3 rounded-xl border border-slate-800 bg-[#040714] text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Standart</span>
+            <span class="text-sm font-extrabold text-[#D4AF37]">499 ₺</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Filigransız gökyüzü haritası davetiyesi.</p>
+        </button>
+
+        <button type="button" data-pkg="vip" data-price="799" class="pkg-choice-btn active p-3 rounded-xl border-2 border-[#D4AF37] bg-amber-400/10 text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">VIP Gökyüzü Paketi</span>
+            <span class="text-sm font-extrabold text-[#D4AF37]">799 ₺</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-1">Filigransız final + Özel link + Dilek yıldızı.</p>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#040714] border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-slate-300">İndirim Kuponu</label>
+          <span class="text-[10px] text-slate-400">Kupon: <strong class="font-mono-code text-[#D4AF37]">YENI100</strong></span>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="inpCoupon" placeholder="Kupon kodu (YENI100)" class="studio-inp uppercase font-mono-code">
+          <button type="button" id="btnApplyCoupon" class="px-4 py-2 rounded-lg bg-[#0E1836] hover:bg-[#162552] text-[#D4AF37] text-xs font-bold shrink-0 cursor-pointer">
+            Uygula
+          </button>
+        </div>
+        <div id="couponMessage" class="hidden text-[11px] font-semibold"></div>
+      </div>
+
+      <form id="paymentForm" class="space-y-3">
+        <input type="text" id="cardName" required placeholder="Kart Üzerindeki Ad Soyad" class="studio-inp">
+        <input type="text" id="cardNum" required maxlength="19" placeholder="0000 0000 0000 0000" class="studio-inp font-mono-code">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="cardExp" required maxlength="5" placeholder="AA/YY" class="studio-inp font-mono-code">
+          <input type="text" id="cardCvc" required maxlength="4" placeholder="CVC" class="studio-inp font-mono-code">
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Ödenecek Tutar:</span>
+            <div>
+              <span id="strikePrice" class="hidden text-xs text-slate-500 line-through mr-1.5">799 ₺</span>
+              <span id="finalPrice" class="text-base font-extrabold text-[#D4AF37]">799 ₺</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E7CE] to-[#D4AF37] text-[#050814] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="payCtaText">799 ₺ Öde ve Filigranı Kaldır</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#050814]/95 border border-[#D4AF37] text-[#D4AF37] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center">
+    Hazır
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  // İsteğe bağlı harici ödeme sağlayıcı URL'i
+  const PAYMENT_GATEWAY_URL = '';
+
+  function createAstralAvatarSvg(initials, label) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#1E3163"/>
+          <stop offset="100%" stop-color="#050814"/>
+        </radialGradient>
+      </defs>
+      <rect width="360" height="360" fill="url(#g)"/>
+      <circle cx="180" cy="180" r="110" fill="none" stroke="#D4AF37" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="180" y="192" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#F7E7CE">${initials}</text>
+      <text x="180" y="236" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="2" fill="#D4AF37">${label}</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  const state = {
+    theme: 'midnight',
+    isLoggedIn: false,
+    userEmail: '',
+    userName: '',
+    isPaid: false,
+    isPublished: false,
+    pkg: 'vip',
+    basePrice: 799,
+    discount: 0,
+    musicOn: false,
+
+    bride: 'Defne',
+    groom: 'Kerem',
+    customMonogram: '',
+    date: '2027-08-21',
+    time: '20:30',
+    city: 'İSTANBUL • BOĞAZİÇİ',
+    coords: '41°04\'38.2"N 29°02\'45.6"E',
+    dedication: 'Yıldızların bizim için hizalandığı gece, sonsuzluğa birlikte yürürken gökyüzümüzün en parlak yıldızları olmanız dileğiyle...',
+    couplePhoto: createAstralAvatarSvg('D & K', 'STARLIGHT 2027'),
+    venue: 'Çırağan Palace Kempinski — Boğaz Terası',
+    address: 'Yıldız Mah. Çırağan Cad. No:32, Beşiktaş / İstanbul',
+    holder: 'Defne Kaya & Kerem Arslan',
+    iban: 'TR84 0006 2000 5190 0006 4920 18',
+
+    milestones: [
+      { src: createAstralAvatarSvg('41°01\'N', 'İlk Karşılaşma'), caption: '2022 • 41°01\'N 28°58\'E — İlk Bakış' },
+      { src: createAstralAvatarSvg('37°02\'N', 'Evlilik Teklifi'), caption: '2026 • Perseid Meteor Yağmuru Altında Evet' },
+      { src: createAstralAvatarSvg('41°04\'N', 'Sonsuzluk Gecesi'), caption: '2027 • Yıldızların Hizalandığı Düğün Gecesi' }
+    ],
+
+    wishes: [
+      { name: 'Ece & Burak Şahin', status: 'Katılıyorum', guests: 2, wish: 'Gökyüzündeki en parlak takımyıldızı gibi ömür boyu ışıldayın!' }
+    ]
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.remove('opacity-0');
+    setTimeout(() => el.classList.add('opacity-0'), 2600);
+  }
+
+  function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function slugify(s) {
+    return (s || '')
+      .toLowerCase()
+      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+      .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Taslak modunda sağ tık koruması
+  document.addEventListener('contextmenu', (e) => {
+    if (!state.isPublished) {
+      e.preventDefault();
+      showToast('Taslak önizleme modunda sağ tıklama kapalıdır.');
+    }
+  });
+
+  // ==================== WEB AUDIO API GÖKYÜZÜ ARP / ÇAN AKORU ====================
+  let audioCtx = null;
+  let harpTimer = null;
+  const celestialNotes = [293.66, 369.99, 440.00, 587.33, 659.25, 587.33, 440.00, 369.99];
+  let harpIdx = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (Ctor) audioCtx = new Ctor();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playStarChime(freq, duration = 1.8) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.032, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function startCelestialHarp() {
+    ensureAudio();
+    state.musicOn = true;
+    if (harpTimer) clearInterval(harpTimer);
+    playStarChime(celestialNotes[harpIdx % celestialNotes.length]);
+    harpIdx++;
+    harpTimer = setInterval(() => {
+      playStarChime(celestialNotes[harpIdx % celestialNotes.length]);
+      harpIdx++;
+    }, 950);
+    syncMusicButtons();
+  }
+
+  function stopCelestialHarp() {
+    state.musicOn = false;
+    if (harpTimer) clearInterval(harpTimer);
+    syncMusicButtons();
+  }
+
+  function syncMusicButtons() {
+    document.getElementById('audioIcon').setAttribute('data-lucide', state.musicOn ? 'volume-2' : 'volume-x');
+    document.getElementById('drawerMusicLabel').textContent = state.musicOn ? 'Gökyüzü Müziğini Kapat' : 'Gökyüzü Arp Müziğini Aç';
+    lucide.createIcons();
+  }
+
+  document.getElementById('btnAudioToggle').addEventListener('click', () => {
+    if (state.musicOn) {
+      stopCelestialHarp();
+      showToast('Gökyüzü arp müziği kapatıldı.');
+    } else {
+      startCelestialHarp();
+      showToast('Gökyüzü arp müziği başlatıldı.');
+    }
+  });
+
+  document.getElementById('btnDrawerMusic').addEventListener('click', () => {
+    document.getElementById('btnAudioToggle').click();
+  });
+
+  // ==================== HTML5 CANVAS 1: ETKİLEŞİMLİ DERİN UZAY, TAKIMYILDIZI & YILDIZ TOZU ====================
+  const cosmosCanvas = document.getElementById('cosmosCanvas');
+  const cCtx = cosmosCanvas.getContext('2d');
+  let cw = window.innerWidth, ch = window.innerHeight;
+  let deepStars = [];
+  let stardustTrail = [];
+  let shootingStars = [];
+
+  function resizeCosmosCanvas() {
+    cw = window.innerWidth;
+    ch = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cosmosCanvas.width = cw * dpr;
+    cosmosCanvas.height = ch * dpr;
+    cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initDeepSpaceStars() {
+    deepStars = Array.from({ length: 130 }, () => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: 0.7 + Math.random() * 1.9,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.5 + Math.random() * 2.5,
+      gold: Math.random() > 0.62
+    }));
+  }
+
+  function addStardustBurst(x, y, count = 6) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 12 + Math.random() * 48;
+      stardustTrail.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 10,
+        r: 1.2 + Math.random() * 2.4,
+        life: 1.0
+      });
+    }
+  }
+
+  function launchShootingStar(label = '') {
+    shootingStars.push({
+      x: cw * (0.12 + Math.random() * 0.45),
+      y: ch * (0.12 + Math.random() * 0.28),
+      vx: 260 + Math.random() * 140,
+      vy: 110 + Math.random() * 90,
+      life: 1.0,
+      label
+    });
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    if (Math.random() > 0.45) {
+      addStardustBurst(e.clientX, e.clientY, 2);
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    addStardustBurst(e.clientX, e.clientY, 14);
+    if (Math.random() > 0.55) {
+      launchShootingStar('');
+    }
+  }, { passive: true });
+
+  let lastTs = performance.now();
+  function renderCosmosLoop(now) {
+    requestAnimationFrame(renderCosmosLoop);
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const t = now / 1000;
+
+    cCtx.clearRect(0, 0, cw, ch);
+
+    // Arka plan usturlap yörünge halkaları
+    cCtx.save();
+    cCtx.translate(cw * 0.5, ch * 0.45);
+    cCtx.rotate(t * 0.02);
+    cCtx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
+    cCtx.lineWidth = 1;
+    const maxR = Math.min(cw, ch) * 0.46;
+    cCtx.beginPath();
+    cCtx.arc(0, 0, maxR, 0, Math.PI * 2);
+    cCtx.stroke();
+    cCtx.setLineDash([4, 8]);
+    cCtx.beginPath();
+    cCtx.arc(0, 0, maxR * 0.72, 0, Math.PI * 2);
+    cCtx.stroke();
+    cCtx.restore();
+
+    // Titreşen derin uzay yıldızları
+    deepStars.forEach(s => {
+      const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      cCtx.fillStyle = s.gold
+        ? `rgba(247, 231, 206, ${alpha.toFixed(2)})`
+        : `rgba(186, 210, 255, ${alpha.toFixed(2)})`;
+      cCtx.beginPath();
+      cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      cCtx.fill();
+    });
+
+    // Altın yıldız tozu izleri
+    for (let i = stardustTrail.length - 1; i >= 0; i--) {
+      const p = stardustTrail[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= 1.15 * dt;
+      if (p.life <= 0) {
+        stardustTrail.splice(i, 1);
+        continue;
+      }
+      cCtx.fillStyle = `rgba(212, 175, 55, ${p.life.toFixed(2)})`;
+      cCtx.beginPath();
+      cCtx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      cCtx.fill();
+    }
+
+    // Kayan dilek yıldızları
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      st.x += st.vx * dt;
+      st.y += st.vy * dt;
+      st.life -= 0.42 * dt;
+      if (st.life <= 0) {
+        shootingStars.splice(i, 1);
+        continue;
+      }
+
+      const grad = cCtx.createLinearGradient(st.x, st.y, st.x - st.vx * 0.28, st.y - st.vy * 0.28);
+      grad.addColorStop(0, `rgba(255, 248, 220, ${st.life.toFixed(2)})`);
+      grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+      cCtx.strokeStyle = grad;
+      cCtx.lineWidth = 2.4;
+      cCtx.beginPath();
+      cCtx.moveTo(st.x, st.y);
+      cCtx.lineTo(st.x - st.vx * 0.28, st.y - st.vy * 0.28);
+      cCtx.stroke();
+
+      cCtx.fillStyle = `rgba(255, 250, 230, ${st.life.toFixed(2)})`;
+      cCtx.beginPath();
+      cCtx.arc(st.x, st.y, 3.2, 0, Math.PI * 2);
+      cCtx.fill();
+
+      if (st.label) {
+        cCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+        cCtx.fillStyle = `rgba(247, 231, 206, ${st.life.toFixed(2)})`;
+        cCtx.fillText(`* ${st.label}`, st.x + 10, st.y - 6);
+      }
+    }
+  }
+
+  // ==================== HTML5 CANVAS 2: ÖZEL GÖKYÜZÜ HARİTASI MADALYONU ====================
+  function drawStarMapMedallion() {
+    const canvas = document.getElementById('starMapMedallionCanvas');
+    if (!canvas) return;
+    const size = 340;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cx = size / 2, cy = size / 2, r = size * 0.46;
+
+    // Gece gökyüzü kubbesi arka planı
+    const sky = ctx.createRadialGradient(cx, cy, 20, cx, cy, r);
+    sky.addColorStop(0, '#13224D');
+    sky.addColorStop(0.65, '#080F26');
+    sky.addColorStop(1, '#040712');
+    ctx.fillStyle = sky;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Dış derece halkası (0° - 360°)
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(247, 231, 206, 0.25)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 14, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let deg = 0; deg < 360; deg += 15) {
+      const rad = (deg * Math.PI) / 180;
+      const inner = deg % 45 === 0 ? r - 12 : r - 6;
+      ctx.strokeStyle = deg % 45 === 0 ? 'rgba(212, 175, 55, 0.85)' : 'rgba(212, 175, 55, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
+      ctx.lineTo(cx + Math.cos(rad) * r, cy + Math.sin(rad) * r);
+      ctx.stroke();
+    }
+
+    // Ekliptik ve gökyüzü koordinat çizgileri
+    ctx.save();
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 0.82, r * 0.36, -0.35, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Tarih ve isimlerden deterministik yıldız haritası üretimi
+    const seedStr = `${state.bride}${state.groom}${state.date}${state.coords}`;
+    let seed = 0;
+    for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+    function nextRand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    // Arka plan harita yıldızları
+    for (let i = 0; i < 65; i++) {
+      const a = nextRand() * Math.PI * 2;
+      const dist = (0.34 + nextRand() * 0.54) * r;
+      const sx = cx + Math.cos(a) * dist;
+      const sy = cy + Math.sin(a) * dist;
+      ctx.fillStyle = `rgba(247, 231, 206, ${(0.3 + nextRand() * 0.65).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 0.8 + nextRand() * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Çiftin özel takımyıldızı düğümleri ve altın çizgileri
+    const constPts = [];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2 + nextRand() * 0.45;
+      const dist = (0.46 + nextRand() * 0.34) * r;
+      constPts.push({ x: cx + Math.cos(a) * dist, y: cy + Math.sin(a) * dist });
+    }
+
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.85)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    constPts.forEach((pt, idx) => {
+      if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.stroke();
+
+    constPts.forEach((pt, idx) => {
+      ctx.fillStyle = '#FFF7DC';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, idx === 0 || idx === 6 ? 3.2 : 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Yön harfleri (K, G, D, B)
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#D4AF37';
+    ctx.textAlign = 'center';
+    ctx.fillText('K', cx, cy - r + 22);
+    ctx.fillText('G', cx, cy + r - 15);
+    ctx.fillText('D', cx + r - 18, cy + 3);
+    ctx.fillText('B', cx - r + 18, cy + 3);
+  }
+
+  // ==================== AÇILIŞ SAHNESİ KONTROLÜ ====================
+  const openingCurtain = document.getElementById('openingCurtain');
+
+  function revealStarMapInvitation() {
+    ensureAudio();
+    [293.66, 369.99, 440.00, 587.33].forEach((f, idx) => {
+      setTimeout(() => playStarChime(f, 2.1), idx * 120);
+    });
+    if (!state.musicOn) startCelestialHarp();
+    launchShootingStar(`${state.bride} & ${state.groom}`);
+    addStardustBurst(cw * 0.5, ch * 0.5, 28);
+    openingCurtain.classList.add('is-zooming');
+  }
+
+  document.getElementById('btnExploreSky').addEventListener('click', revealStarMapInvitation);
+  document.getElementById('btnSkipOpening').addEventListener('click', () => {
+    openingCurtain.classList.add('is-zooming');
+  });
+  document.getElementById('btnReplayOpening').addEventListener('click', () => {
+    openingCurtain.classList.remove('is-zooming');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ==================== GÖRÜNÜM SENKRONİZASYONU & ANILAR ====================
+  function formatTrDate(dStr) {
+    const months = ['OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN', 'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'];
+    const p = (dStr || '').split('-');
+    if (p.length !== 3) return dStr;
+    return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1]} ${p[0]}`;
+  }
+
+  function syncCelestialView() {
+    const autoInitials = `${(state.bride || 'D')[0].toUpperCase()} & ${(state.groom || 'K')[0].toUpperCase()}`;
+    const displayMonogram = (state.customMonogram || '').trim() || autoInitials;
+    document.getElementById('introMonogram').textContent = displayMonogram;
+    document.getElementById('introCoupleNames').textContent = `${state.bride} & ${state.groom}`;
+    document.getElementById('introCoordText').textContent = `${state.coords} • ${state.city}`;
+    document.getElementById('introSiderealLine').textContent = `${formatTrDate(state.date)} • Yıldız Saati ${state.time}`;
+
+    document.getElementById('viewCoordPill').textContent = `${state.coords} • ${state.city}`;
+    document.getElementById('viewCouplePhoto').src = state.couplePhoto;
+    document.getElementById('viewCoupleNames').textContent = `${state.bride} & ${state.groom}`;
+    document.getElementById('viewDateTimeLine').textContent = `${formatTrDate(state.date)} • ${state.time}`;
+    document.getElementById('viewDedicationQuote').textContent = `“${state.dedication}”`;
+
+    document.getElementById('viewVenueName').textContent = state.venue;
+    document.getElementById('viewVenueAddress').textContent = state.address;
+    const q = encodeURIComponent(`${state.venue} ${state.address}`);
+    document.getElementById('viewMapFrame').src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    document.getElementById('viewMapDirections').href = `https://maps.google.com/?q=${q}`;
+
+    document.getElementById('viewHolderName').textContent = state.holder;
+    document.getElementById('viewIbanCode').textContent = state.iban;
+
+    drawStarMapMedallion();
+    renderMilestones();
+  }
+
+  function renderMilestones() {
+    const grid = document.getElementById('starMilestonesGrid');
+    grid.innerHTML = state.milestones.map((m, idx) => `
+      <button type="button" data-midx="${idx}" class="milestone-btn rounded-2xl overflow-hidden bg-black/35 border border-amber-200/25 text-left cursor-pointer group">
+        <div class="aspect-square overflow-hidden bg-[#050814]">
+          <img src="${m.src}" alt="${esc(m.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        </div>
+        <div class="p-2.5 text-[11px] font-serif-lux italic champagne-text leading-snug">
+          ${esc(m.caption)}
+        </div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('.milestone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-midx'), 10);
+        const item = state.milestones[idx];
+        if (!item) return;
+        document.getElementById('lightboxTitle').textContent = item.caption;
+        document.getElementById('lightboxImg').src = item.src;
+        document.getElementById('starLightboxModal').classList.remove('hidden');
+      });
+    });
+  }
+
+  document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+    document.getElementById('starLightboxModal').classList.add('hidden');
+  });
+
+  document.getElementById('addMilestoneForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fInp = document.getElementById('inpStarPhoto');
+    const cInp = document.getElementById('inpStarCaption');
+    const file = fInp.files[0];
+    const caption = cInp.value.trim();
+    if (!file || !caption) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.milestones.push({ src: ev.target.result, caption });
+      renderMilestones();
+      fInp.value = '';
+      cInp.value = '';
+      showToast('Fotoğrafınız anı yıldızlarına eklendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Canlı Geri Sayım
+  function tickObservatoryCountdown() {
+    const target = new Date(`${state.date}T${state.time || '20:30'}:00`).getTime();
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  setInterval(tickObservatoryCountdown, 1000);
+
+  // .ics Takvime Ekle
+  document.getElementById('btnAddToCalendar').addEventListener('click', () => {
+    const dClean = (state.date || '2027-08-21').replace(/-/g, '');
+    const tClean = (state.time || '20:30').replace(':', '') + '00';
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//CelestialStarMapDavetiye//TR',
+      'BEGIN:VEVENT',
+      `DTSTART:${dClean}T${tClean}`,
+      `DTEND:${dClean}T235900`,
+      `SUMMARY:${state.bride} & ${state.groom} Düğün Töreni`,
+      `LOCATION:${state.venue} — ${state.address}`,
+      `DESCRIPTION:${state.dedication}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${slugify(state.bride || 'defne')}-${slugify(state.groom || 'kerem')}-dugun.ics`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Etkinlik takvim dosyası (.ics) oluşturuldu!');
+  });
+
+  // Tek Tıkla IBAN Kopyala
+  document.getElementById('btnCopyIban').addEventListener('click', () => {
+    const clean = state.iban.replace(/\s+/g, '');
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyIbanText').textContent = 'KOPYALANDI ✓';
+    showToast('IBAN numarası panoya kopyalandı!');
+    setTimeout(() => {
+      document.getElementById('copyIbanText').textContent = 'IBAN KOPYALA';
+    }, 2200);
+  });
+
+  // ==================== LCV & DİLEK YILDIZI DEFTERİ ====================
+  function renderWishStars() {
+    const list = document.getElementById('wishStarsList');
+    list.innerHTML = state.wishes.map(w => `
+      <div class="p-3.5 rounded-2xl bg-black/35 border border-amber-200/20 text-xs space-y-1">
+        <div class="flex items-center justify-between font-bold gold-accent">
+          <span class="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z"/>
+            </svg>
+            <span>${esc(w.name)}</span>
+          </span>
+          <span class="font-mono-code text-[10px] champagne-text">${esc(w.status)}${w.status==='Tebrik notu'?'':' • '+w.guests+' Kişi'}</span>
+        </div>
+        <p class="font-serif-lux italic text-base champagne-text">“${esc(w.wish)}”</p>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('rsvpStarForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rsvpName').value.trim();
+    const status = document.getElementById('rsvpStatus').value;
+    const guests = parseInt(document.getElementById('rsvpGuests').value, 10) || 1;
+    const wish = document.getElementById('rsvpWish').value.trim();
+    if (!name || !wish) return;
+
+    state.wishes.unshift({ name, status, guests, wish });
+    renderWishStars();
+    launchShootingStar(name);
+    ensureAudio();
+    playStarChime(587.33, 1.5);
+
+    document.getElementById('rsvpName').value = '';
+    document.getElementById('rsvpWish').value = '';
+    showToast(`${name} adına gökyüzünde yeni bir dilek yıldızı parladı!`);
+  });
+
+  // ==================== ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ====================
+  const drawer = document.getElementById('customizerDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  function setDrawerOpen(open) {
+    drawer.classList.toggle('hidden', !open);
+    backdrop.classList.toggle('hidden', !open);
+  }
+  document.getElementById('btnOpenDrawer').addEventListener('click', () => setDrawerOpen(true));
+  document.getElementById('btnCloseDrawer').addEventListener('click', () => setDrawerOpen(false));
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#D4AF37]');
+        b.classList.add('border', 'border-slate-800');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#D4AF37]');
+      btn.classList.remove('border', 'border-slate-800');
+      state.theme = btn.getAttribute('data-theme-val');
+      document.body.setAttribute('data-theme', state.theme);
+    });
+  });
+
+  const bindings = [
+    ['inpBride', 'bride'],
+    ['inpGroom', 'groom'],
+    ['inpMonogram', 'customMonogram'],
+    ['inpDate', 'date'],
+    ['inpTime', 'time'],
+    ['inpCity', 'city'],
+    ['inpCoords', 'coords'],
+    ['inpDedication', 'dedication'],
+    ['inpVenue', 'venue'],
+    ['inpAddress', 'address'],
+    ['inpHolder', 'holder'],
+    ['inpIban', 'iban']
+  ];
+  bindings.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      state[key] = e.target.value;
+      syncCelestialView();
+      tickObservatoryCountdown();
+    });
+  });
+
+  document.getElementById('inpCouplePhoto').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.couplePhoto = ev.target.result;
+      syncCelestialView();
+      showToast('Çift usturlap portresi güncellendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ==================== TİCARİ YAYIN AKIŞI (ÜYE GİRİŞİ -> PAKET & ÖDEME) ====================
+  const authModal = document.getElementById('authModal');
+  const paymentModal = document.getElementById('paymentModal');
+  let isNewMember = false;
+
+  document.getElementById('btnPublishOpen').addEventListener('click', () => {
+    if (state.isPaid) {
+      activatePublishedCelestial();
+      return;
+    }
+    if (!state.isLoggedIn) {
+      authModal.classList.remove('hidden');
+    } else {
+      openPaymentModal();
+    }
+  });
+
+  document.getElementById('btnCloseAuth').addEventListener('click', () => authModal.classList.add('hidden'));
+  document.getElementById('btnClosePayment').addEventListener('click', () => paymentModal.classList.add('hidden'));
+
+  document.getElementById('tabLogin').addEventListener('click', () => {
+    isNewMember = false;
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg bg-[#D4AF37] text-[#050814] text-xs font-bold cursor-pointer';
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.add('hidden');
+  });
+
+  document.getElementById('tabRegister').addEventListener('click', () => {
+    isNewMember = true;
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg bg-[#D4AF37] text-[#050814] text-xs font-bold cursor-pointer';
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg text-slate-400 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.remove('hidden');
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const fullName = document.getElementById('regName').value.trim();
+    if (!email) return;
+
+    state.isLoggedIn = true;
+    state.userEmail = email;
+    state.userName = isNewMember && fullName ? fullName : email.split('@')[0];
+
+    const badge = document.getElementById('memberBadge');
+    document.getElementById('memberNameLabel').textContent = state.userName;
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+
+    authModal.classList.add('hidden');
+    openPaymentModal();
+  });
+
+  document.getElementById('btnSwitchAccount').addEventListener('click', () => {
+    paymentModal.classList.add('hidden');
+    authModal.classList.remove('hidden');
+  });
+
+  function openPaymentModal() {
+    document.getElementById('payAccountEmail').textContent = state.userEmail;
+    refreshPaymentTotals();
+    paymentModal.classList.remove('hidden');
+  }
+
+  function refreshPaymentTotals() {
+    const net = Math.max(0, state.basePrice - state.discount);
+    const strike = document.getElementById('strikePrice');
+    if (state.discount > 0) {
+      strike.textContent = `${state.basePrice} ₺`;
+      strike.classList.remove('hidden');
+    } else {
+      strike.classList.add('hidden');
+    }
+    document.getElementById('finalPrice').textContent = `${net} ₺`;
+    document.getElementById('payCtaText').textContent = `${net} ₺ Öde ve Filigranı Kaldır`;
+  }
+
+  document.querySelectorAll('.pkg-choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-choice-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#D4AF37]', 'bg-amber-400/10');
+        b.classList.add('border', 'border-slate-800', 'bg-[#040714]');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#D4AF37]', 'bg-amber-400/10');
+      btn.classList.remove('border', 'border-slate-800', 'bg-[#040714]');
+      state.pkg = btn.getAttribute('data-pkg');
+      state.basePrice = parseInt(btn.getAttribute('data-price'), 10) || 499;
+      refreshPaymentTotals();
+    });
+  });
+
+  document.getElementById('btnApplyCoupon').addEventListener('click', () => {
+    const code = document.getElementById('inpCoupon').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMessage');
+    msg.classList.remove('hidden');
+    if (code === 'YENI100') {
+      state.discount = 100;
+      msg.textContent = '✓ YENI100 kuponu uygulandı: 100 ₺ indirim.';
+      msg.className = 'text-[11px] font-semibold text-emerald-400';
+    } else {
+      state.discount = 0;
+      msg.textContent = 'Geçersiz kupon. (Örnek: YENI100)';
+      msg.className = 'text-[11px] font-semibold text-rose-400';
+    }
+    refreshPaymentTotals();
+  });
+
+  document.getElementById('cardNum').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('cardExp').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+    e.target.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+  });
+
+  document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const netAmount = Math.max(0, state.basePrice - state.discount);
+    if (PAYMENT_GATEWAY_URL) {
+      try {
+        await fetch(PAYMENT_GATEWAY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount: netAmount, currency: 'TRY', pkg: state.pkg, email: state.userEmail })
+        });
+      } catch (_) {}
+    }
+    state.isPaid = true;
+    paymentModal.classList.add('hidden');
+    activatePublishedCelestial();
+    showToast('Ödeme onaylandı! "ÖRNEKTİR" filigranı kalıcı olarak kaldırıldı.');
+  });
+
+  function activatePublishedCelestial() {
+    state.isPublished = true;
+    document.getElementById('draftWatermarkLayer').classList.add('hidden');
+    document.getElementById('studioHeader').classList.add('hidden');
+    document.getElementById('publishedTopBar').classList.remove('hidden');
+    document.getElementById('finalUrlInput').value =
+      `https://davetiye.studio/gokyuzu/${slugify(state.bride || 'defne')}-${slugify(state.groom || 'kerem')}`;
+  }
+
+  document.getElementById('btnReturnDraft').addEventListener('click', () => {
+    state.isPublished = false;
+    document.getElementById('publishedTopBar').classList.add('hidden');
+    document.getElementById('studioHeader').classList.remove('hidden');
+    showToast('Düzenleme görünümüne dönüldü.');
+  });
+
+  document.getElementById('btnCopyFinalUrl').addEventListener('click', () => {
+    const inp = document.getElementById('finalUrlInput');
+    inp.select();
+    document.execCommand('copy');
+    showToast('Canlı gökyüzü davetiyesi bağlantısı kopyalandı!');
+  });
+
+  window.addEventListener('resize', resizeCosmosCanvas);
+  window.addEventListener('load', () => {
+    resizeCosmosCanvas();
+    initDeepSpaceStars();
+    syncCelestialView();
+    tickObservatoryCountdown();
+    renderWishStars();
+    requestAnimationFrame(renderCosmosLoop);
+  });
+</script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawer", "openBtn": "btnOpenDrawer", "publishBtn": "btnPublishOpen", "coverSlot": "photo", "themeAttr": "data-theme-val", "files": {"photo": "inpCouplePhoto"}, "rsvp": {"form": "rsvpStarForm", "name": "rsvpName", "status": "rsvpStatus", "count": "rsvpGuests", "note": "rsvpWish", "wall": "wishStarsList"}, "stateWishes": {"arr": "wishes", "render": "renderWishStars"}, "hide": ["btnOpenDrawer", "studioHeader", "publishedTopBar", "memberBadge", "authModal", "paymentModal", "draftWatermarkLayer"], "titleIds": ["inpBride", "inpGroom"], "metaIds": ["inpDate", "inpVenue"], "id": "celestial-yildiz-haritasi"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('btnSkipOpening');if(b)b.click();},400)})})();window.DAVET_HOOKS={wishes:function(w){state.wishes=w.map(function(x){return{name:x.name,status:'Tebrik notu',guests:'',wish:x.wish}});renderWishStars();},view:function(){activatePublishedCelestial();}};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

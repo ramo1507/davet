@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vintage Sinema Galası &amp; Film Şeridi Dijital Davetiye Stüdyosu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --bg-theater: #0E0507;
+    --curtain-main: #6B0F1A;
+    --curtain-dark: #2B0409;
+    --curtain-highlight: #9E1929;
+    --gold: #E5C170;
+    --gold-deep: #B38732;
+    --cream-paper: #FAF3E3;
+    --ink-dark: #191214;
+    --panel-bg: rgba(24, 9, 13, 0.88);
+  }
+
+  body[data-theme="crimson"] {
+    --bg-theater: #0E0507;
+    --curtain-main: #6B0F1A;
+    --curtain-dark: #2B0409;
+    --curtain-highlight: #9E1929;
+    --gold: #E5C170;
+    --gold-deep: #B38732;
+    --panel-bg: rgba(24, 9, 13, 0.90);
+  }
+
+  body[data-theme="noir"] {
+    --bg-theater: #070709;
+    --curtain-main: #1C1C24;
+    --curtain-dark: #09090C;
+    --curtain-highlight: #32323F;
+    --gold: #F1D58C;
+    --gold-deep: #BA923E;
+    --panel-bg: rgba(15, 15, 20, 0.92);
+  }
+
+  body[data-theme="emerald"] {
+    --bg-theater: #06120E;
+    --curtain-main: #0E3B2E;
+    --curtain-dark: #051A14;
+    --curtain-highlight: #185946;
+    --gold: #E9C878;
+    --gold-deep: #B58D36;
+    --panel-bg: rgba(10, 28, 22, 0.90);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 15%, var(--curtain-dark) 0%, var(--bg-theater) 75%);
+    color: #FBF5E8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-marquee { font-family: 'Cinzel Decorative', serif; }
+  .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+  .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+
+  /* ==================== ARKA PLAN PROJEKTÖR IŞIK HÜZMESİ & TOZ KANVASI ==================== */
+  #projectorCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ==================== TASLAK FİLİGRANI ("ÖRNEKTİR • TASLAK ÖNİZLEME") ==================== */
+  .draft-watermark-overlay {
+    position: fixed;
+    inset: -35%;
+    z-index: 44;
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    transform: rotate(-24deg);
+    overflow: hidden;
+  }
+
+  .draft-watermark-row {
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(235, 75, 75, 0.22);
+    padding: 18px 0;
+  }
+
+  /* ==================== KIRMIZI KADİFE SİNEMA PERDESİ AÇILIŞ SAHNESİ ==================== */
+  .curtain-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #080204;
+    transition: opacity 0.85s ease, visibility 0.85s ease;
+  }
+
+  .curtain-stage.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Üst Saçak Valance & Altın Püskül Saçakları */
+  .curtain-valance {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    right: 0;
+    height: 54px;
+    z-index: 12;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--curtain-dark) 0px,
+      var(--curtain-main) 26px,
+      var(--curtain-highlight) 52px,
+      var(--curtain-dark) 78px
+    );
+    border-bottom: 4px dashed var(--gold);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .curtain-stage.is-parting .curtain-valance {
+    transform: translateY(-130%);
+  }
+
+  /* Sol & Sağ Kıvrımlı Kadife Perde Panelleri */
+  .velvet-panel {
+    position: absolute;
+    top: 48px;
+    bottom: 0;
+    width: 51.5%;
+    z-index: 8;
+    background-color: var(--curtain-main);
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.52) 0px,
+        rgba(255, 255, 255, 0.05) 18px,
+        var(--curtain-highlight) 34px,
+        rgba(0, 0, 0, 0.58) 56px
+      ),
+      radial-gradient(circle at 50% 35%, rgba(255, 225, 160, 0.14), rgba(0, 0, 0, 0.65));
+    box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.75);
+    transition: transform 1.65s cubic-bezier(0.25, 0.9, 0.3, 1);
+    will-change: transform;
+  }
+
+  .velvet-left {
+    left: 0;
+    border-right: 3px solid rgba(229, 193, 112, 0.6);
+  }
+
+  .velvet-right {
+    right: 0;
+    border-left: 3px solid rgba(229, 193, 112, 0.6);
+  }
+
+  .curtain-stage.is-parting .velvet-left {
+    transform: translateX(-102%) skewY(-2deg);
+  }
+
+  .curtain-stage.is-parting .velvet-right {
+    transform: translateX(102%) skewY(2deg);
+  }
+
+  /* Spot Işığı & Merkez Marquee Açılış Kartı */
+  .opening-spotlight {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    background: radial-gradient(circle at 50% 48%, rgba(255, 232, 175, 0.22) 0%, rgba(0, 0, 0, 0.68) 65%);
+    pointer-events: none;
+  }
+
+  .opening-center-box {
+    position: relative;
+    z-index: 15;
+    max-width: 440px;
+    width: 92%;
+    padding: 32px 24px;
+    border-radius: 24px;
+    background: rgba(14, 4, 7, 0.84);
+    border: 2px solid var(--gold);
+    box-shadow:
+      0 0 0 6px rgba(229, 193, 112, 0.14),
+      0 26px 70px rgba(0, 0, 0, 0.85),
+      inset 0 0 36px rgba(229, 193, 112, 0.12);
+    text-align: center;
+    transition: opacity 0.55s ease, transform 0.65s ease;
+  }
+
+  .curtain-stage.is-parting .opening-center-box {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  /* 3-2-1 Vintage Film Geri Sayım Halkası */
+  .film-leader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: radial-gradient(circle, #382E26 0%, #14100D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .film-leader-overlay.is-active {
+    opacity: 1;
+  }
+
+  .leader-ring {
+    width: 190px;
+    height: 190px;
+    border-radius: 999px;
+    border: 4px solid #F3E5C8;
+    box-shadow: 0 0 0 14px rgba(243, 229, 200, 0.18), inset 0 0 0 2px #F3E5C8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .leader-ring::before,
+  .leader-ring::after {
+    content: "";
+    position: absolute;
+    background: rgba(243, 229, 200, 0.45);
+  }
+
+  .leader-ring::before { width: 100%; height: 1px; }
+  .leader-ring::after { height: 100%; width: 1px; }
+
+  /* ==================== ART DECO MARQUEE AMPULLERİ & KARTLAR ==================== */
+  .marquee-frame {
+    background: var(--panel-bg);
+    border: 2px solid var(--gold);
+    border-radius: 26px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 5px rgba(229, 193, 112, 0.12);
+    backdrop-filter: blur(12px);
+    position: relative;
+  }
+
+  .marquee-bulbs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 14px;
+  }
+
+  .bulb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #FFF3C4;
+    box-shadow: 0 0 10px #F5C558, 0 0 18px #E5A93B;
+    animation: bulbTwinkle 1.6s infinite alternate;
+  }
+
+  .bulb-dot:nth-child(even) {
+    animation-delay: 0.8s;
+  }
+
+  @keyframes bulbTwinkle {
+    0% { opacity: 0.45; transform: scale(0.88); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* ==================== 35MM FİLM ŞERİDİ (CELLULOID FILM STRIP) ==================== */
+  .film-strip-shell {
+    background: #141112;
+    border-top: 2px solid #2D2627;
+    border-bottom: 2px solid #2D2627;
+    border-radius: 18px;
+    padding: 10px 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    position: relative;
+  }
+
+  .sprocket-track {
+    height: 14px;
+    margin: 0 8px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 8px,
+      #F7EEDB 8px,
+      #F7EEDB 20px,
+      transparent 20px,
+      transparent 32px
+    );
+    opacity: 0.88;
+    border-radius: 2px;
+  }
+
+  .film-frames-scroller {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 12px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) #1C1718;
+  }
+
+  .film-frame-card {
+    flex: 0 0 235px;
+    background: #0C0A0B;
+    border: 1.5px solid rgba(229, 193, 112, 0.35);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .film-frame-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+
+  .cinema-sepia-filter {
+    filter: contrast(1.06) sepia(0.18) saturate(1.12);
+  }
+
+  /* ==================== KOPARILABİLİR VIP GALA BİLET KOÇANI ==================== */
+  .gala-ticket-stub {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    transform-origin: left top;
+  }
+
+  .gala-ticket-stub.is-punched {
+    transform: translateY(12px) rotate(3deg);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .studio-inp {
+    width: 100%;
+    background: #12070A;
+    border: 1px solid rgba(229, 193, 112, 0.3);
+    border-radius: 10px;
+    padding: 8px 11px;
+    color: #FBF5E8;
+    font-size: 0.8rem;
+    outline: none;
+  }
+
+  .studio-inp:focus {
+    border-color: #E5C170;
+  }
+</style>
+</head>
+<body data-theme="crimson" class="flex flex-col">
+
+  <!-- ARKA PLAN PROJEKTÖR IŞIĞI & TOZ KANVASI -->
+  <canvas id="projectorCanvas"></canvas>
+
+  <!-- ÇAPRAZ TEKRARLANAN "ÖRNEKTİR • TASLAK ÖNİZLEME" FİLİGRANI -->
+  <div id="draftWatermarkLayer" class="draft-watermark-overlay" aria-hidden="true">
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+    <div class="draft-watermark-row">ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME &nbsp;&nbsp;&nbsp; ÖRNEKTİR • TASLAK ÖNİZLEME</div>
+  </div>
+
+  <!-- ÜST STÜDYO ÇUBUĞU (HTML İNDİR BUTONU YOK — SADECE + ÖZELLEŞTİR VE YAYINLA) -->
+  <header id="studioHeader" class="bg-[#0B0406]/95 text-[#FBF5E8] border-b border-amber-200/20 backdrop-blur-md px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#F7E3A3] to-[#B38732] text-[#0B0406] flex items-center justify-center font-marquee font-black text-xs shrink-0">
+        35
+      </div>
+      <div class="truncate">
+        <h1 class="text-xs sm:text-sm font-bold tracking-tight text-[#FBF5E8] truncate">
+          Vintage Sinema Galası &amp; Film Şeridi Stüdyosu
+        </h1>
+        <p class="text-[10px] text-amber-200/70 hidden sm:block">Kırmızı Kadife Perde • 35mm Film Şeridi • Kişiye Özel Gala Bileti</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button type="button" id="btnReplayCurtain" class="px-2.5 py-1.5 rounded-lg bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/25 text-[11px] font-semibold hidden md:flex items-center gap-1 cursor-pointer">
+        <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+        <span>Perdeyi Tekrar İzle</span>
+      </button>
+
+      <button type="button" id="btnMuteToggle" class="w-8 h-8 rounded-lg bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/25 flex items-center justify-center cursor-pointer" title="Sinema Fon Müziği Aç/Kapat">
+        <i data-lucide="volume-x" id="muteIcon" class="w-4 h-4"></i>
+      </button>
+
+      <button type="button" id="btnOpenDrawer" class="px-3 py-1.5 rounded-lg bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/40 text-xs font-bold flex items-center gap-1 cursor-pointer">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        <span>Özelleştir</span>
+      </button>
+
+      <div id="memberBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#240B11] border border-amber-200/25 text-xs text-[#E5C170]">
+        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+        <span id="memberNameLabel" class="font-semibold max-w-[100px] truncate"></span>
+      </div>
+
+      <button type="button" id="btnPublishOpen" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer shadow">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Yayınla</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- YAYINLANDIKTAN SONRA GÖRÜNEN FİNAL PAYLAŞIM ÇUBUĞU -->
+  <div id="publishedTopBar" class="hidden bg-[#0B0406] text-[#FBF5E8] border-b border-amber-200/30 px-4 py-2.5 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 text-[11px] font-bold flex items-center gap-1.5">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        <span>GALA YAYINDA • FİLİGRANSIZ CANLI LİNK</span>
+      </span>
+
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div class="flex items-center bg-[#060203] border border-amber-200/35 rounded-lg px-2.5 py-1 max-w-xs w-full sm:w-auto">
+          <i data-lucide="link" class="w-3.5 h-3.5 text-[#E5C170] mr-1.5 shrink-0"></i>
+          <input type="text" id="finalUrlInput" readonly value="https://sinemagalasi.tr/d/selin-mert" class="bg-transparent text-xs text-amber-100 focus:outline-none w-full font-mono-code">
+          <button type="button" id="btnCopyFinalUrl" class="ml-2 px-2 py-0.5 rounded bg-[#E5C170] text-[#0B0406] text-[11px] font-bold shrink-0 cursor-pointer">
+            Kopyala
+          </button>
+        </div>
+
+        <button type="button" id="btnReturnDraft" class="px-3 py-1.5 rounded-lg bg-[#240B11] hover:bg-[#351019] text-amber-100 border border-amber-200/20 text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#E5C170]"></i>
+          <span>Düzenle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. KIRMIZI KADİFE SİNEMA PERDESİ & PROJEKTÖR AÇILIŞ SAHNESİ ==================== -->
+  <section id="curtainStage" class="curtain-stage" aria-label="Kırmızı Kadife Sinema Perdesi Açılışı">
+    <button type="button" id="btnSkipCurtain" class="fixed top-14 right-4 z-50 px-3.5 py-1.5 rounded-full bg-black/65 hover:bg-black/85 text-[#E5C170] border border-amber-200/40 font-mono-code text-[11px] font-bold tracking-widest uppercase cursor-pointer backdrop-blur-md">
+      GEÇ →
+    </button>
+
+    <div class="curtain-valance"></div>
+    <div class="velvet-panel velvet-left"></div>
+    <div class="velvet-panel velvet-right"></div>
+    <div class="opening-spotlight"></div>
+
+    <!-- 3..2..1 Vintage Film Lideri Flash -->
+    <div id="filmLeaderOverlay" class="film-leader-overlay">
+      <div class="leader-ring">
+        <span id="leaderNumber" class="font-mono-code text-6xl font-extrabold text-[#F3E5C8]">3</span>
+      </div>
+    </div>
+
+    <!-- Merkez Art Deco Marquee Butonu -->
+    <div class="opening-center-box space-y-5">
+      <div class="marquee-bulbs">
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="font-mono-code text-[10px] tracking-[0.3em] uppercase text-[#E5C170]">
+          PREMIERE NIGHT • 35MM ÖZEL GÖSTERİM
+        </div>
+        <h2 id="introCoupleTitle" class="font-marquee text-3xl sm:text-4xl font-black text-[#FBF5E8] tracking-wide">
+          Selin &amp; Mert
+        </h2>
+        <p id="introVenueSub" class="font-serif-lux italic text-lg text-amber-200/85">
+          18 Eylül 2027 • Tarihi Emek Sahnesi, Beyoğlu
+        </p>
+      </div>
+
+      <button type="button" id="btnStartGala" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-[#F7E3A3] via-[#E5C170] to-[#B38732] text-[#0B0406] font-marquee text-sm sm:text-base font-black tracking-[0.18em] uppercase shadow-2xl hover:brightness-105 transition cursor-pointer flex items-center justify-center gap-2.5">
+        <i data-lucide="film" class="w-5 h-5"></i>
+        <span>GALAYI BAŞLAT</span>
+      </button>
+
+      <div class="marquee-bulbs">
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ==================== -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 bg-black/75 z-50"></div>
+  <aside id="customizerDrawer" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#120609] text-[#FBF5E8] border-l border-amber-200/25 shadow-2xl p-5 overflow-y-auto space-y-5">
+    <div class="flex items-center justify-between border-b border-amber-200/15 pb-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#E5C170]"></i>
+        <h2 class="font-serif-lux text-lg font-bold text-[#E5C170]">Sinema Galası Özelleştirme</h2>
+      </div>
+      <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-lg bg-[#240B11] hover:bg-[#351019] text-amber-100 flex items-center justify-center cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Tema Seçici -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E5C170]">Sinema Salonu Teması</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-theme-val="crimson" class="theme-btn active p-2.5 rounded-xl border-2 border-[#E5C170] bg-[#4D0B13] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Kırmızı Kadife</div>
+          <div class="text-[10px] text-amber-200/80">Klasik Gala</div>
+        </button>
+        <button type="button" data-theme-val="noir" class="theme-btn p-2.5 rounded-xl border border-amber-200/15 bg-[#16161D] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Gece Siyahı</div>
+          <div class="text-[10px] text-amber-200/80">Film Noir &amp; Altın</div>
+        </button>
+        <button type="button" data-theme-val="emerald" class="theme-btn p-2.5 rounded-xl border border-amber-200/15 bg-[#0D3328] text-left cursor-pointer">
+          <div class="text-xs font-bold text-white">Zümrüt &amp; Altın</div>
+          <div class="text-[10px] text-amber-200/80">Saray Locası</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Başrol Çifti & Galanın Tarihi -->
+    <div class="space-y-3 pt-3 border-t border-amber-200/15">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E5C170]">Başrol Çifti &amp; Gala Bilgileri</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-amber-200/70 mb-1">Gelin Adı</label>
+          <input type="text" id="inpBride" value="Selin" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-amber-200/70 mb-1">Damat Adı</label>
+          <input type="text" id="inpGroom" value="Mert" class="studio-inp">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] text-amber-200/70 mb-1">Gala Tarihi</label>
+          <input type="date" id="inpDate" value="2027-09-18" class="studio-inp">
+        </div>
+        <div>
+          <label class="block text-[10px] text-amber-200/70 mb-1">Gösterim Saati</label>
+          <input type="time" id="inpTime" value="18:30" class="studio-inp">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">Gala Davet Alt Başlığı</label>
+        <textarea id="inpSubtitle" rows="2" class="studio-inp">Hayatımızın en romantik filminde başrolleri paylaşırken, bu unutulmaz galada siz değerli dostlarımızı aramızda görmekten onur duyarız.</textarea>
+      </div>
+    </div>
+
+    <!-- Fotoğraflar, Mekan & IBAN -->
+    <div class="space-y-3 pt-3 border-t border-amber-200/15">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-[#E5C170]">Afiş Fotoğrafı, Film Kareleri, Mekan &amp; IBAN</div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">Ana Gala Afişi Fotoğrafı Yükle</label>
+        <input type="file" id="inpHeroPhoto" accept="image/*" class="studio-inp text-[11px] cursor-pointer">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">35mm Film Şeridine Yeni Kare Ekle</label>
+        <div class="flex gap-2">
+          <input type="file" id="inpFilmFrameFile" accept="image/*" class="studio-inp text-[11px] cursor-pointer">
+        </div>
+        <input type="text" id="inpFilmFrameCaption" placeholder="Kare altyazısı (Örn: 2024 • İlk Kahve)" class="studio-inp mt-1.5">
+        <button type="button" id="btnAddFilmFrame" class="mt-1.5 w-full py-2 rounded-lg bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/30 text-xs font-bold cursor-pointer">
+          + Film Şeridine Kare Ekle
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">Sinema / Mekan Adı</label>
+        <input type="text" id="inpVenue" value="Tarihi Emek Sahnesi, Beyoğlu" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">Açık Adres &amp; Harita Sorgusu</label>
+        <input type="text" id="inpAddress" value="Hüseyinağa Mah. Yeşilçam Sok. No:5, Beyoğlu / İstanbul" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">IBAN Alıcı Ad Soyad</label>
+        <input type="text" id="inpHolder" value="Selin Aydın &amp; Mert Yılmaz" class="studio-inp">
+      </div>
+
+      <div>
+        <label class="block text-[10px] text-amber-200/70 mb-1">IBAN Numarası</label>
+        <input type="text" id="inpIban" value="TR64 0006 2000 7410 0006 8391 20" class="studio-inp font-mono-code">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== ANA EDİTORYAL SİNEMA GALASI DAVETİYESİ ==================== -->
+  <main class="relative z-10 flex-1 py-6 px-3 sm:px-6">
+    <div class="max-w-3xl mx-auto space-y-8">
+
+      <!-- BÖLÜM 2: GRAND PREMIERE HERO & ART DECO MARQUEE -->
+      <section class="marquee-frame p-5 sm:p-8 text-center space-y-5">
+        <div class="marquee-bulbs">
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-300/10 border border-amber-200/35 font-mono-code text-[10px] sm:text-xs tracking-[0.24em] uppercase text-[#E5C170]">
+          <span>★</span>
+          <span>BÜYÜK GALA GÖSTERİMİ • ÖZEL DAVETİYE</span>
+          <span>★</span>
+        </div>
+
+        <!-- Altın Çerçeveli Çift Gala Afişi Portresi -->
+        <div class="w-44 h-56 sm:w-52 sm:h-64 mx-auto rounded-2xl p-1.5 bg-gradient-to-b from-[#F7E3A3] via-[#E5C170] to-[#8C6520] shadow-2xl relative">
+          <div class="w-full h-full rounded-xl overflow-hidden bg-black relative">
+            <img id="viewHeroImg" src="" alt="Başrol Çifti Gala Portresi" class="w-full h-full object-cover cinema-sepia-filter">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent py-2 px-2">
+              <span class="font-mono-code text-[9px] tracking-[0.24em] uppercase text-[#E5C170]">STARRING IN LOVE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h2 id="viewCoupleNames" class="font-marquee text-4xl sm:text-6xl font-black tracking-wide text-[#FBF5E8]">
+            Selin &amp; Mert
+          </h2>
+          <p id="viewPremiereLine" class="font-serif-lux text-xl sm:text-2xl font-semibold text-[#E5C170]">
+            18 Eylül 2027 Cumartesi • Tarihi Emek Sahnesi, Beyoğlu
+          </p>
+          <p id="viewSubtitle" class="font-serif-lux italic text-lg sm:text-xl text-amber-100/85 max-w-xl mx-auto leading-relaxed">
+            Hayatımızın en romantik filminde başrolleri paylaşırken, bu unutulmaz galada siz değerli dostlarımızı aramızda görmekten onur duyarız.
+          </p>
+        </div>
+
+        <div class="marquee-bulbs pt-1">
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+          <span class="bulb-dot"></span><span class="bulb-dot"></span><span class="bulb-dot"></span>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: İNTERAKTİF 35MM FİLM ŞERİDİ HİKAYESİ ("AŞKIMIZIN FİLM ŞERİDİ") -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div>
+            <div class="font-mono-code text-[10px] tracking-[0.25em] uppercase text-[#E5C170]">35MM CELLULOID REEL</div>
+            <h3 class="font-serif-lux text-2xl sm:text-3xl font-bold text-[#FBF5E8]">Aşkımızın Film Şeridi</h3>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnReelPrev" class="w-9 h-9 rounded-xl bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/30 flex items-center justify-center cursor-pointer" title="Önceki Kare">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="btnReelNext" class="w-9 h-9 rounded-xl bg-[#240B11] hover:bg-[#351019] text-[#E5C170] border border-amber-200/30 flex items-center justify-center cursor-pointer" title="Sonraki Kare">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="film-strip-shell">
+          <div class="sprocket-track"></div>
+          <div id="filmFramesContainer" class="film-frames-scroller"></div>
+          <div class="sprocket-track"></div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: CANLI GİŞE GERİ SAYIMI & GALA AKIŞI -->
+      <section class="marquee-frame p-5 sm:p-7 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="font-mono-code text-[10px] tracking-[0.25em] uppercase text-[#E5C170]">BOX OFFICE COUNTDOWN</div>
+          <h3 class="font-serif-lux text-2xl sm:text-3xl font-bold">İlk Gösterime Kalan Süre</h3>
+
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto pt-2 tabular-nums">
+            <div class="rounded-2xl bg-black/55 border border-amber-200/30 py-3 px-2">
+              <span id="cdDays" class="font-mono-code text-2xl sm:text-3xl font-extrabold text-[#E5C170] block">00</span>
+              <span class="font-mono-code text-[10px] tracking-widest uppercase text-amber-100/70">GÜN</span>
+            </div>
+            <div class="rounded-2xl bg-black/55 border border-amber-200/30 py-3 px-2">
+              <span id="cdHours" class="font-mono-code text-2xl sm:text-3xl font-extrabold text-[#E5C170] block">00</span>
+              <span class="font-mono-code text-[10px] tracking-widest uppercase text-amber-100/70">SAAT</span>
+            </div>
+            <div class="rounded-2xl bg-black/55 border border-amber-200/30 py-3 px-2">
+              <span id="cdMins" class="font-mono-code text-2xl sm:text-3xl font-extrabold text-[#E5C170] block">00</span>
+              <span class="font-mono-code text-[10px] tracking-widest uppercase text-amber-100/70">DAKİKA</span>
+            </div>
+            <div class="rounded-2xl bg-black/55 border border-amber-200/30 py-3 px-2">
+              <span id="cdSecs" class="font-mono-code text-2xl sm:text-3xl font-extrabold text-[#E5C170] block">00</span>
+              <span class="font-mono-code text-[10px] tracking-widest uppercase text-amber-100/70">SANİYE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-amber-200/20 pt-5 space-y-3">
+          <div class="text-center font-serif-lux text-2xl font-bold text-[#E5C170]">Gala Akışı</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-200/20 flex items-center gap-3">
+              <span class="font-mono-code text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-[#E5C170] text-[#0B0406] shrink-0">18:30</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-[#FBF5E8]">Kırmızı Halı &amp; Kokteyl</div>
+                <div class="text-[11px] text-amber-100/70">Karşılama, fotoğraf çekimi ve ikramlar</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-200/20 flex items-center gap-3">
+              <span class="font-mono-code text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-[#E5C170] text-[#0B0406] shrink-0">19:30</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-[#FBF5E8]">İlk Gösterim: Nikah Töreni</div>
+                <div class="text-[11px] text-amber-100/70">Büyük sahnede "Evet" dediğimiz an</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-200/20 flex items-center gap-3">
+              <span class="font-mono-code text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-[#E5C170] text-[#0B0406] shrink-0">20:30</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-[#FBF5E8]">Gala Yemeği</div>
+                <div class="text-[11px] text-amber-100/70">Klasik film müzikleri eşliğinde akşam yemeği</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-200/20 flex items-center gap-3">
+              <span class="font-mono-code text-xs font-extrabold px-2.5 py-1.5 rounded-lg bg-[#E5C170] text-[#0B0406] shrink-0">22:00</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-[#FBF5E8]">After Party &amp; Müzik</div>
+                <div class="text-[11px] text-amber-100/70">Gece yarısına dek sürecek kutlama</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 5: KİŞİYE ÖZEL VIP GALA BİLETİ ("KİŞİYE ÖZEL GALA BİLETİ") -->
+      <section class="marquee-frame p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-mono-code text-[10px] tracking-[0.25em] uppercase text-[#E5C170]">ADMIT ONE • VIP PASS</div>
+            <h3 class="font-serif-lux text-2xl sm:text-3xl font-bold">Kişiye Özel Gala Bileti</h3>
+          </div>
+          <div class="w-full sm:w-64">
+            <input type="text" id="inpTicketGuestName" placeholder="Bilet için adınızı yazın..." class="studio-inp">
+          </div>
+        </div>
+
+        <!-- Altın Varaklı Perfore Art Deco Sinema Bileti -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[#E5C170] bg-[#FAF3E3] text-[#191214] shadow-2xl grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-8 p-4 sm:p-5 space-y-3 relative">
+            <div class="flex items-center justify-between border-b border-amber-900/20 pb-2">
+              <span class="font-mono-code text-[10px] font-extrabold tracking-widest uppercase text-amber-900">GALA PREMIERE TICKET</span>
+              <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-[#6B0F1A] text-[#F7E3A3]">VIP LOCA</span>
+            </div>
+
+            <div>
+              <div class="font-mono-code text-[9px] uppercase text-stone-500">DAVETLİ / GUEST NAME</div>
+              <div id="ticketGuestDisplay" class="font-serif-lux text-2xl sm:text-3xl font-bold text-[#191214]">
+                Değerli Misafirimiz
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 text-left">
+              <div>
+                <div class="font-mono-code text-[8.5px] uppercase text-stone-500">FİLM</div>
+                <div id="ticketMovieTitle" class="font-serif-lux text-sm font-bold">Selin &amp; Mert</div>
+              </div>
+              <div>
+                <div class="font-mono-code text-[8.5px] uppercase text-stone-500">TARİH</div>
+                <div id="ticketDateVal" class="font-mono-code text-[11px] font-bold">18.09.2027</div>
+              </div>
+              <div>
+                <div class="font-mono-code text-[8.5px] uppercase text-stone-500">YER</div>
+                <div id="ticketSeatVal" class="font-mono-code text-[11px] font-extrabold text-[#6B0F1A]">LOCA A • KOLTUK 12</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perfore Kesik Çizgili Bilet Koçanı -->
+          <div id="galaTicketStub" class="gala-ticket-stub md:col-span-4 bg-[#F1E4C8] border-t-2 md:border-t-0 md:border-l-2 border-dashed border-amber-900/45 p-4 flex flex-col items-center justify-between text-center space-y-2.5">
+            <div class="font-mono-code text-[9px] font-extrabold tracking-widest uppercase text-amber-950">
+              ADMIT ONE
+            </div>
+            <div class="w-full h-8 bg-[repeating-linear-gradient(90deg,#191214_0px,#191214_2px,transparent_2px,transparent_5px,#191214_5px,#191214_6px,transparent_6px,transparent_9px)] opacity-85"></div>
+            <div id="ticketSerialCode" class="font-mono-code text-[10px] font-bold text-stone-700">NO: 000412</div>
+            <button type="button" id="btnPunchTicket" class="w-full py-2 px-3 rounded-lg bg-[#6B0F1A] hover:bg-[#8A1422] text-[#F7E3A3] font-mono-code text-[10px] font-extrabold tracking-wider uppercase cursor-pointer shadow">
+              BİLETİ ZIMBALA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 6: MEKAN & GÖMÜLÜ HARİTA + DİJİTAL TAKI / IBAN VIP KARTI -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Mekan & Google Harita -->
+        <div class="marquee-frame p-5 space-y-3.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-[#E5C170]">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span class="font-mono-code text-[10px] tracking-[0.24em] uppercase">GALA SALONU &amp; KONUM</span>
+            </div>
+            <h3 id="viewVenueName" class="font-serif-lux text-2xl font-bold">Tarihi Emek Sahnesi, Beyoğlu</h3>
+            <p id="viewVenueAddress" class="text-xs text-amber-100/75">Hüseyinağa Mah. Yeşilçam Sok. No:5, Beyoğlu / İstanbul</p>
+
+            <div class="rounded-xl overflow-hidden border border-amber-200/30 h-44 bg-black">
+              <iframe
+                id="viewMapFrame"
+                title="Gala Salonu Haritası"
+                src="https://maps.google.com/maps?q=Emek%20Sahnesi%20Beyoglu%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+          <a id="viewMapLink" href="https://maps.google.com/?q=Emek+Sahnesi+Beyoglu+Istanbul" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] font-mono-code text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 no-underline">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            <span>HARİTADA AÇ</span>
+          </a>
+        </div>
+
+        <!-- Altın VIP Pass Tarzında Dijital Takı & IBAN Kesesi -->
+        <div class="marquee-frame p-5 space-y-3.5 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-[#E5C170]">
+              <span class="font-mono-code text-[10px] tracking-[0.24em] uppercase flex items-center gap-1.5">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+                <span>VIP DİJİTAL TAKI KESESİ</span>
+              </span>
+              <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-amber-300/15 border border-amber-200/30">GOLD PASS</span>
+            </div>
+
+            <h3 class="font-serif-lux text-2xl font-bold">Hediye &amp; Takı Katkısı</h3>
+            <p class="text-xs text-amber-100/75 leading-relaxed">
+              Uzaktan katılan veya dijital takı göndermek isteyen sevdiklerimiz için resmi hesap bilgilerimiz:
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-gradient-to-br from-[#2B170A] to-[#140A06] border border-[#E5C170]/50 space-y-1.5">
+              <div class="font-mono-code text-[9px] uppercase text-amber-200/70">HESAP SAHİBİ</div>
+              <div id="viewHolderName" class="text-xs font-bold text-[#FBF5E8]">Selin Aydın &amp; Mert Yılmaz</div>
+              <div class="font-mono-code text-[9px] uppercase text-amber-200/70 pt-1">IBAN NUMARASI</div>
+              <code id="viewIbanCode" class="block font-mono-code text-xs font-bold text-[#E5C170] select-all">
+                TR64 0006 2000 7410 0006 8391 20
+              </code>
+            </div>
+          </div>
+
+          <button type="button" id="btnCopyIban" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] font-mono-code text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyIbanLabel">IBAN NUMARASINI KOPYALA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 7: LCV & GALA HATIRA DEFTERİ ("ELEŞTİRMEN & MİSAFİR YORUMLARI") -->
+      <section class="marquee-frame p-5 sm:p-7 space-y-5">
+        <div>
+          <div class="font-mono-code text-[10px] tracking-[0.25em] uppercase text-[#E5C170]">CRITICS &amp; GUEST REVIEWS</div>
+          <h3 class="font-serif-lux text-2xl sm:text-3xl font-bold">LCV &amp; Gala Hatıra Defteri</h3>
+          <p class="text-xs text-amber-100/75 mt-0.5">Katılım durumunuzu bildirin ve başrol çiftimize gala yorumunuzu bırakın.</p>
+        </div>
+
+        <form id="rsvpGalaForm" class="space-y-3">
+          <input type="text" id="rsvpName" required placeholder="Adınız Soyadınız" class="studio-inp">
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="rsvpStatus" class="studio-inp">
+              <option value="Galaya Katılıyorum">Galaya Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+            <select id="rsvpGuests" class="studio-inp">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+
+          <textarea id="rsvpNote" rows="2" required placeholder="Yönetmene / Çifte gala yorumunuz ve tebrik mesajınız..." class="studio-inp"></textarea>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] font-mono-code text-xs font-extrabold tracking-widest uppercase cursor-pointer shadow-lg">
+            LCV KAYDET &amp; YORUMU YAYINLA
+          </button>
+        </form>
+
+        <div class="border-t border-amber-200/20 pt-4 space-y-2.5">
+          <div class="font-mono-code text-[10px] tracking-[0.22em] uppercase text-[#E5C170]">
+            ★ ELEŞTİRMEN &amp; MİSAFİR YORUMLARI
+          </div>
+          <div id="criticsWallList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FİLM KARESİ LIGHTBOX MODALI -->
+  <div id="frameLightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#120609] border-2 border-[#E5C170] rounded-2xl max-w-lg w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span id="lightboxFrameCode" class="font-mono-code text-xs font-bold text-[#E5C170]">FRAME 01A</span>
+        <button type="button" id="btnCloseLightbox" class="w-8 h-8 rounded-lg bg-[#240B11] text-amber-100 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-black aspect-[4/3]">
+        <img id="lightboxImg" src="" alt="Film Karesi" class="w-full h-full object-cover cinema-sepia-filter">
+      </div>
+      <p id="lightboxCaption" class="font-serif-lux italic text-lg text-center text-[#FBF5E8]"></p>
+    </div>
+  </div>
+
+  <!-- ADIM 1: ÜYE GİRİŞİ / YENİ ÜYELİK MODALI -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#120609] text-[#FBF5E8] border border-amber-200/35 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between border-b border-amber-200/15 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#E5C170] bg-amber-400/15 px-2 py-0.5 rounded">Adım 1 / 2 • Üyelik</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Yayınlamak İçin Giriş Yapın</h2>
+        </div>
+        <button type="button" id="btnCloseAuth" class="w-8 h-8 rounded-lg bg-[#240B11] hover:bg-[#351019] text-amber-100 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-[#080204] rounded-xl border border-amber-200/15">
+        <button type="button" id="tabLogin" class="py-2 rounded-lg bg-[#E5C170] text-[#0B0406] text-xs font-bold cursor-pointer">Üye Girişi</button>
+        <button type="button" id="tabRegister" class="py-2 rounded-lg text-amber-200/70 text-xs font-semibold cursor-pointer">Yeni Üyelik</button>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div id="registerFields" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-amber-100/80 mb-1">Ad Soyad</label>
+            <input type="text" id="regName" placeholder="Örn: Selin Aydın" class="studio-inp">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-100/80 mb-1">Telefon</label>
+            <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" class="studio-inp">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-amber-100/80 mb-1">E-Posta</label>
+          <input type="email" id="authEmail" required placeholder="ornek@eposta.com" class="studio-inp">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-amber-100/80 mb-1">Şifre</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="studio-inp">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span>Devam Et &amp; Paket Seçimine Geç</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADIM 2: PAKET SEÇİMİ & KARTLA ÖDEME MODALI -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#120609] text-[#FBF5E8] border border-amber-200/35 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between border-b border-amber-200/15 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-950 border border-emerald-700/60 px-2 py-0.5 rounded">Adım 2 / 2 • Güvenli Ödeme</span>
+          <h2 class="text-base sm:text-lg font-bold text-white mt-1">Gala Paketi &amp; Yayınlama</h2>
+        </div>
+        <button type="button" id="btnClosePayment" class="w-8 h-8 rounded-lg bg-[#240B11] hover:bg-[#351019] text-amber-100 flex items-center justify-center cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#080204] border border-amber-200/15 text-xs text-amber-100/80">
+        <span>Hesap: <strong id="payAccountEmail" class="text-[#E5C170]"></strong></span>
+        <button type="button" id="btnSwitchAccount" class="text-amber-300 font-semibold underline cursor-pointer">Hesap Değiştir</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-pkg="standard" data-price="499" class="pkg-choice-btn p-3 rounded-xl border border-amber-200/15 bg-[#080204] text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">Standart Gala</span>
+            <span class="text-sm font-extrabold text-[#E5C170]">499 ₺</span>
+          </div>
+          <p class="text-[11px] text-amber-100/65 mt-1">Filigransız sinema galası davetiyesi.</p>
+        </button>
+
+        <button type="button" data-pkg="vip" data-price="799" class="pkg-choice-btn active p-3 rounded-xl border-2 border-[#E5C170] bg-amber-400/10 text-left cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">VIP Gala + Özel Link</span>
+            <span class="text-sm font-extrabold text-[#E5C170]">799 ₺</span>
+          </div>
+          <p class="text-[11px] text-amber-100/80 mt-1">Filigransız final + Özel link + VIP Bilet.</p>
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-[#080204] border border-amber-200/15 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-amber-100/85">İndirim Kuponu</label>
+          <span class="text-[10px] text-amber-100/60">Kupon: <strong class="font-mono-code text-[#E5C170]">YENI100</strong></span>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="inpCoupon" placeholder="Kupon kodu (YENI100)" class="studio-inp uppercase font-mono-code">
+          <button type="button" id="btnApplyCoupon" class="px-4 py-2 rounded-lg bg-[#240B11] hover:bg-[#351019] text-[#E5C170] text-xs font-bold shrink-0 cursor-pointer">
+            Uygula
+          </button>
+        </div>
+        <div id="couponMessage" class="hidden text-[11px] font-semibold"></div>
+      </div>
+
+      <form id="paymentForm" class="space-y-3">
+        <input type="text" id="cardName" required placeholder="Kart Üzerindeki Ad Soyad" class="studio-inp">
+        <input type="text" id="cardNum" required maxlength="19" placeholder="0000 0000 0000 0000" class="studio-inp font-mono-code">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="cardExp" required maxlength="5" placeholder="AA/YY" class="studio-inp font-mono-code">
+          <input type="text" id="cardCvc" required maxlength="4" placeholder="CVC" class="studio-inp font-mono-code">
+        </div>
+
+        <div class="pt-2 border-t border-amber-200/15 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-amber-100/70">Ödenecek Tutar:</span>
+            <div>
+              <span id="strikePrice" class="hidden text-xs text-stone-500 line-through mr-1.5">799 ₺</span>
+              <span id="finalPrice" class="text-base font-extrabold text-[#E5C170]">799 ₺</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E3A3] to-[#B38732] text-[#0B0406] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="payCtaText">799 ₺ Öde ve Filigranı Kaldır</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOAST -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0B0406]/95 border border-[#E5C170] text-[#E5C170] text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center">
+    Hazır
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  function createVintagePosterSvg(title, subtitle, c1, c2) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="42%" r="65%">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </radialGradient>
+      </defs>
+      <rect width="480" height="360" fill="url(#g)"/>
+      <rect x="18" y="18" width="444" height="324" fill="none" stroke="#E5C170" stroke-width="1.5" stroke-opacity="0.55"/>
+      <circle cx="240" cy="155" r="76" fill="none" stroke="#E5C170" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="240" y="168" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#F7E3A3">${title}</text>
+      <text x="240" y="256" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#FBF5E8">${subtitle}</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  const state = {
+    theme: 'crimson',
+    isLoggedIn: false,
+    userEmail: '',
+    userName: '',
+    isPaid: false,
+    isPublished: false,
+    pkg: 'vip',
+    basePrice: 799,
+    discount: 0,
+    musicOn: false,
+
+    bride: 'Selin',
+    groom: 'Mert',
+    date: '2027-09-18',
+    time: '18:30',
+    subtitle: "Hayatımızın en romantik filminde başrolleri paylaşırken, bu unutulmaz galada siz değerli dostlarımızı aramızda görmekten onur duyarız.",
+    heroImg: createVintagePosterSvg('S & M', 'Aşkın Büyük Galası • 2027', '#5E131D', '#180508'),
+    venue: 'Tarihi Emek Sahnesi, Beyoğlu',
+    address: 'Hüseyinağa Mah. Yeşilçam Sok. No:5, Beyoğlu / İstanbul',
+    holder: 'Selin Aydın & Mert Yılmaz',
+    iban: 'TR64 0006 2000 7410 0006 8391 20',
+
+    filmFrames: [
+      { code: '01A', src: createVintagePosterSvg('SAHNE I', '2021 • İlk Karşılaşma', '#4A181E', '#140608'), caption: '2021 • Beyoğlu’nda Yağmurlu Bir Akşam' },
+      { code: '02A', src: createVintagePosterSvg('SAHNE II', '2023 • İlk Yolculuk', '#3D2314', '#120905'), caption: '2023 • Ege Kıyılarında Gün Batımı' },
+      { code: '03A', src: createVintagePosterSvg('SAHNE III', '2026 • Evet Dedik', '#4F1422', '#170409'), caption: '2026 • Yıldızların Altında Evlilik Teklifi' },
+      { code: '04A', src: createVintagePosterSvg('SAHNE IV', '2027 • Büyük Gala', '#592B12', '#170A04'), caption: '2027 • Sonsuzluğa İlk Adım' }
+    ],
+
+    reviews: [
+      { name: 'Ceren & Kaan Demir', status: 'Galaya Katılıyorum', guests: 2, note: 'Yılın en büyüleyici aşk filmi! Kırmızı halıda görüşmek üzere, mutluluğunuz daim olsun.' }
+    ]
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBox');
+    el.textContent = msg;
+    el.classList.remove('opacity-0');
+    setTimeout(() => el.classList.add('opacity-0'), 2600);
+  }
+
+  function esc(str) {
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  function slugify(s) {
+    return (s || '')
+      .toLowerCase()
+      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+      .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Taslak modunda sağ tık koruması
+  document.addEventListener('contextmenu', (e) => {
+    if (!state.isPublished) {
+      e.preventDefault();
+      showToast('Taslak önizleme modunda sağ tıklama kapalıdır.');
+    }
+  });
+
+  // ==================== WEB AUDIO API VINTAGE SİNEMA PİYANO / YAYLI AKORU ====================
+  let audioCtx = null;
+  let cinemaMusicTimer = null;
+  const cinemaNotes = [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+  let noteStep = 0;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const Ctor = window.AudioContext || window.webkitAudioContext;
+      if (Ctor) audioCtx = new Ctor();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeepCue(freq = 660, dur = 0.09) {
+    ensureAudioContext();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function playVintageChordNote(freq) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.65);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 1.7);
+  }
+
+  function startCinemaMusic() {
+    ensureAudioContext();
+    state.musicOn = true;
+    if (cinemaMusicTimer) clearInterval(cinemaMusicTimer);
+    playVintageChordNote(cinemaNotes[noteStep % cinemaNotes.length]);
+    noteStep++;
+    cinemaMusicTimer = setInterval(() => {
+      playVintageChordNote(cinemaNotes[noteStep % cinemaNotes.length]);
+      noteStep++;
+    }, 1050);
+    document.getElementById('muteIcon').setAttribute('data-lucide', 'volume-2');
+    lucide.createIcons();
+  }
+
+  function stopCinemaMusic() {
+    state.musicOn = false;
+    if (cinemaMusicTimer) clearInterval(cinemaMusicTimer);
+    document.getElementById('muteIcon').setAttribute('data-lucide', 'volume-x');
+    lucide.createIcons();
+  }
+
+  document.getElementById('btnMuteToggle').addEventListener('click', () => {
+    if (state.musicOn) {
+      stopCinemaMusic();
+      showToast('Sinema fon müziği sessize alındı.');
+    } else {
+      startCinemaMusic();
+      showToast('Vintage sinema fon müziği açıldı.');
+    }
+  });
+
+  // ==================== HTML5 CANVAS: 35MM PROJEKTÖR IŞIK KONİSİ & ALTIN TOZ ZERRECİKLERİ ====================
+  const projCanvas = document.getElementById('projectorCanvas');
+  const pCtx = projCanvas.getContext('2d');
+  let pw = window.innerWidth, ph = window.innerHeight;
+  let dustMotes = [];
+  let confettiSparks = [];
+
+  function resizeProjectorCanvas() {
+    pw = window.innerWidth;
+    ph = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    projCanvas.width = pw * dpr;
+    projCanvas.height = ph * dpr;
+    pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initDustMotes() {
+    dustMotes = Array.from({ length: 55 }, () => ({
+      x: Math.random() * pw,
+      y: Math.random() * ph,
+      r: 0.9 + Math.random() * 2.1,
+      vx: -6 + Math.random() * 12,
+      vy: -8 - Math.random() * 14,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function spawnCinemaConfetti() {
+    for (let i = 0; i < 45; i++) {
+      confettiSparks.push({
+        x: pw * 0.5 + (Math.random() - 0.5) * 180,
+        y: ph * 0.65,
+        vx: (Math.random() - 0.5) * 280,
+        vy: -160 - Math.random() * 220,
+        size: 3 + Math.random() * 4,
+        life: 1.0
+      });
+    }
+  }
+
+  let lastFrameTime = performance.now();
+  function renderProjectorLoop(now) {
+    requestAnimationFrame(renderProjectorLoop);
+    const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+    lastFrameTime = now;
+    const t = now / 1000;
+
+    pCtx.clearRect(0, 0, pw, ph);
+
+    // Üst merkezdeki 35mm projektörden süzülen hacimsel ışık konisi
+    const flicker = 0.92 + 0.08 * Math.sin(t * 19);
+    const coneGrad = pCtx.createLinearGradient(pw * 0.5, 0, pw * 0.5, ph * 0.92);
+    coneGrad.addColorStop(0, `rgba(255, 232, 175, ${(0.20 * flicker).toFixed(3)})`);
+    coneGrad.addColorStop(0.55, `rgba(229, 193, 112, ${(0.08 * flicker).toFixed(3)})`);
+    coneGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+    pCtx.fillStyle = coneGrad;
+    pCtx.beginPath();
+    pCtx.moveTo(pw * 0.5 - 28, 0);
+    pCtx.lineTo(pw * 0.5 + 28, 0);
+    pCtx.lineTo(pw * 0.95, ph);
+    pCtx.lineTo(pw * 0.05, ph);
+    pCtx.closePath();
+    pCtx.fill();
+
+    // Işık hüzmesi içinde süzülen altın toz zerrecikleri
+    dustMotes.forEach(m => {
+      m.x += (m.vx + Math.sin(t + m.phase) * 8) * dt;
+      m.y += m.vy * dt;
+      if (m.y < -10) { m.y = ph + 10; m.x = Math.random() * pw; }
+      if (m.x < 0) m.x = pw;
+      if (m.x > pw) m.x = 0;
+
+      const alpha = 0.25 + 0.5 * Math.sin(t * 2.4 + m.phase);
+      pCtx.fillStyle = `rgba(247, 227, 163, ${alpha.toFixed(2)})`;
+      pCtx.beginPath();
+      pCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      pCtx.fill();
+    });
+
+    // LCV gönderildiğinde saçılan altın sinema kıvılcımları
+    for (let i = confettiSparks.length - 1; i >= 0; i--) {
+      const c = confettiSparks[i];
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.vy += 340 * dt;
+      c.life -= 0.75 * dt;
+      if (c.life <= 0) {
+        confettiSparks.splice(i, 1);
+        continue;
+      }
+      pCtx.fillStyle = `rgba(247, 227, 163, ${c.life.toFixed(2)})`;
+      pCtx.fillRect(c.x, c.y, c.size, c.size * 0.6);
+    }
+  }
+
+  // ==================== KIRMIZI KADİFE PERDE & 3..2..1 GERİ SAYIM AÇILIŞI ====================
+  const curtainStage = document.getElementById('curtainStage');
+  const leaderOverlay = document.getElementById('filmLeaderOverlay');
+  const leaderNum = document.getElementById('leaderNumber');
+  let curtainOpened = false;
+
+  function openTheaterCurtains(skipCountdown = false) {
+    if (curtainOpened) return;
+    curtainOpened = true;
+    startCinemaMusic();
+
+    if (skipCountdown) {
+      curtainStage.classList.add('is-parting');
+      setTimeout(() => curtainStage.classList.add('is-hidden'), 1450);
+      return;
+    }
+
+    // 3.. 2.. 1.. Vintage film lideri flash
+    leaderOverlay.classList.add('is-active');
+    let count = 3;
+    leaderNum.textContent = String(count);
+    playBeepCue(720, 0.08);
+
+    const stepTimer = setInterval(() => {
+      count--;
+      if (count >= 1) {
+        leaderNum.textContent = String(count);
+        playBeepCue(720, 0.08);
+      } else {
+        clearInterval(stepTimer);
+        leaderOverlay.classList.remove('is-active');
+        curtainStage.classList.add('is-parting');
+        setTimeout(() => {
+          curtainStage.classList.add('is-hidden');
+        }, 1650);
+      }
+    }, 450);
+  }
+
+  document.getElementById('btnStartGala').addEventListener('click', () => openTheaterCurtains(false));
+  document.getElementById('btnSkipCurtain').addEventListener('click', () => openTheaterCurtains(true));
+
+  document.getElementById('btnReplayCurtain').addEventListener('click', () => {
+    curtainOpened = false;
+    curtainStage.classList.remove('is-hidden', 'is-parting');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ==================== GÖRÜNÜM SENKRONİZASYONU & 35MM FİLM ŞERİDİ ====================
+  function formatTurkishDate(dStr) {
+    const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    const p = (dStr || '').split('-');
+    if (p.length !== 3) return dStr;
+    const dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return `${parseInt(p[2], 10)} ${months[parseInt(p[1], 10) - 1]} ${p[0]} ${days[dt.getDay()]}`;
+  }
+
+  function syncPremiereView() {
+    const namesHtml = `${esc(state.bride)} &amp; ${esc(state.groom)}`;
+    document.getElementById('introCoupleTitle').innerHTML = namesHtml;
+    document.getElementById('viewCoupleNames').innerHTML = namesHtml;
+    document.getElementById('ticketMovieTitle').innerHTML = namesHtml;
+
+    const dateReadable = formatTurkishDate(state.date);
+    document.getElementById('introVenueSub').textContent = `${dateReadable} • ${state.venue}`;
+    document.getElementById('viewPremiereLine').textContent = `${dateReadable} • ${state.venue}`;
+    document.getElementById('viewSubtitle').textContent = state.subtitle;
+    document.getElementById('viewHeroImg').src = state.heroImg;
+
+    const dp = (state.date || '2027-09-18').split('-');
+    if (dp.length === 3) {
+      document.getElementById('ticketDateVal').textContent = `${dp[2]}.${dp[1]}.${dp[0]}`;
+    }
+
+    document.getElementById('viewVenueName').textContent = state.venue;
+    document.getElementById('viewVenueAddress').textContent = state.address;
+    const q = encodeURIComponent(`${state.venue} ${state.address}`);
+    document.getElementById('viewMapFrame').src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    document.getElementById('viewMapLink').href = `https://maps.google.com/?q=${q}`;
+
+    document.getElementById('viewHolderName').textContent = state.holder;
+    document.getElementById('viewIbanCode').textContent = state.iban;
+
+    renderFilmStrip();
+  }
+
+  function renderFilmStrip() {
+    const container = document.getElementById('filmFramesContainer');
+    container.innerHTML = state.filmFrames.map((f, idx) => `
+      <div data-frame-idx="${idx}" class="film-frame-card space-y-2">
+        <div class="flex items-center justify-between font-mono-code text-[10px] text-[#E5C170]">
+          <span>▶ ${esc(f.code)}</span>
+          <span>KODAK 35MM</span>
+        </div>
+        <div class="aspect-[4/3] rounded overflow-hidden bg-black">
+          <img src="${f.src}" alt="${esc(f.caption)}" class="w-full h-full object-cover cinema-sepia-filter">
+        </div>
+        <div class="font-serif-lux italic text-sm text-amber-100/90 truncate">
+          ${esc(f.caption)}
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.film-frame-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.getAttribute('data-frame-idx'), 10);
+        const item = state.filmFrames[idx];
+        if (!item) return;
+        document.getElementById('lightboxFrameCode').textContent = `35MM FRAME • ${item.code}`;
+        document.getElementById('lightboxImg').src = item.src;
+        document.getElementById('lightboxCaption').textContent = item.caption;
+        document.getElementById('frameLightboxModal').classList.remove('hidden');
+      });
+    });
+  }
+
+  document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+    document.getElementById('frameLightboxModal').classList.add('hidden');
+  });
+
+  document.getElementById('btnReelPrev').addEventListener('click', () => {
+    document.getElementById('filmFramesContainer').scrollBy({ left: -260, behavior: 'smooth' });
+  });
+
+  document.getElementById('btnReelNext').addEventListener('click', () => {
+    document.getElementById('filmFramesContainer').scrollBy({ left: 260, behavior: 'smooth' });
+  });
+
+  // ==================== CANLI GİŞE GERİ SAYIMI ====================
+  function tickBoxOfficeCountdown() {
+    const target = new Date(`${state.date}T${state.time || '18:30'}:00`).getTime();
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  setInterval(tickBoxOfficeCountdown, 1000);
+
+  // ==================== KİŞİYE ÖZEL VIP GALA BİLETİ & ZIMBA ANİMASYONU ====================
+  document.getElementById('inpTicketGuestName').addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    document.getElementById('ticketGuestDisplay').textContent = val || 'Değerli Misafirimiz';
+    if (val) {
+      let hash = 0;
+      for (let i = 0; i < val.length; i++) hash = (hash * 31 + val.charCodeAt(i)) % 900;
+      const rows = ['LOCA A', 'LOCA B', 'GALA ORTA', 'VIP ÖN'];
+      const row = rows[hash % rows.length];
+      const seat = (hash % 28) + 1;
+      document.getElementById('ticketSeatVal').textContent = `${row} • KOLTUK ${seat}`;
+      document.getElementById('ticketSerialCode').textContent = `NO: 000${100 + hash}`;
+    } else {
+      document.getElementById('ticketSeatVal').textContent = 'LOCA A • KOLTUK 12';
+      document.getElementById('ticketSerialCode').textContent = 'NO: 000412';
+    }
+  });
+
+  document.getElementById('btnPunchTicket').addEventListener('click', (e) => {
+    const stub = document.getElementById('galaTicketStub');
+    const punched = stub.classList.toggle('is-punched');
+    playBeepCue(540, 0.07);
+    e.currentTarget.textContent = punched ? 'BİLET ZIMBALANDI ✓' : 'BİLETİ ZIMBALA';
+    if (punched) showToast('VIP Gala biletiniz onaylandı ve zımbalandı!');
+  });
+
+  // Tek Tıkla IBAN Kopyala
+  document.getElementById('btnCopyIban').addEventListener('click', () => {
+    const clean = state.iban.replace(/\s+/g, '');
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    document.getElementById('copyIbanLabel').textContent = 'IBAN KOPYALANDI ✓';
+    showToast('IBAN numarası panoya kopyalandı!');
+    setTimeout(() => {
+      document.getElementById('copyIbanLabel').textContent = 'IBAN NUMARASINI KOPYALA';
+    }, 2200);
+  });
+
+  // ==================== LCV & ELEŞTİRMEN / MİSAFİR YORUMLARI ====================
+  function renderCriticsWall() {
+    const list = document.getElementById('criticsWallList');
+    list.innerHTML = state.reviews.map(r => `
+      <div class="p-3.5 rounded-2xl bg-black/45 border border-amber-200/20 text-xs space-y-1">
+        <div class="flex items-center justify-between font-bold text-[#E5C170]">
+          <span>★★★★★ ${esc(r.name)}</span>
+          <span class="font-mono-code text-[10px] text-amber-100/80">${esc(r.status)}${r.status==='Tebrik notu'?'':' • '+r.guests+' Kişi'}</span>
+        </div>
+        <p class="font-serif-lux italic text-base text-amber-50/90">“${esc(r.note)}”</p>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('rsvpGalaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rsvpName').value.trim();
+    const status = document.getElementById('rsvpStatus').value;
+    const guests = parseInt(document.getElementById('rsvpGuests').value, 10) || 1;
+    const note = document.getElementById('rsvpNote').value.trim();
+    if (!name || !note) return;
+
+    state.reviews.unshift({ name, status, guests, note });
+    renderCriticsWall();
+    spawnCinemaConfetti();
+    playBeepCue(880, 0.12);
+
+    document.getElementById('rsvpName').value = '';
+    document.getElementById('rsvpNote').value = '';
+    showToast('LCV kaydınız alındı ve gala yorumunuz yayınlandı!');
+  });
+
+  // ==================== ÖZELLEŞTİRME ÇEKMECESİ ("+ ÖZELLEŞTİR") ====================
+  const drawer = document.getElementById('customizerDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  function setDrawerOpen(open) {
+    drawer.classList.toggle('hidden', !open);
+    backdrop.classList.toggle('hidden', !open);
+  }
+  document.getElementById('btnOpenDrawer').addEventListener('click', () => setDrawerOpen(true));
+  document.getElementById('btnCloseDrawer').addEventListener('click', () => setDrawerOpen(false));
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#E5C170]');
+        b.classList.add('border', 'border-amber-200/15');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#E5C170]');
+      btn.classList.remove('border', 'border-amber-200/15');
+      state.theme = btn.getAttribute('data-theme-val');
+      document.body.setAttribute('data-theme', state.theme);
+    });
+  });
+
+  const fieldMappings = [
+    ['inpBride', 'bride'],
+    ['inpGroom', 'groom'],
+    ['inpDate', 'date'],
+    ['inpTime', 'time'],
+    ['inpSubtitle', 'subtitle'],
+    ['inpVenue', 'venue'],
+    ['inpAddress', 'address'],
+    ['inpHolder', 'holder'],
+    ['inpIban', 'iban']
+  ];
+  fieldMappings.forEach(([id, key]) => {
+    document.getElementById(id).addEventListener('input', (e) => {
+      state[key] = e.target.value;
+      syncPremiereView();
+      tickBoxOfficeCountdown();
+    });
+  });
+
+  document.getElementById('inpHeroPhoto').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.heroImg = ev.target.result;
+      syncPremiereView();
+      showToast('Ana gala afişi fotoğrafı güncellendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('btnAddFilmFrame').addEventListener('click', () => {
+    const fileInput = document.getElementById('inpFilmFrameFile');
+    const capInput = document.getElementById('inpFilmFrameCaption');
+    const file = fileInput.files[0];
+    const caption = capInput.value.trim() || 'Özel Gala Anısı';
+    if (!file) {
+      showToast('Lütfen önce bir fotoğraf seçin.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const nextNum = String(state.filmFrames.length + 1).padStart(2, '0') + 'A';
+      state.filmFrames.push({ code: nextNum, src: ev.target.result, caption });
+      renderFilmStrip();
+      fileInput.value = '';
+      capInput.value = '';
+      showToast('Yeni kare 35mm film şeridine eklendi!');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ==================== TİCARİ YAYIN AKIŞI (ÜYE GİRİŞİ -> PAKET & ÖDEME) ====================
+  const authModal = document.getElementById('authModal');
+  const paymentModal = document.getElementById('paymentModal');
+  let isNewMember = false;
+
+  document.getElementById('btnPublishOpen').addEventListener('click', () => {
+    if (state.isPaid) {
+      activatePublishedGala();
+      return;
+    }
+    if (!state.isLoggedIn) {
+      authModal.classList.remove('hidden');
+    } else {
+      openPaymentModal();
+    }
+  });
+
+  document.getElementById('btnCloseAuth').addEventListener('click', () => authModal.classList.add('hidden'));
+  document.getElementById('btnClosePayment').addEventListener('click', () => paymentModal.classList.add('hidden'));
+
+  document.getElementById('tabLogin').addEventListener('click', () => {
+    isNewMember = false;
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg bg-[#E5C170] text-[#0B0406] text-xs font-bold cursor-pointer';
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg text-amber-200/70 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.add('hidden');
+  });
+
+  document.getElementById('tabRegister').addEventListener('click', () => {
+    isNewMember = true;
+    document.getElementById('tabRegister').className = 'py-2 rounded-lg bg-[#E5C170] text-[#0B0406] text-xs font-bold cursor-pointer';
+    document.getElementById('tabLogin').className = 'py-2 rounded-lg text-amber-200/70 text-xs font-semibold cursor-pointer';
+    document.getElementById('registerFields').classList.remove('hidden');
+  });
+
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const fullName = document.getElementById('regName').value.trim();
+    if (!email) return;
+
+    state.isLoggedIn = true;
+    state.userEmail = email;
+    state.userName = isNewMember && fullName ? fullName : email.split('@')[0];
+
+    const badge = document.getElementById('memberBadge');
+    document.getElementById('memberNameLabel').textContent = state.userName;
+    badge.classList.remove('hidden');
+    badge.classList.add('flex');
+
+    authModal.classList.add('hidden');
+    openPaymentModal();
+  });
+
+  document.getElementById('btnSwitchAccount').addEventListener('click', () => {
+    paymentModal.classList.add('hidden');
+    authModal.classList.remove('hidden');
+  });
+
+  function openPaymentModal() {
+    document.getElementById('payAccountEmail').textContent = state.userEmail;
+    refreshPaymentTotals();
+    paymentModal.classList.remove('hidden');
+  }
+
+  function refreshPaymentTotals() {
+    const net = Math.max(0, state.basePrice - state.discount);
+    const strike = document.getElementById('strikePrice');
+    if (state.discount > 0) {
+      strike.textContent = `${state.basePrice} ₺`;
+      strike.classList.remove('hidden');
+    } else {
+      strike.classList.add('hidden');
+    }
+    document.getElementById('finalPrice').textContent = `${net} ₺`;
+    document.getElementById('payCtaText').textContent = `${net} ₺ Öde ve Filigranı Kaldır`;
+  }
+
+  document.querySelectorAll('.pkg-choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pkg-choice-btn').forEach(b => {
+        b.classList.remove('active', 'border-2', 'border-[#E5C170]', 'bg-amber-400/10');
+        b.classList.add('border', 'border-amber-200/15', 'bg-[#080204]');
+      });
+      btn.classList.add('active', 'border-2', 'border-[#E5C170]', 'bg-amber-400/10');
+      btn.classList.remove('border', 'border-amber-200/15', 'bg-[#080204]');
+      state.pkg = btn.getAttribute('data-pkg');
+      state.basePrice = parseInt(btn.getAttribute('data-price'), 10) || 499;
+      refreshPaymentTotals();
+    });
+  });
+
+  document.getElementById('btnApplyCoupon').addEventListener('click', () => {
+    const code = document.getElementById('inpCoupon').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMessage');
+    msg.classList.remove('hidden');
+    if (code === 'YENI100') {
+      state.discount = 100;
+      msg.textContent = '✓ YENI100 kuponu uygulandı: 100 ₺ indirim.';
+      msg.className = 'text-[11px] font-semibold text-emerald-400';
+    } else {
+      state.discount = 0;
+      msg.textContent = 'Geçersiz kupon. (Örnek: YENI100)';
+      msg.className = 'text-[11px] font-semibold text-rose-400';
+    }
+    refreshPaymentTotals();
+  });
+
+  document.getElementById('cardNum').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  document.getElementById('cardExp').addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+    e.target.value = d.length >= 3 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+  });
+
+  document.getElementById('paymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.isPaid = true;
+    paymentModal.classList.add('hidden');
+    activatePublishedGala();
+    showToast('Ödeme tamamlandı! "ÖRNEKTİR" filigranı kalıcı olarak kaldırıldı.');
+  });
+
+  function activatePublishedGala() {
+    state.isPublished = true;
+    document.getElementById('draftWatermarkLayer').classList.add('hidden');
+    document.getElementById('studioHeader').classList.add('hidden');
+    document.getElementById('publishedTopBar').classList.remove('hidden');
+    document.getElementById('finalUrlInput').value =
+      `https://sinemagalasi.tr/d/${slugify(state.bride || 'selin')}-${slugify(state.groom || 'mert')}`;
+  }
+
+  document.getElementById('btnReturnDraft').addEventListener('click', () => {
+    state.isPublished = false;
+    document.getElementById('publishedTopBar').classList.add('hidden');
+    document.getElementById('studioHeader').classList.remove('hidden');
+    showToast('Düzenleme görünümüne dönüldü.');
+  });
+
+  document.getElementById('btnCopyFinalUrl').addEventListener('click', () => {
+    const inp = document.getElementById('finalUrlInput');
+    inp.select();
+    document.execCommand('copy');
+    showToast('Canlı gala davetiyesi bağlantısı kopyalandı!');
+  });
+
+  window.addEventListener('resize', resizeProjectorCanvas);
+  window.addEventListener('load', () => {
+    resizeProjectorCanvas();
+    initDustMotes();
+    syncPremiereView();
+    tickBoxOfficeCountdown();
+    renderCriticsWall();
+    requestAnimationFrame(renderProjectorLoop);
+  });
+</script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawer", "openBtn": "btnOpenDrawer", "publishBtn": "btnPublishOpen", "coverSlot": "cover", "themeAttr": "data-theme-val", "files": {"cover": "inpHeroPhoto"}, "rsvp": {"form": "rsvpGalaForm", "name": "rsvpName", "status": "rsvpStatus", "count": "rsvpGuests", "note": "rsvpNote", "wall": "criticsWallList"}, "stateWishes": {"arr": "reviews", "render": "renderCriticsWall"}, "hide": ["btnOpenDrawer", "studioHeader", "publishedTopBar", "memberBadge", "authModal", "paymentModal", "draftWatermarkLayer"], "titleIds": ["inpBride", "inpGroom"], "metaIds": ["inpDate", "inpVenue"], "id": "vintage-sinema"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('btnSkipCurtain');if(b)b.click();},400)})})();window.DAVET_HOOKS={wishes:function(w){state.reviews=w.map(function(x){return{name:x.name,status:'Tebrik notu',guests:'',note:x.wish}});renderCriticsWall();},view:function(){activatePublishedGala();}};</script>
+<script src="../davet-core.js"></script>
+<!-- /DAVET-PLATFORM -->
+</html>
