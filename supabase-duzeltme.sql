@@ -30,6 +30,12 @@ drop policy if exists "davetiye dosya silme" on storage.objects;
 create policy "davetiye dosya silme" on storage.objects for delete to authenticated
   using (bucket_id = 'invites' and public.is_owned((storage.foldername(name))[1]));
 
+-- 4b) Fotoğraf yükleme (upsert) için okuma izni — public bucket olsa da yazma sırasında RLS bunu ister
+drop policy if exists "davetiye dosya okuma" on storage.objects;
+create policy "davetiye dosya okuma" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'invites');
+update storage.buckets set public = true where id = 'invites';
+
 -- 5) Üyeliğimi sil
 create or replace function public.hesabimi_sil() returns void
 language plpgsql security definer set search_path = public, auth as $$

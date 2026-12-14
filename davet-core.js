@@ -50,12 +50,17 @@
     return await new Promise(function (r) { c.toBlob(r, 'image/jpeg', q); });
   }
   async function upload(path, blob) {
-    var r = await fetch(SB + '/storage/v1/object/' + BUCKET + '/' + path, {
-      method: 'POST',
-      headers: await AUTH.headers({ 'Content-Type': blob.type || 'application/octet-stream', 'x-upsert': 'true' }),
-      body: blob
-    });
-    if (!r.ok) throw new Error('upload:' + r.status);
+    async function put(up) {
+      var h = { 'Content-Type': blob.type || 'application/octet-stream' };
+      if (up) h['x-upsert'] = 'true';
+      return fetch(SB + '/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: await AUTH.headers(h), body: blob });
+    }
+    var r = await put(false);
+    if (!r.ok && (r.status === 409 || r.status === 400)) r = await put(true);
+    if (!r.ok) {
+      var m = ''; try { m = (await r.clone().json()).message || ''; } catch (e) {}
+      throw new Error('Fotoğraf/dosya yüklenemedi (' + r.status + (m ? ': ' + m : '') + '). ' + (r.status === 403 || r.status === 401 ? 'Depolama izni eksik: SQL düzeltme dosyası çalıştırılmalı.' : r.status === 413 ? 'Dosya çok büyük.' : r.status === 415 ? 'Dosya türü desteklenmiyor.' : ''));
+    }
   }
   async function rpc(fn, args, anon) {
     var h = anon ? { apikey: AUTH.key, Authorization: 'Bearer ' + AUTH.key, 'Content-Type': 'application/json' } : await AUTH.headers({ 'Content-Type': 'application/json' });
