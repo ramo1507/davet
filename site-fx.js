@@ -12,6 +12,7 @@
     box.style.position = 'relative'; box.style.overflow = 'hidden'; box.style.aspectRatio = W + ' / ' + H;
     var wrap = document.createElement('span');
     wrap.style.cssText = 'position:absolute;inset:0;display:block;background:#1B1210;opacity:0;transition:opacity .5s';
+    wrap.setAttribute('data-pv', '1');
     var fr = document.createElement('iframe');
     fr.src = href; fr.setAttribute('tabindex', '-1'); fr.setAttribute('aria-hidden', 'true'); fr.title = 'Önizleme';
     fr.style.cssText = 'position:absolute;top:0;left:0;width:' + W + 'px;height:' + H + 'px;border:0;transform-origin:0 0;pointer-events:none;background:#fff';
@@ -24,10 +25,30 @@
   var conn = navigator.connection || {};
   var heavy = conn.saveData || /2g/.test(conn.effectiveType || '');
   if (!heavy && 'IntersectionObserver' in window) {
-    var q = [], busy = 0;
-    var next = function () { while (busy < 1 && q.length) { busy++; var c = q.shift(); mountPreview(c); setTimeout(function () { busy--; next(); }, 1500); } };
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); q.push(e.target); next(); } }); }, { rootMargin: '200px' });
-    cards.forEach(function (c) { io.observe(c); });
+    // Yalnızca ekrandaki kartlar canlı yüklenir; ekrandan çıkan kartın önizlemesi kaldırılır (hafıza + hız)
+    var mobile = innerWidth < 820, MAXLIVE = mobile ? 2 : 6, live = [], q = [], busy = 0, started = false;
+    var unmount = function (card) {
+      var box = card.querySelector('span'); if (!box) return;
+      var w = box.querySelector('span[data-pv]'); if (w) w.remove();
+      box.removeAttribute('data-live'); live = live.filter(function (c) { return c !== card; });
+    };
+    var mount = function (card) {
+      mountPreview(card);
+      live.push(card);
+      while (live.length > MAXLIVE) unmount(live[0]);
+    };
+    var next = function () { if (!started) return; while (busy < 1 && q.length) { busy++; var c = q.shift(); if (c.__vis) mount(c); setTimeout(function () { busy--; next(); }, mobile ? 1800 : 1200); } };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var c = e.target; c.__vis = e.isIntersecting;
+        if (e.isIntersecting) { if (!c.querySelector('[data-pv]') && q.indexOf(c) < 0) { q.push(c); next(); } }
+        else { q = q.filter(function (x) { return x !== c; }); if (c.querySelector('[data-pv]')) unmount(c); }
+      });
+    }, { rootMargin: mobile ? '0px' : '150px' });
+    var go = function () { started = true; cards.forEach(function (c) { io.observe(c); }); };
+    // sayfa tamamen yüklendikten sonra, boşta kalınca başla
+    var start = function () { (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1500)); };
+    if (document.readyState === 'complete') setTimeout(start, 800); else window.addEventListener('load', function () { setTimeout(start, 800); });
   }
 
   // 2) Hero telefonunda dönen örnekler
