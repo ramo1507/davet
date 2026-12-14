@@ -105,6 +105,10 @@
     (A.hideSel || []).forEach(function (s) { document.querySelectorAll(s).forEach(function (el) { el.style.display = 'none'; }); });
     sweepUploadUI();
     setTimeout(sweepUploadUI, 1500); setTimeout(sweepUploadUI, 4000);
+    try {
+      var tm = null;
+      new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(sweepUploadUI, 120); }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
   }
   // Misafir görünümünde "Fotoğraf yükle / değiştir" gibi düzenleme butonlarını gizle
   function sweepUploadUI() {
