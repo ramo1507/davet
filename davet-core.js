@@ -138,7 +138,7 @@
       var jobs = [];
       Object.keys(p.slots || {}).forEach(function (slot) {
         if (p.slots[slot] && A.files && A.files[slot]) {
-          jobs.push(urlToFile(base + slot + '.jpg' + q, slot + '.jpg').then(function (f) { setFile(A.files[slot], f); if (MODE === 'edit') files[slot] = { server: true }; }).catch(function () {}));
+          jobs.push(urlToFile(base + slot + '.jpg' + q, slot + '.jpg').then(function (f) { setFile(A.files[slot], f); if (MODE === 'edit') files[slot] = { server: true }; }).catch(function (er) { console.warn('foto yuklenemedi', slot, er); toast('Fotoğraf okunamadı. Depolama herkese açık (public) olmalı: SQL düzeltmesini çalıştırın.'); }));
         }
       });
       if (p.song) { window.DAVET_HAS_SONG = true; try { window.dispatchEvent(new Event('davet-song')); } catch (e) {} }
