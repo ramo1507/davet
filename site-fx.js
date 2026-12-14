@@ -70,7 +70,9 @@
       inner.querySelector('[data-k=t]').textContent = d.t;
       var bt = inner.querySelector('[data-k=btn]'); bt.style.background = d.b; bt.style.color = d.bc;
     };
-    var mockTimer = !reduce && setInterval(function () {
+    var liveOK = !conn.saveData && !/2g/.test(conn.effectiveType || '') && 'IntersectionObserver' in window;
+    if (!liveOK) inner.style.display = 'flex';
+    var mockTimer = !liveOK && !reduce && setInterval(function () {
       inner.style.opacity = '0'; inner.style.transform = 'translateY(6px)';
       setTimeout(function () { idx = (idx + 1) % D.length; paint(D[idx]); inner.style.opacity = '1'; inner.style.transform = 'none'; }, 450);
     }, 3800);
@@ -99,7 +101,7 @@
         var name = H_LIST[hLi % H_LIST.length]; hLi++;
         hMake(name, function (f) {
           f.style.opacity = '1';
-          if (mockTimer) { clearInterval(mockTimer); mockTimer = null; inner.style.opacity = '0'; }
+          
           var old = hCur; hCur = f;
           if (old) setTimeout(function () { old.remove(); }, 900);
           hTimer = setTimeout(hStep, 6500);
