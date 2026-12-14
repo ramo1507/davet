@@ -3,7 +3,7 @@ window.SITE = {
   brand: "Linkdavet",
   price: "699",
   priceFull: "699",
-  whatsapp: "90XXXXXXXXXX",
+  whatsapp: "",
   yayinSuresi: "6 ay",
   teslimSuresi: "[TESLİM SÜRESİ]",
   odemeYontemi: "[ÖDEME YÖNTEMİ]",

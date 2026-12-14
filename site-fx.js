@@ -79,7 +79,7 @@
   
     // Gerçek davetiyeleri sırayla gösteren canlı hero (mock yalnızca yedek)
     if (!conn.saveData && !/2g/.test(conn.effectiveType || '') && 'IntersectionObserver' in window) {
-      var H_LIST = ['altin-kintsugi', 'yaprak', 'sutun-perdesi', 'denizde-tekne', 'sakli-hatira'];
+      var H_LIST = ['denizde-tekne'];
       screen.style.position = 'relative';
       var hLayer = document.createElement('div');
       hLayer.style.cssText = 'position:absolute;inset:0;overflow:hidden;border-radius:32px;background:transparent;pointer-events:none';
@@ -104,7 +104,7 @@
           
           var old = hCur; hCur = f;
           if (old) setTimeout(function () { old.remove(); }, 900);
-          hTimer = setTimeout(hStep, 6500);
+          if (H_LIST.length > 1) hTimer = setTimeout(hStep, 6500);
         });
       }
       new IntersectionObserver(function (es) { hVis = es[0].isIntersecting; }, { threshold: 0.2 }).observe(screen);

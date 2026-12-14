@@ -6,7 +6,7 @@ window.PLATFORM_CONFIG = {
   ,SHARE_BASE: "https://davet.rmznkrts15.workers.dev"
   ,ODEME: {
     FIYAT: "699 TL (KDV dahil)",
-    IBAN: "[IBAN]",
-    SAHIP: "[HESAP SAHİBİ]"
+    IBAN: "TR52 0015 7000 0000 0111 4181 35",
+    SAHIP: "Rahime Karataş (Enpara)"
   }
 };
