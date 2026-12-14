@@ -103,6 +103,25 @@
   function hideForGuests() {
     (A.hide || []).forEach(function (id) { var el = $(id); if (el) el.style.display = 'none'; });
     (A.hideSel || []).forEach(function (s) { document.querySelectorAll(s).forEach(function (el) { el.style.display = 'none'; }); });
+    sweepUploadUI();
+    setTimeout(sweepUploadUI, 1500); setTimeout(sweepUploadUI, 4000);
+  }
+  // Misafir görünümünde "Fotoğraf yükle / değiştir" gibi düzenleme butonlarını gizle
+  function sweepUploadUI() {
+    if (MODE !== 'view') return;
+    var re = /(foto|resim|görsel|kapak|müzik|şarkı|photo|image|cover|music|song)[^]{0,25}(yükle|ekle|değiştir|seç|upload|change|add|replace|select)|^\s*(yükle|upload|değiştir)\s*$|büyüt veya yükle|yükle\s*$|yeni fotoğraf|upload/i;
+    var fileIds = {}; document.querySelectorAll('input[type=file]').forEach(function (i) { if (i.id) fileIds[i.id] = 1; });
+    document.querySelectorAll('button, label, a, [role=button], span, div').forEach(function (el) {
+      if (el.id === 'dvActions' || el.closest('#dvActions') || el.closest('#dvModal')) return;
+      var hit = false, t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var tag = el.tagName;
+      if ((tag === 'BUTTON' || tag === 'LABEL' || tag === 'A' || el.getAttribute('role') === 'button') && t.length < 45 && re.test(t)) hit = true;
+      if ((tag === 'SPAN' || tag === 'DIV') && el.children.length === 0 && t.length < 30 && /büyüt veya yükle/i.test(t)) hit = true;
+      if (tag === 'LABEL' && el.htmlFor && fileIds[el.htmlFor]) hit = true;
+      var oc = el.getAttribute && el.getAttribute('onclick');
+      if (!hit && oc && /upload|file/i.test(oc) && (tag === 'BUTTON' || tag === 'LABEL' || tag === 'A')) hit = true;
+      if (hit) el.style.setProperty('display', 'none', 'important');
+    });
   }
 
   // ---------- kayıtlı davetiyeyi uygula ----------
