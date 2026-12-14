@@ -52,7 +52,9 @@
       try { await rpc('odeme_bildir', {}); bekle(); } catch (e) { msg.textContent = 'Bildirim gönderilemedi: ' + (e.message || e); }
       btn.disabled = false;
     };
-    box.appendChild(btn); box.appendChild(msg);
+    var cons = mk('p', 'font-size:11px;line-height:1.5;margin:8px 0 0;opacity:.8', '');
+    cons.innerHTML = 'Ödemeyi bildirerek <a href="mesafeli-satis.html" target="_blank" style="color:inherit">Mesafeli Satış Sözleşmesi</a> ve <a href="iade-kosullari.html" target="_blank" style="color:inherit">İade ve İptal Koşulları</a>’nı kabul etmiş olursun.';
+    box.appendChild(btn); box.appendChild(cons); box.appendChild(msg);
     if (o.h && o.h.bekleyen) bekle();
   }
   window.DavetOdeme = { kod: kod, goster: goster, durdur: durdur };

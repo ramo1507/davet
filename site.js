@@ -6,5 +6,9 @@ window.SITE = {
   whatsapp: "90XXXXXXXXXX",
   yayinSuresi: "[YAYIN SÜRESİ]",
   teslimSuresi: "[TESLİM SÜRESİ]",
-  odemeYontemi: "[ÖDEME YÖNTEMİ]"
+  odemeYontemi: "[ÖDEME YÖNTEMİ]",
+  saticiAd: "[ADI SOYADI / ŞİRKET ÜNVANI]",
+  saticiAdres: "[AÇIK ADRES]",
+  vergi: "[VERGİ DAİRESİ / VERGİ NO]",
+  eposta: "[E-POSTA]"
 };

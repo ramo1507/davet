@@ -118,7 +118,10 @@
     const again = mk('button', linkCss, 'Kodu tekrar gönder'); again.type = 'button';
     const change = mk('button', linkCss, 'E-postayı değiştir'); change.type = 'button';
     extra.appendChild(again); extra.appendChild(change);
-    form.appendChild(intro); form.appendChild(name); form.appendChild(email); form.appendChild(code); form.appendChild(go); form.appendChild(extra); form.appendChild(msg);
+    form.appendChild(intro); form.appendChild(name); form.appendChild(email); form.appendChild(code); form.appendChild(go);
+    const kv = mk('p', 'font-size:11px;line-height:1.5;margin:8px 0 0;color:' + C1.mut, ''); const base = location.pathname.indexOf('/ornek/') >= 0 ? '../' : '';
+    kv.innerHTML = 'Devam ederek <a href="' + base + 'gizlilik-kvkk.html" target="_blank" style="color:inherit">Gizlilik ve KVKK</a> ile <a href="' + base + 'kullanim-kosullari.html" target="_blank" style="color:inherit">Kullanım Koşulları</a>’nı kabul etmiş olursun.';
+    form.appendChild(kv); form.appendChild(extra); form.appendChild(msg);
     let step = 'mail', poll = null;
     function say(t, isErr) { msg.textContent = t; msg.style.color = isErr ? C1.err : C1.mut; if (opts.onMsg) opts.onMsg(t, !!isErr); }
     function finish() { if (poll) { clearInterval(poll); poll = null; } say('Giriş yapıldı.'); if (opts.onDone) opts.onDone(); }
