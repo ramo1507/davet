@@ -2602,7 +2602,8 @@
         if (EDIT_ID) await sbRpc('update_invite', { p_id: publishId, p_config: config });
         else await sbRpc('publish_invite', { p_code: code, p_id: publishId, p_config: config });
 
-        const link = new URL('davetiye.html?d=' + publishId, location.href).href;
+        const SB0 = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.SHARE_BASE) || '';
+        const link = SB0 ? SB0.replace(/\/+$/, '') + '/?d=' + publishId : new URL('davetiye.html?d=' + publishId, location.href).href;
         document.getElementById('publishLink').value = link;
         document.getElementById('publishResult').classList.remove('hidden');
         setPublishStatus(EDIT_ID ? 'Değişiklikler kaydedildi.' : 'Davetiyeniz yayında! Linki kopyalayıp WhatsApp’tan paylaşabilirsiniz. Yanıtları “Davetiyelerim” sayfasından izleyebilirsiniz.');

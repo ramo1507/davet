@@ -414,7 +414,8 @@
         st('Davetiye kaydediliyor...');
         if (EDIT_ID) await rpc('update_invite', { p_id: publishId, p_config: cfg });
         else await rpc('publish_invite', { p_code: code, p_id: publishId, p_config: cfg });
-        var link = location.href.split('?')[0].split('#')[0] + '?d=' + publishId;
+        var SBASE = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.SHARE_BASE) || '';
+        var link = SBASE ? SBASE.replace(/\/+$/, '') + '/?d=' + publishId : location.href.split('?')[0].split('#')[0] + '?d=' + publishId;
         $('dvLink').value = link; $('dvResult').hidden = false;
         st(EDIT_ID ? 'Değişiklikler kaydedildi.' : 'Davetiyen yayında! Linki kopyalayıp WhatsApp’tan paylaşabilirsin. Yanıtları “Davetiyelerim” sayfasından izlersin.');
       } catch (e) {

@@ -103,7 +103,8 @@
     const yes = mine.filter((r) => r.status === 'Katılıyorum' && (r.guests || 0) > 0);
     const no = mine.filter((r) => r.status === 'Katılamıyorum');
     const people = yes.reduce((t, r) => t + (r.guests || 0), 0);
-    const link = new URL(page + '?d=' + inv.id, location.href).href;
+    const SB0 = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.SHARE_BASE) || '';
+    const link = SB0 ? SB0.replace(/\/+$/, '') + '/?d=' + inv.id : new URL(page + '?d=' + inv.id, location.href).href;
     const editLink = new URL(page + '?edit=' + inv.id, location.href).href;
 
     const card = el('div', { class: 'card' });
