@@ -7,8 +7,8 @@ window.SITE = {
   yayinSuresi: "[YAYIN SÜRESİ]",
   teslimSuresi: "[TESLİM SÜRESİ]",
   odemeYontemi: "[ÖDEME YÖNTEMİ]",
-  saticiAd: "[ADI SOYADI / ŞİRKET ÜNVANI]",
-  saticiAdres: "[AÇIK ADRES]",
+  saticiAd: "linkdavet.com",
+  saticiAdres: "Antalya / Türkiye",
   vergi: "[VERGİ DAİRESİ / VERGİ NO]",
-  eposta: "[E-POSTA]"
+  eposta: "destek@linkdavet.com"
 };
