@@ -3,7 +3,7 @@
 window.PLATFORM_CONFIG = {
   SUPABASE_URL: "https://gcfygdulcxfzxvnyqlvf.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA"
-  ,SHARE_BASE: ""
+  ,SHARE_BASE: "https://davet.rmznkrts15.workers.dev"
   ,ODEME: {
     FIYAT: "699 TL (KDV dahil)",
     IBAN: "[IBAN]",
