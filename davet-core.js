@@ -593,6 +593,48 @@
       else { wrap.style.cssText += ';position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:29;margin:0'; document.body.appendChild(wrap); }
     } catch (e) {}
   }
+
+  // ---- Örnek (demo) görünümde tüm davetiyelerde isimler: Selin & Emre ----
+  function demoNames() {
+    try {
+      if (MODE !== 'demo') return;
+      var ids = A.titleIds || [];
+      if (!ids.length || A.id === 'mumlu-pasta') return;
+      var els = ids.map(function (i) { return $(i); });
+      if (els.some(function (e) { return !e; })) return;
+      var oldA, oldB, nw = ['Selin', 'Emre'];
+      if (els.length >= 2) { oldA = (els[0].value || '').trim(); oldB = (els[1].value || '').trim(); }
+      else {
+        var pr = (els[0].value || '').split(/\s*(?:&|\+|\bve\b)\s*/i); oldA = (pr[0] || '').trim(); oldB = (pr[1] || '').trim();
+      }
+      if (!oldA || !oldB) return;
+      var iniOld = oldA.charAt(0) + '\\s*[&+]\\s*' + oldB.charAt(0), iniNew = 'S & E';
+      var scope = $(A.drawer) || document;
+      var list = Array.prototype.slice.call(scope.querySelectorAll('input[type=text], input:not([type]), textarea'));
+      list.forEach(function (el) {
+        if (!el.value) return;
+        var v = el.value, n = v;
+        n = n.split(oldA).join(nw[0]).split(oldB).join(nw[1]);
+        n = n.split(oldA.toLocaleUpperCase('tr-TR')).join(nw[0].toLocaleUpperCase('tr-TR')).split(oldB.toLocaleUpperCase('tr-TR')).join(nw[1].toLocaleUpperCase('tr-TR'));
+        if (v.length <= 8) n = n.replace(new RegExp('^' + iniOld + '$', 'i'), iniNew);
+        if (n !== v) { el.value = n; fire(el, 'input'); fire(el, 'change'); }
+      });
+      if (A.applyBtn && $(A.applyBtn)) { try { $(A.applyBtn).click(); } catch (e) {} }
+      // bağlanmamış statik "Ad & Ad" başlıkları
+      var pairRe = new RegExp('^' + oldA + '\\s*[&+]\\s*' + oldB + '$');
+      document.querySelectorAll('h1,h2,h3,h4,p,div,span').forEach(function (el) {
+        if (el.children.length > 2 || !pairRe.test((el.textContent || '').replace(/\s+/g, ' ').trim())) return;
+        el.childNodes.forEach(function (nd) {
+          if (nd.nodeType !== 3) return;
+          var t = nd.nodeValue;
+          if (t.trim() === oldA) nd.nodeValue = t.replace(oldA, nw[0]);
+          else if (t.trim() === oldB) nd.nodeValue = t.replace(oldB, nw[1]);
+          else if (pairRe.test(t.replace(/\s+/g, ' ').trim())) nd.nodeValue = t.replace(oldA, nw[0]).replace(oldB, nw[1]);
+        });
+      });
+    } catch (e) {}
+  }
+  setTimeout(demoNames, 350);
   setTimeout(function () { if (!embedded || true) addActions(); }, 2200);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

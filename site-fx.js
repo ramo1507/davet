@@ -22,7 +22,7 @@
   }
   var cards = Array.prototype.slice.call(document.querySelectorAll('#temalar a[href]'));
   var conn = navigator.connection || {};
-  var heavy = innerWidth < 820 || conn.saveData || /2g/.test(conn.effectiveType || '');
+  var heavy = conn.saveData || /2g/.test(conn.effectiveType || '');
   if (!heavy && 'IntersectionObserver' in window) {
     var q = [], busy = 0;
     var next = function () { while (busy < 1 && q.length) { busy++; var c = q.shift(); mountPreview(c); setTimeout(function () { busy--; next(); }, 1500); } };
@@ -34,11 +34,11 @@
   var screen = document.getElementById('heroScreen');
   if (screen) {
     var D = [
-      { g: 'radial-gradient(circle at 30% 24%, rgba(223,196,152,.5), transparent 55%), linear-gradient(180deg,#586B4C,#2D3F2A)', c: '#F7F5EE', a: '#DFC498', l: 'GELİN ARABASI', x: 'Selin', y: 'Mert', t: '19 Haziran 2027 · Antalya', b: '#F7F5EE', bc: '#2D3F2A' },
-      { g: 'radial-gradient(circle at 50% 28%, rgba(207,164,76,.5), transparent 55%), linear-gradient(180deg,#3B3A38,#14130F)', c: '#FAF5EE', a: '#CFA44C', l: 'ALTIN KİNTSUGİ', x: 'Zeynep', y: 'Kerem', t: '19 Haziran 2027 · İstanbul', b: '#CFA44C', bc: '#14130F' },
-      { g: 'radial-gradient(circle at 50% 28%, rgba(255,255,255,.6), transparent 55%), linear-gradient(180deg,#F4E2DC,#C9B6D6)', c: '#3A2A4A', a: '#7B5BA6', l: 'SÜTUN PERDESİ', x: 'Alara', y: 'Mert', t: '12 Eylül 2027 · Bodrum', b: '#7B5BA6', bc: '#FFFFFF' },
-      { g: 'radial-gradient(circle at 50% 28%, rgba(215,180,106,.45), transparent 55%), linear-gradient(180deg,#4A1018,#230508)', c: '#FAF5EE', a: '#D7B46A', l: 'SAKLI HATIRA', x: 'Elif', y: 'Deniz', t: '3 Temmuz 2027 · İzmir', b: '#D7B46A', bc: '#230508' },
-      { g: 'radial-gradient(circle at 50% 30%, rgba(255,214,224,.5), transparent 55%), linear-gradient(180deg,#8E3A58,#4A1730)', c: '#FFF4F6', a: '#F8CBD8', l: 'SÖZ & NİŞAN', x: 'Ece', y: 'Kaan', t: '12 Haziran 2027 · Antalya', b: '#FFF4F6', bc: '#4A1730' }
+      { g: 'radial-gradient(circle at 30% 24%, rgba(223,196,152,.5), transparent 55%), linear-gradient(180deg,#586B4C,#2D3F2A)', c: '#F7F5EE', a: '#DFC498', l: 'GELİN ARABASI', x: 'Selin', y: 'Emre', t: '19 Haziran 2027 · Antalya', b: '#F7F5EE', bc: '#2D3F2A' },
+      { g: 'radial-gradient(circle at 50% 28%, rgba(207,164,76,.5), transparent 55%), linear-gradient(180deg,#3B3A38,#14130F)', c: '#FAF5EE', a: '#CFA44C', l: 'ALTIN KİNTSUGİ', x: 'Selin', y: 'Emre', t: '19 Haziran 2027 · İstanbul', b: '#CFA44C', bc: '#14130F' },
+      { g: 'radial-gradient(circle at 50% 28%, rgba(255,255,255,.6), transparent 55%), linear-gradient(180deg,#F4E2DC,#C9B6D6)', c: '#3A2A4A', a: '#7B5BA6', l: 'SÜTUN PERDESİ', x: 'Selin', y: 'Emre', t: '12 Eylül 2027 · Bodrum', b: '#7B5BA6', bc: '#FFFFFF' },
+      { g: 'radial-gradient(circle at 50% 28%, rgba(215,180,106,.45), transparent 55%), linear-gradient(180deg,#4A1018,#230508)', c: '#FAF5EE', a: '#D7B46A', l: 'SAKLI HATIRA', x: 'Selin', y: 'Emre', t: '3 Temmuz 2027 · İzmir', b: '#D7B46A', bc: '#230508' },
+      { g: 'radial-gradient(circle at 50% 30%, rgba(255,214,224,.5), transparent 55%), linear-gradient(180deg,#8E3A58,#4A1730)', c: '#FFF4F6', a: '#F8CBD8', l: 'SÖZ & NİŞAN', x: 'Selin', y: 'Emre', t: '12 Haziran 2027 · Antalya', b: '#FFF4F6', bc: '#4A1730' }
     ];
     var idx = 0, inner = screen.firstElementChild;
     var paint = function (d) {
