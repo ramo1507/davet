@@ -70,12 +70,47 @@
       inner.querySelector('[data-k=t]').textContent = d.t;
       var bt = inner.querySelector('[data-k=btn]'); bt.style.background = d.b; bt.style.color = d.bc;
     };
-    if (!reduce) setInterval(function () {
+    var mockTimer = !reduce && setInterval(function () {
       inner.style.opacity = '0'; inner.style.transform = 'translateY(6px)';
       setTimeout(function () { idx = (idx + 1) % D.length; paint(D[idx]); inner.style.opacity = '1'; inner.style.transform = 'none'; }, 450);
     }, 3800);
+  
+    // Gerçek davetiyeleri sırayla gösteren canlı hero (mock yalnızca yedek)
+    if (!conn.saveData && !/2g/.test(conn.effectiveType || '') && 'IntersectionObserver' in window) {
+      var H_LIST = ['altin-kintsugi', 'yaprak', 'sutun-perdesi', 'denizde-tekne', 'sakli-hatira'];
+      screen.style.position = 'relative';
+      var hLayer = document.createElement('div');
+      hLayer.style.cssText = 'position:absolute;inset:0;overflow:hidden;border-radius:32px;background:transparent;pointer-events:none';
+      screen.appendChild(hLayer);
+      var hLi = 0, hCur = null, hTimer = null, hVis = true, hStarted = false;
+      var H_W = 390;
+      function hMake(name, cb) {
+        var sc = screen.clientWidth / H_W, H2 = Math.ceil(screen.clientHeight / sc);
+        var f = document.createElement('iframe');
+        f.src = 'ornek/' + name + '.html'; f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true'); f.title = 'Davetiye önizlemesi';
+        f.style.cssText = 'position:absolute;top:0;left:0;width:' + H_W + 'px;height:' + H2 + 'px;border:0;transform-origin:0 0;transform:scale(' + sc + ');opacity:0;transition:opacity .8s;background:#fff';
+        var fired = false, go2 = function () { if (fired) return; fired = true; setTimeout(function () { cb(f); }, 700); };
+        f.addEventListener('load', go2); setTimeout(go2, 7000);
+        hLayer.appendChild(f);
+        return f;
+      }
+      function hStep() {
+        if (!hVis || document.hidden) { hTimer = setTimeout(hStep, 1500); return; }
+        var name = H_LIST[hLi % H_LIST.length]; hLi++;
+        hMake(name, function (f) {
+          f.style.opacity = '1';
+          if (mockTimer) { clearInterval(mockTimer); mockTimer = null; inner.style.opacity = '0'; }
+          var old = hCur; hCur = f;
+          if (old) setTimeout(function () { old.remove(); }, 900);
+          hTimer = setTimeout(hStep, 6500);
+        });
+      }
+      new IntersectionObserver(function (es) { hVis = es[0].isIntersecting; }, { threshold: 0.2 }).observe(screen);
+      var hBegin = function () { if (hStarted) return; hStarted = true; hStep(); };
+      var hKick = function () { setTimeout(function () { (window.requestIdleCallback ? requestIdleCallback(hBegin, { timeout: 2500 }) : hBegin()); }, 600); };
+      if (document.readyState === 'complete') hKick(); else window.addEventListener('load', hKick);
+    }
   }
-
 
   // 3) Ruh haline göre filtre
   var FILTERS = [
