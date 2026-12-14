@@ -15,7 +15,8 @@ input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inher
 <a href="index.html" style="display:inline-block;margin:0 0 10px;font-size:14px;color:#C93E16;text-decoration:none">← Ana sayfaya dön</a><h1>Yönetim</h1><div class="m" id="who"></div>
 <div id="login" class="c" style="max-width:420px;margin-top:16px"></div>
 <div id="app" hidden>
-<h2>Bekleyen ödeme bildirimleri <span class="b" id="nb">0</span></h2><div id="talep"></div>
+<h2>Bekleyen ödeme bildirimleri <span class="b" id="nb">0</span></h2>
+<div class="m" style="margin:-4px 0 10px"><button id="snd" type="button" class="g">🔔 Sesli uyarıyı aç</button> <span id="sndm">Bu sayfa açıkken yeni ödeme bildirimi gelince ses çalar.</span></div><div id="talep"></div>
 <h2>Üyeler</h2><input id="q" placeholder="Ara: ad veya e-posta"><div class="t c" style="margin-top:10px"><table><thead><tr><th>Ad</th><th>E-posta</th><th>Kalan hak</th><th>Davetiye</th><th>Kayıt</th><th></th></tr></thead><tbody id="uy"></tbody></table></div>
 <h2>Yayınlanan davetiyeler</h2><div class="t c"><table><thead><tr><th>Başlık</th><th>Üye</th><th>Tarih</th><th>Link</th></tr></thead><tbody id="dv"></tbody></table></div>
 <h2>Geçmiş ödeme bildirimleri</h2><div class="t c"><table><thead><tr><th>Üye</th><th>Durum</th><th>Bildirim</th><th>İşlem</th></tr></thead><tbody id="gc"></tbody></table></div>
@@ -28,10 +29,10 @@ function mk(t,tx,cl){var n=document.createElement(t);if(tx!=null)n.textContent=t
 function fmt(d){try{return new Date(d).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}}
 async function rpc(fn,a){var r=await fetch(Auth.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:await Auth.headers({'Content-Type':'application/json'}),body:JSON.stringify(a||{})});
  if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||('rpc:'+r.status))}var t=await r.text();return t?JSON.parse(t):null}
-async function load(){
+async function load(){ /*poll*/
  $('err').textContent='';
  try{data=await rpc('admin_liste')}catch(e){ $('app').hidden=true; $('err').textContent=/not_admin/.test(e.message)?'Bu hesap yönetici değil.':('Hata: '+e.message); return}
- $('app').hidden=false;draw();
+ $('app').hidden=false;draw();check();
 }
 function draw(){
  var pend=data.talepler.filter(function(t){return t.durum==='beklemede'});$('nb').textContent=pend.length;
@@ -64,6 +65,31 @@ async function boot(){
  $('login').hidden=true;$('who').textContent='Giriş: '+(s.email||'')+' ';
  var o=mk('button','Çıkış','g');o.onclick=function(){Auth.signOut();location.reload()};$('who').appendChild(o);load();setInterval(function(){if(!document.hidden)load()},30000);
 }
+
+/* ---- Yeni ödeme bildirimi: ses + başlık + tarayıcı bildirimi ---- */
+var known=null,soundOn=false,ac=null,titleBase=document.title,flash=null;
+try{soundOn=localStorage.getItem('ld_snd')==='1'}catch(e){}
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ [0,.22,.44].forEach(function(d,i){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=i===1?1175:880;o.connect(g);g.connect(ac.destination);
+  var t=ac.currentTime+d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.4)});
+ if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}
+function paintSnd(){$('snd').textContent=soundOn?'🔕 Sesli uyarıyı kapat':'🔔 Sesli uyarıyı aç'}
+$('snd').onclick=function(){soundOn=!soundOn;try{localStorage.setItem('ld_snd',soundOn?'1':'0')}catch(e){}
+ if(soundOn){beep();try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}paintSnd()};
+paintSnd();
+function alertNew(list){
+ if(soundOn)beep();
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('Yeni ödeme bildirimi',{body:list.map(function(t){return (t.ad||t.email)}).join(', ')})}catch(e){}
+ clearInterval(flash);var on=false;flash=setInterval(function(){on=!on;document.title=on?'💰 Yeni ödeme!':titleBase},900);
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){clearInterval(flash);document.title=titleBase}});
+function check(){
+ if($('app').hidden&&known===null&&!data)return;
+ var pend=(data&&data.talepler||[]).filter(function(t){return t.durum==='beklemede'}),ids=pend.map(function(t){return t.id});
+ if(known!==null){var fresh=pend.filter(function(t){return known.indexOf(t.id)<0});if(fresh.length)alertNew(fresh)}
+ known=ids;
+}
+setInterval(async function(){if(document.hidden&&!soundOn)return;try{data=await rpc('admin_liste');draw();check()}catch(e){}},15000);
 if(Auth.ready)Auth.mountForm($('login'),{onDone:boot,onLink:function(){},redirectTo:location.href});
 boot();
 })();
