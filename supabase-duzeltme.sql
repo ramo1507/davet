@@ -25,16 +25,41 @@ drop policy if exists "yanit sahibi siler" on public.rsvps;
 create policy "yanit sahibi siler" on public.rsvps for delete to authenticated
   using (exists (select 1 from public.invitations i where i.id = rsvps.invite_id and i.owner = auth.uid()));
 
--- 4) Fotoğraf silme izni (kendi davetiyesinin klasörü)
+-- 4) FOTOĞRAF DEPOSU: bucket + yardımcı fonksiyonlar + 4 politika (hepsi baştan kurulur)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('invites', 'invites', true, 8388608,
+        array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav'])
+on conflict (id) do update set public = true, file_size_limit = 8388608,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav'];
+
+create or replace function public.is_reserved(folder text)
+returns boolean language sql security definer set search_path = public stable as $$
+  select exists (select 1 from public.codes where invite_id = folder and used_at is null);
+$$;
+create or replace function public.is_owned(folder text)
+returns boolean language sql security definer set search_path = public stable as $$
+  select exists (select 1 from public.invitations where id = folder and owner = auth.uid());
+$$;
+revoke all on function public.is_reserved(text) from public, anon;
+revoke all on function public.is_owned(text) from public, anon;
+grant execute on function public.is_reserved(text) to authenticated;
+grant execute on function public.is_owned(text) to authenticated;
+
+drop policy if exists "davetiye dosya yukleme" on storage.objects;
+drop policy if exists "davetiye dosya ekleme" on storage.objects;
+create policy "davetiye dosya ekleme" on storage.objects for insert to authenticated
+  with check (bucket_id = 'invites'
+              and (public.is_reserved((storage.foldername(name))[1]) or public.is_owned((storage.foldername(name))[1])));
+drop policy if exists "davetiye dosya guncelleme" on storage.objects;
+create policy "davetiye dosya guncelleme" on storage.objects for update to authenticated
+  using (bucket_id = 'invites' and (public.is_reserved((storage.foldername(name))[1]) or public.is_owned((storage.foldername(name))[1])))
+  with check (bucket_id = 'invites' and (public.is_reserved((storage.foldername(name))[1]) or public.is_owned((storage.foldername(name))[1])));
 drop policy if exists "davetiye dosya silme" on storage.objects;
 create policy "davetiye dosya silme" on storage.objects for delete to authenticated
   using (bucket_id = 'invites' and public.is_owned((storage.foldername(name))[1]));
-
--- 4b) Fotoğraf yükleme (upsert) için okuma izni — public bucket olsa da yazma sırasında RLS bunu ister
 drop policy if exists "davetiye dosya okuma" on storage.objects;
 create policy "davetiye dosya okuma" on storage.objects for select to anon, authenticated
   using (bucket_id = 'invites');
-update storage.buckets set public = true where id = 'invites';
 
 -- 5) Üyeliğimi sil
 create or replace function public.hesabimi_sil() returns void
