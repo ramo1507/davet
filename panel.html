@@ -109,6 +109,7 @@
 
     const card = el('div', { class: 'card' });
     card.appendChild(el('h2', { text: title, style: 'font-size:24px' }));
+    try { const e = new Date(inv.created_at); e.setMonth(e.getMonth() + 6); card.appendChild(el('div', { class: 'meta', text: 'Yayın bitişi: ' + e.toLocaleDateString('tr-TR', { dateStyle: 'long' }) + ' (sonra otomatik silinir)' })); } catch (er) {}
     card.appendChild(el('div', { class: 'meta', text: C.meta || [f.inputDateText, f.inputVenue].filter(Boolean).join(' • ') }));
 
     const lb = el('div', { class: 'linkbox' });
