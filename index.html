@@ -44,8 +44,38 @@ a[href="davetiye.html"]{transition:transform .2s ease,box-shadow .2s ease}
 
 html{scroll-behavior:smooth}
 </style>
+<style id="intro-css">
+#intro{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at 50% 38%,#FFFDF8 0%,#FFF3DF 55%,#F6DDBB 100%);transition:opacity .7s ease,visibility .7s;overflow:hidden}
+#intro.out{opacity:0;visibility:hidden}
+#intro .mark{width:132px;height:auto;opacity:0;transform:scale(.82) rotate(-6deg);animation:iMark 1.1s cubic-bezier(.2,.8,.2,1) .15s forwards;filter:drop-shadow(0 10px 24px rgba(197,160,89,.35))}
+#intro .name{font-family:Fraunces,Georgia,serif;font-size:34px;letter-spacing:.02em;color:#2B1B14;opacity:0;transform:translateY(10px);animation:iUp .8s ease .75s forwards}
+#intro .name b{font-weight:500;color:#B8893A}
+#intro .tag{font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8A6F5A;opacity:0;animation:iUp .8s ease 1.1s forwards}
+#intro .line{width:0;height:1px;background:linear-gradient(90deg,transparent,#C5A059,transparent);animation:iLine 1s ease .95s forwards}
+#intro .sp{position:absolute;width:6px;height:6px;border-radius:50%;background:#E5C170;opacity:0;animation:iSp 2.2s ease-in-out infinite}
+#intro .skip{position:absolute;bottom:26px;font:500 11px Inter,system-ui,sans-serif;color:#A38E7C;letter-spacing:.12em;opacity:0;animation:iUp .6s ease 1.5s forwards}
+@keyframes iMark{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes iUp{to{opacity:1;transform:none}}
+@keyframes iLine{to{width:180px}}
+@keyframes iSp{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:.9;transform:translateY(-26px) scale(1)}}
+@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s !important;animation-delay:0s !important}}
+</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+<span class="sp" style="left:30%;top:36%;animation-delay:.9s"></span><span class="sp" style="left:68%;top:30%;animation-delay:1.3s"></span><span class="sp" style="left:58%;top:62%;animation-delay:1.7s"></span><span class="sp" style="left:36%;top:58%;animation-delay:1.1s"></span>
+<img class="mark" src="assets/logo-isaret.png" alt="" width="132" height="92">
+<div class="name">link<b>davet</b>.com</div>
+<div class="line"></div>
+<div class="tag">Dijital Davetiye</div>
+<div class="skip">Geçmek için dokun</div>
+</div>
+<script>(function(){var i=document.getElementById('intro');if(!i)return;var seen=false;try{seen=sessionStorage.getItem('ld_intro')==='1'}catch(e){}
+if(seen){i.remove();return}
+document.documentElement.style.overflow='hidden';
+function done(){if(done.d)return;done.d=1;try{sessionStorage.setItem('ld_intro','1')}catch(e){}i.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){i.remove()},800)}
+i.addEventListener('click',done);setTimeout(done,2900);})();</script>
+
 <div id="top" style="background: radial-gradient(ellipse 620px 440px at 88% 4%, rgba(255, 213, 107, 0.45), transparent), radial-gradient(ellipse 560px 400px at 2% 6%, rgba(120, 220, 208, 0.35), transparent), #FFF8EE; color: #2B1B14; font-family: Inter, system-ui, sans-serif; line-height: 1.5">
 <!-- Üst bar -->
 <header style="border-bottom: 1px solid #F3DFC8">
