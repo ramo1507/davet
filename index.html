@@ -665,7 +665,7 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-size: 44px; color: #C93E16; line-height: 1">1</div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Giriş yap</h3><p style="margin: 0; color: #6B5B52">E-posta adresini yaz, mailine gelen linke tıkla. Şifre yok.</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-size: 44px; color: #C93E16; line-height: 1">2</div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Kendine göre hazırla</h3><p style="margin: 0; color: #6B5B52">Fotoğraflarını yükle, melodini seç, isim, tarih ve mekânı yaz.</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-size: 44px; color: #C93E16; line-height: 1">3</div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Yayın koduyla yayınla</h3><p style="margin: 0; color: #6B5B52">Ödemeden sonra sana verilen kodu gir, davetiyen anında yayında.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-size: 44px; color: #C93E16; line-height: 1">3</div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Ödemeni bildir, yayınla</h3><p style="margin: 0; color: #6B5B52">Ödeme onaylanınca yayın hakkın tanımlanır, davetiyen anında yayında.</p></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div style="font-family: Fraunces, Georgia, serif; font-size: 44px; color: #C93E16; line-height: 1">4</div><h3 style="margin: 0; font-size: 18px; font-weight: 600">Paylaş ve izle</h3><p style="margin: 0; color: #6B5B52">Linki WhatsApp'tan gönder. Gelen yanıtları panelde gör.</p></div>
 </div>
 </section>
@@ -694,7 +694,7 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 <li>Program akışı ve aile bölümü</li>
 <li>Yayından sonra saat ve mekân düzeltmesi</li>
 </ul>
-<a href="#siparis" style="margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600">Davetiyeni hazırla</a>
+<a href="sablonlar.html" style="margin-top: 8px; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #C93E16; color: #FFFFFF; text-decoration: none; font-weight: 600">Davetiyeni hazırla</a>
 </div>
 
 <div style="background: #FFFFFF; border: 1px solid #F3DFC8; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; min-width: 0">
@@ -767,7 +767,7 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 
 <details style="background: #FFF8EE; border-radius: 14px; padding: 4px 20px">
 <summary style="min-height: 52px; display: flex; align-items: center; font-weight: 600; font-size: 17px">Dijital davetiye nasıl hazırlanır?</summary>
-<p style="margin: 0 0 16px; color: #6B5B52">Önce bir şablon seç. Fotoğraflarını yükle, melodini seç, isimleri, tarihi, saati ve mekânı yaz. Yayın kodunla yayınla, çıkan linki paylaş.</p>
+<p style="margin: 0 0 16px; color: #6B5B52">Önce bir şablon seç. Fotoğraflarını yükle, melodini seç, isimleri, tarihi, saati ve mekânı yaz. Ödemen onaylanınca yayınla, çıkan linki paylaş.</p>
 </details>
 
 <details style="background: #FFF8EE; border-radius: 14px; padding: 4px 20px">
@@ -796,20 +796,6 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 </div>
 </section>
 
-<!-- Sipariş -->
-<section id="siparis" style="background: #0E6B73; color: #FFFFFF">
-<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.1; text-wrap: balance">Yayın kodunu almak için bize yaz.</h2>
-<p style="margin: 0; color: #EAD3B8">Seçimin: <strong id="orderSummary" style="color: #FFFFFF; font-weight: 600">Düğün</strong></p>
-<p style="margin: 0; color: #EAD3B8">Ödemeni yaptıktan sonra yayın kodun WhatsApp'tan sana gelir. Hazırlamayı kendin de yapabilirsin, istersen biz de hazırlarız.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: stretch">
-<a id="waLink" href="#" style="display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #2B1B14; text-decoration: none; font-weight: 600">WhatsApp ile yayın kodu iste</a>
-<a href="sablonlar.html" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 28px; border-radius: 999px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600">Önce davetiyemi hazırlayayım</a>
-</div>
-</div>
-</section>
 
 <!-- Sık sorulanlar -->
 <section id="sss" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
@@ -821,7 +807,7 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Davetiyem ne kadar sürede hazır olur?</h3>
-<p style="margin: 0; color: #6B5B52">Anında. Kendin hazırlayıp yayın kodunla yayınladığın an linkin hazır olur. Biz hazırlayalım dersen <span data-site="teslimSuresi">[TESLİM SÜRESİ]</span> içinde linkin sana gelir.</p>
+<p style="margin: 0; color: #6B5B52">Anında. Kendin hazırlayıp yayınladığın an linkin hazır olur. Biz hazırlayalım dersen <span data-site="teslimSuresi">[TESLİM SÜRESİ]</span> içinde linkin sana gelir.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Katılım yanıtlarını nereden görürüm?</h3>
@@ -833,7 +819,7 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Ödemeyi nasıl yapıyorum?</h3>
-<p style="margin: 0; color: #6B5B52"><span data-site="odemeYontemi">[ÖDEME YÖNTEMİ]</span> ile ödeme yaparsın, ödeme geldikten sonra sana yayın kodu verilir.</p>
+<p style="margin: 0; color: #6B5B52"><span data-site="odemeYontemi">[ÖDEME YÖNTEMİ]</span> ile ödeme yaparsın, ödeme onaylandıktan sonra davetiyeni yayınlayabilirsin.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 600">Düğün dışında etkinlikler için de olur mu?</h3>

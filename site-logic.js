@@ -141,10 +141,10 @@
   }
   function renderOrder() {
     var x = curType();
-    $('orderSummary').textContent = nm(x);
+    if ($('orderSummary')) $('orderSummary').textContent = nm(x);
     var wa = String(S.whatsapp == null ? '90XXXXXXXXXX' : S.whatsapp).replace(/[^0-9Xx]/g, '');
     var msg = L() === 'de' ? 'Hallo, ich möchte einen Veröffentlichungscode für eine digitale Einladung erhalten.\nAnlass: ' + nm(x) : en() ? 'Hello, I would like to get a publishing code for a digital invitation.\nEvent: ' + x.en : 'Merhaba, dijital davetiye için yayın kodu almak istiyorum.\nEtkinlik: ' + x.tr;
-    $('waLink').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+    if ($('waLink')) $('waLink').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
     $('copyMetin').textContent = t('Metni kopyala', 'Copy text', 'Text kopieren');
   }
   function renderAll() { renderTypes(); renderTabs(); renderMasa(); renderZaman(); renderMetin(); renderMaliyet(); renderOrder(); renderQuotes(); }
