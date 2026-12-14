@@ -350,7 +350,7 @@
       box.appendChild(ib);
       if (ok) { var cp = mk('button', 'margin-top:8px;background:none;border:1px solid #4a3f37;border-radius:8px;color:#EAD39C;padding:7px 12px;cursor:pointer;font-size:12px', 'IBAN’ı kopyala'); cp.type = 'button';
         cp.onclick = async function () { try { await navigator.clipboard.writeText(String(O.IBAN).replace(/\s+/g, '')); cp.textContent = 'Kopyalandı'; } catch (e) { cp.textContent = 'Kopyalanamadı'; } }; box.appendChild(cp); }
-      AUTH.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px;color:#d8cbbd', 'Havale açıklamasına üyelik e-postanı yaz: ' + ((s && s.email) || ''))); });
+      AUTH.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px;color:#d8cbbd', 'Havaleyi üyelik adınla gönder (açıklama yazmana gerek yok). Üyelik adı: ' + ((s && (s.name || s.email)) || ''))); });
       var msg = mk('div', 'margin-top:10px;color:#d8cbbd');
       var btn = mk('button', 'width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(135deg,#EAD39C,#C5A059);color:#1c1410', 'Ödemeyi yaptım');
       btn.type = 'button';

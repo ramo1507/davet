@@ -36,7 +36,7 @@
       cp.onclick = async function () { try { await navigator.clipboard.writeText(String(O.IBAN).replace(/\s+/g, '')); cp.textContent = 'Kopyalandı'; } catch (e) { cp.textContent = 'Kopyalanamadı'; } };
       box.appendChild(cp);
     }
-    A.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px', 'Havale açıklamasına üyelik e-postanı yaz: ' + ((s && s.email) || ''))); });
+    A.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px', 'Havaleyi üyelik adınla gönder (açıklama yazmana gerek yok). Üyelik adı: ' + ((s && (s.name || s.email)) || ''))); });
     var msg = mk('div', 'margin-top:10px');
     var btn = mk('button', 'width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(135deg,#EAD39C,#C5A059);color:#1c1410', 'Ödemeyi yaptım'); btn.type = 'button';
     function bekle() {
