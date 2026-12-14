@@ -30,7 +30,9 @@ export default {
     const desc = "Sizleri de aramızda görmekten mutlu oluruz. Davetiyeyi görmek için dokunun.";
     let img = DEFAULT_IMG;
     const p = cfg && cfg.photos;
-    if (p && p.slots) {
+    if (p && p.og) {
+      img = SUPABASE_URL + "/storage/v1/object/public/invites/" + id + "/og.jpg" + (p.v ? "?v=" + p.v : "");
+    } else if (p && p.slots) {
       const k = p.slots.cover ? "cover" : Object.keys(p.slots).find((x) => p.slots[x]);
       if (k) img = SUPABASE_URL + "/storage/v1/object/public/invites/" + id + "/" + k + ".jpg" + (p.v ? "?v=" + p.v : "");
     }

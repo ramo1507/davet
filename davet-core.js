@@ -49,6 +49,19 @@
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     return await new Promise(function (r) { c.toBlob(r, 'image/jpeg', q); });
   }
+  // WhatsApp önizlemesi için küçük (1200x630, <250KB) görsel
+  async function ogImage(file) {
+    var bmp = await createImageBitmap(file), W = 1200, H = 630;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var k = Math.max(W / bmp.width, H / bmp.height), w = bmp.width * k, h = bmp.height * k;
+    c.getContext('2d').drawImage(bmp, (W - w) / 2, (H - h) / 2.6, w, h);
+    var q = 0.82, b;
+    for (var i = 0; i < 5; i++) {
+      b = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', q); });
+      if (!b || b.size < 250000) break; q -= 0.12;
+    }
+    return b;
+  }
   async function upload(path, blob) {
     async function put(up) {
       var h = { 'Content-Type': blob.type || 'application/octet-stream' };
@@ -385,6 +398,8 @@
             photos.slots[slots[i]] = true;
           } else if (f && f.server) photos.slots[slots[i]] = true;
         }
+        var ogSrc = null;
+        for (var oi = 0; oi < slots.length && !ogSrc; oi++) { var of0 = files[slots[oi]]; if (of0 && !of0.server) ogSrc = of0; }
         var gallery = null;
         if (HK.gallery && HK.gallery.get) {
           var gi = HK.gallery.get() || [], mx = HK.gallery.max || 8;
@@ -396,6 +411,7 @@
             var gb = await (await fetch(src)).blob();
             var gname = 'g' + gallery.length + '.jpg';
             await upload(publishId + '/' + gname, await compress(gb, 1200, 0.8));
+            if (!ogSrc && gn === 1) ogSrc = gb;
             gallery.push({ c: String(it.caption || '').slice(0, 200), m: it.meta || null, p: gname });
           }
         }
@@ -406,6 +422,7 @@
           await upload(publishId + '/song.' + ext, song);
           photos.song = 'song.' + ext; photos.songTitle = song.name.replace(/\.[^/.]+$/, '').slice(0, 60);
         }
+        if (ogSrc) { try { st('Önizleme görseli hazırlanıyor...'); var ob = await ogImage(ogSrc); if (ob) { await upload(publishId + '/og.jpg', ob); photos.og = true; } } catch (eo) { console.warn('og', eo); } }
         photos.v = Date.now();
         var fields = {};
         drawerFields().forEach(function (el) { fields[el.id] = el.type === 'checkbox' ? (el.checked ? '__on' : '__off') : el.value; });
