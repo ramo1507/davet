@@ -232,7 +232,7 @@
 
   <!-- Explicit Mobile-Safe Offscreen File Inputs & Audio Element -->
   <audio id="customAudioEl" loop playsinline></audio>
-  <input id="frameMediaInput" type="file" accept="video/*,image/*" class="offscreen-file-input" />
+  <input id="frameMediaInput" type="file" accept="image/*" class="offscreen-file-input" />
   <input id="curtainPhotoInput" type="file" accept="image/*" class="offscreen-file-input" />
   <input id="customAudioInput" type="file" accept="audio/*" class="offscreen-file-input" />
 
@@ -390,7 +390,7 @@
       <!-- 3-Button Action Row Above Main CTA -->
       <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
         <button id="curtainUploadFrameBtn" type="button" class="trigger-frame-media-btn px-3.5 py-2 rounded-full text-[11px] font-bold bg-amber-400 text-stone-950 hover:brightness-105 shadow-md transition">
-          Çerçeveye Video / Foto Ekle
+          Çerçeveye Fotoğraf Ekle
         </button>
         <button type="button" class="open-curtain-catalog-btn px-3 py-2 rounded-full text-[11px] font-semibold bg-black/65 hover:bg-black/85 text-amber-200 border border-amber-400/65 backdrop-blur-md transition">
           Perde Kataloğu (20)
@@ -450,7 +450,7 @@
 
         <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
           <button type="button" class="trigger-frame-media-btn inv-gold-btn px-4 py-2 rounded-full text-xs">
-            Çerçeveye Video / Foto Ekle
+            Çerçeveye Fotoğraf Ekle
           </button>
           <button type="button" class="open-curtain-catalog-btn px-4 py-2 rounded-full text-xs font-bold border hover:bg-white/10 transition" style="border-color: var(--border-subtle);">
             Perde Kataloğu (20)
@@ -531,8 +531,8 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 5v14M5 12h14" />
           </svg>
-          <span>Fotoğraf / Video Ekle</span>
-          <input id="inlineGalleryFileInput" type="file" accept="image/*,video/*" multiple class="offscreen-file-input" />
+          <span>Fotoğraf Ekle</span>
+          <input id="inlineGalleryFileInput" type="file" accept="image/*" multiple class="offscreen-file-input" />
         </label>
       </div>
 
@@ -716,9 +716,9 @@
         <div id="drawerTab-media" class="drawer-tab-panel space-y-5">
           <!-- 1. Central Frame Video / Photo -->
           <div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-400/35 space-y-3">
-            <span class="block font-bold text-amber-200">1. Orta Çerçeve Video / Fotoğrafı</span>
+            <span class="block font-bold text-amber-200">1. Orta Çerçeve Fotoğrafı</span>
             <button id="drawerUploadFrameBtn" type="button" class="trigger-frame-media-btn w-full py-2.5 rounded-xl bg-amber-400 text-stone-950 font-bold text-center hover:brightness-105 transition">
-              Çerçeveye Video veya Fotoğraf Seç
+              Çerçeveye Fotoğraf Seç
             </button>
             <div class="px-3 py-2 rounded-xl bg-black/45 border border-white/10 text-[11px] text-slate-300 truncate">
               <span id="drawerFrameStatusText">Aktif: Altın Bokeh &amp; Monogram</span>
@@ -938,7 +938,7 @@
               <label class="font-bold text-amber-200">Anı Galerisi Fotoğrafları</label>
               <label class="cursor-pointer px-2.5 py-1 rounded-full bg-amber-400 text-stone-950 font-bold text-[10px]">
                 + Ekle
-                <input id="drawerGalleryFileInput" type="file" accept="image/*,video/*" multiple class="offscreen-file-input" />
+                <input id="drawerGalleryFileInput" type="file" accept="image/*" multiple class="offscreen-file-input" />
               </label>
             </div>
             <div id="drawerGalleryList" class="space-y-2"></div>
@@ -1032,7 +1032,7 @@
             <span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[9px] font-extrabold uppercase">Popüler</span>
             <div class="font-bold text-white">Prestij</div>
             <div class="inv-serif text-2xl font-bold text-amber-300 mt-0.5">₺1.290</div>
-            <p class="text-[11px] text-slate-200 mt-1">Çerçeve videosu + 20 perde.</p>
+            <p class="text-[11px] text-slate-200 mt-1">Çerçeve fotoğrafı + 20 perde.</p>
           </button>
 
           <button type="button" data-pkg-title="VIP Stüdyo" data-pkg-price="1790" class="pkg-select-card p-3 rounded-2xl border border-white/15 bg-white/5 text-left transition">
@@ -1495,7 +1495,7 @@
       requestAnimationFrame(animateDefaultFrameBokeh);
     }
 
-    // Bind ALL "Çerçeveye Video / Foto Ekle" buttons reliably
+    // Bind ALL "Çerçeveye Fotoğraf Ekle" buttons reliably
     document.querySelectorAll('.trigger-frame-media-btn').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -2561,7 +2561,7 @@
 <!-- DAVET-PLATFORM -->
 <script src="../config.js?v=3"></script>
 <script src="../auth.js?v=2"></script>
-<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "openBtn": "openStudioDrawerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-theme", "eventType": false, "price": "999 TL (KDV dahil)", "music": "customAudioInput", "files": {}, "rsvp": {"form": "rsvpWishForm", "name": "rsvpNameInput", "status": "rsvpStatusSelect", "count": "rsvpGuestsSelect", "note": "rsvpMessageInput", "wall": "guestbookList"}, "hide": ["studioTopHeader", "publishedLiveBanner", "draftWatermarkLayer", "publishModalOverlay", "studioDrawerBackdrop", "curtainCatalogModal", "openStudioDrawerBtn", "openPublishModalBtn"], "titleIds": ["editBrideInput", "editGroomInput"], "metaIds": ["editDateInput", "editVenueInput"], "id": "kisiye-ozel-tasarim"};</script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "openBtn": "openStudioDrawerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-theme", "eventType": false, "price": "699 TL (KDV dahil)", "music": "customAudioInput", "files": {}, "rsvp": {"form": "rsvpWishForm", "name": "rsvpNameInput", "status": "rsvpStatusSelect", "count": "rsvpGuestsSelect", "note": "rsvpMessageInput", "wall": "guestbookList"}, "hide": ["studioTopHeader", "publishedLiveBanner", "draftWatermarkLayer", "publishModalOverlay", "studioDrawerBackdrop", "curtainCatalogModal", "openStudioDrawerBtn", "openPublishModalBtn"], "titleIds": ["editBrideInput", "editGroomInput"], "metaIds": ["editDateInput", "editVenueInput"], "id": "kisiye-ozel-tasarim"};</script>
 <script>
 (function(){
 function g(i){return document.getElementById(i)}
@@ -2602,22 +2602,15 @@ window.DAVET_HOOKS={
   var fb=g('floatingReplayOpeningBtn');if(fb)fb.style.display='none';
  }
 };
-var NOTE='Video: 4K en fazla 10 sn, 1080p ve altı en fazla 15 sn (en fazla 40 MB).';
 function isV(f){return /^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name||'');}
-function probe(f){return new Promise(function(res){var v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.muted=true;
- v.onloadedmetadata=function(){var d=v.duration,w=v.videoWidth,h=v.videoHeight;URL.revokeObjectURL(u);var k=Math.max(w,h)>=2560||Math.min(w,h)>=1440;var lim=k?10:15;res(d&&isFinite(d)&&d>lim+0.5?(k?'4K video en fazla 10 sn olabilir':'Video en fazla 15 sn olabilir (1080p ve altı)')+' — seçtiğin '+Math.round(d)+' sn.':'');};
- v.onerror=function(){URL.revokeObjectURL(u);res('');};v.src=u;});}
-function guard(id){var i=g(id);if(!i||MODEVIEW)return;i.addEventListener('change',function(e){
- if(window.__dvUrl||i.__ok)return;var vs=[].slice.call(i.files||[]).filter(isV);if(!vs.length)return;
- e.stopImmediatePropagation();var all=[].slice.call(i.files);
- Promise.all(vs.map(probe)).then(function(r){var bad=r.filter(Boolean)[0];if(bad){notify(bad);i.value='';return;}i.__ok=true;i.dispatchEvent(new Event('change',{bubbles:true}));i.__ok=false;});},true);}
+function guard(id){var i=g(id);if(!i)return;i.addEventListener('change',function(e){
+ if(window.__dvUrl)return;var fs=[].slice.call(i.files||[]);if(!fs.some(isV))return;
+ e.stopImmediatePropagation();notify('Video yükleme desteklenmiyor, lütfen fotoğraf seçin.');i.value='';},true);}
 var MODEVIEW=/[?&]d=/.test(location.search)&&!/[?&]edit=/.test(location.search);
-function addNote(el){if(!el||!el.parentNode)return;var p=document.createElement('p');p.textContent=NOTE;p.style.cssText='font-size:11px;line-height:1.4;opacity:.8;margin:6px 0 0';el.parentNode.insertBefore(p,el.nextSibling);}
-if(!MODEVIEW){window.addEventListener('load',function(){guard('frameMediaInput');guard('inlineGalleryFileInput');guard('drawerGalleryFileInput');
- addNote(g('drawerUploadFrameBtn'));addNote(g('drawerGalleryFileInput')&&g('drawerGalleryFileInput').closest('label'));addNote(g('inlineGalleryFileInput')&&g('inlineGalleryFileInput').closest('label'));addNote(g('curtainUploadFrameBtn'));});}
+window.addEventListener('load',function(){guard('frameMediaInput');guard('inlineGalleryFileInput');guard('drawerGalleryFileInput');});
 if(!/[?&]d=/.test(location.search)&&(self===top||/fr=1/.test(location.search)))window.addEventListener('load',function(){setTimeout(function(){var b=g('skipCurtainBtn');if(b)b.click();},500);});
 })();
 </script>
-<script src="../davet-core.js?v=35"></script>
+<script src="../davet-core.js?v=36"></script>
 <!-- /DAVET-PLATFORM -->
 </html>
