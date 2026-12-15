@@ -27,10 +27,10 @@ create policy "yanit sahibi siler" on public.rsvps for delete to authenticated
 
 -- 4) FOTOĞRAF DEPOSU: bucket + yardımcı fonksiyonlar + 4 politika (hepsi baştan kurulur)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('invites', 'invites', true, 8388608,
-        array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav'])
-on conflict (id) do update set public = true, file_size_limit = 8388608,
-  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav'];
+values ('invites', 'invites', true, 41943040,
+        array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav','video/mp4','video/webm','video/quicktime'])
+on conflict (id) do update set public = true, file_size_limit = 41943040,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/x-m4a','audio/wav','video/mp4','video/webm','video/quicktime'];
 
 create or replace function public.is_reserved(folder text)
 returns boolean language sql security definer set search_path = public stable as $$

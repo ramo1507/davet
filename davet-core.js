@@ -411,6 +411,15 @@
             if (/^data:image\/svg/.test(src) || (/^https?:/.test(src) && src.indexOf(SB) !== 0)) { gallery.push({ c: String(it.caption || '').slice(0, 200), m: it.meta || null, s: src }); continue; }
             gn++; st('Galeri fotoğrafı yükleniyor (' + gn + ')...');
             var gb = await (await fetch(src)).blob();
+            if (it.meta && it.meta.v) {
+              if (gb.size > 40 * 1024 * 1024) throw new Error('Video 40 MB’ı geçemez.');
+              st('Video yükleniyor (' + gn + ')... bu biraz sürebilir');
+              var vext = /webm/.test(gb.type) ? 'webm' : /quicktime/.test(gb.type) ? 'mov' : 'mp4';
+              var vname = 'g' + gallery.length + '.' + vext;
+              await upload(publishId + '/' + vname, gb);
+              gallery.push({ c: String(it.caption || '').slice(0, 200), m: it.meta, p: vname });
+              continue;
+            }
             var gname = 'g' + gallery.length + '.jpg';
             await upload(publishId + '/' + gname, await compress(gb, 1200, 0.8));
             if (!ogSrc && gn === 1) ogSrc = gb;
