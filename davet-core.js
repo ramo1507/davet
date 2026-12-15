@@ -4,6 +4,28 @@
 (function () {
   var A = window.DAVET_ADAPTER;
   if (!A) return;
+  /* Şablonların kendi sentezlenmiş müzik/ses efektleri kapalı: yalnızca platform müziği (muzik.js)
+     ve müşterinin yüklediği şarkı (<audio>) çalar. AudioContext çıkışına bağlanan her şey susturulur. */
+  try {
+    var _cn = window.AudioNode && AudioNode.prototype.connect;
+    if (_cn) AudioNode.prototype.connect = function (t) {
+      if (window.AudioDestinationNode && t instanceof AudioDestinationNode && !(window.MediaElementAudioSourceNode && this instanceof MediaElementAudioSourceNode)) return t;
+      return _cn.apply(this, arguments);
+    };
+  } catch (e) {}
+  function dvSoundUi() {
+    var own = !!window.DAVET_HAS_SONG;
+    document.querySelectorAll('button[id],a[id],div[id][role=button]').forEach(function (el) {
+      var id = el.id;
+      if (id === 'dvMusicBtn') return;
+      if (!/(audio|sound|music|muzik|mute)/i.test(id) || !/(toggle|btn|pill|floating)/i.test(id)) return;
+      if (/(upload|reset|song|track|badge|input|trigger|request)/i.test(id)) return;
+      el.style.display = own ? '' : 'none';
+    });
+  }
+  window.addEventListener('davet-song', dvSoundUi);
+  document.addEventListener('DOMContentLoaded', function () { dvSoundUi(); setTimeout(dvSoundUi, 800); setTimeout(dvSoundUi, 2500); });
+  if (document.readyState !== 'loading') { dvSoundUi(); setTimeout(dvSoundUi, 800); }
   try { var fs = document.createElement('script'); fs.src = '../fit-names.js'; document.head.appendChild(fs); var ms = document.createElement('script'); ms.src = '../muzik.js'; document.head.appendChild(ms); } catch (e) {}
   var HK = window.DAVET_HOOKS || {};
   var AUTH = window.Auth || null;
@@ -503,6 +525,14 @@
   async function init() {
     if (MODE === 'view') {
       hideForGuests();
+      (function sweep() {
+        var re = /(foto|resim|görsel|müzik|şarkı|video|perde|çerçeve|kapak|arka plan)[^]{0,30}(yükle|ekle|değiştir|seç|kataloğu)|özelleştir|perde kataloğu/i;
+        document.querySelectorAll('button,label,[role=button]').forEach(function (el) {
+          if (el.closest('form') || el.id === 'dvMusicBtn') return;
+          var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (t && t.length < 60 && re.test(t)) el.style.display = 'none';
+        });
+      })();
       renderWall();
       if (!sbReady) { toast('Davetiye sistemi yapılandırılmamış'); return; }
       try {
