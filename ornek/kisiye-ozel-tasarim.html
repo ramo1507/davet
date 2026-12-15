@@ -2602,6 +2602,19 @@ window.DAVET_HOOKS={
   var fb=g('floatingReplayOpeningBtn');if(fb)fb.style.display='none';
  }
 };
+var NOTE='Video: 4K en fazla 10 sn, 1080p ve altı en fazla 15 sn (en fazla 40 MB).';
+function isV(f){return /^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name||'');}
+function probe(f){return new Promise(function(res){var v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.muted=true;
+ v.onloadedmetadata=function(){var d=v.duration,w=v.videoWidth,h=v.videoHeight;URL.revokeObjectURL(u);var k=Math.max(w,h)>=2560||Math.min(w,h)>=1440;var lim=k?10:15;res(d&&isFinite(d)&&d>lim+0.5?(k?'4K video en fazla 10 sn olabilir':'Video en fazla 15 sn olabilir (1080p ve altı)')+' — seçtiğin '+Math.round(d)+' sn.':'');};
+ v.onerror=function(){URL.revokeObjectURL(u);res('');};v.src=u;});}
+function guard(id){var i=g(id);if(!i||MODEVIEW)return;i.addEventListener('change',function(e){
+ if(window.__dvUrl||i.__ok)return;var vs=[].slice.call(i.files||[]).filter(isV);if(!vs.length)return;
+ e.stopImmediatePropagation();var all=[].slice.call(i.files);
+ Promise.all(vs.map(probe)).then(function(r){var bad=r.filter(Boolean)[0];if(bad){notify(bad);i.value='';return;}i.__ok=true;i.dispatchEvent(new Event('change',{bubbles:true}));i.__ok=false;});},true);}
+var MODEVIEW=/[?&]d=/.test(location.search)&&!/[?&]edit=/.test(location.search);
+function addNote(el){if(!el||!el.parentNode)return;var p=document.createElement('p');p.textContent=NOTE;p.style.cssText='font-size:11px;line-height:1.4;opacity:.8;margin:6px 0 0';el.parentNode.insertBefore(p,el.nextSibling);}
+if(!MODEVIEW){window.addEventListener('load',function(){guard('frameMediaInput');guard('inlineGalleryFileInput');guard('drawerGalleryFileInput');
+ addNote(g('drawerUploadFrameBtn'));addNote(g('drawerGalleryFileInput')&&g('drawerGalleryFileInput').closest('label'));addNote(g('inlineGalleryFileInput')&&g('inlineGalleryFileInput').closest('label'));addNote(g('curtainUploadFrameBtn'));});}
 if(!/[?&]d=/.test(location.search)&&(self===top||/fr=1/.test(location.search)))window.addEventListener('load',function(){setTimeout(function(){var b=g('skipCurtainBtn');if(b)b.click();},500);});
 })();
 </script>
