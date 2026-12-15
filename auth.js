@@ -97,6 +97,17 @@
   const sendLink = (email, redirectTo) => sendCode(email, '', redirectTo);
 
   /* Ortak giriş formu. box: kapsayıcı, opts: { dark, redirectTo, onDone(), onMsg(text, isErr) } */
+  // Giriş sonrası ad soyadı üyelik bilgisine yaz (eski üyelerde eksikse de tamamlanır)
+  async function saveName() {
+    let nm = ''; try { nm = sessionStorage.getItem('ld_ad') || ''; } catch (e) {}
+    if (!nm) return;
+    try {
+      const s = await session(); if (!s) return;
+      if (s.name === nm) { sessionStorage.removeItem('ld_ad'); return; }
+      const r = await fetch(URL_ + '/auth/v1/user', { method: 'PUT', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ data: { full_name: nm } }) });
+      if (r.ok) sessionStorage.removeItem('ld_ad');
+    } catch (e) {}
+  }
   function mountForm(box, opts) {
     opts = opts || {};
     const dark = !!opts.dark;
@@ -109,7 +120,7 @@
     const linkCss = 'background:none;border:0;padding:0;color:' + C1.acc + ';font:inherit;font-size:12px;cursor:pointer;text-decoration:underline';
     const form = mk('form', ''); form.noValidate = true;
     const intro = mk('p', 'font-size:12px;line-height:1.5;margin:0;color:' + C1.mut, 'Şifre yok. E-postana bir giriş kodu göndeririz; ilk girişte üyeliğin otomatik oluşur.');
-    const name = mk('input', inCss); name.type = 'text'; name.placeholder = 'Ad soyad (ilk girişte)'; name.autocomplete = 'name';
+    const name = mk('input', inCss); name.type = 'text'; name.placeholder = 'Ad ve soyadın'; name.autocomplete = 'name';
     const email = mk('input', inCss); email.type = 'email'; email.placeholder = 'E-posta adresin'; email.autocomplete = 'email';
     const code = mk('input', inCss + ';letter-spacing:.3em;text-align:center;font-size:18px'); code.type = 'text'; code.inputMode = 'numeric'; code.autocomplete = 'one-time-code'; code.maxLength = 10; code.placeholder = 'Giriş kodu'; code.style.display = 'none';
     const go = mk('button', btnCss, 'Giriş kodu gönder'); go.type = 'submit';
@@ -124,7 +135,7 @@
     form.appendChild(kv); form.appendChild(extra); form.appendChild(msg);
     let step = 'mail', poll = null;
     function say(t, isErr) { msg.textContent = t; msg.style.color = isErr ? C1.err : C1.mut; if (opts.onMsg) opts.onMsg(t, !!isErr); }
-    function finish() { if (poll) { clearInterval(poll); poll = null; } say('Giriş yapıldı.'); if (opts.onDone) opts.onDone(); }
+    function finish() { saveName(); if (poll) { clearInterval(poll); poll = null; } say('Giriş yapıldı.'); if (opts.onDone) opts.onDone(); }
     function toCode() {
       step = 'code'; name.style.display = 'none'; email.disabled = true; code.style.display = ''; go.textContent = 'Giriş yap'; extra.style.display = 'flex'; code.focus();
       // Maildeki linke başka sekmede tıklanırsa oturum burada da açılır
@@ -135,7 +146,10 @@
     async function send() {
       const em = email.value.trim();
       if (!/^\S+@\S+\.\S+$/.test(em)) { say('Geçerli bir e-posta adresi yaz.', true); return false; }
-      try { await sendCode(em, name.value.trim(), opts.redirectTo); say(em + ' adresine giriş kodu gönderdik. Kodu yaz ya da maildeki linke tıkla.'); return true; }
+      const nm = name.value.trim().replace(/\s+/g, ' ');
+      if (nm.split(' ').length < 2 || nm.length < 4) { say('Ad ve soyadını yaz. E-postada sana adınla hitap edeceğiz.', true); return false; }
+      try { sessionStorage.setItem('ld_ad', nm); } catch (e0) {}
+      try { await sendCode(em, nm, opts.redirectTo); say(em + ' adresine giriş kodu gönderdik. Kodu yaz ya da maildeki linke tıkla.'); return true; }
       catch (er) { say(er.message || String(er), true); return false; }
     }
     form.addEventListener('submit', async (e) => {

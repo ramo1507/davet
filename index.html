@@ -120,6 +120,31 @@ i.addEventListener('click',done);setTimeout(done,2900);})();</script>
 </div>
 </section>
 
+<!-- Baskı / dijital karşılaştırma -->
+<section id="fark" style="background: #FFF1D6; border-top: 1px solid #EAD3B8; border-bottom: 1px solid #EAD3B8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 44px 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 680px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.15; text-wrap: balance">Baskı davetiye mi, dijital mi? Farkı gör.</h2>
+<p style="margin: 0; color: #6B5B52">Davetli sayısını ve bir davetiyenin baskı bedelini yaz, aradaki farkı hemen hesapla.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="fInv" style="font-size: 13px; color: #6B5B52">Basılacak davetiye adedi</label><input id="fInv" type="text" inputmode="numeric" value="150" style="height: 46px; padding: 0 12px; border: 1px solid #EAD3B8; border-radius: 10px; font-size: 16px; background: #FFFFFF; color: #2B1B14; width: 100%; box-sizing: border-box"></div>
+<div style="flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="fUnit" style="font-size: 13px; color: #6B5B52">Tanesi (TL) — baskı teklifini yaz</label><input id="fUnit" type="text" inputmode="numeric" value="25" style="height: 46px; padding: 0 12px; border: 1px solid #EAD3B8; border-radius: 10px; font-size: 16px; background: #FFFFFF; color: #2B1B14; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 16px; border: 1px solid #F3DFC8"><div style="font-size: 13px; font-weight: 600; color: #6B5B52">Basılı davetiye</div><div id="fPrint" style="font-family: Fraunces, Georgia, serif; font-size: 30px"></div></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 16px; border: 1px solid #F3DFC8"><div style="font-size: 13px; font-weight: 600; color: #6B5B52">Linkdavet dijital davetiye</div><div id="fDig" style="font-family: Fraunces, Georgia, serif; font-size: 30px"></div></div>
+<div style="background: #FFE1D1; border-radius: 14px; padding: 16px"><div style="font-size: 13px; font-weight: 600; color: #A82F0E">Fark</div><div id="fDiff" style="font-family: Fraunces, Georgia, serif; font-size: 30px; color: #A82F0E"></div></div>
+</div>
+<div style="color: #6B5B52; font-size: 13px">Yalnızca baskı bedelini karşılaştırır; zarf, postalama ve dağıtım için harcayacağın zaman ayrıca. 25 TL örnek rakamdır, kendi teklifini yaz.</div>
+</div>
+<script>(function(){function n(v){return parseFloat(String(v).replace(/\./g,'').replace(',','.'))}function f(x){return Math.round(x).toLocaleString('tr-TR')+' TL'}
+function r(){var S=window.SITE||{},d=n(S.price||699);if(!isFinite(d))d=699;var a=Math.floor(n(document.getElementById('fInv').value)),u=n(document.getElementById('fUnit').value),p=a>0&&u>=0?a*u:NaN;
+document.getElementById('fPrint').textContent=isFinite(p)?f(p):'—';document.getElementById('fDig').textContent=f(d);
+document.getElementById('fDiff').textContent=isFinite(p)?(p>=d?f(p-d)+' tasarruf':f(d-p)+' daha pahalı'):'—';}
+['fInv','fUnit'].forEach(function(i){document.getElementById(i).addEventListener('input',r)});window.addEventListener('load',r);r();})();</script>
+</section>
+
 <!-- Neler dahil -->
 <section style="background: #FFFFFF; border-top: 1px solid #F3DFC8; border-bottom: 1px solid #F3DFC8">
 <div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
