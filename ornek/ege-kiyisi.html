@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ege Kıyısı & Mavi-Beyaz Akdeniz Yelkenlisi — Dijital Davetiye Stüdyosu | linkdavet.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Theme 1: Alaçatı Turkuaz & Keten (Default) */
+      --bg-sand: #FAF7F2;
+      --bg-surface: rgba(255, 253, 249, 0.90);
+      --aegean-navy: #0F2C4A;
+      --aegean-turquoise: #1D7A8C;
+      --brass-gold: #C59B5F;
+      --brass-light: #EAD4A7;
+      --brass-deep: #8F6A32;
+      --text-primary: #0F2C4A;
+      --text-secondary: #3E5B76;
+      --border-coastal: rgba(197, 155, 95, 0.42);
+      --sail-linen-1: #FDFBF7;
+      --sail-linen-2: #F3ECE0;
+      --sail-linen-3: #E6DAC6;
+    }
+
+    /* Theme 2: Santorini Beyaz & Kobalt */
+    body.theme-santorini {
+      --bg-sand: #F4F8FC;
+      --bg-surface: rgba(255, 255, 255, 0.92);
+      --aegean-navy: #0A2463;
+      --aegean-turquoise: #1E56A0;
+      --brass-gold: #C29958;
+      --brass-light: #EDE0C4;
+      --brass-deep: #8A652A;
+      --text-primary: #0A2463;
+      --text-secondary: #365285;
+      --border-coastal: rgba(30, 86, 160, 0.30);
+      --sail-linen-1: #FFFFFF;
+      --sail-linen-2: #F0F5FA;
+      --sail-linen-3: #DCE6F2;
+    }
+
+    /* Theme 3: Gün Batımı Mercan & Altın */
+    body.theme-sunset {
+      --bg-sand: #FDF6F0;
+      --bg-surface: rgba(255, 251, 247, 0.92);
+      --aegean-navy: #3B1E32;
+      --aegean-turquoise: #C86452;
+      --brass-gold: #C8964B;
+      --brass-light: #F2D8AE;
+      --brass-deep: #8C6122;
+      --text-primary: #3B1E32;
+      --text-secondary: #73485B;
+      --border-coastal: rgba(200, 100, 82, 0.36);
+      --sail-linen-1: #FFFDF9;
+      --sail-linen-2: #F9EAE0;
+      --sail-linen-3: #EED5C5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-script-coastal {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Repeating Diagonal Draft Watermark ("ÖRNEKTİR • TASLAK ÖNİZLEME") */
+    .draft-watermark-shield {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      pointer-events: none;
+      z-index: 46;
+      transform: rotate(-25deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.13;
+      user-select: none;
+    }
+
+    .draft-watermark-line {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: var(--aegean-navy);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    /* =========================================================
+       BILLOWING LINEN SAILBOAT CURTAINS & RIGGING
+    ========================================================== */
+    .sail-stage-perspective {
+      perspective: 1800px;
+      transform-style: preserve-3d;
+    }
+
+    .linen-sail-fabric {
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          var(--sail-linen-1) 0px,
+          var(--sail-linen-2) 26px,
+          var(--sail-linen-3) 44px,
+          var(--sail-linen-1) 68px
+        ),
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.55), rgba(15, 44, 74, 0.08));
+      background-blend-mode: normal, multiply;
+      box-shadow: inset 0 -24px 60px rgba(15, 44, 74, 0.14), 0 25px 70px rgba(15, 44, 74, 0.35);
+      transition: transform 1.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
+      will-change: transform;
+    }
+
+    .sail-left-curtain {
+      transform-origin: left center;
+      border-right: 2px solid rgba(197, 155, 95, 0.55);
+    }
+
+    .sail-right-curtain {
+      transform-origin: right center;
+      border-left: 2px solid rgba(197, 155, 95, 0.55);
+    }
+
+    .sail-stage-perspective.sails-opened .sail-left-curtain {
+      transform: translateX(-102%) rotateY(-38deg) skewY(-3deg);
+    }
+
+    .sail-stage-perspective.sails-opened .sail-right-curtain {
+      transform: translateX(102%) rotateY(38deg) skewY(3deg);
+    }
+
+    /* Twisted Nautical Hemp/Cotton Rope Rigging */
+    .nautical-rope-line {
+      background: repeating-linear-gradient(
+        45deg,
+        #f7efe2 0px,
+        #dfc79e 4px,
+        #a88550 8px,
+        #dfc79e 12px
+      );
+      box-shadow: 0 3px 10px rgba(15, 44, 74, 0.35);
+    }
+
+    /* Brass Grommet Ring */
+    .brass-grommet {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, transparent 34%, #8f6a32 38%, #ead4a7 65%, #9c7638 100%);
+      box-shadow: 0 2px 5px rgba(15, 44, 74, 0.35);
+    }
+
+    .coastal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-coastal);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(15, 44, 74, 0.08);
+    }
+
+    .brass-gold-btn {
+      background: linear-gradient(135deg, #EAD4A7 0%, #C59B5F 52%, #9A7238 100%);
+      color: #0F2C4A;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(197, 155, 95, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .brass-gold-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(197, 155, 95, 0.46);
+    }
+
+    .brass-gold-btn:active {
+      transform: translateY(0);
+    }
+
+    @keyframes coastalPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 122, 140, 0.45), 0 12px 30px rgba(15, 44, 74, 0.28); }
+      50% { box-shadow: 0 0 0 11px rgba(29, 122, 140, 0), 0 16px 36px rgba(15, 44, 74, 0.36); }
+    }
+
+    .pulse-sail-cta {
+      animation: coastalPulse 2.6s infinite;
+    }
+
+    @keyframes shellStampIn {
+      0% { transform: scale(1.75) rotate(-14deg); opacity: 0; }
+      65% { transform: scale(0.93) rotate(-4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+
+    .shell-stamped {
+      animation: shellStampIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 44, 74, 0.06);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 95, 0.55);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-cyan-500/20">
+
+  <!-- Shimmering Aegean Sea Waves, Sun Sparkles & Seagulls Background Canvas -->
+  <canvas id="aegeanSeaCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Diagonal Repeating Draft Watermark ("ÖRNEKTİR • TASLAK ÖNİZLEME") -->
+  <div id="draftWatermarkShield" class="draft-watermark-shield" aria-hidden="true"></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-[110] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- =========================================================
+       FIXED TOP STUDIO BAR (Draft Mode — ZERO HTML Download Buttons)
+  ========================================================== -->
+  <header id="studioTopBar" class="sticky top-0 z-40 border-b border-[#C59B5F]/35 bg-[#FAF7F2]/92 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- 1. Brand Badge -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full border border-[#C59B5F] bg-[#0F2C4A] flex items-center justify-center shrink-0 shadow-xs">
+          <!-- Minimalist Sailboat SVG -->
+          <svg class="w-4 h-4 text-[#EAD4A7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v13M12 3L5 15h7M12 5l6 10h-6M3 18c2.5 2 5.5 2 9 0 3.5 2 6.5 2 9 0" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="font-serif-editorial text-sm sm:text-base font-bold tracking-wide text-[#0F2C4A] truncate">
+          linkdavet.com <span class="hidden sm:inline font-sans font-medium text-xs text-[#1D7A8C]">• Ege Yelkenlisi Stüdyosu</span>
+        </span>
+      </div>
+
+      <!-- 2. Status Pill + 3. '+ Özelleştir' + 4. 'Yayınla' -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <span id="studioStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#C59B5F]/18 text-[#8F6A32] border border-[#C59B5F]/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C59B5F] animate-pulse"></span>
+          Taslak Önizleme (Filigranlı)
+        </span>
+
+        <button id="openCustomizerBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#0F2C4A]/25 bg-white/90 text-[#0F2C4A] hover:bg-[#0F2C4A] hover:text-[#FAF7F2] transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Özelleştir</span>
+        </button>
+
+        <button id="openPublishModalBtn" type="button" class="brass-gold-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          <span>Yayınla</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Shareable Link Bar (Unlocks after payment completion) -->
+  <div id="liveShareableLinkBar" class="hidden bg-[#0F2C4A] text-[#FAF7F2] border-b border-emerald-400/35 relative z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Yayında • Canlı Link Aktif
+        </span>
+        <span class="hidden sm:inline text-slate-300">Canlı Paylaşım Adresiniz:</span>
+        <code id="livePublicShareUrl" class="px-2.5 py-0.5 rounded bg-black/35 text-[#EAD4A7] text-[11px] border border-[#C59B5F]/35">https://linkdavet.com/melis-ve-can</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLiveShareUrlBtn" type="button" class="brass-gold-btn px-3.5 py-1 rounded-full text-xs">
+          Linki Kopyala
+        </button>
+        <button id="revertDraftPreviewBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-white/25 text-slate-200 hover:bg-white/10 transition">
+          Taslağa Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CINEMATIC OPENING SCENE: AEGEAN HORIZON & BILLOWING LINEN SAILS
+  ========================================================== -->
+  <section id="aegeanSailOpeningOverlay" class="sail-stage-perspective fixed inset-0 z-30 overflow-hidden bg-gradient-to-b from-[#e8f4f8] via-[#bce0ea] to-[#1D7A8C]">
+    <!-- Interactive HTML5 Canvas Behind/Over Curtains: Shimmering Turquoise Waves, Foam & Seagulls -->
+    <canvas id="openingOceanCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Subtle Corner 'GEÇ' Button -->
+    <button id="skipSailOpeningBtn" type="button" class="fixed top-16 right-4 sm:right-6 z-40 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-[#0F2C4A]/30 bg-white/80 text-[#0F2C4A] hover:bg-[#0F2C4A] hover:text-white transition backdrop-blur-md">
+      GEÇ
+    </button>
+
+    <!-- Left & Right Billowing White/Ivory Linen Sailboat Curtains -->
+    <div id="sailCurtainsClickArea" class="relative z-10 w-full h-full grid grid-cols-2 cursor-pointer" title="Yelkenleri Açmak İçin Tıklayın">
+      <!-- LEFT LINEN SAIL -->
+      <div class="sail-left-curtain linen-sail-fabric relative h-full flex flex-col justify-between p-4 sm:p-8">
+        <!-- Nautical Diagonal Rigging Rope & Brass Grommets -->
+        <div class="flex items-center gap-2">
+          <span class="brass-grommet"></span>
+          <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-[#0F2C4A]/65">AEGEAN • LAT 38°16'N</span>
+        </div>
+
+        <!-- Diagonal Rope Line -->
+        <div class="nautical-rope-line absolute top-0 left-6 sm:left-12 w-2 h-full opacity-85 pointer-events-none"></div>
+
+        <!-- Vertical Brass Grommet Column along Center Seam -->
+        <div class="absolute top-12 bottom-12 right-3 flex flex-col justify-between pointer-events-none">
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+        </div>
+
+        <!-- Sail Corner Stitch Reinforcement -->
+        <div class="w-16 h-16 border-b-2 border-l-2 border-[#C59B5F]/50 rounded-bl-2xl"></div>
+      </div>
+
+      <!-- RIGHT LINEN SAIL -->
+      <div class="sail-right-curtain linen-sail-fabric relative h-full flex flex-col justify-between items-end p-4 sm:p-8">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold tracking-[0.25em] uppercase text-[#0F2C4A]/65">ALAÇATI • LON 26°22'E</span>
+          <span class="brass-grommet"></span>
+        </div>
+
+        <!-- Diagonal Rope Line -->
+        <div class="nautical-rope-line absolute top-0 right-6 sm:right-12 w-2 h-full opacity-85 pointer-events-none"></div>
+
+        <!-- Vertical Brass Grommet Column along Center Seam -->
+        <div class="absolute top-12 bottom-12 left-3 flex flex-col justify-between pointer-events-none">
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+          <span class="brass-grommet"></span>
+        </div>
+
+        <div class="w-16 h-16 border-b-2 border-r-2 border-[#C59B5F]/50 rounded-br-2xl"></div>
+      </div>
+    </div>
+
+    <!-- Central Wax-Sealed Seashell / Compass Medallion & CTA -->
+    <div id="centralCompassMedallion" class="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center px-4 text-center transition-all duration-700">
+      <div class="px-4 py-1 rounded-full bg-[#0F2C4A]/90 border border-[#C59B5F]/60 text-[#EAD4A7] text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase mb-4 shadow-lg">
+        EGE KIYISI &amp; AKDENİZ YELKENLİSİ
+      </div>
+
+      <!-- Wax-Sealed Compass & Seashell Medallion -->
+      <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full p-2.5 bg-gradient-to-br from-[#EAD4A7] via-[#C59B5F] to-[#8F6A32] shadow-[0_24px_70px_rgba(15,44,74,0.45)] flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-gradient-to-b from-[#0F2C4A] via-[#133B61] to-[#0A1F36] border-2 border-[#EAD4A7]/75 flex flex-col items-center justify-center px-4 relative overflow-hidden">
+          <!-- Compass Star Cardinal Points -->
+          <svg class="w-10 h-10 text-[#EAD4A7]/90 mb-1" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="24" cy="24" r="19" stroke-dasharray="2 3" />
+            <polygon points="24,6 27,21 42,24 27,27 24,42 21,27 6,24 21,21" fill="rgba(234,212,167,0.2)" />
+            <circle cx="24" cy="24" r="3" fill="#C59B5F" />
+          </svg>
+
+          <span id="sailMonogramText" class="font-serif-editorial text-2xl sm:text-3xl font-bold tracking-widest text-[#FAF7F2]">
+            M &amp; C
+          </span>
+          <span id="sailCoupleSubText" class="font-script-coastal text-2xl sm:text-3xl text-[#EAD4A7] -mt-0.5">
+            Melis &amp; Can
+          </span>
+          <span id="sailDatePill" class="text-[10px] tracking-[0.22em] text-cyan-200/90 font-semibold mt-1">
+            24.07.2027
+          </span>
+        </div>
+      </div>
+
+      <button id="openSailsBtn" type="button" class="pointer-events-auto pulse-sail-cta brass-gold-btn mt-7 px-7 py-3.5 rounded-full border border-[#0F2C4A]/20 text-xs sm:text-sm tracking-[0.18em] uppercase inline-flex items-center gap-2.5">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3v13M12 3L5 15h7M12 5l6 10h-6M3 18c2.5 2 5.5 2 9 0 3.5 2 6.5 2 9 0" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>YELKENLERİ AÇ &amp; DAVETİ GÖR</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Bottom Bar: Ambient Wave/Melody Toggle + 'Açılışı Tekrar İzle' Pill -->
+  <div class="fixed bottom-4 left-4 right-4 z-30 pointer-events-none flex items-center justify-between max-w-6xl mx-auto">
+    <button id="bottomAmbientAudioBtn" type="button" class="pointer-events-auto px-3.5 py-2 rounded-full text-xs font-semibold coastal-card hover:border-[#1D7A8C] transition flex items-center gap-2 shadow-lg">
+      <svg id="waveSoundOnIcon" class="hidden w-4 h-4 text-[#1D7A8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg id="waveSoundOffIcon" class="w-4 h-4 text-[#C59B5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <span id="ambientAudioLabelText">Ege Esintisi &amp; Melodi</span>
+    </button>
+
+    <button id="replaySailOpeningBtn" type="button" class="pointer-events-auto px-3.5 py-2 rounded-full text-xs font-semibold coastal-card hover:border-[#C59B5F] transition flex items-center gap-1.5 shadow-lg">
+      <svg class="w-3.5 h-3.5 text-[#1D7A8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Açılışı Tekrar İzle</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN EDITORIAL COASTAL WEDDING INVITATION
+  ========================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- 1. HERO SECTION: ARCHED MEDITERRANEAN WINDOW / PORTHOLE FRAME -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <!-- Subtle Nautical Rope Divider Top -->
+      <div class="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-[#C59B5F] to-transparent mx-auto mb-6 opacity-75"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Arched Mediterranean Window Frame with Photo Upload -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-56 h-72 sm:w-64 sm:h-80 rounded-t-[140px] rounded-b-2xl p-2.5 bg-gradient-to-b from-[#EAD4A7] via-[#C59B5F] to-[#1D7A8C] shadow-xl">
+            <div class="w-full h-full rounded-t-[132px] rounded-b-xl overflow-hidden bg-[#0F2C4A] relative">
+              <img id="heroCouplePortrait" alt="Melis & Can Ege Kıyısı Portresi" class="w-full h-full object-cover" />
+              <label class="cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#0F2C4A]/85 hover:bg-[#0F2C4A] border border-[#EAD4A7]/60 text-[11px] font-medium text-[#FAF7F2] backdrop-blur-md whitespace-nowrap transition">
+                Fotoğraf Yükle
+                <input id="heroPhotoUploadInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Couple Title, Poetic Verse, Date/Venue & .ics Calendar -->
+        <div class="md:col-span-7 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#1D7A8C]/35 bg-[#1D7A8C]/10 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1D7A8C]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v13M12 3L5 15h7M12 5l6 10h-6M3 18c2.5 2 5.5 2 9 0 3.5 2 6.5 2 9 0" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Ege Kıyısında Düğün Daveti</span>
+          </div>
+
+          <div>
+            <p class="font-script-coastal text-3xl sm:text-4xl text-[#1D7A8C] -mb-1">Sonsuzluğa Yelken Açıyoruz</p>
+            <h1 id="heroCoupleNamesHeading" class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-tight">
+              Melis &amp; Can
+            </h1>
+          </div>
+
+          <p id="heroPoeticVerse" class="font-serif-editorial italic text-xl sm:text-2xl opacity-90 leading-relaxed">
+            “Turkuaz dalgaların beyaz yelkenlere dokunduğu, gün batımının Alaçatı iskelesini altın rengine boyadığı bu büyülü akşamda hayatımızı birleştiriyoruz. Mutluluğumuza eşlik etmenizden onur duyarız.”
+          </p>
+
+          <div class="pt-1 flex flex-col sm:flex-row items-center md:items-start gap-2.5 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#C59B5F]/35 bg-[#C59B5F]/12">
+              <svg class="w-4 h-4 text-[#1D7A8C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span id="heroDateTimeText" class="font-semibold">24 Temmuz 2027 • Cumartesi • 18:30</span>
+            </div>
+
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#C59B5F]/35 bg-[#C59B5F]/12">
+              <svg class="w-4 h-4 text-[#1D7A8C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span id="heroVenueText" class="font-semibold">Alaçatı Yelken Kulübü &amp; İskele, Çeşme / İzmir</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-center md:justify-start">
+            <button id="downloadIcsCalendarBtn" type="button" class="brass-gold-btn px-5 py-2.5 rounded-full text-xs inline-flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+              </svg>
+              <span>.ics Takvime Ekle</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE NAUTICAL COUNTDOWN TIMER (Brass-Rimmed Cards) -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.26em] text-[11px] font-semibold text-[#1D7A8C] mb-1">Demir Alma Vaktine Kalan Süre</p>
+      <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold mb-6">Gün Batımı Merasimine Geri Sayım</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C59B5F]/55 bg-gradient-to-b from-[#1D7A8C]/10 to-transparent shadow-inner">
+          <div id="cdDays" class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#1D7A8C] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Gün</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C59B5F]/55 bg-gradient-to-b from-[#1D7A8C]/10 to-transparent shadow-inner">
+          <div id="cdHours" class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#1D7A8C] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Saat</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C59B5F]/55 bg-gradient-to-b from-[#1D7A8C]/10 to-transparent shadow-inner">
+          <div id="cdMinutes" class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#1D7A8C] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Dakika</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C59B5F]/55 bg-gradient-to-b from-[#1D7A8C]/10 to-transparent shadow-inner">
+          <div id="cdSeconds" class="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#1D7A8C] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EGE HİKÂYEMİZ & ANI GALERİSİ (3 Polaroid/Linen Cards + Editable Captions + Upload + Lightbox) -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C59B5F]/25 pb-4">
+        <div>
+          <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#1D7A8C]">Deniz Günlüğümüz &amp; Albüm</p>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold">Ege Hikâyemiz &amp; Anı Galerisi</h2>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[#1D7A8C]/40 bg-[#1D7A8C]/12 text-[#0F2C4A] hover:bg-[#1D7A8C]/20 transition self-start sm:self-auto">
+          <svg class="w-4 h-4 text-[#1D7A8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Yeni Anı Ekle</span>
+          <input id="galleryNewPhotoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <p id="coastalStoryText" class="font-serif-editorial text-xl sm:text-2xl opacity-90 leading-relaxed">
+        Çeşme rüzgârının yelkenlerimizi şişirdiği bir yaz ikindisinde başlayan hikâyemiz, Ege’nin en berrak koylarında demirleyen ömürlük bir aşka dönüştü. Şimdi Alaçatı iskelesinde mutluluğa doğru yeni rotamızı çiziyoruz.
+      </p>
+
+      <!-- Caption Bar for Newly Added Photo -->
+      <div id="galleryCaptionBar" class="hidden p-4 rounded-2xl border border-[#C59B5F]/45 bg-[#C59B5F]/10 flex flex-col sm:flex-row gap-3 items-center">
+        <input id="newPhotoCaptionField" type="text" placeholder="Bu anı karesi için açıklama yazın..." class="flex-1 w-full px-3.5 py-2 rounded-xl bg-white/95 text-[#0F2C4A] border border-[#C59B5F]/45 text-xs focus:outline-none focus:border-[#1D7A8C]" />
+        <button id="saveNewGalleryPhotoBtn" type="button" class="brass-gold-btn px-5 py-2 rounded-xl text-xs shrink-0 w-full sm:w-auto">
+          Galeriye Ekle
+        </button>
+      </div>
+
+      <!-- 3 Polaroid / Linen Cards Grid -->
+      <div id="aegeanGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. DÜĞÜN ROTASI & GECE AKIŞI (4-Step Nautical Timeline) -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="text-center">
+        <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#1D7A8C]">Seyir Defteri &amp; Program</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold">Düğün Rotası &amp; Gece Akışı</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 border border-[#C59B5F]/40 bg-gradient-to-b from-[#1D7A8C]/8 to-transparent text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-[#1D7A8C]">18:30</div>
+          <h3 class="font-serif-editorial text-xl font-bold leading-snug">İskelede Karşılama &amp; Limonata</h3>
+          <p class="text-xs opacity-80 leading-relaxed">Taze naneli Ege limonatası ve akustik gitar eşliğinde karşılama.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 border border-[#C59B5F]/40 bg-gradient-to-b from-[#1D7A8C]/8 to-transparent text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-[#1D7A8C]">19:30</div>
+          <h3 class="font-serif-editorial text-xl font-bold leading-snug">Gün Batımı Nikâh Merasimi</h3>
+          <p class="text-xs opacity-80 leading-relaxed">Ege ufkunda güneş batarken iskele ucunda nikâh törenimiz.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 border border-[#C59B5F]/40 bg-gradient-to-b from-[#1D7A8C]/8 to-transparent text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-[#1D7A8C]">20:30</div>
+          <h3 class="font-serif-editorial text-xl font-bold leading-snug">Ege Mezeleri &amp; Akşam Yemeği</h3>
+          <p class="text-xs opacity-80 leading-relaxed">Zeytinyağlı Ege lezzetleri, taze deniz ürünleri ve kutlama yemeği.</p>
+        </div>
+
+        <div class="rounded-2xl p-5 border border-[#C59B5F]/40 bg-gradient-to-b from-[#1D7A8C]/8 to-transparent text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-[#1D7A8C]">22:30</div>
+          <h3 class="font-serif-editorial text-xl font-bold leading-snug">Yıldızlar Altında İlk Dans &amp; Parti</h3>
+          <p class="text-xs opacity-80 leading-relaxed">Deniz esintisi eşliğinde ilk dans ve gece yarısı sahil partisi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ROTA & ULAŞIM (Embedded Google Maps centered on Alaçatı / Çeşme Marina + Yol Tarifi Al) -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#1D7A8C]">Liman &amp; Koordinatlar</p>
+          <h2 id="venueTitleHeading" class="font-serif-editorial text-3xl font-bold">Alaçatı Yelken Kulübü &amp; İskele, Çeşme / İzmir</h2>
+          <p id="venueAddressDisplay" class="text-sm opacity-80 mt-1">Alaçatı Port Marina Yanı, Çeşme / İzmir</p>
+        </div>
+
+        <a id="googleMapsRouteLink" href="https://maps.google.com/?q=Alacati+Marina+Cesme+Izmir" target="_blank" rel="noopener noreferrer" class="brass-gold-btn px-5 py-2.5 rounded-full text-xs inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-auto">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>Yol Tarifi Al</span>
+        </a>
+      </div>
+
+      <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#C59B5F]/40 bg-[#0F2C4A]/10">
+        <iframe
+          id="alacatiMapIframe"
+          title="Alaçatı Yelken Kulübü Haritası"
+          src="https://maps.google.com/maps?q=Alacati%20Marina%20Cesme%20Izmir&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 6. HEDİYE & TAKI / IBAN KARTI (Embossed Nautical Brass-and-Linen IBAN Card) -->
+    <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#0F2C4A] via-[#133A60] to-[#0B2239] text-[#FAF7F2] border-2 border-[#C59B5F]/60 shadow-2xl relative overflow-hidden">
+      <div class="space-y-1.5 relative z-10">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#EAD4A7]">
+          <svg class="w-4 h-4 text-[#C59B5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" />
+            <path d="M2 10h20" />
+          </svg>
+          <span>Hediye &amp; Takı Kesesi</span>
+        </div>
+        <h2 class="font-serif-editorial text-3xl font-bold text-[#FAF7F2]">Ege Takı &amp; Tebrik Hesabı</h2>
+        <p class="text-xs sm:text-sm text-[#EAD4A7]/85">Varlığınız en değerli armağanımızdır; arzu eden sevdiklerimiz için resmi hesap bilgilerimiz:</p>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-black/30 border border-[#C59B5F]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="ibanRecipientDisplay" class="font-semibold text-[#EAD4A7]">Melis Aksoy &amp; Caner Deniz</span>
+            <span class="text-[#C59B5F]/60">•</span>
+            <span id="ibanBankDisplay" class="text-[#FAF7F2]/85 font-medium">DenizBank • Özel Bankacılık</span>
+          </div>
+          <div id="ibanNumberDisplay" class="font-mono text-sm sm:text-base font-bold tracking-wider text-white select-all">
+            TR78 0013 4000 0194 8275 0000 01
+          </div>
+        </div>
+
+        <button id="copyIbanBtn" type="button" class="brass-gold-btn px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyIbanBtnLabel">IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. LCV & DENİZ KABUĞU ANI DEFTERİ (Seashell/Compass Stamped Wish Cards + Bubbles/Petals) -->
+    <section class="coastal-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div>
+        <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#1D7A8C]">Katılım Bildirimi &amp; Seyir Defteri</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-bold">LCV &amp; Deniz Kabuğu Anı Defteri</h2>
+        <p class="text-xs sm:text-sm opacity-80 mt-1">Katılım durumunuzu ve mesajınızı gönderdiğinizde defterimize deniz kabuğu mühürlü kartınız eklenir ve sahil esintisi baloncukları yükselir.</p>
+      </div>
+
+      <form id="aegeanRsvpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpGuestNameInput" type="text" required placeholder="Örn: Deniz & Mert Kaya" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-[#0F2C4A] border border-[#C59B5F]/40 text-sm placeholder:text-[#3E5B76]/55 focus:outline-none focus:border-[#1D7A8C]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Katılım Durumu</label>
+            <select id="rsvpStatusSelect" class="w-full px-3 py-2.5 rounded-xl bg-white/95 text-[#0F2C4A] border border-[#C59B5F]/40 text-sm focus:outline-none focus:border-[#1D7A8C]">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Kişi Sayısı</label>
+            <select id="rsvpGuestsSelect" class="w-full px-3 py-2.5 rounded-xl bg-white/95 text-[#0F2C4A] border border-[#C59B5F]/40 text-sm focus:outline-none focus:border-[#1D7A8C]">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold mb-1">Çifte Mesajınız *</label>
+          <textarea id="rsvpMessageInput" rows="2" required placeholder="Rüzgârınız hep kolayına, mutluluğunuz Ege mavisi kadar sonsuz olsun..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-[#0F2C4A] border border-[#C59B5F]/40 text-sm placeholder:text-[#3E5B76]/55 focus:outline-none focus:border-[#1D7A8C]"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="brass-gold-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 3C7 3 3 7.5 3 12.5 3 17 7 20 12 20s9-3 9-7.5C21 7.5 17 3 12 3zm0 0v17m-5-14l5 14m5-14l-5 14" stroke-linecap="round" />
+            </svg>
+            <span>LCV Gönder &amp; Deniz Kabuğu Mühürle</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Stamped Seashell/Compass Wishbook Wall -->
+      <div id="seashellWishbookWall" class="space-y-3 pt-3 border-t border-[#C59B5F]/25"></div>
+    </section>
+
+    <footer class="text-center text-xs opacity-70 pt-2">
+      <span>linkdavet.com • Ege Kıyısı &amp; Mavi-Beyaz Akdeniz Yelkenlisi Koleksiyonu</span>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OVER CUSTOMIZER DRAWER ("+ Özelleştir")
+  ========================================================== -->
+  <div id="customizerDrawerOverlay" class="hidden fixed inset-0 z-50 bg-[#0F2C4A]/65 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-[#FAF7F2] text-[#0F2C4A] border-l border-[#C59B5F]/50 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-[#C59B5F]/30 bg-[#0F2C4A] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-editorial text-xl font-bold">Ege Yelkenlisi Özelleştirme</h3>
+          <p class="text-[11px] text-[#EAD4A7]">Değişiklikler yelkenlere ve davetiyeye anında yansır</p>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FAF7F2]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- 3 Switchable Coastal Themes -->
+        <div>
+          <label class="block font-bold mb-2">Sahil Renk Teması</label>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-coastal-theme="alacati" class="coastal-theme-btn px-3.5 py-2.5 rounded-xl border-2 border-[#0F2C4A] bg-[#1D7A8C]/12 text-[#0F2C4A] font-bold text-left flex items-center justify-between">
+              <span>Alaçatı Turkuaz &amp; Keten (Varsayılan)</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1D7A8C] border border-[#C59B5F]"></span>
+            </button>
+            <button type="button" data-coastal-theme="santorini" class="coastal-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C59B5F]/40 bg-white text-[#0A2463] font-semibold text-left flex items-center justify-between">
+              <span>Santorini Beyaz &amp; Kobalt</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1E56A0] border border-[#C29958]"></span>
+            </button>
+            <button type="button" data-coastal-theme="sunset" class="coastal-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C59B5F]/40 bg-white text-[#3B1E32] font-semibold text-left flex items-center justify-between">
+              <span>Gün Batımı Mercan &amp; Altın</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#C86452] border border-[#C8964B]"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Gelin Adı</label>
+            <input id="custBrideInput" type="text" value="Melis" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Damat Adı</label>
+            <input id="custGroomInput" type="text" value="Can" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold mb-1">Monogram</label>
+            <input id="custMonogramInput" type="text" value="M & C" maxlength="10" class="w-full px-2.5 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Düğün Tarihi</label>
+            <input id="custDateInput" type="date" value="2027-07-24" class="w-full px-2 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Saat</label>
+            <input id="custTimeInput" type="time" value="18:30" class="w-full px-2 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Mekân Adı &amp; Şehir</label>
+          <input id="custVenueInput" type="text" value="Alaçatı Yelken Kulübü & İskele, Çeşme / İzmir" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Harita Adresi / Marina Bilgisi</label>
+          <input id="custAddressInput" type="text" value="Alaçatı Port Marina Yanı, Çeşme / İzmir" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold mb-1">IBAN Alıcı Adı</label>
+            <input id="custIbanRecipientInput" type="text" value="Melis Aksoy & Caner Deniz" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Banka Adı</label>
+            <input id="custIbanBankInput" type="text" value="DenizBank • Özel Bankacılık" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">IBAN Numarası</label>
+          <input id="custIbanNumberInput" type="text" value="TR78 0013 4000 0194 8275 0000 01" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C59B5F]/45 text-[#0F2C4A] font-mono" />
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-[#C59B5F]/30 bg-white">
+        <button id="saveCustomizerBtn" type="button" class="brass-gold-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
+          Özelleştirmeleri Uygula
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3-STEP COMMERCIAL PUBLISHING & PAYMENT MODAL ("Yayınla")
+  ========================================================== -->
+  <div id="publishModalOverlay" class="hidden fixed inset-0 z-50 bg-[#0F2C4A]/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-[#FAF7F2] text-[#0F2C4A] border border-[#C59B5F]/60 shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-[#0F2C4A] text-[#FAF7F2] flex items-center justify-between">
+        <div>
+          <span id="checkoutStepBadge" class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#EAD4A7]">Adım 1 / 3 • Üye Girişi</span>
+          <h3 id="checkoutStepTitle" class="font-serif-editorial text-2xl font-bold">linkdavet.com ile Yayına Al</h3>
+        </div>
+        <button id="closePublishModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#FAF7F2]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-3 grid grid-cols-3 gap-2 text-[11px] font-bold">
+        <div id="stepPill1" class="py-1.5 text-center rounded-lg bg-[#0F2C4A] text-[#EAD4A7]">1. Üye Girişi</div>
+        <div id="stepPill2" class="py-1.5 text-center rounded-lg bg-[#0F2C4A]/10 text-[#3E5B76]">2. Paket &amp; Kupon</div>
+        <div id="stepPill3" class="py-1.5 text-center rounded-lg bg-[#0F2C4A]/10 text-[#3E5B76]">3. Kart Ödemesi</div>
+      </div>
+
+      <!-- STEP 1: Üye Girişi / Hızlı Demo Giriş -->
+      <div id="publishStep1Panel" class="p-6 space-y-4">
+        <form id="memberAuthStepForm" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold mb-1">E-Posta Adresi *</label>
+            <input id="authEmailInput" type="email" required placeholder="melis@linkdavet.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] focus:outline-none focus:border-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Şifre *</label>
+            <input id="authPasswordInput" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] focus:outline-none focus:border-[#0F2C4A]" />
+          </div>
+
+          <button type="submit" class="brass-gold-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider mt-1">
+            Üye Girişi Yap &amp; Devam Et
+          </button>
+        </form>
+
+        <button id="demoQuickLoginBtn" type="button" class="w-full py-2.5 rounded-xl border border-[#0F2C4A]/25 bg-white hover:bg-[#0F2C4A]/5 text-xs font-semibold text-[#0F2C4A] transition">
+          Hızlı Demo Giriş ile Devam Et
+        </button>
+      </div>
+
+      <!-- STEP 2: Paket Seçimi (Bodrum Klasik ₺790, Alaçatı Prestij ₺1.290, Akdeniz VIP ₺1.790 + YENI100) -->
+      <div id="publishStep2Panel" class="hidden p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pkg-name="Bodrum Klasik" data-pkg-price="790" class="coastal-pkg-card p-3 rounded-2xl border border-[#C59B5F]/40 bg-white text-left transition">
+            <div class="font-bold text-[#0F2C4A]">Bodrum Klasik</div>
+            <div class="font-serif-editorial text-2xl font-bold text-[#1D7A8C] mt-0.5">₺790</div>
+            <p class="text-[11px] text-[#3E5B76] mt-1">Filigransız canlı link &amp; LCV defteri.</p>
+          </button>
+
+          <button type="button" data-pkg-name="Alaçatı Prestij" data-pkg-price="1290" class="coastal-pkg-card p-3 rounded-2xl border-2 border-[#0F2C4A] bg-[#1D7A8C]/10 text-left transition">
+            <div class="font-bold text-[#0F2C4A]">Alaçatı Prestij</div>
+            <div class="font-serif-editorial text-2xl font-bold text-[#1D7A8C] mt-0.5">₺1.290</div>
+            <p class="text-[11px] text-[#0F2C4A]/80 mt-1">Deniz kabuğu mührü + Sınırsız galeri &amp; melodi.</p>
+          </button>
+
+          <button type="button" data-pkg-name="Akdeniz VIP" data-pkg-price="1790" class="coastal-pkg-card p-3 rounded-2xl border border-[#C59B5F]/40 bg-white text-left transition">
+            <div class="font-bold text-[#0F2C4A]">Akdeniz VIP</div>
+            <div class="font-serif-editorial text-2xl font-bold text-[#1D7A8C] mt-0.5">₺1.790</div>
+            <p class="text-[11px] text-[#3E5B76] mt-1">Ömür boyu arşiv + Özel alan adı.</p>
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-[#C59B5F]/40 space-y-2">
+          <label class="block font-bold text-[#0F2C4A]">İndirim Kuponu (₺100 indirim için: <span class="text-[#1D7A8C]">YENI100</span>)</label>
+          <div class="flex gap-2">
+            <input id="couponCodeInput" type="text" placeholder="YENI100" class="flex-1 px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#C59B5F]/45 text-[#0F2C4A] uppercase focus:outline-none focus:border-[#0F2C4A]" />
+            <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0F2C4A] text-[#EAD4A7] font-semibold hover:opacity-90 transition">
+              Uygula
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#0F2C4A] text-[#FAF7F2]">
+          <div>
+            <div id="selectedPkgTitleText" class="font-semibold text-[#EAD4A7]">Alaçatı Prestij</div>
+            <div id="couponAppliedText" class="text-[11px] text-emerald-300 hidden">YENI100 kuponu uygulandı (-₺100)</div>
+          </div>
+          <div id="step2NetPriceText" class="font-serif-editorial text-2xl font-bold text-[#EAD4A7]">₺1.290</div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="backToStep1Btn" class="px-4 py-3 rounded-xl border border-[#0F2C4A]/25 text-[#0F2C4A] font-semibold hover:bg-black/5">
+            Geri
+          </button>
+          <button type="button" id="nextToStep3Btn" class="brass-gold-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+            Güvenli Ödemeye Geç
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Güvenli Kart Ödemesi -->
+      <div id="publishStep3Panel" class="hidden p-6 space-y-4 text-xs">
+        <form id="secureCardPaymentForm" class="space-y-3">
+          <div>
+            <label class="block font-bold mb-1">Kart Üzerindeki İsim *</label>
+            <input type="text" required placeholder="MELİS AKSOY" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] uppercase focus:outline-none focus:border-[#0F2C4A]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Kart Numarası *</label>
+            <input id="cardNumInput" type="text" required maxlength="19" placeholder="4543 •••• •••• 2027" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] font-mono focus:outline-none focus:border-[#0F2C4A]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Son Kullanma (AA/YY) *</label>
+              <input id="cardExpInput" type="text" required maxlength="5" placeholder="07/29" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] font-mono focus:outline-none focus:border-[#0F2C4A]" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">CVV / Güvenlik Kodu *</label>
+              <input id="cardCvvInput" type="text" required maxlength="3" placeholder="418" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C59B5F]/45 text-[#0F2C4A] font-mono focus:outline-none focus:border-[#0F2C4A]" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#0F2C4A] text-[#FAF7F2] flex items-center justify-between">
+            <span class="text-slate-200">Ödenecek Toplam Tutar:</span>
+            <span id="step3FinalPriceText" class="font-serif-editorial text-2xl font-bold text-[#EAD4A7]">₺1.290</span>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="backToStep2Btn" class="px-4 py-3 rounded-xl border border-[#0F2C4A]/25 text-[#0F2C4A] font-semibold hover:bg-black/5">
+              Geri
+            </button>
+            <button type="submit" class="brass-gold-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+              Ödemeyi Tamamla &amp; Yayına Al
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Viewer -->
+  <div id="aegeanLightboxModal" class="hidden fixed inset-0 z-50 bg-[#0F2C4A]/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button id="closeAegeanLightboxBtn" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-[#FAF7F2] flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="aegeanLightboxImg" src="" alt="Ege Hatırası" class="max-w-full max-h-[76vh] rounded-2xl border-4 border-white shadow-2xl" />
+    <p id="aegeanLightboxCaption" class="font-serif-editorial italic text-xl text-[#EAD4A7] mt-3 text-center max-w-lg"></p>
+  </div>
+
+  <script>
+    const coastalState = {
+      isPublished: false,
+      isLoggedIn: false,
+      userEmail: '',
+      selectedPkgName: 'Alaçatı Prestij',
+      selectedPkgPrice: 1290,
+      discountAmount: 0,
+      isAudioPlaying: false,
+      bride: 'Melis',
+      groom: 'Can',
+      monogram: 'M & C',
+      date: '2027-07-24',
+      time: '18:30',
+      venue: 'Alaçatı Yelken Kulübü & İskele, Çeşme / İzmir',
+      address: 'Alaçatı Port Marina Yanı, Çeşme / İzmir',
+      ibanRecipient: 'Melis Aksoy & Caner Deniz',
+      ibanBank: 'DenizBank • Özel Bankacılık',
+      ibanNumber: 'TR78 0013 4000 0194 8275 0000 01',
+      pendingUploadData: null
+    };
+
+    // Curated Aegean Coastal Wedding Silhouette & Sailboat SVG Artworks
+    function createAegeanCoastalSVG(tag, title, skyTop, seaDeep) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+          <defs>
+            <linearGradient id="aegeanSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${skyTop}" />
+              <stop offset="56%" stop-color="#f5e6cc" />
+              <stop offset="57%" stop-color="#1D7A8C" />
+              <stop offset="100%" stop-color="${seaDeep}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="720" fill="url(#aegeanSky)" />
+          <!-- Golden Sun on Horizon -->
+          <circle cx="300" cy="395" r="58" fill="#FAF7F2" fill-opacity="0.78" />
+          <!-- Distant Aegean Island Silhouette -->
+          <path d="M60 408 Q170 370 280 408 Z" fill="#0F2C4A" fill-opacity="0.28" />
+          <!-- White Sailboat Silhouette -->
+          <path d="M350 398 L350 265 L285 385 Z" fill="#FAF7F2" />
+          <path d="M358 398 L358 290 L405 388 Z" fill="#EAD4A7" />
+          <path d="M275 402 L415 402 L395 420 L292 420 Z" fill="#0F2C4A" />
+          <!-- Shimmering Sea Ripples -->
+          <path d="M120 465 H480 M160 500 H440 M200 535 H400" stroke="#FAF7F2" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+          <!-- Editorial Label -->
+          <text x="300" y="610" text-anchor="middle" fill="#EAD4A7" font-family="sans-serif" font-size="14" letter-spacing="5">${tag}</text>
+          <text x="300" y="655" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="34" font-style="italic">${title}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultHeroPortrait = createAegeanCoastalSVG('ALAÇATI • 2027', 'Melis & Can', '#8dc6d8', '#0F2C4A');
+
+    const aegeanGalleryItems = [
+      {
+        src: createAegeanCoastalSVG('ROTA I • ÇEŞME', 'İlk Yelken Seyri', '#95cde0', '#12385c'),
+        caption: 'Çeşme açıklarında rüzgârla tanıştığımız ilk yaz günü'
+      },
+      {
+        src: createAegeanCoastalSVG('ROTA II • GÜN BATIMI', 'İskelede Söz', '#e6b89c', '#184b66'),
+        caption: 'Alaçatı taş sokaklarında ömürlük sözümüzü verdiğimiz akşam'
+      },
+      {
+        src: createAegeanCoastalSVG('ROTA III • 24 TEMMUZ', 'Düğün Limanımız', '#8ec7d9', '#0F2C4A'),
+        caption: 'Sevdiklerimizle kutlayacağımız Ege kıyısı düğünümüz'
+      }
+    ];
+
+    const coastalWishbookEntries = [
+      {
+        name: 'Deniz & Mert Kaya',
+        status: 'Katılıyorum',
+        guests: 2,
+        message: 'Alaçatı iskelesinde gün batımına karşı bu harika gününüzü kutlamak için sabırsızlanıyoruz!'
+      },
+      {
+        name: 'İrem & Kaan Öztürk',
+        status: 'Katılıyorum',
+        guests: 2,
+        message: 'Yelkeniniz hep mutluluğa, sevgiye ve huzura dolsun. Sonsuz mutluluklar!'
+      }
+    ];
+
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-[#0F2C4A]/95 border border-[#C59B5F]/65 text-[#FAF7F2] text-xs font-medium shadow-2xl transition-all duration-300 text-center';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2900);
+    }
+
+    // Diagonal Draft Watermark ("ÖRNEKTİR • TASLAK ÖNİZLEME")
+    function updateDraftWatermark() {
+      const shield = document.getElementById('draftWatermarkShield');
+      shield.innerHTML = '';
+      if (coastalState.isPublished) {
+        shield.classList.add('hidden');
+        return;
+      }
+      shield.classList.remove('hidden');
+      const unit = 'ÖRNEKTİR • TASLAK ÖNİZLEME   ';
+      for (let i = 0; i < 15; i++) {
+        const line = document.createElement('div');
+        line.className = 'draft-watermark-line';
+        line.textContent = unit.repeat(10);
+        shield.appendChild(line);
+      }
+    }
+
+    // Disable right-click in draft mode with polite Turkish toast
+    document.addEventListener('contextmenu', (e) => {
+      if (!coastalState.isPublished) {
+        e.preventDefault();
+        showToast('Taslak önizlemede sağ tık korumalıdır. Yayınlayarak kilidi kaldırabilirsiniz.');
+      }
+    });
+
+    // =========================================================
+    // WEB AUDIO API: AEGEAN OCEAN WAVE WASH + ACOUSTIC COASTAL CHORD
+    // =========================================================
+    let coastalAudioCtx = null;
+    let coastalMelodyTimer = null;
+    const coastalGuitarNotes = [
+      329.63, 415.30, 493.88, 659.25, // E major warm coastal arpeggio
+      293.66, 369.99, 440.00, 587.33, // D major
+      246.94, 329.63, 392.00, 493.88, // Em
+      261.63, 329.63, 392.00, 523.25  // C major
+    ];
+    let guitarStep = 0;
+
+    function playAegeanWaveAndSailChord() {
+      try {
+        if (!coastalAudioCtx) {
+          coastalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (coastalAudioCtx.state === 'suspended') {
+          coastalAudioCtx.resume();
+        }
+        const now = coastalAudioCtx.currentTime;
+
+        // 1. Gentle Aegean Ocean Wave Wash (Filtered Pink-ish Noise)
+        const bufferSize = coastalAudioCtx.sampleRate * 2.4;
+        const noiseBuffer = coastalAudioCtx.createBuffer(1, bufferSize, coastalAudioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          output[i] = (b0 + b1 + b2 + white * 0.05) * 0.4;
+        }
+        const waveNoise = coastalAudioCtx.createBufferSource();
+        waveNoise.buffer = noiseBuffer;
+        const filter = coastalAudioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(380, now);
+        filter.frequency.linearRampToValueAtTime(650, now + 0.9);
+        filter.frequency.linearRampToValueAtTime(260, now + 2.3);
+
+        const waveGain = coastalAudioCtx.createGain();
+        waveGain.gain.setValueAtTime(0.001, now);
+        waveGain.gain.linearRampToValueAtTime(0.14, now + 0.75);
+        waveGain.gain.exponentialRampToValueAtTime(0.001, now + 2.35);
+
+        waveNoise.connect(filter);
+        filter.connect(waveGain);
+        waveGain.connect(coastalAudioCtx.destination);
+        waveNoise.start(now);
+
+        // 2. Warm Acoustic Guitar / Harp Coastal Chord
+        const chordFreqs = [329.63, 415.30, 493.88, 659.25, 830.61];
+        chordFreqs.forEach((f, i) => {
+          const osc = coastalAudioCtx.createOscillator();
+          const gain = coastalAudioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.08 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.08 + 2.4);
+          osc.connect(gain);
+          gain.connect(coastalAudioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 2.5);
+        });
+      } catch (err) {}
+    }
+
+    function startCoastalAmbientMusic() {
+      if (coastalState.isAudioPlaying) return;
+      try {
+        if (!coastalAudioCtx) {
+          coastalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (coastalAudioCtx.state === 'suspended') {
+          coastalAudioCtx.resume();
+        }
+        coastalState.isAudioPlaying = true;
+        refreshAudioIcons();
+
+        const pluckCoastalNote = () => {
+          if (!coastalState.isAudioPlaying || !coastalAudioCtx) return;
+          const now = coastalAudioCtx.currentTime;
+          const osc = coastalAudioCtx.createOscillator();
+          const gain = coastalAudioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(coastalGuitarNotes[guitarStep % coastalGuitarNotes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.05, now + 0.035);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.25);
+          osc.connect(gain);
+          gain.connect(coastalAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.3);
+          guitarStep++;
+        };
+
+        pluckCoastalNote();
+        coastalMelodyTimer = setInterval(pluckCoastalNote, 680);
+      } catch (err) {
+        coastalState.isAudioPlaying = true;
+        refreshAudioIcons();
+      }
+    }
+
+    function stopCoastalAmbientMusic() {
+      coastalState.isAudioPlaying = false;
+      if (coastalMelodyTimer) {
+        clearInterval(coastalMelodyTimer);
+        coastalMelodyTimer = null;
+      }
+      refreshAudioIcons();
+    }
+
+    function refreshAudioIcons() {
+      document.getElementById('waveSoundOnIcon').classList.toggle('hidden', !coastalState.isAudioPlaying);
+      document.getElementById('waveSoundOffIcon').classList.toggle('hidden', coastalState.isAudioPlaying);
+    }
+
+    document.getElementById('bottomAmbientAudioBtn').addEventListener('click', () => {
+      if (coastalState.isAudioPlaying) {
+        stopCoastalAmbientMusic();
+        showToast('Ege esintisi ve melodi sessize alındı.');
+      } else {
+        startCoastalAmbientMusic();
+        showToast('Ege sahil melodisi çalıyor.');
+      }
+    });
+
+    // =========================================================
+    // HTML5 CANVAS: TURQUOISE AEGEAN WAVES, SUN SPARKLES & SEAGULLS
+    // =========================================================
+    const seaCanvas = document.getElementById('aegeanSeaCanvas');
+    const seaCtx = seaCanvas.getContext('2d');
+    const openCanvas = document.getElementById('openingOceanCanvas');
+    const openCtx = openCanvas.getContext('2d');
+
+    let sunSparkles = [];
+    let seagulls = [];
+    let celebratoryBubbles = [];
+
+    function resizeOceanCanvases() {
+      seaCanvas.width = window.innerWidth;
+      seaCanvas.height = window.innerHeight;
+      openCanvas.width = window.innerWidth;
+      openCanvas.height = window.innerHeight;
+    }
+
+    function initOceanParticles() {
+      sunSparkles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * seaCanvas.width,
+        y: seaCanvas.height * (0.58 + Math.random() * 0.4),
+        r: Math.random() * 2.2 + 0.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.04 + 0.02
+      }));
+
+      seagulls = Array.from({ length: 6 }, (_, i) => ({
+        x: Math.random() * seaCanvas.width,
+        y: seaCanvas.height * (0.1 + i * 0.06),
+        vx: Math.random() * 0.65 + 0.35,
+        wingPhase: Math.random() * Math.PI * 2,
+        scale: Math.random() * 0.45 + 0.65
+      }));
+    }
+
+    function launchSeaBreezeCelebration(count = 55) {
+      const w = seaCanvas.width;
+      const h = seaCanvas.height;
+      for (let i = 0; i < count; i++) {
+        celebratoryBubbles.push({
+          x: w * (0.15 + Math.random() * 0.7),
+          y: h * (0.25 + Math.random() * 0.6),
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: -Math.random() * 4.5 - 1.4,
+          r: Math.random() * 6 + 3.5,
+          isPearlBubble: Math.random() > 0.35,
+          alpha: 1
+        });
+      }
+    }
+
+    function drawSeagull(ctx, g) {
+      ctx.save();
+      ctx.translate(g.x, g.y);
+      ctx.scale(g.scale, g.scale);
+      const flap = Math.sin(g.wingPhase) * 6;
+      ctx.strokeStyle = 'rgba(15, 44, 74, 0.42)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-14, flap);
+      ctx.quadraticCurveTo(-7, -6 - flap * 0.4, 0, 0);
+      ctx.quadraticCurveTo(7, -6 - flap * 0.4, 14, flap);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawAegeanWavesLayer(ctx, w, h, clock, alphaBoost) {
+      const waveConfigs = [
+        { yRatio: 0.76, amp: 12, freq: 0.008, speed: 1.1, color: `rgba(29, 122, 140, ${0.14 + alphaBoost})` },
+        { yRatio: 0.83, amp: 15, freq: 0.011, speed: 1.5, color: `rgba(15, 44, 74, ${0.11 + alphaBoost})` },
+        { yRatio: 0.90, amp: 10, freq: 0.014, speed: 1.9, color: `rgba(29, 122, 140, ${0.18 + alphaBoost})` }
+      ];
+
+      waveConfigs.forEach((wc) => {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 18) {
+          const y = h * wc.yRatio + Math.sin(x * wc.freq + clock * wc.speed) * wc.amp;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = wc.color;
+        ctx.fill();
+
+        // Gentle white sea-foam crest
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const y = h * wc.yRatio + Math.sin(x * wc.freq + clock * wc.speed) * wc.amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.32 + alphaBoost})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+
+    let oceanClock = 0;
+    function renderOceanAtmosphere() {
+      oceanClock += 0.022;
+      const w = seaCanvas.width;
+      const h = seaCanvas.height;
+
+      seaCtx.clearRect(0, 0, w, h);
+      drawAegeanWavesLayer(seaCtx, w, h, oceanClock, 0);
+
+      // Sun sparkles on water
+      for (const s of sunSparkles) {
+        s.phase += s.speed;
+        const alpha = (Math.sin(s.phase) + 1) * 0.35;
+        seaCtx.beginPath();
+        seaCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        seaCtx.fillStyle = `rgba(255, 250, 235, ${alpha})`;
+        seaCtx.fill();
+      }
+
+      // Drifting white seagulls
+      for (const g of seagulls) {
+        g.x += g.vx;
+        g.wingPhase += 0.08;
+        if (g.x > w + 30) g.x = -30;
+        drawSeagull(seaCtx, g);
+      }
+
+      // Celebratory Sea-Breeze Bubbles & Petals
+      for (let i = celebratoryBubbles.length - 1; i >= 0; i--) {
+        const b = celebratoryBubbles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.055;
+        b.alpha -= 0.008;
+        seaCtx.beginPath();
+        seaCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        seaCtx.fillStyle = b.isPearlBubble
+          ? `rgba(255, 255, 255, ${Math.max(0, b.alpha * 0.8)})`
+          : `rgba(234, 212, 167, ${Math.max(0, b.alpha * 0.85)})`;
+        seaCtx.fill();
+        seaCtx.strokeStyle = `rgba(29, 122, 140, ${Math.max(0, b.alpha * 0.5)})`;
+        seaCtx.lineWidth = 1;
+        seaCtx.stroke();
+        if (b.alpha <= 0) celebratoryBubbles.splice(i, 1);
+      }
+
+      // Opening Overlay Canvas (Waves, Foam, Sparkles & Seagulls over Sails)
+      const openingOverlay = document.getElementById('aegeanSailOpeningOverlay');
+      if (!openingOverlay.classList.contains('hidden')) {
+        openCtx.clearRect(0, 0, w, h);
+        drawAegeanWavesLayer(openCtx, w, h, oceanClock * 1.2, 0.14);
+
+        for (const s of sunSparkles) {
+          const alpha = (Math.sin(s.phase) + 1) * 0.45;
+          openCtx.beginPath();
+          openCtx.arc(s.x, s.y, s.r * 1.2, 0, Math.PI * 2);
+          openCtx.fillStyle = `rgba(255, 253, 242, ${alpha})`;
+          openCtx.fill();
+        }
+
+        for (const g of seagulls) {
+          drawSeagull(openCtx, g);
+        }
+      }
+
+      requestAnimationFrame(renderOceanAtmosphere);
+    }
+
+    // =========================================================
+    // SAIL CURTAIN OPENING & REPLAY SEQUENCE
+    // =========================================================
+    const sailOverlay = document.getElementById('aegeanSailOpeningOverlay');
+    const compassMedallion = document.getElementById('centralCompassMedallion');
+
+    function openAegeanSails() {
+      if (sailOverlay.classList.contains('sails-opened')) return;
+      playAegeanWaveAndSailChord();
+      startCoastalAmbientMusic();
+      launchSeaBreezeCelebration(50);
+
+      compassMedallion.style.opacity = '0';
+      compassMedallion.style.transform = 'scale(1.1) translateY(-16px)';
+      sailOverlay.classList.add('sails-opened');
+
+      setTimeout(() => {
+        sailOverlay.style.opacity = '0';
+        sailOverlay.style.transition = 'opacity 0.75s ease';
+        setTimeout(() => {
+          sailOverlay.classList.add('hidden');
+        }, 750);
+      }, 1300);
+    }
+
+    function skipAegeanSails() {
+      sailOverlay.classList.add('hidden');
+      sailOverlay.style.opacity = '0';
+    }
+
+    function replayAegeanSails() {
+      sailOverlay.classList.remove('hidden', 'sails-opened');
+      sailOverlay.style.opacity = '1';
+      compassMedallion.style.opacity = '1';
+      compassMedallion.style.transform = 'scale(1) translateY(0)';
+    }
+
+    document.getElementById('openSailsBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAegeanSails();
+    });
+    document.getElementById('sailCurtainsClickArea').addEventListener('click', openAegeanSails);
+    document.getElementById('skipSailOpeningBtn').addEventListener('click', skipAegeanSails);
+    document.getElementById('replaySailOpeningBtn').addEventListener('click', replayAegeanSails);
+
+    // =========================================================
+    // DATE FORMATTING, LIVE SYNC & COUNTDOWN
+    // =========================================================
+    function formatTurkishFullDate(isoDate) {
+      if (!isoDate) return '24 Temmuz 2027 • Cumartesi';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return `${d} ${months[(m || 1) - 1]} ${y} • ${days[dt.getDay()]}`;
+    }
+
+    function formatDotDate(isoDate) {
+      if (!isoDate) return '24.07.2027';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function slugifyTurkish(text) {
+      return text
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function syncAllCoastalViews() {
+      const coupleFull = `${coastalState.bride} & ${coastalState.groom}`;
+      const fullDateStr = formatTurkishFullDate(coastalState.date);
+
+      document.getElementById('sailMonogramText').textContent = coastalState.monogram;
+      document.getElementById('sailCoupleSubText').textContent = coupleFull;
+      document.getElementById('sailDatePill').textContent = formatDotDate(coastalState.date);
+
+      document.getElementById('heroCoupleNamesHeading').textContent = coupleFull;
+      document.getElementById('heroDateTimeText').textContent = `${fullDateStr} • ${coastalState.time}`;
+      document.getElementById('heroVenueText').textContent = coastalState.venue;
+
+      document.getElementById('venueTitleHeading').textContent = coastalState.venue;
+      document.getElementById('venueAddressDisplay').textContent = coastalState.address;
+
+      const mapQuery = encodeURIComponent(`${coastalState.venue} ${coastalState.address}`);
+      document.getElementById('alacatiMapIframe').src = `https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('googleMapsRouteLink').href = `https://maps.google.com/?q=${mapQuery}`;
+
+      document.getElementById('ibanRecipientDisplay').textContent = coastalState.ibanRecipient;
+      document.getElementById('ibanBankDisplay').textContent = coastalState.ibanBank;
+      document.getElementById('ibanNumberDisplay').textContent = coastalState.ibanNumber;
+
+      const slug = `${slugifyTurkish(coastalState.bride)}-ve-${slugifyTurkish(coastalState.groom)}`;
+      document.getElementById('livePublicShareUrl').textContent = `https://linkdavet.com/${slug}`;
+    }
+
+    function tickNauticalCountdown() {
+      const targetMs = new Date(`${coastalState.date}T${coastalState.time || '18:30'}:00`).getTime();
+      const diff = Math.max(0, targetMs - Date.now());
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+
+    // =========================================================
+    // EGE HİKÂYEMİZ & ANI GALERİSİ (3 Polaroid/Linen Cards + Replace + Lightbox)
+    // =========================================================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderAegeanGallery() {
+      const grid = document.getElementById('aegeanGalleryGrid');
+      grid.innerHTML = '';
+      aegeanGalleryItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'group rounded-2xl p-3 pb-4 bg-[#FAF7F2] border border-[#C59B5F]/45 shadow-md flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#0F2C4A]">
+              <button type="button" class="open-lightbox-btn w-full h-full block focus:outline-none">
+                <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </button>
+              <label class="cursor-pointer absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#0F2C4A]/85 hover:bg-[#0F2C4A] text-[10px] font-semibold text-[#FAF7F2] border border-[#EAD4A7]/50 backdrop-blur-xs transition">
+                Değiştir
+                <input type="file" accept="image/*" class="replace-card-photo-input hidden" />
+              </label>
+            </div>
+
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <p class="font-serif-editorial italic text-base text-[#0F2C4A] leading-snug line-clamp-2 flex-1">${escapeHtml(item.caption)}</p>
+              <button type="button" class="edit-caption-btn p-1.5 rounded-lg bg-[#0F2C4A]/8 hover:bg-[#C59B5F]/25 text-[#0F2C4A] shrink-0" title="Notu Düzenle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="caption-edit-box hidden mt-2 pt-2 border-t border-[#C59B5F]/30 flex gap-1.5">
+            <input type="text" value="${escapeHtml(item.caption)}" class="caption-edit-input flex-1 px-2.5 py-1 rounded bg-white border border-[#C59B5F]/50 text-xs text-[#0F2C4A] focus:outline-none" />
+            <button type="button" class="save-caption-btn px-2.5 py-1 rounded bg-[#0F2C4A] text-[#EAD4A7] font-bold text-[11px]">Kaydet</button>
+          </div>
+        `;
+
+        card.querySelector('.open-lightbox-btn').addEventListener('click', () => {
+          document.getElementById('aegeanLightboxImg').src = item.src;
+          document.getElementById('aegeanLightboxCaption').textContent = item.caption;
+          document.getElementById('aegeanLightboxModal').classList.remove('hidden');
+        });
+
+        card.querySelector('.replace-card-photo-input').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            aegeanGalleryItems[idx].src = ev.target.result;
+            renderAegeanGallery();
+            showToast('Anı karesi fotoğrafı güncellendi.');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        const editBox = card.querySelector('.caption-edit-box');
+        const editInput = card.querySelector('.caption-edit-input');
+        card.querySelector('.edit-caption-btn').addEventListener('click', () => {
+          editBox.classList.toggle('hidden');
+          if (!editBox.classList.contains('hidden')) editInput.focus();
+        });
+
+        card.querySelector('.save-caption-btn').addEventListener('click', () => {
+          const val = editInput.value.trim();
+          if (val) {
+            aegeanGalleryItems[idx].caption = val;
+            renderAegeanGallery();
+            showToast('Anı açıklaması kaydedildi.');
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('galleryNewPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        coastalState.pendingUploadData = ev.target.result;
+        document.getElementById('galleryCaptionBar').classList.remove('hidden');
+        document.getElementById('newPhotoCaptionField').focus();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('saveNewGalleryPhotoBtn').addEventListener('click', () => {
+      if (!coastalState.pendingUploadData) return;
+      const caption = document.getElementById('newPhotoCaptionField').value.trim() || 'Alaçatı Kıyısından Özel Anı';
+      aegeanGalleryItems.unshift({ src: coastalState.pendingUploadData, caption });
+      coastalState.pendingUploadData = null;
+      document.getElementById('newPhotoCaptionField').value = '';
+      document.getElementById('galleryCaptionBar').classList.add('hidden');
+      renderAegeanGallery();
+      showToast('Yeni anı karesi galeriye eklendi!');
+    });
+
+    document.getElementById('closeAegeanLightboxBtn').addEventListener('click', () => {
+      document.getElementById('aegeanLightboxModal').classList.add('hidden');
+    });
+
+    // Hero Photo Upload via FileReader
+    document.getElementById('heroPhotoUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('heroCouplePortrait').src = ev.target.result;
+        showToast('Kapak fotoğrafı güncellendi.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================
+    // LCV & DENİZ KABUĞU ANI DEFTERİ (Seashell/Compass Stamped Cards)
+    // =========================================================
+    function renderSeashellWishbook() {
+      const wall = document.getElementById('seashellWishbookWall');
+      wall.innerHTML = '';
+      coastalWishbookEntries.forEach((entry, index) => {
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border border-[#C59B5F]/40 bg-gradient-to-r from-[#FAF7F2] to-[#F3ECE0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs ${index === 0 ? 'shell-stamped' : ''}`;
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif-editorial font-bold text-lg text-[#0F2C4A]">${escapeHtml(entry.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${entry.status === 'Katılıyorum' ? 'bg-[#1D7A8C] text-white' : 'bg-[#8F6A32] text-white'}">
+                ${escapeHtml(entry.status)}${entry.status==='Tebrik notu'?'':' • '+entry.guests+' Kişi'}
+              </span>
+            </div>
+            <p class="font-serif-editorial italic text-lg text-[#0F2C4A]/90">${escapeHtml(entry.message)}</p>
+          </div>
+          <!-- Stamped Seashell / Compass Emblem -->
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#EAD4A7] via-[#C59B5F] to-[#8F6A32] p-0.5 shrink-0 self-end sm:self-center shadow-md flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-[#0F2C4A] flex flex-col items-center justify-center text-[#EAD4A7]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3C7 3 3 7.5 3 12.5 3 17 7 20 12 20s9-3 9-7.5C21 7.5 17 3 12 3zm0 0v17m-5-14l5 14m5-14l-5 14" stroke-linecap="round" />
+              </svg>
+              <span class="text-[7px] font-bold tracking-wider uppercase mt-0.5">MÜHÜRLÜ</span>
+            </div>
+          </div>
+        `;
+        wall.appendChild(card);
+      });
+    }
+
+    document.getElementById('aegeanRsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestNameInput').value.trim();
+      const status = document.getElementById('rsvpStatusSelect').value;
+      const guests = parseInt(document.getElementById('rsvpGuestsSelect').value, 10) || 1;
+      const message = document.getElementById('rsvpMessageInput').value.trim();
+      if (!name || !message) return;
+
+      coastalWishbookEntries.unshift({ name, status, guests, message });
+      renderSeashellWishbook();
+      launchSeaBreezeCelebration(60);
+      e.target.reset();
+      showToast('LCV kaydınız alındı ve deniz kabuğu mührüyle deftere eklendi!');
+    });
+
+    // =========================================================
+    // IBAN CLIPBOARD & .ICS CALENDAR EVENT DOWNLOAD
+    // =========================================================
+    function copyTextToClipboard(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      copyTextToClipboard(coastalState.ibanNumber, 'IBAN numarası panoya kopyalandı!');
+      const lbl = document.getElementById('copyIbanBtnLabel');
+      lbl.textContent = 'Kopyalandı!';
+      setTimeout(() => { lbl.textContent = 'IBAN Kopyala'; }, 2200);
+    });
+
+    document.getElementById('copyLiveShareUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('livePublicShareUrl').textContent;
+      copyTextToClipboard(url, 'Canlı davetiye linki kopyalandı!');
+    });
+
+    document.getElementById('downloadIcsCalendarBtn').addEventListener('click', () => {
+      const dCompact = coastalState.date.replace(/-/g, '');
+      const tCompact = coastalState.time.replace(':', '') + '00';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//linkdavet.com//EgeYelkenlisi//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${dCompact}T${tCompact}`,
+        `SUMMARY:${coastalState.bride} & ${coastalState.groom} Ege Kıyısı Düğün Daveti`,
+        `LOCATION:${coastalState.venue} - ${coastalState.address}`,
+        'DESCRIPTION:Alaçatı Yelken Kulübü & İskele düğün merasimimize davetlisiniz.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slugifyTurkish(coastalState.bride)}-${slugifyTurkish(coastalState.groom)}-dugun-takvimi.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Takvim hatırlatıcısı (.ics) indirildi.');
+    });
+
+    // =========================================================
+    // SLIDE-OVER CUSTOMIZER DRAWER ("+ Özelleştir")
+    // =========================================================
+    const customizerOverlay = document.getElementById('customizerDrawerOverlay');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.remove('hidden');
+    });
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.add('hidden');
+    });
+    document.getElementById('saveCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.add('hidden');
+      showToast('Ege Yelkenlisi özelleştirmeleri kaydedildi.');
+    });
+
+    document.querySelectorAll('.coastal-theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.coastal-theme-btn').forEach((b) => {
+          b.className = 'coastal-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C59B5F]/40 bg-white text-[#0F2C4A] font-semibold text-left flex items-center justify-between';
+        });
+        btn.className = 'coastal-theme-btn px-3.5 py-2.5 rounded-xl border-2 border-[#0F2C4A] bg-[#1D7A8C]/12 text-[#0F2C4A] font-bold text-left flex items-center justify-between';
+
+        document.body.classList.remove('theme-santorini', 'theme-sunset');
+        const choice = btn.dataset.coastalTheme;
+        if (choice !== 'alacati') {
+          document.body.classList.add(`theme-${choice}`);
+        }
+      });
+    });
+
+    const bindLiveField = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        coastalState[key] = e.target.value;
+        syncAllCoastalViews();
+        tickNauticalCountdown();
+      });
+    };
+
+    bindLiveField('custBrideInput', 'bride');
+    bindLiveField('custGroomInput', 'groom');
+    bindLiveField('custMonogramInput', 'monogram');
+    bindLiveField('custDateInput', 'date');
+    bindLiveField('custTimeInput', 'time');
+    bindLiveField('custVenueInput', 'venue');
+    bindLiveField('custAddressInput', 'address');
+    bindLiveField('custIbanRecipientInput', 'ibanRecipient');
+    bindLiveField('custIbanBankInput', 'ibanBank');
+    bindLiveField('custIbanNumberInput', 'ibanNumber');
+
+    // =========================================================
+    // 3-STEP COMMERCIAL PUBLISHING & PAYMENT MODAL ("Yayınla")
+    // =========================================================
+    const publishOverlay = document.getElementById('publishModalOverlay');
+    const step1Panel = document.getElementById('publishStep1Panel');
+    const step2Panel = document.getElementById('publishStep2Panel');
+    const step3Panel = document.getElementById('publishStep3Panel');
+
+    function goToCheckoutStep(step) {
+      step1Panel.classList.toggle('hidden', step !== 1);
+      step2Panel.classList.toggle('hidden', step !== 2);
+      step3Panel.classList.toggle('hidden', step !== 3);
+
+      const pills = [
+        document.getElementById('stepPill1'),
+        document.getElementById('stepPill2'),
+        document.getElementById('stepPill3')
+      ];
+      pills.forEach((pill, i) => {
+        if (i + 1 === step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-[#0F2C4A] text-[#EAD4A7]';
+        } else if (i + 1 < step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-[#1D7A8C] text-white';
+        } else {
+          pill.className = 'py-1.5 text-center rounded-lg bg-[#0F2C4A]/10 text-[#3E5B76]';
+        }
+      });
+
+      const titles = {
+        1: ['Adım 1 / 3 • Üye Girişi', 'linkdavet.com ile Yayına Al'],
+        2: ['Adım 2 / 3 • Paket & Kupon', 'Yelkenli Paketi ve İndirim Kuponu'],
+        3: ['Adım 3 / 3 • Kart Ödemesi', 'Güvenli Kart Ödemesi']
+      };
+      document.getElementById('checkoutStepBadge').textContent = titles[step][0];
+      document.getElementById('checkoutStepTitle').textContent = titles[step][1];
+    }
+
+    function updateCheckoutTotals() {
+      const net = Math.max(0, coastalState.selectedPkgPrice - coastalState.discountAmount);
+      const formatted = `₺${net.toLocaleString('tr-TR')}`;
+      document.getElementById('selectedPkgTitleText').textContent = coastalState.selectedPkgName;
+      document.getElementById('step2NetPriceText').textContent = formatted;
+      document.getElementById('step3FinalPriceText').textContent = formatted;
+      document.getElementById('couponAppliedText').classList.toggle('hidden', coastalState.discountAmount === 0);
+    }
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      publishOverlay.classList.remove('hidden');
+      goToCheckoutStep(coastalState.isLoggedIn ? 2 : 1);
+      updateCheckoutTotals();
+    });
+
+    document.getElementById('closePublishModalBtn').addEventListener('click', () => {
+      publishOverlay.classList.add('hidden');
+    });
+
+    document.getElementById('memberAuthStepForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      if (!email) return;
+      coastalState.isLoggedIn = true;
+      coastalState.userEmail = email;
+      goToCheckoutStep(2);
+      showToast('linkdavet.com hesabınıza giriş yapıldı.');
+    });
+
+    document.getElementById('demoQuickLoginBtn').addEventListener('click', () => {
+      coastalState.isLoggedIn = true;
+      coastalState.userEmail = 'demo@linkdavet.com';
+      goToCheckoutStep(2);
+      showToast('Hızlı demo girişi tamamlandı.');
+    });
+
+    document.querySelectorAll('.coastal-pkg-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.coastal-pkg-card').forEach((c) => {
+          c.className = 'coastal-pkg-card p-3 rounded-2xl border border-[#C59B5F]/40 bg-white text-left transition';
+        });
+        card.className = 'coastal-pkg-card p-3 rounded-2xl border-2 border-[#0F2C4A] bg-[#1D7A8C]/10 text-left transition';
+        coastalState.selectedPkgName = card.dataset.pkgName;
+        coastalState.selectedPkgPrice = Number(card.dataset.pkgPrice);
+        updateCheckoutTotals();
+      });
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        coastalState.discountAmount = 100;
+        updateCheckoutTotals();
+        showToast('YENI100 kuponu uygulandı: ₺100 indirim!');
+      } else {
+        coastalState.discountAmount = 0;
+        updateCheckoutTotals();
+        showToast('Geçersiz kupon kodu. Denemek için: YENI100');
+      }
+    });
+
+    document.getElementById('backToStep1Btn').addEventListener('click', () => goToCheckoutStep(1));
+    document.getElementById('nextToStep3Btn').addEventListener('click', () => goToCheckoutStep(3));
+    document.getElementById('backToStep2Btn').addEventListener('click', () => goToCheckoutStep(2));
+
+    document.getElementById('cardNumInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('cardExpInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    });
+
+    document.getElementById('secureCardPaymentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cardDigits = document.getElementById('cardNumInput').value.replace(/\D/g, '');
+      const expVal = document.getElementById('cardExpInput').value.trim();
+      const cvvVal = document.getElementById('cardCvvInput').value.replace(/\D/g, '');
+
+      if (cardDigits.length < 16 || expVal.length < 5 || cvvVal.length < 3) {
+        showToast('Lütfen geçerli kart bilgilerinizi girin.');
+        return;
+      }
+
+      coastalState.isPublished = true;
+      publishOverlay.classList.add('hidden');
+      updateDraftWatermark();
+
+      const statusPill = document.getElementById('studioStatusPill');
+      statusPill.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white border border-emerald-400';
+      statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>Yayında • Canlı Link Aktif';
+
+      document.getElementById('liveShareableLinkBar').classList.remove('hidden');
+      launchSeaBreezeCelebration(70);
+      showToast('Ödeme onaylandı! Davetiyeniz filigransız olarak linkdavet.com üzerinde yayında.');
+    });
+
+    document.getElementById('revertDraftPreviewBtn').addEventListener('click', () => {
+      coastalState.isPublished = false;
+      updateDraftWatermark();
+
+      const statusPill = document.getElementById('studioStatusPill');
+      statusPill.className = 'hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#C59B5F]/18 text-[#8F6A32] border border-[#C59B5F]/40';
+      statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#C59B5F] animate-pulse"></span>Taslak Önizleme (Filigranlı)';
+
+      document.getElementById('liveShareableLinkBar').classList.add('hidden');
+      showToast('Taslak önizleme moduna dönüldü.');
+    });
+
+    // =========================================================
+    // INITIALIZE STUDIO ON LOAD
+    // =========================================================
+    window.addEventListener('resize', resizeOceanCanvases);
+    window.addEventListener('load', () => {
+      resizeOceanCanvases();
+      initOceanParticles();
+      renderOceanAtmosphere();
+      updateDraftWatermark();
+      document.getElementById('heroCouplePortrait').src = defaultHeroPortrait;
+      syncAllCoastalViews();
+      renderAegeanGallery();
+      renderSeashellWishbook();
+      tickNauticalCountdown();
+      setInterval(tickNauticalCountdown, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=3"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerOverlay", "openBtn": "openCustomizerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-coastal-theme", "files": {"cover": "heroPhotoUploadInput"}, "rsvp": {"form": "aegeanRsvpForm", "name": "rsvpGuestNameInput", "status": "rsvpStatusSelect", "count": "rsvpGuestsSelect", "note": "rsvpMessageInput", "wall": "seashellWishbookWall"}, "stateWishes": {"arr": "coastalWishbookEntries", "render": "renderSeashellWishbook"}, "hide": ["studioTopBar", "liveShareableLinkBar", "draftWatermarkShield", "publishModalOverlay", "customizerDrawerOverlay", "openCustomizerBtn", "openPublishModalBtn"], "titleIds": ["custBrideInput", "custGroomInput"], "metaIds": ["custDateInput", "custVenueInput"], "id": "ege-kiyisi"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipSailOpeningBtn');if(b)b.click();},400)})})();window.DAVET_HOOKS={gallery:{max:8,get:function(){return aegeanGalleryItems.map(function(g){return{src:g.src,caption:g.caption}})},set:function(a){aegeanGalleryItems.splice(0,aegeanGalleryItems.length);a.forEach(function(x){aegeanGalleryItems.push({src:x.src,caption:x.caption})});renderAegeanGallery();}},wishes:function(w){coastalWishbookEntries.splice(0,coastalWishbookEntries.length);w.forEach(function(x){coastalWishbookEntries.push({name:x.name,status:'Tebrik notu',guests:'',message:x.wish})});renderSeashellWishbook();},view:function(){coastalState.isPublished=true;updateDraftWatermark();}};</script>
+<script src="../davet-core.js?v=34"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

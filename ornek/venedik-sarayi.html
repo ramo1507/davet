@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venedik Sarayı — Altın Varaklı Aynalı Kapı & Mum Işığı Dijital Davetiye Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --palace-bg: #081020;
+      --palace-bg-2: #0e1c36;
+      --palace-card: rgba(13, 25, 48, 0.84);
+      --palace-ivory: #fbf6ec;
+      --palace-ivory-card: #fffdf8;
+      --gold-light: #faecc8;
+      --gold-main: #d8b25c;
+      --gold-deep: #967022;
+      --gold-border: rgba(216, 178, 92, 0.42);
+      --door-wing-bg: linear-gradient(160deg, #102140 0%, #091326 52%, #050b18 100%);
+      --mirror-sheen: linear-gradient(135deg, rgba(255,244,214,0.28) 0%, rgba(180,210,255,0.08) 36%, rgba(255,232,175,0.22) 68%, rgba(255,255,255,0.05) 100%);
+    }
+
+    body.theme-emerald {
+      --palace-bg: #061814;
+      --palace-bg-2: #0c2b24;
+      --palace-card: rgba(11, 39, 32, 0.85);
+      --gold-light: #fbf0d2;
+      --gold-main: #dec072;
+      --gold-deep: #9a782b;
+      --gold-border: rgba(222, 192, 114, 0.44);
+      --door-wing-bg: linear-gradient(160deg, #0f382e 0%, #07201a 55%, #04120e 100%);
+    }
+
+    body.theme-burgundy {
+      --palace-bg: #18070d;
+      --palace-bg-2: #2b0d17;
+      --palace-card: rgba(42, 13, 23, 0.85);
+      --gold-light: #fdf1d8;
+      --gold-main: #e2be70;
+      --gold-deep: #9c7426;
+      --gold-border: rgba(226, 190, 112, 0.44);
+      --door-wing-bg: linear-gradient(160deg, #3f1220 0%, #240912 55%, #130409 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--palace-bg);
+      color: var(--palace-ivory);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Repeating Diagonal Draft Watermark */
+    .watermark-layer {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      pointer-events: none;
+      z-index: 46;
+      transform: rotate(-25deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.14;
+      user-select: none;
+    }
+
+    .watermark-line {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: #faecc8;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    /* 3D Venetian Mirrored Palace Doors */
+    .palace-gate-stage {
+      perspective: 2200px;
+      transform-style: preserve-3d;
+    }
+
+    .door-wing-left,
+    .door-wing-right {
+      position: relative;
+      background: var(--door-wing-bg);
+      transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 2.1s ease;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .door-wing-left {
+      transform-origin: left center;
+      border-right: 2px solid var(--gold-main);
+    }
+
+    .door-wing-right {
+      transform-origin: right center;
+      border-left: 2px solid var(--gold-main);
+    }
+
+    .palace-gate-stage.doors-open .door-wing-left {
+      transform: rotateY(-108deg);
+      box-shadow: 25px 0 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .palace-gate-stage.doors-open .door-wing-right {
+      transform: rotateY(108deg);
+      box-shadow: -25px 0 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .venetian-mirror-pane {
+      background: var(--mirror-sheen);
+      box-shadow:
+        inset 0 0 38px rgba(255, 224, 150, 0.24),
+        inset 0 0 10px rgba(216, 178, 92, 0.55),
+        0 12px 34px rgba(0, 0, 0, 0.65);
+      border: 2px solid var(--gold-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes candleFlameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.94; }
+      35% { transform: scale(1.07, 0.95) rotate(1.8deg); opacity: 1; }
+      70% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.88; }
+    }
+
+    .candle-flame {
+      animation: candleFlameFlicker 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .gold-foil-btn {
+      background: linear-gradient(135deg, #fbf0cf 0%, #d8b25c 52%, #9d7525 100%);
+      color: #150e04;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(216, 178, 92, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-foil-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 38px rgba(216, 178, 92, 0.46);
+    }
+
+    .gold-foil-btn:active {
+      transform: translateY(0);
+    }
+
+    .palace-arch-card {
+      background: var(--palace-card);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .gold-ornament-box {
+      background: linear-gradient(145deg, rgba(216, 178, 92, 0.16) 0%, rgba(150, 112, 34, 0.08) 55%, rgba(250, 236, 200, 0.14) 100%);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(216, 178, 92, 0.38);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-300/30 selection:text-amber-100">
+
+  <!-- Background Candlelight & Grand Canal Water Reflection Canvas -->
+  <canvas id="canalCandleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Diagonal Repeating Draft Watermark -->
+  <div id="watermarkLayer" class="watermark-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- =========================================================
+       TOP STUDIO TOOLBAR (Draft Mode — Zero Download Buttons)
+  ========================================================== -->
+  <header id="studioHeaderBar" class="sticky top-0 z-40 border-b border-amber-300/20 bg-[#070e1d]/92 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full border border-amber-300/50 bg-amber-400/10 flex items-center justify-center shrink-0">
+          <!-- Venetian Gondola / Crest SVG -->
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3l2.4 4.8L20 9l-4 3.9.9 5.6L12 16l-4.9 2.5.9-5.6-4-3.9 5.6-1.2L12 3z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="font-cinzel text-xs sm:text-sm font-bold tracking-wider text-amber-100">Venedik Sarayı Stüdyosu</span>
+          <span class="hidden md:inline text-xs text-amber-200/65 ml-2">• Altın Varaklı Aynalı Kapı &amp; Mum Işığı</span>
+        </div>
+      </div>
+
+      <!-- Studio Actions: ONLY + Özelleştir & Yayınla -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-400/10 text-amber-200 border border-amber-300/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          Taslak Önizleme
+        </span>
+
+        <button id="openCustomizerBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Özelleştir</span>
+        </button>
+
+        <button id="openPublishModalBtn" type="button" class="gold-foil-btn px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          <span>Yayınla</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Published Live Link Share Bar (Shown after payment completion) -->
+  <div id="publishedShareBar" class="hidden sticky top-0 z-40 border-b border-emerald-400/35 bg-[#081b15]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-emerald-100">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Yayında • Filigransız
+        </span>
+        <span class="hidden sm:inline text-emerald-200/80">Özel Davetiye Bağlantısı:</span>
+        <code id="liveInvitationLink" class="px-2.5 py-0.5 rounded bg-black/45 text-amber-200 text-[11px] border border-emerald-400/25">https://venediksarayi.vip/davet/selin-alper</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyShareUrlBtn" type="button" class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300 transition">
+          Linki Kopyala
+        </button>
+        <button id="returnDraftModeBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-white/20 text-slate-300 hover:bg-white/10 transition">
+          Taslağa Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. CINEMATIC OPENING: VENETIAN GILDED MIRRORED DOORS
+  ========================================================== -->
+  <section id="palaceDoorsOverlay" class="palace-gate-stage fixed inset-0 z-30 flex items-center justify-center overflow-hidden bg-[#050a14]">
+    <!-- Opening Canvas for Mirror Reflections, Candlelight & Canal Ripples -->
+    <canvas id="openingMirrorCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Skip Button -->
+    <button id="skipDoorsBtn" type="button" class="fixed top-16 right-4 sm:right-6 z-40 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-amber-300/40 bg-black/55 text-amber-200 hover:bg-amber-400/20 transition backdrop-blur-md">
+      GEÇ
+    </button>
+
+    <!-- Double-Winged Rococo Mirrored Palace Doors -->
+    <div id="doorsGridContainer" class="relative w-full h-full grid grid-cols-2 cursor-pointer" title="Saray Kapısını Açmak İçin Tıklayın">
+      <!-- LEFT WING -->
+      <div class="door-wing-left h-full flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden">
+        <!-- Gold Outer Baroque Filigree Border -->
+        <div class="absolute inset-2 sm:inset-4 border border-amber-300/35 rounded-tl-[80px] sm:rounded-tl-[130px] pointer-events-none"></div>
+
+        <!-- Top Arched Venetian Mirror Panel -->
+        <div class="venetian-mirror-pane flex-1 rounded-tl-[72px] sm:rounded-tl-[120px] rounded-tr-xl rounded-b-xl p-3 sm:p-5 flex flex-col justify-between">
+          <!-- Etched Baroque Scrollwork SVG -->
+          <svg class="w-12 h-12 sm:w-16 sm:h-16 text-amber-300/45" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M10 70 C10 30, 30 10, 70 10" />
+            <path d="M18 70 C18 38, 38 18, 70 18" stroke-dasharray="3 3" />
+            <circle cx="24" cy="24" r="5" />
+          </svg>
+
+          <!-- Flickering Candelabra Reflection on Left Mirror -->
+          <div class="self-center my-auto flex flex-col items-center opacity-85">
+            <svg class="w-20 h-28 sm:w-28 sm:h-36" viewBox="0 0 120 150" fill="none">
+              <defs>
+                <radialGradient id="flameGlowL" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7d6" />
+                  <stop offset="55%" stop-color="#f3be52" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#d89020" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Center & Side Flame Halos -->
+              <circle cx="60" cy="26" r="18" fill="url(#flameGlowL)" class="candle-flame" />
+              <circle cx="32" cy="40" r="14" fill="url(#flameGlowL)" class="candle-flame" />
+              <circle cx="88" cy="40" r="14" fill="url(#flameGlowL)" class="candle-flame" />
+              <!-- Flames -->
+              <path d="M60 15 C64 22, 65 29, 60 32 C55 29, 56 22, 60 15 Z" fill="#fff8dc" class="candle-flame" />
+              <path d="M32 30 C35 36, 36 42, 32 45 C28 42, 29 36, 32 30 Z" fill="#fff8dc" class="candle-flame" />
+              <path d="M88 30 C91 36, 92 42, 88 45 C84 42, 85 36, 88 30 Z" fill="#fff8dc" class="candle-flame" />
+              <!-- Taper Candles -->
+              <rect x="57" y="33" width="6" height="28" rx="2" fill="#fbf3df" />
+              <rect x="29" y="46" width="6" height="22" rx="2" fill="#fbf3df" />
+              <rect x="85" y="46" width="6" height="22" rx="2" fill="#fbf3df" />
+              <!-- Gold Candelabra Stand -->
+              <path d="M32 68 C32 86, 60 86, 60 68 M88 68 C88 86, 60 86, 60 68" stroke="#e2be6b" stroke-width="2.5" />
+              <path d="M60 61 L60 124 M42 126 L78 126" stroke="#e2be6b" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-amber-200/50 font-cinzel">
+            CANAL GRANDE
+          </div>
+        </div>
+
+        <!-- Bottom Lower Carved Gold Panel -->
+        <div class="h-24 sm:h-32 mt-4 rounded-xl border border-amber-300/35 bg-black/25 flex items-center justify-center">
+          <div class="w-3/4 h-3/5 border border-amber-300/25 rounded-lg flex items-center justify-center">
+            <div class="w-3 h-3 rotate-45 border border-amber-300/60"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT WING -->
+      <div class="door-wing-right h-full flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden">
+        <!-- Gold Outer Baroque Filigree Border -->
+        <div class="absolute inset-2 sm:inset-4 border border-amber-300/35 rounded-tr-[80px] sm:rounded-tr-[130px] pointer-events-none"></div>
+
+        <!-- Top Arched Venetian Mirror Panel -->
+        <div class="venetian-mirror-pane flex-1 rounded-tr-[72px] sm:rounded-tr-[120px] rounded-tl-xl rounded-b-xl p-3 sm:p-5 flex flex-col justify-between">
+          <svg class="w-12 h-12 sm:w-16 sm:h-16 text-amber-300/45 self-end" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M70 70 C70 30, 50 10, 10 10" />
+            <path d="M62 70 C62 38, 42 18, 10 18" stroke-dasharray="3 3" />
+            <circle cx="56" cy="24" r="5" />
+          </svg>
+
+          <!-- Flickering Candelabra Reflection on Right Mirror -->
+          <div class="self-center my-auto flex flex-col items-center opacity-85">
+            <svg class="w-20 h-28 sm:w-28 sm:h-36" viewBox="0 0 120 150" fill="none">
+              <defs>
+                <radialGradient id="flameGlowR" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7d6" />
+                  <stop offset="55%" stop-color="#f3be52" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#d89020" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="26" r="18" fill="url(#flameGlowR)" class="candle-flame" />
+              <circle cx="32" cy="40" r="14" fill="url(#flameGlowR)" class="candle-flame" />
+              <circle cx="88" cy="40" r="14" fill="url(#flameGlowR)" class="candle-flame" />
+              <path d="M60 15 C64 22, 65 29, 60 32 C55 29, 56 22, 60 15 Z" fill="#fff8dc" class="candle-flame" />
+              <path d="M32 30 C35 36, 36 42, 32 45 C28 42, 29 36, 32 30 Z" fill="#fff8dc" class="candle-flame" />
+              <path d="M88 30 C91 36, 92 42, 88 45 C84 42, 85 36, 88 30 Z" fill="#fff8dc" class="candle-flame" />
+              <rect x="57" y="33" width="6" height="28" rx="2" fill="#fbf3df" />
+              <rect x="29" y="46" width="6" height="22" rx="2" fill="#fbf3df" />
+              <rect x="85" y="46" width="6" height="22" rx="2" fill="#fbf3df" />
+              <path d="M32 68 C32 86, 60 86, 60 68 M88 68 C88 86, 60 86, 60 68" stroke="#e2be6b" stroke-width="2.5" />
+              <path d="M60 61 L60 124 M42 126 L78 126" stroke="#e2be6b" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-amber-200/50 font-cinzel text-right">
+            VENEZIA
+          </div>
+        </div>
+
+        <!-- Bottom Lower Carved Gold Panel -->
+        <div class="h-24 sm:h-32 mt-4 rounded-xl border border-amber-300/35 bg-black/25 flex items-center justify-center">
+          <div class="w-3/4 h-3/5 border border-amber-300/25 rounded-lg flex items-center justify-center">
+            <div class="w-3 h-3 rotate-45 border border-amber-300/60"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Seal Medallion & Opening Action Overlay -->
+    <div id="centerMedallionSeal" class="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center px-4 text-center transition-all duration-700">
+      <div class="px-4 py-1.5 rounded-full bg-[#081020]/85 border border-amber-300/45 backdrop-blur-md mb-4 shadow-xl">
+        <span class="font-cinzel text-[10px] sm:text-xs tracking-[0.28em] uppercase text-amber-200">
+          PALAZZO VENEZIANO • ÖZEL DAVET
+        </span>
+      </div>
+
+      <!-- Embossed Gold Leaf Oval Medallion -->
+      <div class="relative w-40 h-52 sm:w-48 sm:h-60 rounded-[999px] p-2 bg-gradient-to-b from-[#fbf0cf] via-[#d8b25c] to-[#8c661c] shadow-[0_24px_70px_rgba(0,0,0,0.92)] flex items-center justify-center">
+        <div class="w-full h-full rounded-[999px] bg-gradient-to-b from-[#132547] via-[#0a1428] to-[#060c18] border border-amber-200/60 flex flex-col items-center justify-center px-4 relative overflow-hidden">
+          <!-- Crown / Crest Ornament SVG -->
+          <svg class="w-8 h-6 text-amber-300 mb-1" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 22 L8 8 L16 15 L20 4 L24 15 L32 8 L36 22 Z" />
+            <line x1="6" y1="25" x2="34" y2="25" />
+          </svg>
+          <span id="doorMonogramDisplay" class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider text-amber-100">
+            S &amp; A
+          </span>
+          <span id="doorCoupleNamesSmall" class="font-cormorant italic text-sm sm:text-base text-amber-200/90 mt-1">
+            Selin &amp; Alper
+          </span>
+          <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent my-2"></div>
+          <span id="doorDateBadge" class="text-[10px] tracking-[0.2em] text-amber-200/80 font-semibold">
+            14.08.2027
+          </span>
+        </div>
+      </div>
+
+      <button id="openPalaceDoorsBtn" type="button" class="pointer-events-auto mt-6 px-7 py-3.5 rounded-full bg-[#0b1730]/85 hover:bg-[#13254a] text-amber-100 border border-amber-300/65 backdrop-blur-md shadow-[0_14px_40px_rgba(0,0,0,0.85)] font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] uppercase flex items-center gap-2.5 transition transform hover:scale-105">
+        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+        </svg>
+        <span>SARAY KAPISINI AÇ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Bottom-Right Controls: Replay Doors & Ambient Music Toggle -->
+  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+    <button id="replayDoorsBtn" type="button" class="px-3 py-2 rounded-full text-xs font-medium palace-arch-card text-amber-200 hover:border-amber-300/70 transition flex items-center gap-1.5">
+      <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span class="hidden sm:inline">Açılışı Tekrar İzle</span>
+    </button>
+
+    <button id="togglePalaceAudioBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold palace-arch-card text-amber-100 hover:border-amber-300/70 transition flex items-center gap-2">
+      <span id="audioPulseDot" class="w-2 h-2 rounded-full bg-amber-400/50"></span>
+      <span id="palaceAudioLabel">Saray Müziği</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN VENETIAN PALACE EDITORIAL INVITATION
+  ========================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- 1. HERO SECTION: GRAND CANAL ARCH FRAME -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <!-- Subtle Venetian Baroque Corner Ornaments -->
+      <svg class="w-16 h-16 text-amber-300/25 absolute top-3 left-3 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 60 V24 C4 12 12 4 24 4 H60" />
+        <circle cx="18" cy="18" r="4" />
+      </svg>
+      <svg class="w-16 h-16 text-amber-300/25 absolute top-3 right-3 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 60 V24 C60 12 52 4 40 4 H4" />
+        <circle cx="46" cy="18" r="4" />
+      </svg>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Arched Portrait Frame -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-56 h-72 sm:w-64 sm:h-80 rounded-t-[140px] rounded-b-2xl p-2 bg-gradient-to-b from-[#fbf0cf] via-[#d8b25c] to-[#8c661c] shadow-2xl">
+            <div class="w-full h-full rounded-t-[132px] rounded-b-xl overflow-hidden bg-slate-900 relative">
+              <img id="heroCouplePortrait" alt="Çift Portre Fotoğrafı" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#060d1c]/75 via-transparent to-transparent"></div>
+              <label class="cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/65 hover:bg-black/85 border border-amber-300/45 text-[11px] font-medium text-amber-100 backdrop-blur-md whitespace-nowrap transition">
+                Fotoğraf Değiştir
+                <input id="heroPortraitUpload" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Wedding Typography -->
+        <div class="md:col-span-7 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-300/35 bg-amber-400/10 text-[11px] uppercase tracking-[0.24em] text-amber-200">
+            <!-- Venetian Mask SVG Icon -->
+            <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3 8c4-3 14-3 18 0v4c0 5-4 8-9 8s-9-3-9-8V8z" />
+              <circle cx="8.5" cy="11.5" r="1.5" />
+              <circle cx="15.5" cy="11.5" r="1.5" />
+            </svg>
+            <span>Venedik Sarayı Düğün Daveti</span>
+          </div>
+
+          <h1 id="heroCoupleNames" class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-amber-50 leading-tight">
+            Selin &amp; Alper
+          </h1>
+
+          <p id="heroEditorialQuote" class="font-cormorant italic text-xl sm:text-2xl text-amber-100/90 leading-relaxed">
+            “Venedik kanallarında süzülen mum ışıkları gibi, hayat boyu sürecek bu masalsı yolculuğun ilk gecesinde siz değerli dostlarımızı aramızda görmekten onur duyarız.”
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center md:items-start gap-3 text-xs sm:text-sm text-amber-100/90">
+            <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/35 border border-amber-300/25">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span id="heroDateTimeDisplay">14 Ağustos 2027 • 19:30</span>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/35 border border-amber-300/25">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span id="heroVenueDisplay">Ca' Rezzonico Sarayı, Venedik / Boğaz Yalısı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE COUNTDOWN CHRONOMETER (VENETIAN ARCH CARDS) -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="font-cinzel uppercase tracking-[0.26em] text-[11px] text-amber-300/85 mb-1">Saray Balosuna Kalan Süre</p>
+      <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50 mb-6">Büyük Geceye Geri Sayım</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="gold-ornament-box rounded-t-3xl rounded-b-xl py-4 px-2">
+          <div id="cdDays" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Gün</div>
+        </div>
+        <div class="gold-ornament-box rounded-t-3xl rounded-b-xl py-4 px-2">
+          <div id="cdHours" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Saat</div>
+        </div>
+        <div class="gold-ornament-box rounded-t-3xl rounded-b-xl py-4 px-2">
+          <div id="cdMinutes" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Dakika</div>
+        </div>
+        <div class="gold-ornament-box rounded-t-3xl rounded-b-xl py-4 px-2">
+          <div id="cdSeconds" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VENETIAN LOVE STORY & MEMORY GALLERY -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-amber-300/20 pb-4">
+        <div>
+          <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Anılar &amp; Galeri</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Venedik Aşk Hikâyemiz &amp; Anı Galerisi</h2>
+        </div>
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition self-start sm:self-auto">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Anı Fotoğrafı &amp; Not Ekle</span>
+          <input id="galleryPhotoInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <p id="loveStoryNarrative" class="font-cormorant text-xl sm:text-2xl text-amber-100/90 leading-relaxed">
+        Rialto Köprüsü’nde gün batımını izlerken başlayan hikâyemiz, Boğaz’ın sularında yankılanan ortak hayallerle büyüdü. Şimdi altın varaklı saray kapılarının ardında, ömür boyu sürecek yeni bölümümüze adım atıyoruz.
+      </p>
+
+      <!-- Guest Photo Note Quick Bar (Shown when a guest picks a photo) -->
+      <div id="guestPhotoNoteComposer" class="hidden p-4 rounded-2xl bg-black/35 border border-amber-300/30 flex flex-col sm:flex-row gap-3 items-center">
+        <input id="guestPhotoCaptionInput" type="text" placeholder="Bu anı fotoğrafı için kısa bir not yazın..." class="flex-1 w-full px-3.5 py-2 rounded-xl bg-black/50 border border-amber-300/25 text-xs text-amber-50 focus:outline-none focus:border-amber-300" />
+        <button id="confirmAddGalleryPhotoBtn" type="button" class="gold-foil-btn px-4 py-2 rounded-xl text-xs shrink-0 w-full sm:w-auto">
+          Galeriye Ekle
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="venetianGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4. EVENING TIMELINE (4-STEP GALA PROGRAM) -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-7">
+        <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Saray Protokolü</p>
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Gece Akışı &amp; Program</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="gold-ornament-box rounded-2xl p-4 text-center space-y-2">
+          <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">19:30</div>
+          <div class="font-cormorant text-xl font-bold text-amber-50">Gondol Karşılama &amp; Kokteyl</div>
+          <p class="text-xs text-amber-100/75 leading-relaxed">Rıhtımda keman dinletisi ve karşılama ikramları.</p>
+        </div>
+
+        <div class="gold-ornament-box rounded-2xl p-4 text-center space-y-2">
+          <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">20:30</div>
+          <div class="font-cormorant text-xl font-bold text-amber-50">Saray Balo Salonu Nikâh Töreni</div>
+          <p class="text-xs text-amber-100/75 leading-relaxed">Avizeler ve mum ışıkları altında sonsuzluk sözümüz.</p>
+        </div>
+
+        <div class="gold-ornament-box rounded-2xl p-4 text-center space-y-2">
+          <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">21:30</div>
+          <div class="font-cormorant text-xl font-bold text-amber-50">Mum Işığında Gala Yemeği</div>
+          <p class="text-xs text-amber-100/75 leading-relaxed">Venedik esintili özel tadım menüsü ve kutlama.</p>
+        </div>
+
+        <div class="gold-ornament-box rounded-2xl p-4 text-center space-y-2">
+          <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">23:45</div>
+          <div class="font-cormorant text-xl font-bold text-amber-50">Gece Yarısı Maskeli Vals</div>
+          <p class="text-xs text-amber-100/75 leading-relaxed">Balo salonunda gece yarısı vals ve müzik şöleni.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCATION, EMBEDDED MAP & CALENDAR -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Saray Konumu</p>
+          <h2 id="venueNameHeading" class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Ca' Rezzonico Sarayı, Venedik / Boğaz Yalısı</h2>
+          <p id="venueAddressDisplay" class="text-sm text-amber-100/80 mt-1">Kuruçeşme Mah. Muallim Naci Cad. No:64, Beşiktaş / İstanbul</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="externalDirectionsLink" href="https://maps.google.com/?q=Kurucesme+Besiktas+Istanbul" target="_blank" rel="noopener noreferrer" class="gold-foil-btn px-4 py-2.5 rounded-full text-xs inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2" />
+            </svg>
+            <span>Yol Tarifi Al</span>
+          </a>
+
+          <button id="downloadIcsCalendarBtn" type="button" class="px-4 py-2.5 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Takvime Ekle (.ics)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950">
+        <iframe
+          id="venueGoogleMapFrame"
+          title="Saray Konum Haritası"
+          src="https://maps.google.com/maps?q=Kurucesme%20Besiktas%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 6. TRADITIONAL GIFT & IBAN GOLD FOIL CARD -->
+    <section class="gold-ornament-box rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 text-xs font-cinzel uppercase tracking-[0.22em] text-amber-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" />
+            <path d="M2 10h20" />
+          </svg>
+          <span>Geleneksel Takı &amp; Hediye Kesesi</span>
+        </div>
+        <h2 class="font-cormorant text-3xl font-semibold text-amber-50">Saray Takı &amp; Tebrik Hesabı</h2>
+        <p class="text-xs sm:text-sm text-amber-100/75">Varlığınız en değerli armağanımızdır; arzu eden misafirlerimiz için resmi hesap bilgilerimiz:</p>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-black/45 border border-amber-300/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div id="ibanHolderDisplay" class="text-xs font-semibold text-amber-200">Selin Demir &amp; Alper Karahan</div>
+          <div id="ibanCodeDisplay" class="font-mono text-sm sm:text-base font-bold tracking-wider text-amber-50 mt-0.5 select-all">
+            TR72 0006 2000 8140 0006 9421 08
+          </div>
+        </div>
+        <button id="copyIbanButton" type="button" class="gold-foil-btn px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyIbanBtnLabel">IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. RSVP & FLOATING CANDLE LANTERN WISHBOOK -->
+    <section class="palace-arch-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div>
+        <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Katılım Bildirimi &amp; Dilek Feneri</p>
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">LCV &amp; Yüzen Dilek Feneri Defteri</h2>
+        <p class="text-xs sm:text-sm text-amber-100/75 mt-1">Katılım durumunuzu ve dilek mesajınızı gönderdiğinizde kanal üzerinde adınıza yeni bir altın mum feneri yükselir.</p>
+      </div>
+
+      <form id="venetianRsvpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpGuestNameInput" type="text" required placeholder="Örn: Nazlı & Mert" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Katılım Durumu</label>
+            <select id="rsvpStatusSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-300/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Kişi Sayısı</label>
+            <select id="rsvpCountSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-300/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Çiftimize Tebrik &amp; Dilek Mesajınız *</label>
+          <textarea id="rsvpMessageTextarea" rows="2" required placeholder="Venedik mumları gibi ömür boyu ışıldayın..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="gold-foil-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2c2 3 3 5 0 8-3-3-2-5 0-8z" />
+              <rect x="7" y="10" width="10" height="11" rx="2" />
+            </svg>
+            <span>LCV Gönder &amp; Dilek Feneri Bırak</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Wishbook Wall -->
+      <div id="wishLanternWall" class="space-y-3 pt-3 border-t border-amber-300/20"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CUSTOMIZER DRAWER ("+ Özelleştir")
+  ========================================================== -->
+  <div id="customizerBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0a1326] border-l border-amber-300/35 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-amber-300/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-cinzel text-base font-bold text-amber-100">Venedik Sarayı Özelleştirme</h3>
+          <p class="text-[11px] text-amber-200/70">Değişiklikler saray kapısına ve davetiyeye anında yansır</p>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- 3 Palace Color Themes -->
+        <div>
+          <label class="block font-semibold text-amber-200 mb-2">Saray Renk Teması</label>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-palace-theme="navy" class="palace-theme-btn px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-400/20 text-amber-100 font-semibold text-left flex items-center justify-between">
+              <span>Venedik Gece Laciverti &amp; Altın</span>
+              <span class="w-3 h-3 rounded-full bg-[#102140] border border-amber-300"></span>
+            </button>
+            <button type="button" data-palace-theme="emerald" class="palace-theme-btn px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-300 font-semibold text-left flex items-center justify-between">
+              <span>Zümrüt &amp; Antik Varak</span>
+              <span class="w-3 h-3 rounded-full bg-[#0f382e] border border-amber-300"></span>
+            </button>
+            <button type="button" data-palace-theme="burgundy" class="palace-theme-btn px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-300 font-semibold text-left flex items-center justify-between">
+              <span>Bordo Kadife &amp; Şampanya</span>
+              <span class="w-3 h-3 rounded-full bg-[#3f1220] border border-amber-300"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Gelin Adı</label>
+            <input id="editBrideInput" type="text" value="Selin" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Damat Adı</label>
+            <input id="editGroomInput" type="text" value="Alper" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Kapı Monogram</label>
+            <input id="editMonogramInput" type="text" value="S & A" maxlength="10" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Düğün Tarihi</label>
+            <input id="editDateInput" type="date" value="2027-08-14" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Saat</label>
+            <input id="editTimeInput" type="time" value="19:30" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Kapak Portre Fotoğrafı Yükle</label>
+          <input id="drawerCoverUpload" type="file" accept="image/*" class="w-full text-amber-100 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-300 file:text-slate-950" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Saray / Mekan Adı</label>
+          <input id="editVenueInput" type="text" value="Ca' Rezzonico Sarayı, Venedik / Boğaz Yalısı" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Açık Adres</label>
+          <input id="editAddressInput" type="text" value="Kuruçeşme Mah. Muallim Naci Cad. No:64, Beşiktaş / İstanbul" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Alıcı Adı Soyadı</label>
+          <input id="editIbanHolderInput" type="text" value="Selin Demir & Alper Karahan" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Numarası</label>
+          <input id="editIbanCodeInput" type="text" value="TR72 0006 2000 8140 0006 9421 08" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50 font-mono" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Aşk Hikâyemiz Metni</label>
+          <textarea id="editStoryInput" rows="3" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50">Rialto Köprüsü’nde gün batımını izlerken başlayan hikâyemiz, Boğaz’ın sularında yankılanan ortak hayallerle büyüdü. Şimdi altın varaklı saray kapılarının ardında, ömür boyu sürecek yeni bölümümüze adım atıyoruz.</textarea>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-300/20">
+        <button id="saveCustomizerDoneBtn" type="button" class="gold-foil-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
+          Özelleştirmeleri Uygula
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3-STEP COMMERCIAL PUBLISH & CHECKOUT MODAL ("Yayınla")
+  ========================================================== -->
+  <div id="publishCheckoutBackdrop" class="hidden fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-[#0b1529] border border-amber-300/40 shadow-2xl overflow-hidden my-auto">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-amber-300/20 flex items-center justify-between bg-black/35">
+        <div>
+          <span id="publishStepIndicator" class="font-cinzel text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">Adım 1 / 3 • Üye Girişi</span>
+          <h3 id="publishModalHeading" class="font-cormorant text-2xl font-bold text-amber-50">Saray Davetiyesini Yayınla</h3>
+        </div>
+        <button id="closePublishModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step Progress Pills -->
+      <div class="px-6 pt-3 grid grid-cols-3 gap-2 text-[11px] font-semibold">
+        <div id="pillStep1" class="py-1.5 text-center rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/40">1. Üyelik</div>
+        <div id="pillStep2" class="py-1.5 text-center rounded-lg bg-white/5 text-slate-400 border border-white/10">2. Paket &amp; Kupon</div>
+        <div id="pillStep3" class="py-1.5 text-center rounded-lg bg-white/5 text-slate-400 border border-white/10">3. Kart Ödemesi</div>
+      </div>
+
+      <!-- STEP 1: Member Login / Quick Registration -->
+      <div id="checkoutStep1" class="p-6 space-y-4">
+        <div class="flex gap-2 p-1 rounded-xl bg-black/45 border border-amber-300/20 text-xs">
+          <button type="button" id="tabLoginMode" class="flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold">Üye Girişi</button>
+          <button type="button" id="tabRegisterMode" class="flex-1 py-2 rounded-lg text-slate-300 hover:text-amber-100 font-semibold">Yeni Üyelik</button>
+        </div>
+
+        <form id="step1AuthForm" class="space-y-3.5 text-xs">
+          <div id="registerNameField" class="hidden">
+            <label class="block text-amber-200 mb-1">Ad Soyad / Çift Adı</label>
+            <input id="regFullNameInput" type="text" placeholder="Örn: Selin Demir & Alper Karahan" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">E-Posta Adresi *</label>
+            <input id="loginEmailInput" type="email" required placeholder="ornek@eposta.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">Şifre *</label>
+            <input id="loginPasswordInput" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+
+          <button type="submit" class="gold-foil-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider mt-2">
+            Devam Et • Paket Seçimine Geç
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: Package Selection & Coupon -->
+      <div id="checkoutStep2" class="hidden p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pkg-name="Standart Saray Paketi" data-pkg-price="790" class="venetian-pkg-btn p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition">
+            <div class="font-bold text-amber-100">Standart Saray</div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺790</div>
+            <p class="text-[11px] text-amber-100/70 mt-1">Filigransız canlı link &amp; LCV yönetimi.</p>
+          </button>
+
+          <button type="button" data-pkg-name="VIP Gondol & Galeri Paketi" data-pkg-price="1290" class="venetian-pkg-btn p-3 rounded-2xl border-2 border-amber-300 bg-amber-400/15 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-100">VIP Gondol &amp; Galeri</span>
+            </div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺1.290</div>
+            <p class="text-[11px] text-amber-100/85 mt-1">Sınırsız anı galerisi + Yüzen dilek feneri.</p>
+          </button>
+
+          <button type="button" data-pkg-name="Sonsuz Arşiv Paketi" data-pkg-price="1790" class="venetian-pkg-btn p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition">
+            <div class="font-bold text-amber-100">Sonsuz Arşiv</div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺1.790</div>
+            <p class="text-[11px] text-amber-100/70 mt-1">Ömür boyu saklama + Özel saray adresi.</p>
+          </button>
+        </div>
+
+        <!-- Coupon Code Input -->
+        <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-300/20 space-y-2">
+          <label class="block text-amber-200 font-semibold">İndirim Kuponu (₺100 indirim için: <span class="text-amber-300">YENI100</span>)</label>
+          <div class="flex gap-2">
+            <input id="venetianCouponInput" type="text" placeholder="YENI100" class="flex-1 px-3.5 py-2 rounded-xl bg-black/55 border border-amber-300/25 text-amber-50 uppercase focus:outline-none focus:border-amber-300" />
+            <button id="applyVenetianCouponBtn" type="button" class="px-4 py-2 rounded-xl border border-amber-300/45 bg-amber-400/15 text-amber-100 font-semibold hover:bg-amber-400/25 transition">
+              Uygula
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-400/10 border border-amber-300/30">
+          <div>
+            <div id="selectedPkgSummaryName" class="font-semibold text-amber-100">VIP Gondol &amp; Galeri Paketi</div>
+            <div id="discountStatusLabel" class="text-[11px] text-emerald-300 hidden">YENI100 kuponu uygulandı (-₺100)</div>
+          </div>
+          <div id="step2TotalDisplay" class="font-cinzel text-xl font-bold text-amber-300">₺1.290</div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="backToStep1Btn" class="px-4 py-3 rounded-xl border border-white/15 text-slate-300 hover:bg-white/5">
+            Geri
+          </button>
+          <button type="button" id="goToStep3Btn" class="gold-foil-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+            Ödeme Adımına Geç
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Secure Card Payment & Activation -->
+      <div id="checkoutStep3" class="hidden p-6 space-y-4 text-xs">
+        <form id="step3CardPayForm" class="space-y-3">
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Sahibinin Adı Soyadı *</label>
+            <input type="text" required placeholder="SELİN DEMİR" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 uppercase focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Numarası *</label>
+            <input id="venetianCardNumInput" type="text" required maxlength="19" placeholder="5406 •••• •••• 7812" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-amber-200 mb-1">Son Kullanma (AA/YY) *</label>
+              <input type="text" required maxlength="5" placeholder="11/29" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+            <div>
+              <label class="block text-amber-200 mb-1">CVC Güvenlik Kodu *</label>
+              <input type="text" required maxlength="3" placeholder="619" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/45 border border-amber-300/25 flex items-center justify-between">
+            <span class="text-amber-100/80">Ödenecek Net Tutar:</span>
+            <span id="step3FinalPrice" class="font-cinzel text-xl font-bold text-amber-300">₺1.290</span>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="backToStep2Btn" class="px-4 py-3 rounded-xl border border-white/15 text-slate-300 hover:bg-white/5">
+              Geri
+            </button>
+            <button type="submit" class="gold-foil-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+              Ödemeyi Onayla &amp; Filigranı Kaldır
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div id="venetianLightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button id="closeVenetianLightbox" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="venetianLightboxImg" src="" alt="Anı Büyütme" class="max-w-full max-h-[76vh] rounded-2xl border border-amber-300/40 shadow-2xl" />
+    <p id="venetianLightboxCaption" class="font-cormorant italic text-xl text-amber-100 mt-3 text-center max-w-lg"></p>
+  </div>
+
+  <script>
+    // Application State
+    const palaceState = {
+      isPublished: false,
+      isLoggedIn: false,
+      userEmail: '',
+      selectedPackageName: 'VIP Gondol & Galeri Paketi',
+      selectedPackagePrice: 1290,
+      couponDiscount: 0,
+      isAudioPlaying: false,
+      bride: 'Selin',
+      groom: 'Alper',
+      monogram: 'S & A',
+      date: '2027-08-14',
+      time: '19:30',
+      venue: "Ca' Rezzonico Sarayı, Venedik / Boğaz Yalısı",
+      address: 'Kuruçeşme Mah. Muallim Naci Cad. No:64, Beşiktaş / İstanbul',
+      ibanHolder: 'Selin Demir & Alper Karahan',
+      ibanCode: 'TR72 0006 2000 8140 0006 9421 08',
+      story: 'Rialto Köprüsü’nde gün batımını izlerken başlayan hikâyemiz, Boğaz’ın sularında yankılanan ortak hayallerle büyüdü. Şimdi altın varaklı saray kapılarının ardında, ömür boyu sürecek yeni bölümümüze adım atıyoruz.',
+      pendingGalleryImage: null
+    };
+
+    // Embedded SVG Venetian Illustrations (Zero external broken links or Unicode symbols)
+    function createVenetianArtSVG(title, subtitle, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+          <defs>
+            <linearGradient id="palaceGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+            <radialGradient id="candleAura" cx="50%" cy="38%" r="55%">
+              <stop offset="0%" stop-color="#faecc8" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="600" height="720" fill="url(#palaceGrad)" />
+          <rect width="600" height="720" fill="url(#candleAura)" />
+          <path d="M120 620 V290 C120 175 195 115 300 115 C405 115 480 175 480 290 V620" fill="none" stroke="#d8b25c" stroke-opacity="0.45" stroke-width="2" />
+          <path d="M150 620 V300 C150 205 212 150 300 150 C388 150 450 205 450 300 V620" fill="none" stroke="#faecc8" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 6" />
+          <!-- Stylized Venetian Gondola & Moon Reflection -->
+          <circle cx="300" cy="270" r="56" fill="#faecc8" fill-opacity="0.16" stroke="#d8b25c" stroke-width="1.5" />
+          <path d="M185 455 Q300 505 415 455 Q375 485 300 485 Q225 485 185 455 Z" fill="#d8b25c" fill-opacity="0.35" stroke="#faecc8" stroke-width="1.5" />
+          <line x1="160" y1="510" x2="440" y2="510" stroke="#d8b25c" stroke-opacity="0.35" stroke-width="1.2" />
+          <line x1="210" y1="528" x2="390" y2="528" stroke="#d8b25c" stroke-opacity="0.22" stroke-width="1" />
+          <text x="300" y="595" text-anchor="middle" fill="#fbf6ec" font-family="Georgia, serif" font-size="34" font-style="italic">${title}</text>
+          <text x="300" y="635" text-anchor="middle" fill="#d8b25c" font-family="sans-serif" font-size="14" letter-spacing="4">${subtitle}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultPortraitData = createVenetianArtSVG('Selin & Alper', 'PALAZZO VENEZIANO • 2027', '#13274a', '#060d1c');
+
+    const galleryItems = [
+      {
+        src: createVenetianArtSVG('Rialto Gün Batımı', 'VENEDİK • 2024', '#162d54', '#071022'),
+        caption: 'Rialto Köprüsü’nde altın ışıklar altında ilk hatıramız'
+      },
+      {
+        src: createVenetianArtSVG('Büyük Kanal Gezisi', 'CANAL GRANDE • 2025', '#1b2c4d', '#080e1c'),
+        caption: 'Gondol fenerlerinin suya düşen yansımaları'
+      },
+      {
+        src: createVenetianArtSVG('Sonsuzluk Sözü', 'BOĞAZ YALISI • 2027', '#232042', '#090b18'),
+        caption: 'Saray balosuna uzanan en özel gecemiz'
+      }
+    ];
+
+    const wishLanternEntries = [
+      {
+        name: 'Nazlı & Mert',
+        status: 'Katılıyorum',
+        count: 2,
+        message: 'Venedik kanallarındaki mum ışıkları gibi ömür boyu sevgiyle parlayın!'
+      },
+      {
+        name: 'Derya & Onur',
+        status: 'Katılıyorum',
+        count: 2,
+        message: 'Bu masalsı saray gecesinde mutluluğunuza ortak olmak için sabırsızlanıyoruz.'
+      }
+    ];
+
+    // Toast Notification
+    function notifyToast(text) {
+      const stack = document.getElementById('toastStack');
+      const item = document.createElement('div');
+      item.className = 'px-4 py-2.5 rounded-full bg-[#0c1830]/95 border border-amber-300/55 text-amber-100 text-xs font-medium shadow-2xl transition-all duration-300 text-center';
+      item.textContent = text;
+      stack.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        setTimeout(() => item.remove(), 300);
+      }, 2800);
+    }
+
+    // Diagonal Draft Watermark Renderer
+    function updateWatermarkState() {
+      const layer = document.getElementById('watermarkLayer');
+      layer.innerHTML = '';
+      if (palaceState.isPublished) {
+        layer.classList.add('hidden');
+        return;
+      }
+      layer.classList.remove('hidden');
+      const phrase = 'ÖRNEKTİR • TASLAK ÖNİZLEME   ';
+      for (let i = 0; i < 15; i++) {
+        const line = document.createElement('div');
+        line.className = 'watermark-line';
+        line.textContent = phrase.repeat(10);
+        layer.appendChild(line);
+      }
+    }
+
+    // Block Right-Click in Draft Mode
+    document.addEventListener('contextmenu', (e) => {
+      if (!palaceState.isPublished) {
+        e.preventDefault();
+        notifyToast('Taslak önizleme modunda sağ tıklama korumalıdır. Yayınla ile filigranı kaldırabilirsiniz.');
+      }
+    });
+
+    // =========================================================
+    // WEB AUDIO API: VENETIAN HARPSICHORD / HARP CHORDS
+    // =========================================================
+    let venetianAudioCtx = null;
+    let harpLoopTimer = null;
+    const baroqueArpeggio = [
+      261.63, 329.63, 392.00, 523.25, // C major
+      293.66, 349.23, 440.00, 587.33, // D minor
+      246.94, 293.66, 392.00, 493.88, // G/B
+      261.63, 329.63, 392.00, 523.25
+    ];
+    let arpStep = 0;
+
+    function playVenetianOpeningChord() {
+      try {
+        if (!venetianAudioCtx) {
+          venetianAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (venetianAudioCtx.state === 'suspended') {
+          venetianAudioCtx.resume();
+        }
+        const now = venetianAudioCtx.currentTime;
+        const chordFreqs = [261.63, 329.63, 392.00, 493.88, 659.25];
+        chordFreqs.forEach((freq, idx) => {
+          const osc = venetianAudioCtx.createOscillator();
+          const gain = venetianAudioCtx.createGain();
+          osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 2.2);
+          osc.connect(gain);
+          gain.connect(venetianAudioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 2.3);
+        });
+      } catch (err) {}
+    }
+
+    function startVenetianAmbientMusic() {
+      if (palaceState.isAudioPlaying) return;
+      try {
+        if (!venetianAudioCtx) {
+          venetianAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (venetianAudioCtx.state === 'suspended') {
+          venetianAudioCtx.resume();
+        }
+        palaceState.isAudioPlaying = true;
+        updateAudioIndicator();
+
+        const playNote = () => {
+          if (!palaceState.isAudioPlaying || !venetianAudioCtx) return;
+          const now = venetianAudioCtx.currentTime;
+          const osc = venetianAudioCtx.createOscillator();
+          const gain = venetianAudioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(baroqueArpeggio[arpStep % baroqueArpeggio.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+          osc.connect(gain);
+          gain.connect(venetianAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.15);
+          arpStep++;
+        };
+
+        playNote();
+        harpLoopTimer = setInterval(playNote, 620);
+      } catch (err) {
+        palaceState.isAudioPlaying = true;
+        updateAudioIndicator();
+      }
+    }
+
+    function stopVenetianAmbientMusic() {
+      palaceState.isAudioPlaying = false;
+      if (harpLoopTimer) {
+        clearInterval(harpLoopTimer);
+        harpLoopTimer = null;
+      }
+      updateAudioIndicator();
+    }
+
+    function updateAudioIndicator() {
+      const dot = document.getElementById('audioPulseDot');
+      const label = document.getElementById('palaceAudioLabel');
+      if (palaceState.isAudioPlaying) {
+        dot.classList.remove('bg-amber-400/50');
+        dot.classList.add('bg-amber-300', 'animate-ping');
+        label.textContent = 'Müzik Açık';
+      } else {
+        dot.classList.remove('bg-amber-300', 'animate-ping');
+        dot.classList.add('bg-amber-400/50');
+        label.textContent = 'Saray Müziği';
+      }
+    }
+
+    // =========================================================
+    // HTML5 CANVAS: GRAND CANAL WATER RIPPLES & FLOATING LANTERNS
+    // =========================================================
+    const canalCanvas = document.getElementById('canalCandleCanvas');
+    const canalCtx = canalCanvas.getContext('2d');
+    const openingCanvas = document.getElementById('openingMirrorCanvas');
+    const openCtx = openingCanvas.getContext('2d');
+
+    let floatingLanterns = [];
+    let mirrorSparkles = [];
+
+    function resizeCanvases() {
+      canalCanvas.width = window.innerWidth;
+      canalCanvas.height = window.innerHeight;
+      openingCanvas.width = window.innerWidth;
+      openingCanvas.height = window.innerHeight;
+    }
+
+    function initCanvasElements() {
+      floatingLanterns = Array.from({ length: 24 }, () => ({
+        x: Math.random() * canalCanvas.width,
+        y: canalCanvas.height * (0.35 + Math.random() * 0.65),
+        r: Math.random() * 2.6 + 1.4,
+        vy: -Math.random() * 0.42 - 0.14,
+        swayPhase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.6 + 0.3
+      }));
+
+      mirrorSparkles = Array.from({ length: 36 }, () => ({
+        x: Math.random() * openingCanvas.width,
+        y: Math.random() * openingCanvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        vy: -Math.random() * 0.5 - 0.15,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function launchRisingWishLantern(guestLabel) {
+      for (let i = 0; i < 14; i++) {
+        floatingLanterns.push({
+          x: canalCanvas.width * (0.2 + Math.random() * 0.6),
+          y: canalCanvas.height * 0.88,
+          r: Math.random() * 3.5 + 2.2,
+          vy: -Math.random() * 1.1 - 0.55,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.95,
+          tag: i === 0 ? guestLabel : ''
+        });
+      }
+    }
+
+    let waveClock = 0;
+    function renderCanvases() {
+      waveClock += 0.024;
+      const w = canalCanvas.width;
+      const h = canalCanvas.height;
+
+      // 1. Background Canal Ripples & Floating Candle Lanterns
+      canalCtx.clearRect(0, 0, w, h);
+
+      // Night Canal Water Shimmer at Bottom 28%
+      const waterTop = h * 0.72;
+      const waterGrad = canalCtx.createLinearGradient(0, waterTop, 0, h);
+      waterGrad.addColorStop(0, 'rgba(8, 16, 32, 0)');
+      waterGrad.addColorStop(1, 'rgba(216, 178, 92, 0.08)');
+      canalCtx.fillStyle = waterGrad;
+      canalCtx.fillRect(0, waterTop, w, h - waterTop);
+
+      for (let row = 0; row < 12; row++) {
+        const yPos = waterTop + row * ((h - waterTop) / 12);
+        const shimmerWidth = 45 + Math.sin(waveClock + row * 0.9) * 28;
+        const xCenter = w * 0.5 + Math.cos(waveClock * 0.7 + row) * (w * 0.22);
+        canalCtx.beginPath();
+        canalCtx.moveTo(xCenter - shimmerWidth, yPos);
+        canalCtx.lineTo(xCenter + shimmerWidth, yPos);
+        canalCtx.strokeStyle = `rgba(250, 236, 200, ${0.06 + (row / 12) * 0.08})`;
+        canalCtx.lineWidth = 1.4;
+        canalCtx.stroke();
+      }
+
+      // Floating Golden Candle Lanterns
+      for (let i = floatingLanterns.length - 1; i >= 0; i--) {
+        const l = floatingLanterns[i];
+        l.y += l.vy;
+        l.swayPhase += 0.02;
+        l.x += Math.sin(l.swayPhase) * 0.35;
+
+        if (l.y < -25) {
+          if (floatingLanterns.length > 26) {
+            floatingLanterns.splice(i, 1);
+            continue;
+          }
+          l.y = h + 15;
+          l.x = Math.random() * w;
+        }
+
+        const halo = canalCtx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 5);
+        halo.addColorStop(0, `rgba(255, 240, 190, ${l.alpha})`);
+        halo.addColorStop(0.5, `rgba(216, 178, 92, ${l.alpha * 0.35})`);
+        halo.addColorStop(1, 'rgba(216, 178, 92, 0)');
+        canalCtx.fillStyle = halo;
+        canalCtx.beginPath();
+        canalCtx.arc(l.x, l.y, l.r * 5, 0, Math.PI * 2);
+        canalCtx.fill();
+
+        canalCtx.fillStyle = `rgba(255, 248, 220, ${l.alpha})`;
+        canalCtx.beginPath();
+        canalCtx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+        canalCtx.fill();
+
+        if (l.tag) {
+          canalCtx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+          canalCtx.fillStyle = 'rgba(250, 236, 200, 0.9)';
+          canalCtx.fillText(l.tag, l.x + 10, l.y + 4);
+        }
+      }
+
+      // 2. Opening Mirror Reflection Sparkles & Canal Waves (While Doors Visible)
+      const overlay = document.getElementById('palaceDoorsOverlay');
+      if (!overlay.classList.contains('hidden')) {
+        openCtx.clearRect(0, 0, w, h);
+
+        // Soft Golden Light Beam Behind Doors
+        const beam = openCtx.createRadialGradient(w * 0.5, h * 0.48, 10, w * 0.5, h * 0.48, Math.max(w, h) * 0.45);
+        beam.addColorStop(0, 'rgba(255, 238, 188, 0.22)');
+        beam.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        openCtx.fillStyle = beam;
+        openCtx.fillRect(0, 0, w, h);
+
+        // Canal water reflection lines along bottom edge of doors
+        for (let r = 0; r < 8; r++) {
+          const wy = h * 0.84 + r * 14;
+          const span = 70 + Math.sin(waveClock * 1.3 + r) * 35;
+          const cx = w * 0.5 + Math.sin(waveClock + r * 1.4) * 90;
+          openCtx.beginPath();
+          openCtx.moveTo(cx - span, wy);
+          openCtx.lineTo(cx + span, wy);
+          openCtx.strokeStyle = 'rgba(250, 236, 200, 0.16)';
+          openCtx.lineWidth = 1.5;
+          openCtx.stroke();
+        }
+
+        for (const s of mirrorSparkles) {
+          s.y += s.vy;
+          s.phase += 0.04;
+          if (s.y < -10) {
+            s.y = h + 10;
+            s.x = Math.random() * w;
+          }
+          const a = 0.3 + Math.sin(s.phase) * 0.35;
+          openCtx.beginPath();
+          openCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          openCtx.fillStyle = `rgba(255, 243, 204, ${Math.max(0.1, a)})`;
+          openCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(renderCanvases);
+    }
+
+    // =========================================================
+    // PALACE DOORS OPENING & REPLAY CONTROLS
+    // =========================================================
+    const palaceOverlay = document.getElementById('palaceDoorsOverlay');
+    const centerMedallion = document.getElementById('centerMedallionSeal');
+
+    function openVenetianPalaceDoors() {
+      playVenetianOpeningChord();
+      startVenetianAmbientMusic();
+
+      centerMedallion.style.opacity = '0';
+      centerMedallion.style.transform = 'scale(1.12)';
+      palaceOverlay.classList.add('doors-open');
+
+      setTimeout(() => {
+        palaceOverlay.style.opacity = '0';
+        palaceOverlay.style.transition = 'opacity 0.85s ease';
+        setTimeout(() => {
+          palaceOverlay.classList.add('hidden');
+        }, 850);
+      }, 1550);
+    }
+
+    function skipPalaceDoors() {
+      palaceOverlay.classList.add('hidden');
+      palaceOverlay.style.opacity = '0';
+    }
+
+    function replayPalaceDoors() {
+      palaceOverlay.classList.remove('hidden', 'doors-open');
+      palaceOverlay.style.opacity = '1';
+      centerMedallion.style.opacity = '1';
+      centerMedallion.style.transform = 'scale(1)';
+    }
+
+    document.getElementById('openPalaceDoorsBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openVenetianPalaceDoors();
+    });
+    document.getElementById('doorsGridContainer').addEventListener('click', openVenetianPalaceDoors);
+    document.getElementById('skipDoorsBtn').addEventListener('click', skipPalaceDoors);
+    document.getElementById('replayDoorsBtn').addEventListener('click', replayPalaceDoors);
+
+    document.getElementById('togglePalaceAudioBtn').addEventListener('click', () => {
+      if (palaceState.isAudioPlaying) {
+        stopVenetianAmbientMusic();
+        notifyToast('Saray müziği durduruldu.');
+      } else {
+        startVenetianAmbientMusic();
+        notifyToast('Venedik arp melodisi çalıyor.');
+      }
+    });
+
+    // =========================================================
+    // DATE FORMATTING, SYNC & LIVE COUNTDOWN
+    // =========================================================
+    function formatTurkishLongDate(iso) {
+      if (!iso) return '14 Ağustos 2027';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${months[(m || 1) - 1]} ${y}`;
+    }
+
+    function formatDotDate(iso) {
+      if (!iso) return '14.08.2027';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function slugifyTr(val) {
+      return val
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function syncInvitationContent() {
+      const coupleFull = `${palaceState.bride} & ${palaceState.groom}`;
+      const longDate = formatTurkishLongDate(palaceState.date);
+
+      document.getElementById('doorMonogramDisplay').textContent = palaceState.monogram;
+      document.getElementById('doorCoupleNamesSmall').textContent = coupleFull;
+      document.getElementById('doorDateBadge').textContent = formatDotDate(palaceState.date);
+
+      document.getElementById('heroCoupleNames').textContent = coupleFull;
+      document.getElementById('heroDateTimeDisplay').textContent = `${longDate} • ${palaceState.time}`;
+      document.getElementById('heroVenueDisplay').textContent = palaceState.venue;
+      document.getElementById('loveStoryNarrative').textContent = palaceState.story;
+
+      document.getElementById('venueNameHeading').textContent = palaceState.venue;
+      document.getElementById('venueAddressDisplay').textContent = palaceState.address;
+
+      const mapQuery = encodeURIComponent(`${palaceState.venue} ${palaceState.address}`);
+      document.getElementById('venueGoogleMapFrame').src = `https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('externalDirectionsLink').href = `https://maps.google.com/?q=${mapQuery}`;
+
+      document.getElementById('ibanHolderDisplay').textContent = palaceState.ibanHolder;
+      document.getElementById('ibanCodeDisplay').textContent = palaceState.ibanCode;
+
+      const slug = `${slugifyTr(palaceState.bride)}-${slugifyTr(palaceState.groom)}`;
+      document.getElementById('liveInvitationLink').textContent = `https://venediksarayi.vip/davet/${slug}`;
+    }
+
+    function tickCountdown() {
+      const targetMs = new Date(`${palaceState.date}T${palaceState.time || '19:30'}:00`).getTime();
+      const diff = Math.max(0, targetMs - Date.now());
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+
+    // =========================================================
+    // GALLERY, PHOTO UPLOAD & LIGHTBOX
+    // =========================================================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderVenetianGallery() {
+      const grid = document.getElementById('venetianGalleryGrid');
+      grid.innerHTML = '';
+      galleryItems.forEach((item) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group relative rounded-2xl overflow-hidden border border-amber-300/30 bg-black/40 text-left focus:outline-none';
+        card.innerHTML = `
+          <div class="aspect-[4/5] w-full overflow-hidden">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-3 bg-gradient-to-t from-black/80 to-black/30">
+            <p class="font-cormorant italic text-base text-amber-100 leading-snug line-clamp-2">${escapeHtml(item.caption)}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('venetianLightboxImg').src = item.src;
+          document.getElementById('venetianLightboxCaption').textContent = item.caption;
+          document.getElementById('venetianLightbox').classList.remove('hidden');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('galleryPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        palaceState.pendingGalleryImage = ev.target.result;
+        document.getElementById('guestPhotoNoteComposer').classList.remove('hidden');
+        document.getElementById('guestPhotoCaptionInput').focus();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('confirmAddGalleryPhotoBtn').addEventListener('click', () => {
+      if (!palaceState.pendingGalleryImage) return;
+      const note = document.getElementById('guestPhotoCaptionInput').value.trim() || 'Venedik Sarayı Gecesinden Özel Anı';
+      galleryItems.unshift({ src: palaceState.pendingGalleryImage, caption: note });
+      palaceState.pendingGalleryImage = null;
+      document.getElementById('guestPhotoCaptionInput').value = '';
+      document.getElementById('guestPhotoNoteComposer').classList.add('hidden');
+      renderVenetianGallery();
+      notifyToast('Anı fotoğrafınız ve notunuz galeriye eklendi!');
+    });
+
+    document.getElementById('closeVenetianLightbox').addEventListener('click', () => {
+      document.getElementById('venetianLightbox').classList.add('hidden');
+    });
+
+    // Portrait Photo Change (Hero & Drawer)
+    function handleCoverImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('heroCouplePortrait').src = ev.target.result;
+        notifyToast('Kapak portre fotoğrafı güncellendi.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('heroPortraitUpload').addEventListener('change', (e) => {
+      handleCoverImageFile(e.target.files && e.target.files[0]);
+    });
+    document.getElementById('drawerCoverUpload').addEventListener('change', (e) => {
+      handleCoverImageFile(e.target.files && e.target.files[0]);
+    });
+
+    // =========================================================
+    // RSVP & FLOATING CANDLE LANTERN WISHBOOK
+    // =========================================================
+    function renderWishLanternWall() {
+      const wall = document.getElementById('wishLanternWall');
+      wall.innerHTML = '';
+      wishLanternEntries.forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 rounded-2xl bg-black/35 border border-amber-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-cinzel font-bold text-sm text-amber-100">${escapeHtml(entry.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${entry.status === 'Katılıyorum' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${escapeHtml(entry.status)}${entry.status==='Tebrik notu'?'':' • '+entry.count+' Kişi'}
+              </span>
+            </div>
+            <p class="font-cormorant italic text-lg text-amber-100/90">${escapeHtml(entry.message)}</p>
+          </div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300/80 shrink-0">Dilek Feneri Yandı</span>
+        `;
+        wall.appendChild(row);
+      });
+    }
+
+    document.getElementById('venetianRsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestNameInput').value.trim();
+      const status = document.getElementById('rsvpStatusSelect').value;
+      const count = parseInt(document.getElementById('rsvpCountSelect').value, 10) || 1;
+      const message = document.getElementById('rsvpMessageTextarea').value.trim();
+      if (!name || !message) return;
+
+      wishLanternEntries.unshift({ name, status, count, message });
+      renderWishLanternWall();
+      launchRisingWishLantern(name);
+      e.target.reset();
+      notifyToast(`${name} adına kanalda yeni bir altın dilek feneri yükseldi!`);
+    });
+
+    // =========================================================
+    // IBAN CLIPBOARD & .ICS CALENDAR
+    // =========================================================
+    function copyToClipboard(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notifyToast(toastMsg);
+    }
+
+    document.getElementById('copyIbanButton').addEventListener('click', () => {
+      copyToClipboard(palaceState.ibanCode, 'IBAN numarası panoya kopyalandı!');
+      const lbl = document.getElementById('copyIbanBtnLabel');
+      lbl.textContent = 'Kopyalandı!';
+      setTimeout(() => { lbl.textContent = 'IBAN Kopyala'; }, 2200);
+    });
+
+    document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+      const link = document.getElementById('liveInvitationLink').textContent;
+      copyToClipboard(link, 'Canlı davetiye bağlantısı kopyalandı!');
+    });
+
+    document.getElementById('downloadIcsCalendarBtn').addEventListener('click', () => {
+      const dClean = palaceState.date.replace(/-/g, '');
+      const tClean = palaceState.time.replace(':', '') + '00';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//VenedikSarayiDavetiye//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${dClean}T${tClean}`,
+        `SUMMARY:${palaceState.bride} & ${palaceState.groom} Venedik Sarayı Düğün Galası`,
+        `LOCATION:${palaceState.venue} - ${palaceState.address}`,
+        `DESCRIPTION:${palaceState.story}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slugifyTr(palaceState.bride)}-${slugifyTr(palaceState.groom)}-venedik-dugun.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      notifyToast('Takvim hatırlatıcısı (.ics) oluşturuldu.');
+    });
+
+    // =========================================================
+    // CUSTOMIZER DRAWER CONTROLS
+    // =========================================================
+    const customizerBackdrop = document.getElementById('customizerBackdrop');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.remove('hidden');
+    });
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+    });
+    document.getElementById('saveCustomizerDoneBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+      notifyToast('Venedik Sarayı özelleştirmeleri kaydedildi.');
+    });
+
+    // 3 Palace Themes
+    document.querySelectorAll('.palace-theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.palace-theme-btn').forEach((b) => {
+          b.className = 'palace-theme-btn px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-300 font-semibold text-left flex items-center justify-between';
+        });
+        btn.className = 'palace-theme-btn px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-400/20 text-amber-100 font-semibold text-left flex items-center justify-between';
+
+        document.body.classList.remove('theme-emerald', 'theme-burgundy');
+        const chosen = btn.dataset.palaceTheme;
+        if (chosen !== 'navy') {
+          document.body.classList.add(`theme-${chosen}`);
+        }
+      });
+    });
+
+    // Live Customizer Inputs
+    const bindLiveInput = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        palaceState[key] = e.target.value;
+        syncInvitationContent();
+        tickCountdown();
+      });
+    };
+
+    bindLiveInput('editBrideInput', 'bride');
+    bindLiveInput('editGroomInput', 'groom');
+    bindLiveInput('editMonogramInput', 'monogram');
+    bindLiveInput('editDateInput', 'date');
+    bindLiveInput('editTimeInput', 'time');
+    bindLiveInput('editVenueInput', 'venue');
+    bindLiveInput('editAddressInput', 'address');
+    bindLiveInput('editIbanHolderInput', 'ibanHolder');
+    bindLiveInput('editIbanCodeInput', 'ibanCode');
+    bindLiveInput('editStoryInput', 'story');
+
+    // =========================================================
+    // 3-STEP COMMERCIAL CHECKOUT & PUBLISH MODAL ("Yayınla")
+    // =========================================================
+    const checkoutBackdrop = document.getElementById('publishCheckoutBackdrop');
+    const step1Box = document.getElementById('checkoutStep1');
+    const step2Box = document.getElementById('checkoutStep2');
+    const step3Box = document.getElementById('checkoutStep3');
+
+    function setCheckoutStep(stepNumber) {
+      step1Box.classList.toggle('hidden', stepNumber !== 1);
+      step2Box.classList.toggle('hidden', stepNumber !== 2);
+      step3Box.classList.toggle('hidden', stepNumber !== 3);
+
+      const pills = [
+        document.getElementById('pillStep1'),
+        document.getElementById('pillStep2'),
+        document.getElementById('pillStep3')
+      ];
+      pills.forEach((p, idx) => {
+        if (idx + 1 === stepNumber) {
+          p.className = 'py-1.5 text-center rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/40';
+        } else if (idx + 1 < stepNumber) {
+          p.className = 'py-1.5 text-center rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        } else {
+          p.className = 'py-1.5 text-center rounded-lg bg-white/5 text-slate-400 border border-white/10';
+        }
+      });
+
+      const titles = {
+        1: ['Adım 1 / 3 • Üye Girişi', 'Saray Davetiyesini Yayınla'],
+        2: ['Adım 2 / 3 • Paket & Kupon', 'Paket Seçimi ve İndirim Kuponu'],
+        3: ['Adım 3 / 3 • Kart Ödemesi', 'Güvenli Ödeme ve Aktivasyon']
+      };
+      document.getElementById('publishStepIndicator').textContent = titles[stepNumber][0];
+      document.getElementById('publishModalHeading').textContent = titles[stepNumber][1];
+    }
+
+    function refreshCheckoutPricing() {
+      const net = Math.max(0, palaceState.selectedPackagePrice - palaceState.couponDiscount);
+      const formatted = `₺${net.toLocaleString('tr-TR')}`;
+      document.getElementById('selectedPkgSummaryName').textContent = palaceState.selectedPackageName;
+      document.getElementById('step2TotalDisplay').textContent = formatted;
+      document.getElementById('step3FinalPrice').textContent = formatted;
+      document.getElementById('discountStatusLabel').classList.toggle('hidden', palaceState.couponDiscount === 0);
+    }
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      checkoutBackdrop.classList.remove('hidden');
+      setCheckoutStep(palaceState.isLoggedIn ? 2 : 1);
+      refreshCheckoutPricing();
+    });
+
+    document.getElementById('closePublishModalBtn').addEventListener('click', () => {
+      checkoutBackdrop.classList.add('hidden');
+    });
+
+    // Step 1 Login / Register Tabs
+    document.getElementById('tabLoginMode').addEventListener('click', () => {
+      document.getElementById('tabLoginMode').className = 'flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold';
+      document.getElementById('tabRegisterMode').className = 'flex-1 py-2 rounded-lg text-slate-300 hover:text-amber-100 font-semibold';
+      document.getElementById('registerNameField').classList.add('hidden');
+    });
+
+    document.getElementById('tabRegisterMode').addEventListener('click', () => {
+      document.getElementById('tabRegisterMode').className = 'flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold';
+      document.getElementById('tabLoginMode').className = 'flex-1 py-2 rounded-lg text-slate-300 hover:text-amber-100 font-semibold';
+      document.getElementById('registerNameField').classList.remove('hidden');
+    });
+
+    document.getElementById('step1AuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim();
+      if (!email) return;
+      palaceState.isLoggedIn = true;
+      palaceState.userEmail = email;
+      setCheckoutStep(2);
+      notifyToast('Hesabınıza giriş yapıldı. Paket seçebilirsiniz.');
+    });
+
+    // Step 2 Package Selection & Coupon
+    document.querySelectorAll('.venetian-pkg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.venetian-pkg-btn').forEach((b) => {
+          b.className = 'venetian-pkg-btn p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition';
+        });
+        btn.className = 'venetian-pkg-btn p-3 rounded-2xl border-2 border-amber-300 bg-amber-400/15 text-left transition';
+        palaceState.selectedPackageName = btn.dataset.pkgName;
+        palaceState.selectedPackagePrice = Number(btn.dataset.pkgPrice);
+        refreshCheckoutPricing();
+      });
+    });
+
+    document.getElementById('applyVenetianCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('venetianCouponInput').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        palaceState.couponDiscount = 100;
+        refreshCheckoutPricing();
+        notifyToast('YENI100 kuponu uygulandı: ₺100 indirim!');
+      } else {
+        palaceState.couponDiscount = 0;
+        refreshCheckoutPricing();
+        notifyToast('Geçersiz kupon kodu. Denemek için: YENI100');
+      }
+    });
+
+    document.getElementById('backToStep1Btn').addEventListener('click', () => setCheckoutStep(1));
+    document.getElementById('goToStep3Btn').addEventListener('click', () => setCheckoutStep(3));
+    document.getElementById('backToStep2Btn').addEventListener('click', () => setCheckoutStep(2));
+
+    // Step 3 Card Payment & Publish Activation
+    document.getElementById('venetianCardNumInput').addEventListener('input', (e) => {
+      const raw = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = raw.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('step3CardPayForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      palaceState.isPublished = true;
+      checkoutBackdrop.classList.add('hidden');
+      updateWatermarkState();
+      document.getElementById('studioHeaderBar').classList.add('hidden');
+      document.getElementById('publishedShareBar').classList.remove('hidden');
+      launchRisingWishLantern(`${palaceState.bride} & ${palaceState.groom}`);
+      notifyToast('Ödeme tamamlandı! "ÖRNEKTİR" filigranı kalıcı olarak kaldırıldı.');
+    });
+
+    document.getElementById('returnDraftModeBtn').addEventListener('click', () => {
+      palaceState.isPublished = false;
+      updateWatermarkState();
+      document.getElementById('publishedShareBar').classList.add('hidden');
+      document.getElementById('studioHeaderBar').classList.remove('hidden');
+      notifyToast('Taslak önizleme moduna dönüldü.');
+    });
+
+    // =========================================================
+    // BOOTSTRAP
+    // =========================================================
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      initCanvasElements();
+      renderCanvases();
+      updateWatermarkState();
+      document.getElementById('heroCouplePortrait').src = defaultPortraitData;
+      syncInvitationContent();
+      renderVenetianGallery();
+      renderWishLanternWall();
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=3"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerBackdrop", "openBtn": "openCustomizerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-palace-theme", "files": {"cover": "drawerCoverUpload"}, "rsvp": {"form": "venetianRsvpForm", "name": "rsvpGuestNameInput", "status": "rsvpStatusSelect", "count": "rsvpCountSelect", "note": "rsvpMessageTextarea", "wall": "wishLanternWall"}, "stateWishes": {"arr": "wishLanternEntries", "render": "renderWishLanternWall"}, "hide": ["studioHeaderBar", "publishedShareBar", "watermarkLayer", "publishCheckoutBackdrop", "customizerBackdrop", "openCustomizerBtn", "openPublishModalBtn"], "titleIds": ["editBrideInput", "editGroomInput"], "metaIds": ["editDateInput", "editVenueInput"], "id": "venedik-sarayi"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipDoorsBtn');if(b)b.click();},400)})})();window.DAVET_HOOKS={gallery:{max:8,get:function(){return galleryItems.map(function(g){return{src:g.src,caption:g.caption}})},set:function(a){galleryItems.splice(0,galleryItems.length);a.forEach(function(x){galleryItems.push({src:x.src,caption:x.caption})});renderVenetianGallery();}},wishes:function(w){wishLanternEntries.splice(0,wishLanternEntries.length);w.forEach(function(x){wishLanternEntries.push({name:x.name,status:'Tebrik notu',count:'',message:x.wish})});renderWishLanternWall();},view:function(){palaceState.isPublished=true;updateWatermarkState();}};</script>
+<script src="../davet-core.js?v=34"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

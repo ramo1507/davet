@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zümrüt Kış Bahçesi & Kristal Cam Sera — Dijital Davetiye Stüdyosu | linkdavet.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F8F6F0;
+      --bg-surface: rgba(255, 253, 249, 0.90);
+      --primary-deep: #14281D;
+      --sage-accent: #5C7463;
+      --gold-antique: #C5A059;
+      --gold-light: #E8D5A7;
+      --gold-dark: #8C6D2E;
+      --text-main: #14281D;
+      --text-muted: #4C5E53;
+      --border-botanical: rgba(197, 160, 89, 0.44);
+    }
+
+    /* Theme 2: Şampanya Orkide */
+    body.theme-champagne {
+      --bg-canvas: #FAF5EE;
+      --bg-surface: rgba(255, 252, 247, 0.92);
+      --primary-deep: #3A2C22;
+      --sage-accent: #8C735B;
+      --gold-antique: #C69C53;
+      --gold-light: #F2E2C4;
+      --gold-dark: #8A6526;
+      --text-main: #3A2C22;
+      --text-muted: #6B5847;
+      --border-botanical: rgba(198, 156, 83, 0.46);
+    }
+
+    /* Theme 3: Gece Botanik */
+    body.theme-nighthouse {
+      --bg-canvas: #0B1712;
+      --bg-surface: rgba(16, 33, 26, 0.88);
+      --primary-deep: #F6F1E6;
+      --sage-accent: #8AA896;
+      --gold-antique: #D4AF63;
+      --gold-light: #F7E6BE;
+      --gold-dark: #9B7932;
+      --text-main: #F6F1E6;
+      --text-muted: #B8C9BF;
+      --border-botanical: rgba(212, 175, 99, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Diagonal Repeating Draft Watermark Overlay */
+    .watermark-shield {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      pointer-events: none;
+      z-index: 46;
+      transform: rotate(-25deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.14;
+      user-select: none;
+    }
+
+    .watermark-line {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: var(--gold-dark);
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    body.theme-nighthouse .watermark-line {
+      color: #F7E6BE;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    /* =========================================================
+       3D DOUBLE-HINGED GLASSHOUSE DOOR STAGE (REAL <img> LEAVES)
+    ========================================================== */
+    .glasshouse-stage {
+      perspective: 1800px;
+      transform-style: preserve-3d;
+    }
+
+    .doors-flex-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      transform-style: preserve-3d;
+    }
+
+    .left-door-leaf {
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-right: 1px solid rgba(197, 160, 89, 0.65);
+      box-shadow: inset -10px 0 26px rgba(20, 40, 29, 0.35);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.6s ease;
+    }
+
+    .right-door-leaf {
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      transform-origin: right center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      border-left: 1px solid rgba(197, 160, 89, 0.65);
+      box-shadow: inset 10px 0 26px rgba(20, 40, 29, 0.35);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.6s ease;
+    }
+
+    .glasshouse-stage.doors-opened .left-door-leaf {
+      transform: rotateY(-112deg);
+      box-shadow: 28px 0 65px rgba(10, 22, 15, 0.85);
+    }
+
+    .glasshouse-stage.doors-opened .right-door-leaf {
+      transform: rotateY(112deg);
+      box-shadow: -28px 0 65px rgba(10, 22, 15, 0.85);
+    }
+
+    .door-glass-glare {
+      background: linear-gradient(125deg, rgba(255, 253, 248, 0.22) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(20, 40, 29, 0.16) 100%);
+      transition: opacity 1.1s ease;
+    }
+
+    .glasshouse-stage.doors-opened .door-glass-glare {
+      opacity: 0;
+    }
+
+    /* Botanical Glass & Brass Cards */
+    .botanical-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-botanical);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(20, 40, 29, 0.08);
+    }
+
+    body.theme-nighthouse .botanical-card {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .antique-gold-btn {
+      background: linear-gradient(135deg, #E8D5A7 0%, #C5A059 52%, #9C7A36 100%);
+      color: #14281D;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(197, 160, 89, 0.36);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .antique-gold-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(197, 160, 89, 0.48);
+    }
+
+    .antique-gold-btn:active {
+      transform: translateY(0);
+    }
+
+    @keyframes luminousGoldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.55), 0 12px 30px rgba(20, 40, 29, 0.35); }
+      50% { box-shadow: 0 0 0 11px rgba(197, 160, 89, 0), 0 16px 36px rgba(20, 40, 29, 0.45); }
+    }
+
+    .pulse-gold-cta {
+      animation: luminousGoldPulse 2.5s infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(20, 40, 29, 0.06);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 89, 0.48);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-300/30">
+
+  <!-- Background Sunlight Dust & White Orchid Petals Canvas -->
+  <canvas id="botanicalAmbientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Diagonal Repeating Draft Watermark ("ÖRNEKTİR • TASLAK ÖNİZLEME") -->
+  <div id="watermarkShield" class="watermark-shield" aria-hidden="true"></div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- =========================================================
+       TOP STUDIO BAR (Draft Mode — ZERO HTML Download Buttons)
+  ========================================================== -->
+  <header id="studioFloatingHeader" class="sticky top-0 z-40 border-b border-[#C5A059]/30 bg-[#F8F6F0]/92 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full border border-[#C5A059]/65 bg-[#14281D] flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#E8D5A7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21V11m0 0C12 6.5 16.5 4 20 4c0 4.5-2.5 7-8 7zm0 0C12 7.5 8 5 4 5c0 4 2.5 6 8 6z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="truncate flex items-center gap-2">
+          <span class="font-serif-luxury text-base sm:text-lg font-bold tracking-wide text-[#14281D]">linkdavet.com</span>
+          <span class="hidden md:inline-block text-xs font-medium text-[#5C7463]">• Zümrüt Kış Bahçesi</span>
+        </div>
+      </div>
+
+      <!-- Studio Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="studioStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#C5A059]/18 text-[#8C6D2E] border border-[#C5A059]/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C5A059] animate-pulse"></span>
+          TASLAK ÖNİZLEME
+        </span>
+
+        <!-- Ambient Crystal Harp Toggle -->
+        <button id="audioMuteToggleBtn" type="button" title="Kristal Melodi Aç / Kapat" class="p-2 rounded-full border border-[#C5A059]/45 bg-white/85 text-[#14281D] hover:bg-[#C5A059]/15 transition">
+          <svg id="soundOnSvg" class="hidden w-4 h-4 text-[#8C6D2E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="soundOffSvg" class="w-4 h-4 text-[#5C7463]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button id="openCustomizerBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#14281D]/25 bg-white/90 text-[#14281D] hover:bg-[#14281D] hover:text-[#F8F6F0] transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Özelleştir</span>
+        </button>
+
+        <button id="openPublishModalBtn" type="button" class="antique-gold-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          <span>Yayınla</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Published Live Share Link Bar (Appears after checkout payment) -->
+  <div id="publishedLiveUrlBar" class="hidden sticky top-0 z-40 border-b border-emerald-500/35 bg-[#14281D] text-[#F8F6F0] backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          YAYINDA • CANLI
+        </span>
+        <span class="hidden sm:inline text-stone-300">Canlı Davetiye Linki:</span>
+        <code id="livePublicUrlCode" class="px-2.5 py-0.5 rounded bg-black/35 text-[#E8D5A7] text-[11px] border border-[#C5A059]/35">https://linkdavet.com/derya-ve-kerem</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLivePublicUrlBtn" type="button" class="antique-gold-btn px-3.5 py-1 rounded-full text-xs">
+          Linki Kopyala
+        </button>
+        <button id="returnToDraftPreviewBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-white/25 text-stone-200 hover:bg-white/10 transition">
+          Taslağa Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. 3D DOUBLE-HINGED GLASSHOUSE DOOR OPENING ("DAVETİ AÇ")
+  ========================================================== -->
+  <section id="glasshouseDoorStage" class="glasshouse-stage fixed inset-0 z-30 overflow-hidden bg-[#14281D]">
+    <!-- Opening Sunlight Dust & Orchid Petals Canvas -->
+    <canvas id="doorOpeningCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Top-Right Skip Button -->
+    <button id="skipGlassDoorBtn" type="button" class="fixed top-16 right-4 sm:right-6 z-40 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-[#E8D5A7]/60 bg-[#14281D]/75 text-[#F8F6F0] hover:bg-[#14281D] transition backdrop-blur-md">
+      GEÇ
+    </button>
+
+    <!-- Left & Right Clipped 3D Door Leaves using Real <img> Elements -->
+    <div id="glassDoorsClickSurface" class="doors-flex-container cursor-pointer" title="Kristal Sera Kapısını Açmak İçin Tıklayın">
+      <!-- LEFT DOOR LEAF -->
+      <div class="left-door-leaf">
+        <img
+          id="leftDoorCoverImg"
+          src="GEM_PHOTO_64EEC8A2-474F-4F32-AC07-B72766D18656_L0_001_recent_photo_92371EB2-B232-4480-ACE8-B559C849CB6C.jpg"
+          alt="Zümrüt Kış Bahçesi Sol Cam Kapı"
+          style="width: 200%; max-width: none; height: 100%; object-fit: cover; object-position: center; display: block;"
+        />
+        <div class="door-glass-glare absolute inset-0 pointer-events-none"></div>
+      </div>
+
+      <!-- RIGHT DOOR LEAF -->
+      <div class="right-door-leaf">
+        <img
+          id="rightDoorCoverImg"
+          src="GEM_PHOTO_64EEC8A2-474F-4F32-AC07-B72766D18656_L0_001_recent_photo_92371EB2-B232-4480-ACE8-B559C849CB6C.jpg"
+          alt="Zümrüt Kış Bahçesi Sağ Cam Kapı"
+          style="width: 200%; max-width: none; height: 100%; object-fit: cover; object-position: center; margin-left: -100%; display: block;"
+        />
+        <div class="door-glass-glare absolute inset-0 pointer-events-none"></div>
+      </div>
+    </div>
+
+    <!-- Centered Translucent Frosted-Ivory Botanical Seal Badge over Seam -->
+    <div id="centerCrystalPlaque" class="absolute inset-0 z-30 pointer-events-none flex items-center justify-center px-4 transition-all duration-700">
+      <div class="max-w-md w-full rounded-[32px] p-7 sm:p-9 text-center bg-[#F8F6F0]/86 border-2 border-[#C5A059] backdrop-blur-xl shadow-[0_28px_80px_rgba(10,24,16,0.65)] relative overflow-hidden">
+        <!-- Inner Gold Foil Hairline -->
+        <div class="absolute inset-2.5 rounded-[24px] border border-[#C5A059]/45 pointer-events-none"></div>
+
+        <!-- Botanical Leaf & Monogram Emblem -->
+        <div class="mx-auto px-3.5 py-1 rounded-full bg-[#14281D] text-[#E8D5A7] border border-[#C5A059] inline-flex items-center gap-2 mb-3 shadow-md">
+          <svg class="w-3.5 h-3.5 text-[#C5A059]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21V11m0 0C12 6.5 16.5 4 20 4c0 4.5-2.5 7-8 7zm0 0C12 7.5 8 5 4 5c0 4 2.5 6 8 6z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="doorMonogramText" class="font-serif-luxury text-sm font-bold tracking-widest">D &amp; K</span>
+        </div>
+
+        <p class="uppercase tracking-[0.25em] text-[10px] sm:text-[11px] font-bold text-[#5C7463] mb-1.5">
+          KRİSTAL CAM SERA DAVETİYESİ
+        </p>
+
+        <h1 id="doorCoupleHeading" class="font-serif-luxury text-4xl sm:text-5xl font-bold text-[#14281D] tracking-wide leading-tight">
+          Derya &amp; Kerem
+        </h1>
+
+        <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059] to-transparent mx-auto my-3"></div>
+
+        <p id="doorDateSubtitle" class="font-serif-luxury italic text-xl text-[#8C6D2E] font-semibold mb-6">
+          18 Eylül 2027
+        </p>
+
+        <button id="openInvitationDoorsBtn" type="button" class="pointer-events-auto pulse-gold-cta antique-gold-btn px-8 py-3.5 rounded-full border border-[#14281D]/20 text-xs sm:text-sm tracking-[0.2em] uppercase inline-flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="7.5" cy="15.5" r="4.5" />
+            <path d="M10.8 12.2L20 3m0 0h-4m4 0v4m-3 0l2 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>DAVETİ AÇ</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Bottom-Right Replay Button ("Kapıyı Tekrar İzle") -->
+  <div class="fixed bottom-4 right-4 z-30">
+    <button id="replayGlassDoorBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold botanical-card hover:border-[#C5A059] transition flex items-center gap-1.5 shadow-lg">
+      <svg class="w-3.5 h-3.5 text-[#C5A059]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Kapıyı Tekrar İzle</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN SUNLIT BOTANICAL WEDDING INVITATION
+  ========================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- 1. BOTANICAL HERO SECTION (Softly Framed Behind Arched Ivory Glasshouse Card) -->
+    <section class="relative rounded-3xl overflow-hidden border border-[#C5A059]/45 shadow-2xl">
+      <!-- Softly Framed Exact Cover Image Backdrop -->
+      <img
+        id="heroBackdropCoverImg"
+        src="GEM_PHOTO_64EEC8A2-474F-4F32-AC07-B72766D18656_L0_001_recent_photo_92371EB2-B232-4480-ACE8-B559C849CB6C.jpg"
+        alt="Kristal Cam Sera Arka Plan"
+        class="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#F8F6F0]/80 via-[#F8F6F0]/90 to-[#F8F6F0]/95 pointer-events-none"></div>
+
+      <!-- Arched Ivory Glasshouse Inner Card -->
+      <div class="relative z-10 p-6 sm:p-10">
+        <div class="botanical-card rounded-t-[48px] rounded-b-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <!-- Arched Couple Portrait Upload Frame -->
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div class="relative w-56 h-72 sm:w-64 sm:h-80 rounded-t-[140px] rounded-b-2xl p-2 bg-gradient-to-b from-[#E8D5A7] via-[#C5A059] to-[#8C6D2E] shadow-xl">
+                <div class="w-full h-full rounded-t-[132px] rounded-b-xl overflow-hidden bg-[#14281D] relative">
+                  <img id="heroCouplePortrait" alt="Derya & Kerem Portresi" class="w-full h-full object-cover" />
+                  <label class="cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#14281D]/85 hover:bg-[#14281D] border border-[#E8D5A7]/55 text-[11px] font-medium text-[#F8F6F0] backdrop-blur-md whitespace-nowrap transition">
+                    Çift Fotoğrafı Yükle
+                    <input id="heroPortraitInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Wedding Verse, Date/Venue & .ics Button -->
+            <div class="md:col-span-7 text-center md:text-left space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#C5A059]/45 bg-[#C5A059]/14 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8C6D2E]">
+                <svg class="w-3.5 h-3.5 text-[#C5A059]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21V11m0 0C12 6.5 16.5 4 20 4c0 4.5-2.5 7-8 7zm0 0C12 7.5 8 5 4 5c0 4 2.5 6 8 6z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Zümrüt Kış Bahçesi Düğün Daveti</span>
+              </div>
+
+              <h2 id="heroCoupleNames" class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide leading-tight text-[#14281D]">
+                Derya &amp; Kerem
+              </h2>
+
+              <p id="heroPoeticSubtitle" class="font-serif-luxury italic text-xl sm:text-2xl text-[#14281D]/90 leading-relaxed">
+                “Sabah güneşinin kristal camlardan süzüldüğü, beyaz orkidelerin ve okaliptüs yapraklarının şahitlik ettiği bu masalsı günde hayatımızı birleştiriyoruz. Mutluluğumuzu paylaşmanızdan onur duyarız.”
+              </p>
+
+              <div class="pt-1 flex flex-col sm:flex-row items-center md:items-start gap-2.5 text-xs sm:text-sm text-[#14281D]">
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#C5A059]/35 bg-[#C5A059]/12">
+                  <svg class="w-4 h-4 text-[#C5A059] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span id="heroDateTimeLabel" class="font-semibold">18 Eylül 2027 • 18:00</span>
+                </div>
+
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#C5A059]/35 bg-[#C5A059]/12">
+                  <svg class="w-4 h-4 text-[#C5A059] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span id="heroVenueLabel" class="font-semibold">Camlı Köşk Botanik Sera, Emirgan</span>
+                </div>
+              </div>
+
+              <div class="pt-2 flex justify-center md:justify-start">
+                <button id="downloadCalendarIcsBtn" type="button" class="antique-gold-btn px-5 py-2.5 rounded-full text-xs inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+                  </svg>
+                  <span>Takvime Ekle (.ics)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE COUNTDOWN TIMER -->
+    <section class="botanical-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.26em] text-[11px] font-semibold text-[#C5A059] mb-1">Büyük Güne Kalan Süre</p>
+      <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold mb-6">Kristal Serada Buluşmamıza</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C5A059]/45 bg-gradient-to-b from-[#C5A059]/14 to-transparent">
+          <div id="cdDays" class="font-serif-luxury text-3xl sm:text-5xl font-bold text-[#C5A059] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Gün</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C5A059]/45 bg-gradient-to-b from-[#C5A059]/14 to-transparent">
+          <div id="cdHours" class="font-serif-luxury text-3xl sm:text-5xl font-bold text-[#C5A059] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Saat</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C5A059]/45 bg-gradient-to-b from-[#C5A059]/14 to-transparent">
+          <div id="cdMinutes" class="font-serif-luxury text-3xl sm:text-5xl font-bold text-[#C5A059] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Dakika</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border-2 border-[#C5A059]/45 bg-gradient-to-b from-[#C5A059]/14 to-transparent">
+          <div id="cdSeconds" class="font-serif-luxury text-3xl sm:text-5xl font-bold text-[#C5A059] tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-75 mt-1 font-semibold">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOTANİK HİKÂYEMİZ & ANI GALERİSİ (3 Milestone Photo Cards + Upload + Lightbox) -->
+    <section class="botanical-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#C5A059]/25 pb-4">
+        <div>
+          <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#C5A059]">Üç Dönüm Noktası &amp; Albüm</p>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold">Botanik Hikâyemiz &amp; Anı Galerisi</h2>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[#C5A059]/55 bg-[#C5A059]/15 hover:bg-[#C5A059]/25 transition self-start sm:self-auto">
+          <svg class="w-4 h-4 text-[#C5A059]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Anı Fotoğrafı Ekle</span>
+          <input id="galleryPhotoFileInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <p id="loveStoryParagraph" class="font-serif-luxury text-xl sm:text-2xl opacity-90 leading-relaxed">
+        Emirgan Korusu’nda yağmurlu bir bahar sabahı aynı sera kubbesinin altına sığındığımız o gün başlayan sohbetimiz, yıllar içinde kök salan ömürlük bir sevgiye dönüştü. Şimdi beyaz orkidelerle bezeli bu cam bahçede sonsuzluğa “Evet” diyoruz.
+      </p>
+
+      <!-- Caption Input Bar for Uploaded Photo -->
+      <div id="galleryCaptionComposer" class="hidden p-4 rounded-2xl border border-[#C5A059]/45 bg-[#C5A059]/10 flex flex-col sm:flex-row gap-3 items-center">
+        <input id="newPhotoCaptionInput" type="text" placeholder="Bu anı fotoğrafı için kısa bir not yazın..." class="flex-1 w-full px-3.5 py-2 rounded-xl bg-white/95 text-[#14281D] border border-[#C5A059]/40 text-xs focus:outline-none focus:border-[#14281D]" />
+        <button id="confirmAddPhotoBtn" type="button" class="antique-gold-btn px-5 py-2 rounded-xl text-xs shrink-0 w-full sm:w-auto">
+          Galeriye Ekle
+        </button>
+      </div>
+
+      <!-- 3 Milestone Cards Grid -->
+      <div id="botanicalGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4. DÜĞÜN PROGRAMI & MEKÂN HARİTASI -->
+    <section class="botanical-card rounded-3xl p-6 sm:p-8 space-y-8">
+      <div>
+        <div class="text-center mb-6">
+          <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#C5A059]">Akşamın Akışı</p>
+          <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold">Düğün Programı</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl p-5 border border-[#C5A059]/35 bg-[#C5A059]/8 text-center space-y-2">
+            <div class="text-xs font-bold tracking-widest text-[#C5A059]">18:00</div>
+            <h3 class="font-serif-luxury text-xl font-bold leading-snug">Kış Bahçesi Karşılama</h3>
+            <p class="text-xs opacity-80 leading-relaxed">Sera avlusunda canlı yaylı müzik ve botanik kokteyl.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 border border-[#C5A059]/35 bg-[#C5A059]/8 text-center space-y-2">
+            <div class="text-xs font-bold tracking-widest text-[#C5A059]">19:30</div>
+            <h3 class="font-serif-luxury text-xl font-bold leading-snug">Nikâh Töreni</h3>
+            <p class="text-xs opacity-80 leading-relaxed">Beyaz orkide kemeri altında ömür boyu “Evet”.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 border border-[#C5A059]/35 bg-[#C5A059]/8 text-center space-y-2">
+            <div class="text-xs font-bold tracking-widest text-[#C5A059]">20:30</div>
+            <h3 class="font-serif-luxury text-xl font-bold leading-snug">İlk Dans &amp; Gala Yemeği</h3>
+            <p class="text-xs opacity-80 leading-relaxed">Kristal kubbe altında ilk dans ve akşam yemeği.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 border border-[#C5A059]/35 bg-[#C5A059]/8 text-center space-y-2">
+            <div class="text-xs font-bold tracking-widest text-[#C5A059]">23:00</div>
+            <h3 class="font-serif-luxury text-xl font-bold leading-snug">Gece Yarısı Kutlaması</h3>
+            <p class="text-xs opacity-80 leading-relaxed">Yıldızların altında pasta kesimi ve eğlence.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location & Google Maps -->
+      <div class="pt-4 border-t border-[#C5A059]/25 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#C5A059]">Mekân &amp; Ulaşım</p>
+            <h3 id="venueHeadingText" class="font-serif-luxury text-3xl font-bold">Camlı Köşk Botanik Sera, Emirgan — İstanbul</h3>
+            <p id="venueAddressText" class="text-sm opacity-80 mt-1">Emirgan Korusu İçi, Reşitpaşa Mah. Emirgan / Sarıyer — İstanbul</p>
+          </div>
+
+          <a id="googleMapsRouteBtn" href="https://maps.google.com/?q=Emirgan+Korusu+Sariyer+Istanbul" target="_blank" rel="noopener noreferrer" class="antique-gold-btn px-5 py-2.5 rounded-full text-xs inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-auto">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+            <span>Yol Tarifi Al</span>
+          </a>
+        </div>
+
+        <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#C5A059]/35 bg-[#14281D]/10">
+          <iframe
+            id="venueGoogleMapIframe"
+            title="Düğün Mekânı Haritası"
+            src="https://maps.google.com/maps?q=Emirgan%20Korusu%20Sariyer%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HEDİYE & TAKI (IBAN) KARTI -->
+    <section class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#14281D] via-[#1B3527] to-[#0F1F16] text-[#F8F6F0] border border-[#C5A059]/50 shadow-2xl relative overflow-hidden">
+      <div class="space-y-1.5 relative z-10">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#E8D5A7]">
+          <svg class="w-4 h-4 text-[#C5A059]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" />
+            <path d="M2 10h20" />
+          </svg>
+          <span>Hediye &amp; Takı Kesesi</span>
+        </div>
+        <h2 class="font-serif-luxury text-3xl font-bold text-[#F8F6F0]">Botanik Takı &amp; Tebrik Hesabı</h2>
+        <p class="text-xs sm:text-sm text-[#E8D5A7]/80">Varlığınız en değerli armağanımızdır; arzu eden sevdiklerimiz için hesap bilgilerimiz:</p>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-black/30 border border-[#C5A059]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="ibanRecipientText" class="font-semibold text-[#E8D5A7]">Derya Aydın &amp; Kerem Soylu</span>
+            <span class="text-[#C5A059]/60">•</span>
+            <span id="ibanBankNameText" class="text-[#F8F6F0]/80 font-medium">Yapı Kredi • Özel Bankacılık</span>
+          </div>
+          <div id="ibanNumberText" class="font-mono text-sm sm:text-base font-bold tracking-wider text-white select-all">
+            TR52 0006 7010 0000 0084 9127 04
+          </div>
+        </div>
+
+        <button id="copyIbanButton" type="button" class="antique-gold-btn px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyIbanLabel">IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. LCV & DİLEK DEFTERİ -->
+    <section class="botanical-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div>
+        <p class="uppercase tracking-[0.25em] text-[11px] font-semibold text-[#C5A059]">Katılım Bildirimi &amp; Anı Defteri</p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold">LCV &amp; Dilek Defteri</h2>
+        <p class="text-xs sm:text-sm opacity-80 mt-1">Katılım durumunuzu ve içten dileklerinizi gönderdiğinizde ekranımızda beyaz orkide yaprakları süzülür.</p>
+      </div>
+
+      <form id="botanicalRsvpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpGuestName" type="text" required placeholder="Örn: Selin & Burak Yılmaz" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 text-[#14281D] border border-[#C5A059]/40 text-sm placeholder:text-[#5C7463]/60 focus:outline-none focus:border-[#14281D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Katılım Durumu</label>
+            <select id="rsvpAttendance" class="w-full px-3 py-2.5 rounded-xl bg-white/95 text-[#14281D] border border-[#C5A059]/40 text-sm focus:outline-none focus:border-[#14281D]">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Kişi Sayısı</label>
+            <select id="rsvpGuestCount" class="w-full px-3 py-2.5 rounded-xl bg-white/95 text-[#14281D] border border-[#C5A059]/40 text-sm focus:outline-none focus:border-[#14281D]">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold mb-1">İçten Dilek Mesajınız *</label>
+          <textarea id="rsvpWishMessage" rows="2" required placeholder="Kristal sera gibi ışıl ışıl, ömür boyu mutluluklar dileriz..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 text-[#14281D] border border-[#C5A059]/40 text-sm placeholder:text-[#5C7463]/60 focus:outline-none focus:border-[#14281D]"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="antique-gold-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21V11m0 0C12 6.5 16.5 4 20 4c0 4.5-2.5 7-8 7zm0 0C12 7.5 8 5 4 5c0 4 2.5 6 8 6z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>LCV Gönder &amp; Dilek Bırak</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Wishbook Entries -->
+      <div id="botanicalWishbookWall" class="space-y-3 pt-3 border-t border-[#C5A059]/25"></div>
+    </section>
+
+    <footer class="text-center text-xs opacity-70 pt-2">
+      <span>linkdavet.com • Zümrüt Kış Bahçesi &amp; Kristal Cam Sera Koleksiyonu</span>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OVER STUDIO CUSTOMIZER DRAWER ("+ Özelleştir")
+  ========================================================== -->
+  <div id="customizerDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-[#F8F6F0] text-[#14281D] border-l border-[#C5A059]/50 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-[#C5A059]/30 bg-[#14281D] text-[#F8F6F0] flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-luxury text-xl font-bold">Davetiye Özelleştirme Stüdyosu</h3>
+          <p class="text-[11px] text-[#E8D5A7]">Değişiklikler kristal kapıya ve davetiyeye anında yansır</p>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#F8F6F0]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- 3 Botanical Theme Palettes -->
+        <div>
+          <label class="block font-bold text-[#14281D] mb-2">Botanik Renk Teması</label>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-botanical-theme="emerald" class="botanical-theme-btn px-3.5 py-2.5 rounded-xl border-2 border-[#14281D] bg-[#14281D]/10 text-[#14281D] font-bold text-left flex items-center justify-between">
+              <span>Zümrüt Sera (Varsayılan)</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#14281D] border border-[#C5A059]"></span>
+            </button>
+            <button type="button" data-botanical-theme="champagne" class="botanical-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C5A059]/40 bg-white text-[#3A2C22] font-semibold text-left flex items-center justify-between">
+              <span>Şampanya Orkide</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#E8D5A7] border border-[#8C735B]"></span>
+            </button>
+            <button type="button" data-botanical-theme="nighthouse" class="botanical-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C5A059]/40 bg-white text-[#14281D] font-semibold text-left flex items-center justify-between">
+              <span>Gece Botanik</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#0B1712] border border-[#D4AF63]"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Gelin Adı</label>
+            <input id="custBrideInput" type="text" value="Derya" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Damat Adı</label>
+            <input id="custGroomInput" type="text" value="Kerem" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold mb-1">Monogram</label>
+            <input id="custMonogramInput" type="text" value="D & K" maxlength="10" class="w-full px-2.5 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Düğün Tarihi</label>
+            <input id="custDateInput" type="date" value="2027-09-18" class="w-full px-2 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Saat</label>
+            <input id="custTimeInput" type="time" value="18:00" class="w-full px-2 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Çift Portre Fotoğrafı Yükle</label>
+          <input id="drawerPortraitInput" type="file" accept="image/*" class="w-full text-[#14281D] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#14281D] file:text-[#F8F6F0]" />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Özel Sera Kapı Görseli Yükle (İsteğe Bağlı)</label>
+          <input id="drawerCustomDoorCoverInput" type="file" accept="image/*" class="w-full text-[#14281D] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#C5A059] file:text-[#14281D]" />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Mekân Adı</label>
+          <input id="custVenueInput" type="text" value="Camlı Köşk Botanik Sera, Emirgan — İstanbul" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">Mekân Açık Adresi</label>
+          <input id="custAddressInput" type="text" value="Emirgan Korusu İçi, Reşitpaşa Mah. Emirgan / Sarıyer — İstanbul" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold mb-1">IBAN Alıcı Adı</label>
+            <input id="custIbanRecipientInput" type="text" value="Derya Aydın & Kerem Soylu" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Banka Adı</label>
+            <input id="custIbanBankInput" type="text" value="Yapı Kredi • Özel Bankacılık" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold mb-1">IBAN Numarası</label>
+          <input id="custIbanNumberInput" type="text" value="TR52 0006 7010 0000 0084 9127 04" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C5A059]/45 text-[#14281D] font-mono" />
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-[#C5A059]/40">
+          <span class="font-bold">Arka Plan Kristal Arp Müziği</span>
+          <button id="drawerAudioToggleBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#14281D] text-[#E8D5A7] font-semibold">
+            Aç / Kapat
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-[#C5A059]/30 bg-white">
+        <button id="saveCustomizerBtn" type="button" class="antique-gold-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
+          Özelleştirmeleri Uygula
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3-STEP COMMERCIAL PUBLISHING & CHECKOUT MODAL ("Yayınla")
+  ========================================================== -->
+  <div id="publishCheckoutOverlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-[#F8F6F0] text-[#14281D] border border-[#C5A059]/60 shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-[#14281D] text-[#F8F6F0] flex items-center justify-between">
+        <div>
+          <span id="checkoutStepBadge" class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#E8D5A7]">Adım 1 / 3 • Üye Girişi</span>
+          <h3 id="checkoutStepTitle" class="font-serif-luxury text-2xl font-bold">linkdavet.com ile Yayına Al</h3>
+        </div>
+        <button id="closePublishOverlayBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-[#F8F6F0]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-3 grid grid-cols-3 gap-2 text-[11px] font-bold">
+        <div id="stepIndicator1" class="py-1.5 text-center rounded-lg bg-[#14281D] text-[#E8D5A7]">1. Üye Girişi</div>
+        <div id="stepIndicator2" class="py-1.5 text-center rounded-lg bg-[#14281D]/10 text-[#5C7463]">2. Paket &amp; Kupon</div>
+        <div id="stepIndicator3" class="py-1.5 text-center rounded-lg bg-[#14281D]/10 text-[#5C7463]">3. Kart Ödemesi</div>
+      </div>
+
+      <!-- STEP 1: Üye Girişi / Yeni Üyelik -->
+      <div id="checkoutPanelStep1" class="p-6 space-y-4">
+        <div class="flex gap-2 p-1 rounded-xl bg-[#14281D]/8 border border-[#C5A059]/30 text-xs">
+          <button type="button" id="tabLoginBtn" class="flex-1 py-2 rounded-lg bg-[#14281D] text-[#F8F6F0] font-semibold">Üye Girişi</button>
+          <button type="button" id="tabRegisterBtn" class="flex-1 py-2 rounded-lg text-[#14281D] font-semibold">Yeni Üyelik</button>
+        </div>
+
+        <form id="memberAuthStepForm" class="space-y-3.5 text-xs">
+          <div id="quickRegisterNameBox" class="hidden">
+            <label class="block font-bold mb-1">Ad Soyad / Çift Adı</label>
+            <input id="regCoupleNameInput" type="text" placeholder="Derya Aydın & Kerem Soylu" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] focus:outline-none focus:border-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">E-Posta Adresi *</label>
+            <input id="authEmailField" type="email" required placeholder="derya@linkdavet.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] focus:outline-none focus:border-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Şifre *</label>
+            <input id="authPasswordField" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] focus:outline-none focus:border-[#14281D]" />
+          </div>
+
+          <button type="submit" class="antique-gold-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider mt-1">
+            Devam Et • Paket Seçimine Geç
+          </button>
+        </form>
+
+        <button id="demoQuickLoginBtn" type="button" class="w-full py-2.5 rounded-xl border border-[#14281D]/25 bg-white hover:bg-[#14281D]/5 text-xs font-semibold text-[#14281D] transition">
+          Hızlı Demo Girişi ile Devam Et
+        </button>
+      </div>
+
+      <!-- STEP 2: Paket Seçimi & YENI100 Kuponu -->
+      <div id="checkoutPanelStep2" class="hidden p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pkg-name="Standart Paket" data-pkg-price="790" class="pkg-choice-card p-3 rounded-2xl border border-[#C5A059]/40 bg-white text-left transition">
+            <div class="font-bold text-[#14281D]">Standart</div>
+            <div class="font-serif-luxury text-2xl font-bold text-[#8C6D2E] mt-0.5">₺790</div>
+            <p class="text-[11px] text-[#5C7463] mt-1">Filigransız canlı link &amp; LCV yönetimi.</p>
+          </button>
+
+          <button type="button" data-pkg-name="Premium Paket" data-pkg-price="1290" class="pkg-choice-card p-3 rounded-2xl border-2 border-[#14281D] bg-[#14281D]/8 text-left transition">
+            <div class="font-bold text-[#14281D]">Premium</div>
+            <div class="font-serif-luxury text-2xl font-bold text-[#8C6D2E] mt-0.5">₺1.290</div>
+            <p class="text-[11px] text-[#14281D]/80 mt-1">Sınırsız galeri + Özel kristal melodi.</p>
+          </button>
+
+          <button type="button" data-pkg-name="VIP Gala Paketi" data-pkg-price="1790" class="pkg-choice-card p-3 rounded-2xl border border-[#C5A059]/40 bg-white text-left transition">
+            <div class="font-bold text-[#14281D]">VIP Gala</div>
+            <div class="font-serif-luxury text-2xl font-bold text-[#8C6D2E] mt-0.5">₺1.790</div>
+            <p class="text-[11px] text-[#5C7463] mt-1">Ömür boyu arşiv + Özel linkdavet.com adresi.</p>
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-[#C5A059]/40 space-y-2">
+          <label class="block font-bold text-[#14281D]">İndirim Kuponu (₺100 indirim için: <span class="text-[#8C6D2E]">YENI100</span>)</label>
+          <div class="flex gap-2">
+            <input id="couponCodeField" type="text" placeholder="YENI100" class="flex-1 px-3.5 py-2 rounded-xl bg-[#F8F6F0] border border-[#C5A059]/45 text-[#14281D] uppercase focus:outline-none focus:border-[#14281D]" />
+            <button id="applyCouponCodeBtn" type="button" class="px-4 py-2 rounded-xl bg-[#14281D] text-[#E8D5A7] font-semibold hover:opacity-90 transition">
+              Uygula
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#14281D] text-[#F8F6F0]">
+          <div>
+            <div id="selectedPackageLabel" class="font-semibold text-[#E8D5A7]">Premium Paket</div>
+            <div id="couponSuccessNote" class="text-[11px] text-emerald-300 hidden">YENI100 kuponu uygulandı (-₺100)</div>
+          </div>
+          <div id="step2TotalPriceText" class="font-serif-luxury text-2xl font-bold text-[#E8D5A7]">₺1.290</div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="backToStep1Btn" class="px-4 py-3 rounded-xl border border-[#14281D]/25 text-[#14281D] font-semibold hover:bg-black/5">
+            Geri
+          </button>
+          <button type="button" id="proceedToStep3Btn" class="antique-gold-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+            Güvenli Ödemeye Geç
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Güvenli Kart Ödemesi -->
+      <div id="checkoutPanelStep3" class="hidden p-6 space-y-4 text-xs">
+        <form id="secureCardCheckoutForm" class="space-y-3">
+          <div>
+            <label class="block font-bold mb-1">Kart Üzerindeki İsim *</label>
+            <input type="text" required placeholder="DERYA AYDIN" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] uppercase focus:outline-none focus:border-[#14281D]" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Kart Numarası *</label>
+            <input id="checkoutCardNum" type="text" required maxlength="19" placeholder="4543 •••• •••• 1923" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] font-mono focus:outline-none focus:border-[#14281D]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Son Kullanma (AA/YY) *</label>
+              <input id="checkoutCardExp" type="text" required maxlength="5" placeholder="09/29" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] font-mono focus:outline-none focus:border-[#14281D]" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">CVV / Güvenlik Kodu *</label>
+              <input id="checkoutCardCvv" type="text" required maxlength="3" placeholder="842" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C5A059]/45 text-[#14281D] font-mono focus:outline-none focus:border-[#14281D]" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#14281D] text-[#F8F6F0] flex items-center justify-between">
+            <span class="text-stone-200">Ödenecek Toplam Tutar:</span>
+            <span id="step3FinalPriceText" class="font-serif-luxury text-2xl font-bold text-[#E8D5A7]">₺1.290</span>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="backToStep2Btn" class="px-4 py-3 rounded-xl border border-[#14281D]/25 text-[#14281D] font-semibold hover:bg-black/5">
+              Geri
+            </button>
+            <button type="submit" class="antique-gold-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+              Ödemeyi Tamamla &amp; Yayına Al
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div id="photoLightboxOverlay" class="hidden fixed inset-0 z-50 bg-[#0B1712]/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button id="closeLightboxOverlayBtn" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-[#F8F6F0] flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightboxFullImg" src="" alt="Anı Büyütme" class="max-w-full max-h-[76vh] rounded-2xl border border-[#C5A059]/50 shadow-2xl" />
+    <p id="lightboxCaptionText" class="font-serif-luxury italic text-xl text-[#E8D5A7] mt-3 text-center max-w-lg"></p>
+  </div>
+
+  <script>
+    const PRIMARY_COVER_SRC = 'GEM_PHOTO_64EEC8A2-474F-4F32-AC07-B72766D18656_L0_001_recent_photo_92371EB2-B232-4480-ACE8-B559C849CB6C.jpg';
+    const FALLBACK_CHAIN = [
+      '8a3c67df.jpeg',
+      'watermarked_img_16102054149340574598.jpg'
+    ];
+
+    // Application State
+    const gardenState = {
+      isPublished: false,
+      isLoggedIn: false,
+      userEmail: '',
+      selectedPackageName: 'Premium Paket',
+      selectedPackagePrice: 1290,
+      discountAmount: 0,
+      isAudioPlaying: false,
+      bride: 'Derya',
+      groom: 'Kerem',
+      monogram: 'D & K',
+      date: '2027-09-18',
+      time: '18:00',
+      venue: 'Camlı Köşk Botanik Sera, Emirgan — İstanbul',
+      address: 'Emirgan Korusu İçi, Reşitpaşa Mah. Emirgan / Sarıyer — İstanbul',
+      ibanRecipient: 'Derya Aydın & Kerem Soylu',
+      ibanBank: 'Yapı Kredi • Özel Bankacılık',
+      ibanNumber: 'TR52 0006 7010 0000 0084 9127 04',
+      story: 'Emirgan Korusu’nda yağmurlu bir bahar sabahı aynı sera kubbesinin altına sığındığımız o gün başlayan sohbetimiz, yıllar içinde kök salan ömürlük bir sevgiye dönüştü. Şimdi beyaz orkidelerle bezeli bu cam bahçede sonsuzluğa “Evet” diyoruz.',
+      pendingGalleryUpload: null
+    };
+
+    // High-Res Botanical Glasshouse Illustrated SVG Fallback if none of the local images resolve
+    function createBotanicalGlasshouseIllustratedSVG() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+          <defs>
+            <linearGradient id="sunSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7ecd2"/>
+              <stop offset="50%" stop-color="#dce6dc"/>
+              <stop offset="100%" stop-color="#698272"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="1200" fill="url(#sunSky)"/>
+          <path d="M120 1200 V430 C120 220 270 110 450 110 C630 110 780 220 780 430 V1200" fill="none" stroke="#18261f" stroke-width="18"/>
+          <line x1="450" y1="110" x2="450" y2="1200" stroke="#18261f" stroke-width="16"/>
+          <line x1="120" y1="450" x2="780" y2="450" stroke="#18261f" stroke-width="12"/>
+          <line x1="120" y1="680" x2="780" y2="680" stroke="#18261f" stroke-width="8"/>
+          <line x1="120" y1="910" x2="780" y2="910" stroke="#18261f" stroke-width="8"/>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function attachCoverImageFallbackChain(imgEl) {
+      let step = 0;
+      imgEl.onerror = () => {
+        if (step < FALLBACK_CHAIN.length) {
+          imgEl.src = FALLBACK_CHAIN[step++];
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = createBotanicalGlasshouseIllustratedSVG();
+        }
+      };
+    }
+
+    function setAllCoverImages(srcUrl) {
+      ['leftDoorCoverImg', 'rightDoorCoverImg', 'heroBackdropCoverImg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = srcUrl;
+      });
+    }
+
+    // Embedded SVG Botanical Illustrations for Portrait & 3 Milestone Gallery Cards
+    function createBotanicalArtSVG(title, subtitle, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+          <defs>
+            <linearGradient id="botGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="720" fill="url(#botGrad)" />
+          <path d="M115 640 V280 C115 165 190 105 300 105 C410 105 485 165 485 280 V640" fill="none" stroke="#C5A059" stroke-opacity="0.55" stroke-width="2" />
+          <circle cx="300" cy="270" r="62" fill="#F8F6F0" fill-opacity="0.14" stroke="#C5A059" stroke-width="1.6" />
+          <path d="M300 320 V230 M300 265 C300 242 328 228 346 228 C346 250 332 265 300 265 Z M300 250 C300 230 274 218 256 218 C256 238 270 250 300 250 Z" fill="none" stroke="#F8F6F0" stroke-width="2" stroke-linecap="round"/>
+          <text x="300" y="535" text-anchor="middle" fill="#E8D5A7" font-family="sans-serif" font-size="14" letter-spacing="5">${subtitle}</text>
+          <text x="300" y="585" text-anchor="middle" fill="#F8F6F0" font-family="Georgia, serif" font-size="34" font-style="italic">${title}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultHeroPortraitSrc = createBotanicalArtSVG('Derya & Kerem', 'ZÜMRÜT KIŞ BAHÇESİ • 2027', '#1E3C2C', '#0F1F16');
+
+    const galleryAlbumItems = [
+      {
+        src: createBotanicalArtSVG('İlk Karşılaşma', 'EMİRGAN • 2024', '#244735', '#11241A'),
+        caption: '1. Dönüm Noktası: Emirgan Korusu’nda aynı sera kubbesi altında ilk sohbetimiz'
+      },
+      {
+        src: createBotanicalArtSVG('Sonsuzluk Sözü', 'BOĞAZİÇİ • 2025', '#2D523F', '#14281D'),
+        caption: '2. Dönüm Noktası: Beyaz orkideler arasında ömürlük sözümüzü verdiğimiz an'
+      },
+      {
+        src: createBotanicalArtSVG('Kristal Düğün', '18 EYLÜL 2027', '#1D3829', '#0D1C14'),
+        caption: '3. Dönüm Noktası: Sevdiklerimizle kutlayacağımız Zümrüt Kış Bahçesi galası'
+      }
+    ];
+
+    const wishbookEntries = [
+      {
+        name: 'Selin & Burak Yılmaz',
+        attendance: 'Katılıyorum',
+        count: 2,
+        message: 'Zümrüt kış bahçesinde bu masalsı gününüze tanıklık etmek için sabırsızlanıyoruz. Sonsuz mutluluklar!'
+      },
+      {
+        name: 'Elif & Caner Karahan',
+        attendance: 'Katılıyorum',
+        count: 2,
+        message: 'Beyaz orkideler gibi zarif, ömür boyu sevgi dolu bir yuvanız olsun!'
+      }
+    ];
+
+    // Toast Notification Helper
+    function showToast(msg) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-[#14281D]/95 border border-[#C5A059]/65 text-[#F8F6F0] text-xs font-medium shadow-2xl transition-all duration-300 text-center';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2900);
+    }
+
+    // Diagonal Draft Watermark Renderer
+    function updateDraftWatermark() {
+      const shield = document.getElementById('watermarkShield');
+      shield.innerHTML = '';
+      if (gardenState.isPublished) {
+        shield.classList.add('hidden');
+        return;
+      }
+      shield.classList.remove('hidden');
+      const unit = 'ÖRNEKTİR • TASLAK ÖNİZLEME   ';
+      for (let i = 0; i < 15; i++) {
+        const line = document.createElement('div');
+        line.className = 'watermark-line';
+        line.textContent = unit.repeat(10);
+        shield.appendChild(line);
+      }
+    }
+
+    // Block right-click context menu in draft mode
+    document.addEventListener('contextmenu', (e) => {
+      if (!gardenState.isPublished) {
+        e.preventDefault();
+        showToast('Taslak önizleme modunda sağ tıklama korumalıdır. Yayınla ile kilidi kaldırabilirsiniz.');
+      }
+    });
+
+    // =========================================================
+    // WEB AUDIO API: CRYSTAL HARP & CHIME CHORD PROGRESSION
+    // =========================================================
+    let crystalAudioCtx = null;
+    let ambientChimeTimer = null;
+    const botanicalHarpScale = [
+      523.25, 659.25, 783.99, 987.77,
+      587.33, 698.46, 880.00, 1046.50,
+      493.88, 587.33, 783.99, 987.77,
+      523.25, 659.25, 783.99, 1046.50
+    ];
+    let chimeStep = 0;
+
+    function playCrystalDoorChord() {
+      try {
+        if (!crystalAudioCtx) {
+          crystalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (crystalAudioCtx.state === 'suspended') {
+          crystalAudioCtx.resume();
+        }
+        const now = crystalAudioCtx.currentTime;
+        const freqs = [523.25, 659.25, 783.99, 987.77, 1318.51];
+        freqs.forEach((f, idx) => {
+          const osc = crystalAudioCtx.createOscillator();
+          const gain = crystalAudioCtx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.085);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.085 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.085 + 2.3);
+          osc.connect(gain);
+          gain.connect(crystalAudioCtx.destination);
+          osc.start(now + idx * 0.085);
+          osc.stop(now + idx * 0.085 + 2.4);
+        });
+      } catch (err) {}
+    }
+
+    function startBotanicalAmbientChimes() {
+      if (gardenState.isAudioPlaying) return;
+      try {
+        if (!crystalAudioCtx) {
+          crystalAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (crystalAudioCtx.state === 'suspended') {
+          crystalAudioCtx.resume();
+        }
+        gardenState.isAudioPlaying = true;
+        refreshAudioIcon();
+
+        const triggerChime = () => {
+          if (!gardenState.isAudioPlaying || !crystalAudioCtx) return;
+          const now = crystalAudioCtx.currentTime;
+          const osc = crystalAudioCtx.createOscillator();
+          const gain = crystalAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(botanicalHarpScale[chimeStep % botanicalHarpScale.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.3);
+          osc.connect(gain);
+          gain.connect(crystalAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.35);
+          chimeStep++;
+        };
+
+        triggerChime();
+        ambientChimeTimer = setInterval(triggerChime, 720);
+      } catch (err) {
+        gardenState.isAudioPlaying = true;
+        refreshAudioIcon();
+      }
+    }
+
+    function stopBotanicalAmbientChimes() {
+      gardenState.isAudioPlaying = false;
+      if (ambientChimeTimer) {
+        clearInterval(ambientChimeTimer);
+        ambientChimeTimer = null;
+      }
+      refreshAudioIcon();
+    }
+
+    function refreshAudioIcon() {
+      document.getElementById('soundOnSvg').classList.toggle('hidden', !gardenState.isAudioPlaying);
+      document.getElementById('soundOffSvg').classList.toggle('hidden', gardenState.isAudioPlaying);
+    }
+
+    function toggleAmbientMusicWithToast() {
+      if (gardenState.isAudioPlaying) {
+        stopBotanicalAmbientChimes();
+        showToast('Kristal melodi sessize alındı.');
+      } else {
+        startBotanicalAmbientChimes();
+        showToast('Kristal harp melodisi çalıyor.');
+      }
+    }
+
+    document.getElementById('audioMuteToggleBtn').addEventListener('click', toggleAmbientMusicWithToast);
+    document.getElementById('drawerAudioToggleBtn').addEventListener('click', toggleAmbientMusicWithToast);
+
+    // =========================================================
+    // HTML5 CANVAS: GOLDEN SUNLIGHT DUST & WHITE ORCHID PETALS
+    // =========================================================
+    const mainCanvas = document.getElementById('botanicalAmbientCanvas');
+    const mainCtx = mainCanvas.getContext('2d');
+    const doorCanvas = document.getElementById('doorOpeningCanvas');
+    const doorCtx = doorCanvas.getContext('2d');
+
+    let goldenPollen = [];
+    let orchidPetals = [];
+    let celebratoryPetals = [];
+
+    function resizeBotanicalCanvases() {
+      mainCanvas.width = window.innerWidth;
+      mainCanvas.height = window.innerHeight;
+      doorCanvas.width = window.innerWidth;
+      doorCanvas.height = window.innerHeight;
+    }
+
+    function initBotanicalParticles() {
+      goldenPollen = Array.from({ length: 40 }, () => ({
+        x: Math.random() * mainCanvas.width,
+        y: Math.random() * mainCanvas.height,
+        r: Math.random() * 2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.3 - 0.08,
+        alpha: Math.random() * 0.45 + 0.15
+      }));
+
+      orchidPetals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * mainCanvas.width,
+        y: Math.random() * mainCanvas.height,
+        rx: Math.random() * 6 + 5,
+        ry: Math.random() * 3.5 + 2.5,
+        vy: Math.random() * 0.55 + 0.25,
+        sway: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI
+      }));
+    }
+
+    function launchOrchidPetalShower(count = 50) {
+      const w = mainCanvas.width;
+      const h = mainCanvas.height;
+      for (let i = 0; i < count; i++) {
+        celebratoryPetals.push({
+          x: w * (0.15 + Math.random() * 0.7),
+          y: h * (0.15 + Math.random() * 0.65),
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: -Math.random() * 4.2 - 1.2,
+          rx: Math.random() * 7 + 5,
+          ry: Math.random() * 4 + 3,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.12,
+          alpha: 1
+        });
+      }
+    }
+
+    function drawOrchidPetalShape(ctx, x, y, rx, ry, rot, fillStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = fillStyle;
+      ctx.beginPath();
+      ctx.moveTo(-rx, 0);
+      ctx.quadraticCurveTo(0, -ry * 1.6, rx, 0);
+      ctx.quadraticCurveTo(0, ry * 1.6, -rx, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let sunClock = 0;
+    function renderBotanicalAtmosphere() {
+      sunClock += 0.014;
+      const w = mainCanvas.width;
+      const h = mainCanvas.height;
+
+      mainCtx.clearRect(0, 0, w, h);
+
+      for (const p of goldenPollen) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = h + 10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+
+        mainCtx.beginPath();
+        mainCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        mainCtx.fillStyle = `rgba(197, 160, 89, ${p.alpha})`;
+        mainCtx.fill();
+      }
+
+      for (const o of orchidPetals) {
+        o.y += o.vy;
+        o.sway += 0.02;
+        o.x += Math.sin(o.sway) * 0.5;
+        o.rot += 0.012;
+        if (o.y > h + 15) {
+          o.y = -15;
+          o.x = Math.random() * w;
+        }
+        drawOrchidPetalShape(mainCtx, o.x, o.y, o.rx, o.ry, o.rot, 'rgba(255, 253, 249, 0.78)');
+      }
+
+      for (let i = celebratoryPetals.length - 1; i >= 0; i--) {
+        const c = celebratoryPetals[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.075;
+        c.rot += c.vRot;
+        c.alpha -= 0.008;
+        drawOrchidPetalShape(mainCtx, c.x, c.y, c.rx, c.ry, c.rot, `rgba(255, 253, 249, ${Math.max(0, c.alpha)})`);
+        if (c.alpha <= 0) celebratoryPetals.splice(i, 1);
+      }
+
+      const doorStage = document.getElementById('glasshouseDoorStage');
+      if (!doorStage.classList.contains('hidden')) {
+        doorCtx.clearRect(0, 0, w, h);
+
+        const beamShift = Math.sin(sunClock) * 40;
+        const beamGrad = doorCtx.createLinearGradient(w * 0.2 + beamShift, 0, w * 0.65, h * 0.85);
+        beamGrad.addColorStop(0, 'rgba(255, 248, 225, 0.24)');
+        beamGrad.addColorStop(1, 'rgba(255, 248, 225, 0)');
+        doorCtx.fillStyle = beamGrad;
+        doorCtx.beginPath();
+        doorCtx.moveTo(w * 0.08 + beamShift, 0);
+        doorCtx.lineTo(w * 0.45 + beamShift, 0);
+        doorCtx.lineTo(w * 0.85, h);
+        doorCtx.lineTo(w * 0.35, h);
+        doorCtx.closePath();
+        doorCtx.fill();
+
+        for (const p of goldenPollen) {
+          doorCtx.beginPath();
+          doorCtx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+          doorCtx.fillStyle = `rgba(255, 244, 210, ${Math.min(0.85, p.alpha + 0.25)})`;
+          doorCtx.fill();
+        }
+
+        for (const o of orchidPetals) {
+          drawOrchidPetalShape(doorCtx, o.x, o.y, o.rx, o.ry, o.rot, 'rgba(255, 255, 255, 0.85)');
+        }
+      }
+
+      requestAnimationFrame(renderBotanicalAtmosphere);
+    }
+
+    // =========================================================
+    // 3D GLASSHOUSE DOOR OPENING & REPLAY SEQUENCE ("DAVETİ AÇ")
+    // =========================================================
+    const glassDoorStage = document.getElementById('glasshouseDoorStage');
+    const crystalPlaque = document.getElementById('centerCrystalPlaque');
+
+    function openBotanicalGlassDoors() {
+      playCrystalDoorChord();
+      startBotanicalAmbientChimes();
+      launchOrchidPetalShower(48);
+
+      crystalPlaque.style.opacity = '0';
+      crystalPlaque.style.transform = 'scale(1.08)';
+      glassDoorStage.classList.add('doors-opened');
+
+      setTimeout(() => {
+        glassDoorStage.style.opacity = '0';
+        glassDoorStage.style.transition = 'opacity 0.7s ease';
+        setTimeout(() => {
+          glassDoorStage.classList.add('hidden');
+        }, 700);
+      }, 1150);
+    }
+
+    function skipGlassDoors() {
+      glassDoorStage.classList.add('hidden');
+      glassDoorStage.style.opacity = '0';
+    }
+
+    function replayGlassDoors() {
+      glassDoorStage.classList.remove('hidden', 'doors-opened');
+      glassDoorStage.style.opacity = '1';
+      crystalPlaque.style.opacity = '1';
+      crystalPlaque.style.transform = 'scale(1)';
+    }
+
+    document.getElementById('openInvitationDoorsBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openBotanicalGlassDoors();
+    });
+    document.getElementById('glassDoorsClickSurface').addEventListener('click', openBotanicalGlassDoors);
+    document.getElementById('skipGlassDoorBtn').addEventListener('click', skipGlassDoors);
+    document.getElementById('replayGlassDoorBtn').addEventListener('click', replayGlassDoors);
+
+    // =========================================================
+    // DATE FORMATTING, CONTENT SYNC & LIVE COUNTDOWN
+    // =========================================================
+    function formatTurkishDate(isoDate) {
+      if (!isoDate) return '18 Eylül 2027';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const [y, m, d] = isoDate.split('-').map(Number);
+      return `${d} ${months[(m || 1) - 1]} ${y}`;
+    }
+
+    function slugifyTurkish(str) {
+      return str
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function syncAllGardenViews() {
+      const coupleFull = `${gardenState.bride} & ${gardenState.groom}`;
+      const formattedDate = formatTurkishDate(gardenState.date);
+
+      document.getElementById('doorMonogramText').textContent = gardenState.monogram;
+      document.getElementById('doorCoupleHeading').textContent = coupleFull;
+      document.getElementById('doorDateSubtitle').textContent = formattedDate;
+
+      document.getElementById('heroCoupleNames').textContent = coupleFull;
+      document.getElementById('heroDateTimeLabel').textContent = `${formattedDate} • ${gardenState.time}`;
+      document.getElementById('heroVenueLabel').textContent = gardenState.venue;
+
+      document.getElementById('loveStoryParagraph').textContent = gardenState.story;
+
+      document.getElementById('venueHeadingText').textContent = gardenState.venue;
+      document.getElementById('venueAddressText').textContent = gardenState.address;
+
+      const encodedMap = encodeURIComponent(`${gardenState.venue} ${gardenState.address}`);
+      document.getElementById('venueGoogleMapIframe').src = `https://maps.google.com/maps?q=${encodedMap}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('googleMapsRouteBtn').href = `https://maps.google.com/?q=${encodedMap}`;
+
+      document.getElementById('ibanRecipientText').textContent = gardenState.ibanRecipient;
+      document.getElementById('ibanBankNameText').textContent = gardenState.ibanBank;
+      document.getElementById('ibanNumberText').textContent = gardenState.ibanNumber;
+
+      const slug = `${slugifyTurkish(gardenState.bride)}-ve-${slugifyTurkish(gardenState.groom)}`;
+      document.getElementById('livePublicUrlCode').textContent = `https://linkdavet.com/${slug}`;
+    }
+
+    function tickBotanicalCountdown() {
+      const targetMs = new Date(`${gardenState.date}T${gardenState.time || '18:00'}:00`).getTime();
+      const diff = Math.max(0, targetMs - Date.now());
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+
+    // =========================================================
+    // BOTANİK HİKÂYEMİZ & ANI GALERİSİ + LIGHTBOX
+    // =========================================================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderBotanicalGallery() {
+      const grid = document.getElementById('botanicalGalleryGrid');
+      grid.innerHTML = '';
+      galleryAlbumItems.forEach((item) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group relative rounded-2xl overflow-hidden border border-[#C5A059]/40 bg-[#14281D]/10 text-left focus:outline-none shadow-sm';
+        card.innerHTML = `
+          <div class="aspect-[4/5] w-full overflow-hidden">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-3 bg-gradient-to-t from-[#14281D] to-[#14281D]/85 text-[#F8F6F0]">
+            <p class="font-serif-luxury italic text-base text-[#E8D5A7] leading-snug line-clamp-2">${escapeHtml(item.caption)}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('lightboxFullImg').src = item.src;
+          document.getElementById('lightboxCaptionText').textContent = item.caption;
+          document.getElementById('photoLightboxOverlay').classList.remove('hidden');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('galleryPhotoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        gardenState.pendingGalleryUpload = ev.target.result;
+        document.getElementById('galleryCaptionComposer').classList.remove('hidden');
+        document.getElementById('newPhotoCaptionInput').focus();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('confirmAddPhotoBtn').addEventListener('click', () => {
+      if (!gardenState.pendingGalleryUpload) return;
+      const caption = document.getElementById('newPhotoCaptionInput').value.trim() || 'Zümrüt Kış Bahçesi Özel Hatırası';
+      galleryAlbumItems.unshift({ src: gardenState.pendingGalleryUpload, caption });
+      gardenState.pendingGalleryUpload = null;
+      document.getElementById('newPhotoCaptionInput').value = '';
+      document.getElementById('galleryCaptionComposer').classList.add('hidden');
+      renderBotanicalGallery();
+      showToast('Anı fotoğrafınız galeriye eklendi!');
+    });
+
+    document.getElementById('closeLightboxOverlayBtn').addEventListener('click', () => {
+      document.getElementById('photoLightboxOverlay').classList.add('hidden');
+    });
+
+    // Hero Portrait & Custom Door Cover Upload
+    function updateHeroPortraitImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('heroCouplePortrait').src = ev.target.result;
+        showToast('Çift portre fotoğrafı güncellendi.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('heroPortraitInput').addEventListener('change', (e) => {
+      updateHeroPortraitImage(e.target.files && e.target.files[0]);
+    });
+    document.getElementById('drawerPortraitInput').addEventListener('change', (e) => {
+      updateHeroPortraitImage(e.target.files && e.target.files[0]);
+    });
+
+    document.getElementById('drawerCustomDoorCoverInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setAllCoverImages(ev.target.result);
+        showToast('Özel kapak görseli uygulandı.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================
+    // LCV & DİLEK DEFTERİ
+    // =========================================================
+    function renderBotanicalWishbook() {
+      const wall = document.getElementById('botanicalWishbookWall');
+      wall.innerHTML = '';
+      wishbookEntries.forEach((entry) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-2xl border border-[#C5A059]/35 bg-[#C5A059]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        item.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-serif-luxury font-bold text-lg">${escapeHtml(entry.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${entry.attendance === 'Katılıyorum' ? 'bg-emerald-700 text-white' : 'bg-amber-800 text-white'}">
+                ${escapeHtml(entry.attendance)}${entry.attendance==='Tebrik notu'?'':' • '+entry.count+' Kişi'}
+              </span>
+            </div>
+            <p class="font-serif-luxury italic text-lg opacity-90">${escapeHtml(entry.message)}</p>
+          </div>
+          <span class="text-[10px] uppercase tracking-widest text-[#C5A059] font-bold shrink-0">Dilek Kaydedildi</span>
+        `;
+        wall.appendChild(item);
+      });
+    }
+
+    document.getElementById('botanicalRsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestName').value.trim();
+      const attendance = document.getElementById('rsvpAttendance').value;
+      const count = parseInt(document.getElementById('rsvpGuestCount').value, 10) || 1;
+      const message = document.getElementById('rsvpWishMessage').value.trim();
+      if (!name || !message) return;
+
+      wishbookEntries.unshift({ name, attendance, count, message });
+      renderBotanicalWishbook();
+      launchOrchidPetalShower(60);
+      e.target.reset();
+      showToast('Katılım bildiriminiz ve dileğiniz kaydedildi!');
+    });
+
+    // =========================================================
+    // IBAN COPY & .ICS CALENDAR DOWNLOAD
+    // =========================================================
+    function copyStringToClipboard(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(message);
+    }
+
+    document.getElementById('copyIbanButton').addEventListener('click', () => {
+      copyStringToClipboard(gardenState.ibanNumber, 'IBAN numarası panoya kopyalandı!');
+      const lbl = document.getElementById('copyIbanLabel');
+      lbl.textContent = 'Kopyalandı!';
+      setTimeout(() => { lbl.textContent = 'IBAN Kopyala'; }, 2200);
+    });
+
+    document.getElementById('copyLivePublicUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('livePublicUrlCode').textContent;
+      copyStringToClipboard(url, 'Canlı davetiye linki kopyalandı!');
+    });
+
+    document.getElementById('downloadCalendarIcsBtn').addEventListener('click', () => {
+      const dCompact = gardenState.date.replace(/-/g, '');
+      const tCompact = gardenState.time.replace(':', '') + '00';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//linkdavet.com//ZumrutKisBahcesi//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${dCompact}T${tCompact}`,
+        `SUMMARY:${gardenState.bride} & ${gardenState.groom} Düğün Daveti`,
+        `LOCATION:${gardenState.venue} - ${gardenState.address}`,
+        `DESCRIPTION:${gardenState.story}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slugifyTurkish(gardenState.bride)}-${slugifyTurkish(gardenState.groom)}-dugun-takvimi.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Takvim hatırlatıcısı (.ics) oluşturuldu.');
+    });
+
+    // =========================================================
+    // CUSTOMIZER DRAWER ("+ Özelleştir")
+    // =========================================================
+    const customizerBackdrop = document.getElementById('customizerDrawerBackdrop');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.remove('hidden');
+    });
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+    });
+    document.getElementById('saveCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+      showToast('Davetiye özelleştirmeleri kaydedildi.');
+    });
+
+    document.querySelectorAll('.botanical-theme-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.botanical-theme-btn').forEach((b) => {
+          b.className = 'botanical-theme-btn px-3.5 py-2.5 rounded-xl border border-[#C5A059]/40 bg-white text-[#14281D] font-semibold text-left flex items-center justify-between';
+        });
+        btn.className = 'botanical-theme-btn px-3.5 py-2.5 rounded-xl border-2 border-[#14281D] bg-[#14281D]/10 text-[#14281D] font-bold text-left flex items-center justify-between';
+
+        document.body.classList.remove('theme-champagne', 'theme-nighthouse');
+        const choice = btn.dataset.botanicalTheme;
+        if (choice !== 'emerald') {
+          document.body.classList.add(`theme-${choice}`);
+        }
+      });
+    });
+
+    const bindLiveField = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        gardenState[key] = e.target.value;
+        syncAllGardenViews();
+        tickBotanicalCountdown();
+      });
+    };
+
+    bindLiveField('custBrideInput', 'bride');
+    bindLiveField('custGroomInput', 'groom');
+    bindLiveField('custMonogramInput', 'monogram');
+    bindLiveField('custDateInput', 'date');
+    bindLiveField('custTimeInput', 'time');
+    bindLiveField('custVenueInput', 'venue');
+    bindLiveField('custAddressInput', 'address');
+    bindLiveField('custIbanRecipientInput', 'ibanRecipient');
+    bindLiveField('custIbanBankInput', 'ibanBank');
+    bindLiveField('custIbanNumberInput', 'ibanNumber');
+
+    // =========================================================
+    // 3-STEP COMMERCIAL PUBLISHING & CHECKOUT MODAL ("Yayınla")
+    // =========================================================
+    const publishOverlay = document.getElementById('publishCheckoutOverlay');
+    const step1Panel = document.getElementById('checkoutPanelStep1');
+    const step2Panel = document.getElementById('checkoutPanelStep2');
+    const step3Panel = document.getElementById('checkoutPanelStep3');
+
+    function setCheckoutStepView(step) {
+      step1Panel.classList.toggle('hidden', step !== 1);
+      step2Panel.classList.toggle('hidden', step !== 2);
+      step3Panel.classList.toggle('hidden', step !== 3);
+
+      const pills = [
+        document.getElementById('stepIndicator1'),
+        document.getElementById('stepIndicator2'),
+        document.getElementById('stepIndicator3')
+      ];
+      pills.forEach((pill, i) => {
+        if (i + 1 === step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-[#14281D] text-[#E8D5A7]';
+        } else if (i + 1 < step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-emerald-700 text-white';
+        } else {
+          pill.className = 'py-1.5 text-center rounded-lg bg-[#14281D]/10 text-[#5C7463]';
+        }
+      });
+
+      const labels = {
+        1: ['Adım 1 / 3 • Üye Girişi', 'linkdavet.com ile Yayına Al'],
+        2: ['Adım 2 / 3 • Paket & Kupon', 'Paket Seçimi ve İndirim Kuponu'],
+        3: ['Adım 3 / 3 • Kart Ödemesi', 'Güvenli Kart Ödemesi']
+      };
+      document.getElementById('checkoutStepBadge').textContent = labels[step][0];
+      document.getElementById('checkoutStepTitle').textContent = labels[step][1];
+    }
+
+    function updateCheckoutPrices() {
+      const net = Math.max(0, gardenState.selectedPackagePrice - gardenState.discountAmount);
+      const formatted = `₺${net.toLocaleString('tr-TR')}`;
+      document.getElementById('selectedPackageLabel').textContent = gardenState.selectedPackageName;
+      document.getElementById('step2TotalPriceText').textContent = formatted;
+      document.getElementById('step3FinalPriceText').textContent = formatted;
+      document.getElementById('couponSuccessNote').classList.toggle('hidden', gardenState.discountAmount === 0);
+    }
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      publishOverlay.classList.remove('hidden');
+      setCheckoutStepView(gardenState.isLoggedIn ? 2 : 1);
+      updateCheckoutPrices();
+    });
+
+    document.getElementById('closePublishOverlayBtn').addEventListener('click', () => {
+      publishOverlay.classList.add('hidden');
+    });
+
+    document.getElementById('tabLoginBtn').addEventListener('click', () => {
+      document.getElementById('tabLoginBtn').className = 'flex-1 py-2 rounded-lg bg-[#14281D] text-[#F8F6F0] font-semibold';
+      document.getElementById('tabRegisterBtn').className = 'flex-1 py-2 rounded-lg text-[#14281D] font-semibold';
+      document.getElementById('quickRegisterNameBox').classList.add('hidden');
+    });
+
+    document.getElementById('tabRegisterBtn').addEventListener('click', () => {
+      document.getElementById('tabRegisterBtn').className = 'flex-1 py-2 rounded-lg bg-[#14281D] text-[#F8F6F0] font-semibold';
+      document.getElementById('tabLoginBtn').className = 'flex-1 py-2 rounded-lg text-[#14281D] font-semibold';
+      document.getElementById('quickRegisterNameBox').classList.remove('hidden');
+    });
+
+    document.getElementById('memberAuthStepForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmailField').value.trim();
+      if (!email) return;
+      gardenState.isLoggedIn = true;
+      gardenState.userEmail = email;
+      setCheckoutStepView(2);
+      showToast('linkdavet.com hesabınıza giriş yapıldı.');
+    });
+
+    document.getElementById('demoQuickLoginBtn').addEventListener('click', () => {
+      gardenState.isLoggedIn = true;
+      gardenState.userEmail = 'demo@linkdavet.com';
+      setCheckoutStepView(2);
+      showToast('Demo üye girişi tamamlandı.');
+    });
+
+    document.querySelectorAll('.pkg-choice-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-choice-card').forEach((c) => {
+          c.className = 'pkg-choice-card p-3 rounded-2xl border border-[#C5A059]/40 bg-white text-left transition';
+        });
+        card.className = 'pkg-choice-card p-3 rounded-2xl border-2 border-[#14281D] bg-[#14281D]/8 text-left transition';
+        gardenState.selectedPackageName = card.dataset.pkgName;
+        gardenState.selectedPackagePrice = Number(card.dataset.pkgPrice);
+        updateCheckoutPrices();
+      });
+    });
+
+    document.getElementById('applyCouponCodeBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponCodeField').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        gardenState.discountAmount = 100;
+        updateCheckoutPrices();
+        showToast('YENI100 kuponu uygulandı: ₺100 indirim!');
+      } else {
+        gardenState.discountAmount = 0;
+        updateCheckoutPrices();
+        showToast('Geçersiz kupon kodu. Denemek için: YENI100');
+      }
+    });
+
+    document.getElementById('backToStep1Btn').addEventListener('click', () => setCheckoutStepView(1));
+    document.getElementById('proceedToStep3Btn').addEventListener('click', () => setCheckoutStepView(3));
+    document.getElementById('backToStep2Btn').addEventListener('click', () => setCheckoutStepView(2));
+
+    document.getElementById('checkoutCardNum').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('checkoutCardExp').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    });
+
+    document.getElementById('secureCardCheckoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cardDigits = document.getElementById('checkoutCardNum').value.replace(/\D/g, '');
+      const expVal = document.getElementById('checkoutCardExp').value.trim();
+      const cvvVal = document.getElementById('checkoutCardCvv').value.replace(/\D/g, '');
+
+      if (cardDigits.length < 16 || expVal.length < 5 || cvvVal.length < 3) {
+        showToast('Lütfen geçerli kart bilgilerinizi girin.');
+        return;
+      }
+
+      gardenState.isPublished = true;
+      publishOverlay.classList.add('hidden');
+      updateDraftWatermark();
+      document.getElementById('studioFloatingHeader').classList.add('hidden');
+      document.getElementById('publishedLiveUrlBar').classList.remove('hidden');
+      launchOrchidPetalShower(65);
+      showToast('Ödeme onaylandı! Davetiyeniz filigransız olarak linkdavet.com üzerinde yayında.');
+    });
+
+    document.getElementById('returnToDraftPreviewBtn').addEventListener('click', () => {
+      gardenState.isPublished = false;
+      updateDraftWatermark();
+      document.getElementById('publishedLiveUrlBar').classList.add('hidden');
+      document.getElementById('studioFloatingHeader').classList.remove('hidden');
+      showToast('Taslak önizleme moduna dönüldü.');
+    });
+
+    // =========================================================
+    // INITIALIZE STUDIO ON LOAD
+    // =========================================================
+    window.addEventListener('resize', resizeBotanicalCanvases);
+    window.addEventListener('load', () => {
+      resizeBotanicalCanvases();
+      initBotanicalParticles();
+      renderBotanicalAtmosphere();
+      updateDraftWatermark();
+
+      ['leftDoorCoverImg', 'rightDoorCoverImg', 'heroBackdropCoverImg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) attachCoverImageFallbackChain(el);
+      });
+      setAllCoverImages(PRIMARY_COVER_SRC);
+
+      document.getElementById('heroCouplePortrait').src = defaultHeroPortraitSrc;
+      syncAllGardenViews();
+      renderBotanicalGallery();
+      renderBotanicalWishbook();
+      tickBotanicalCountdown();
+      setInterval(tickBotanicalCountdown, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=3"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerBackdrop", "openBtn": "openCustomizerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-botanical-theme", "files": {"cover": "drawerPortraitInput", "door": "drawerCustomDoorCoverInput"}, "rsvp": {"form": "botanicalRsvpForm", "name": "rsvpGuestName", "status": "rsvpAttendance", "count": "rsvpGuestCount", "note": "rsvpWishMessage", "wall": "botanicalWishbookWall"}, "stateWishes": {"arr": "wishbookEntries", "render": "renderBotanicalWishbook"}, "hide": ["studioFloatingHeader", "publishedLiveUrlBar", "watermarkShield", "publishCheckoutOverlay", "customizerDrawerBackdrop", "openCustomizerBtn", "openPublishModalBtn"], "titleIds": ["custBrideInput", "custGroomInput"], "metaIds": ["custDateInput", "custVenueInput"], "id": "zumrut-kis-bahcesi"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipGlassDoorBtn');if(b)b.click();},400)})})();window.DAVET_HOOKS={gallery:{max:8,get:function(){return galleryAlbumItems.map(function(g){return{src:g.src,caption:g.caption}})},set:function(a){galleryAlbumItems.splice(0,galleryAlbumItems.length);a.forEach(function(x){galleryAlbumItems.push({src:x.src,caption:x.caption})});renderBotanicalGallery();}},wishes:function(w){wishbookEntries.splice(0,wishbookEntries.length);w.forEach(function(x){wishbookEntries.push({name:x.name,attendance:'Tebrik notu',count:'',message:x.wish})});renderBotanicalWishbook();},view:function(){gardenState.isPublished=true;updateDraftWatermark();var ab=document.getElementById('audioMuteToggleBtn');if(ab){ab.style.cssText+=';position:fixed;top:12px;right:12px;z-index:60';document.body.appendChild(ab);}}};</script>
+<script src="../davet-core.js?v=34"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

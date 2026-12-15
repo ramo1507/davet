@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kraliyet Opera Locası — Dijital Düğün Davetiyesi Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --opera-bg: #130408;
+      --opera-surface: rgba(34, 8, 15, 0.86);
+      --opera-velvet-1: #5c0b1e;
+      --opera-velvet-2: #340410;
+      --opera-velvet-3: #1b0208;
+      --gold-light: #fcf0d2;
+      --gold-main: #deb65c;
+      --gold-deep: #967022;
+      --gold-border: rgba(222, 182, 92, 0.42);
+      --ivory-text: #fbf6ed;
+    }
+
+    body.theme-emerald {
+      --opera-bg: #051410;
+      --opera-surface: rgba(10, 34, 27, 0.86);
+      --opera-velvet-1: #0b4737;
+      --opera-velvet-2: #062b21;
+      --opera-velvet-3: #031711;
+      --gold-light: #fcf2d6;
+      --gold-main: #e2be69;
+      --gold-deep: #9a7626;
+      --gold-border: rgba(226, 190, 105, 0.44);
+    }
+
+    body.theme-midnight {
+      --opera-bg: #060b19;
+      --opera-surface: rgba(12, 22, 46, 0.86);
+      --opera-velvet-1: #132857;
+      --opera-velvet-2: #0b1836;
+      --opera-velvet-3: #050b1a;
+      --gold-light: #fcf1d4;
+      --gold-main: #e0ba63;
+      --gold-deep: #987324;
+      --gold-border: rgba(224, 186, 99, 0.44);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--opera-bg);
+      color: var(--ivory-text);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Repeating Diagonal Draft Watermark */
+    .draft-watermark-overlay {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      pointer-events: none;
+      z-index: 46;
+      transform: rotate(-25deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.14;
+      user-select: none;
+    }
+
+    .draft-watermark-row {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: #fcf0d2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Royal Velvet Theatre Curtain Pleats & Scalloped Lift */
+    .velvet-pleated-drape {
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--opera-velvet-3) 0px,
+          var(--opera-velvet-1) 18px,
+          var(--opera-velvet-2) 34px,
+          var(--opera-velvet-3) 48px
+        ),
+        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 25%, rgba(0,0,0,0.55) 100%);
+      background-blend-mode: normal, multiply;
+      box-shadow: inset 0 -24px 50px rgba(0, 0, 0, 0.85), 0 25px 70px rgba(0, 0, 0, 0.9);
+      transition: transform 2.15s cubic-bezier(0.22, 1, 0.36, 1), border-radius 2.15s ease;
+      will-change: transform;
+    }
+
+    .curtain-stage-wrapper.curtains-raised .velvet-curtain-left {
+      transform: translateY(-94%) translateX(-12%) scaleY(0.76);
+      border-bottom-right-radius: 42% 35%;
+    }
+
+    .curtain-stage-wrapper.curtains-raised .velvet-curtain-right {
+      transform: translateY(-94%) translateX(12%) scaleY(0.76);
+      border-bottom-left-radius: 42% 35%;
+    }
+
+    .golden-braid-rope {
+      background: repeating-linear-gradient(
+        45deg,
+        #fcf0d2 0px,
+        #deb65c 4px,
+        #8f681d 8px,
+        #deb65c 12px
+      );
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .curtain-stage-wrapper.curtains-raised .golden-braid-rope-left {
+      transform: translateX(-48px) rotate(-14deg);
+    }
+
+    .curtain-stage-wrapper.curtains-raised .golden-braid-rope-right {
+      transform: translateX(48px) rotate(14deg);
+    }
+
+    .valance-pelmet {
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--opera-velvet-3) 0px,
+          var(--opera-velvet-1) 24px,
+          var(--opera-velvet-2) 48px
+        );
+      border-bottom: 3px solid var(--gold-main);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    .gold-foil-btn {
+      background: linear-gradient(135deg, #fcf0d2 0%, #deb65c 50%, #9b7322 100%);
+      color: #170d04;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(222, 182, 92, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-foil-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 38px rgba(222, 182, 92, 0.46);
+    }
+
+    .gold-foil-btn:active {
+      transform: translateY(0);
+    }
+
+    .opera-box-card {
+      background: var(--opera-surface);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    .opera-gold-panel {
+      background: linear-gradient(145deg, rgba(222, 182, 92, 0.16) 0%, rgba(150, 112, 34, 0.08) 55%, rgba(252, 240, 210, 0.14) 100%);
+      border: 1px solid var(--gold-border);
+    }
+
+    @keyframes stampPulse {
+      0% { transform: scale(1.8) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+
+    .seal-stamped {
+      animation: stampPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(222, 182, 92, 0.4);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-300/30 selection:text-amber-100">
+
+  <!-- Theatrical Stage Spotlights, Golden Dust & Rose Petals Canvas -->
+  <canvas id="stageAtmosphereCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Diagonal Repeating Draft Watermark -->
+  <div id="draftWatermarkOverlay" class="draft-watermark-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- =========================================================
+       TOP STUDIO BAR (Draft Mode — Zero Download Buttons)
+  ========================================================== -->
+  <header id="studioTopBar" class="sticky top-0 z-40 border-b border-amber-300/20 bg-[#110307]/92 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full border border-amber-300/50 bg-amber-400/10 flex items-center justify-center shrink-0">
+          <!-- Royal Crown SVG -->
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="font-cinzel text-xs sm:text-sm font-bold tracking-wider text-amber-100">Kraliyet Opera Locası</span>
+          <span class="hidden md:inline text-xs text-amber-200/65 ml-2">• Dijital Düğün Davetiyesi Stüdyosu</span>
+        </div>
+      </div>
+
+      <!-- Studio Actions: Audio Mute/Unmute, + Özelleştir & Yayınla -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-400/10 text-amber-200 border border-amber-300/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          Taslak Önizleme
+        </span>
+
+        <button id="topAudioToggleBtn" type="button" title="Opera Müziği Aç / Kapat" class="p-2 rounded-full border border-amber-300/35 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 transition">
+          <svg id="audioIconOn" class="hidden w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="audioIconOff" class="w-4 h-4 text-amber-200/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button id="openCustomizerBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Özelleştir</span>
+        </button>
+
+        <button id="openPublishModalBtn" type="button" class="gold-foil-btn px-3.5 sm:px-4 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          <span>Yayınla</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Published Live URL Bar (Visible after payment completion) -->
+  <div id="publishedLiveBar" class="hidden sticky top-0 z-40 border-b border-emerald-400/35 bg-[#071b14]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-emerald-100">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold tracking-wide">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          YAYINDA • CANLI
+        </span>
+        <span class="hidden sm:inline text-emerald-200/80">Canlı Davetiye Adresi:</span>
+        <code id="liveShareUrlCode" class="px-2.5 py-0.5 rounded bg-black/45 text-amber-200 text-[11px] border border-emerald-400/25">davetiyem.studio/kraliyet-opera-selin-kagan</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLiveShareUrlBtn" type="button" class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300 transition">
+          Linki Kopyala
+        </button>
+        <button id="backToDraftTestBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-white/20 text-slate-300 hover:bg-white/10 transition">
+          Taslağa Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. CINEMATIC VELVET THEATRE CURTAIN & SPOTLIGHT OPENING
+  ========================================================== -->
+  <section id="theatreCurtainOverlay" class="curtain-stage-wrapper fixed inset-0 z-30 overflow-hidden bg-[#0a0204]">
+    <!-- Opening Stage Spotlight & Gold Dust Canvas -->
+    <canvas id="curtainSpotlightCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Top-Right Skip Button -->
+    <button id="skipCurtainBtn" type="button" class="fixed top-16 right-4 sm:right-6 z-40 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-amber-300/45 bg-black/60 text-amber-200 hover:bg-amber-400/20 transition backdrop-blur-md">
+      GEÇ
+    </button>
+
+    <!-- Sculpted Golden Proscenium Valance Pelmet at Top -->
+    <div class="valance-pelmet absolute top-14 left-0 right-0 h-14 sm:h-20 z-20 flex items-center justify-around px-4 pointer-events-none">
+      <div class="w-16 h-6 border-b-2 border-amber-300/60 rounded-b-full"></div>
+      <div class="font-cinzel text-[10px] sm:text-xs tracking-[0.35em] uppercase text-amber-200/85">
+        OPERA REALE • GALÀ DI NOZZE
+      </div>
+      <div class="w-16 h-6 border-b-2 border-amber-300/60 rounded-b-full"></div>
+    </div>
+
+    <!-- Left & Right Heavy Pleated Velvet Curtains -->
+    <div id="curtainClickSurface" class="relative w-full h-full grid grid-cols-2 cursor-pointer" title="Perdeyi Kaldırmak İçin Tıklayın">
+      <!-- LEFT VELVET CURTAIN -->
+      <div class="velvet-curtain-left velvet-pleated-drape relative h-full border-r-2 border-amber-400/50">
+        <!-- Golden Fringe Bottom Trim -->
+        <div class="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-[#9b7322] via-[#fcf0d2] to-[#deb65c] opacity-90"></div>
+        <!-- Left Braided Golden Rope & Tassel -->
+        <div class="golden-braid-rope golden-braid-rope-left absolute top-14 left-5 sm:left-10 w-2.5 h-[56%] rounded-full flex flex-col items-center justify-end">
+          <div class="translate-y-8 flex flex-col items-center">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-b from-[#fcf0d2] to-[#9b7322] border border-amber-200 shadow-lg"></div>
+            <div class="w-8 h-12 rounded-b-xl bg-gradient-to-b from-[#deb65c] via-[#fcf0d2] to-[#8f681d] -mt-1 shadow-xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT VELVET CURTAIN -->
+      <div class="velvet-curtain-right velvet-pleated-drape relative h-full border-l-2 border-amber-400/50">
+        <!-- Golden Fringe Bottom Trim -->
+        <div class="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-[#deb65c] via-[#fcf0d2] to-[#9b7322] opacity-90"></div>
+        <!-- Right Braided Golden Rope & Tassel -->
+        <div class="golden-braid-rope golden-braid-rope-right absolute top-14 right-5 sm:right-10 w-2.5 h-[56%] rounded-full flex flex-col items-center justify-end">
+          <div class="translate-y-8 flex flex-col items-center">
+            <div class="w-6 h-6 rounded-full bg-gradient-to-b from-[#fcf0d2] to-[#9b7322] border border-amber-200 shadow-lg"></div>
+            <div class="w-8 h-12 rounded-b-xl bg-gradient-to-b from-[#deb65c] via-[#fcf0d2] to-[#8f681d] -mt-1 shadow-xl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Royal Opera Crest Medallion & Raise Curtain Button -->
+    <div id="curtainCenterCrest" class="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center px-4 text-center transition-all duration-700">
+      <div class="px-4 py-1.5 rounded-full bg-black/75 border border-amber-300/45 backdrop-blur-md mb-4 shadow-xl">
+        <span class="font-cinzel text-[10px] sm:text-xs tracking-[0.28em] uppercase text-amber-200">
+          KRALİYET OPERA LOCASI • PRÖMİYER
+        </span>
+      </div>
+
+      <!-- Sculpted Baroque Opera Crest -->
+      <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-2 bg-gradient-to-b from-[#fcf0d2] via-[#deb65c] to-[#8f681d] shadow-[0_24px_80px_rgba(0,0,0,0.95)] flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-gradient-to-b from-[#2b0610] via-[#170308] to-[#0b0104] border border-amber-200/60 flex flex-col items-center justify-center px-4">
+          <svg class="w-8 h-6 text-amber-300 mb-1" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 22 L8 8 L16 15 L20 4 L24 15 L32 8 L36 22 Z" />
+            <line x1="6" y1="25" x2="34" y2="25" />
+          </svg>
+          <span id="curtainMonogramText" class="font-cinzel text-2xl sm:text-3xl font-bold tracking-wider text-amber-100">
+            S &amp; K
+          </span>
+          <span id="curtainCoupleSub" class="font-cormorant italic text-base text-amber-200/90 mt-0.5">
+            Selin &amp; Kağan
+          </span>
+          <span id="curtainDatePill" class="text-[10px] tracking-[0.22em] text-amber-300/85 font-semibold mt-1.5">
+            18.09.2027
+          </span>
+        </div>
+      </div>
+
+      <button id="raiseCurtainBtn" type="button" class="pointer-events-auto gold-foil-btn mt-7 px-7 py-3.5 rounded-full font-cinzel text-xs sm:text-sm font-bold tracking-[0.18em] uppercase flex items-center gap-2.5 shadow-[0_0_40px_rgba(222,182,92,0.5)]">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+        <span>PERDEYİ KALDIR &amp; DAVETİ AÇ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Bottom-Right Replay Curtain Button -->
+  <div class="fixed bottom-4 right-4 z-30">
+    <button id="replayCurtainBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium opera-box-card text-amber-200 hover:border-amber-300/75 transition flex items-center gap-1.5 shadow-xl">
+      <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Perdeyi Tekrar İzle</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN ROYAL OPERA EDITORIAL WEDDING INVITATION
+  ========================================================== -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- 1. ROYAL OPERA BOX HERO -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+      <!-- Baroque Gilded Corner Filigree -->
+      <svg class="w-16 h-16 text-amber-300/30 absolute top-3 left-3 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M4 60 V22 C4 11 11 4 22 4 H60" />
+        <circle cx="18" cy="18" r="4" />
+      </svg>
+      <svg class="w-16 h-16 text-amber-300/30 absolute top-3 right-3 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M60 60 V22 C60 11 53 4 42 4 H4" />
+        <circle cx="46" cy="18" r="4" />
+      </svg>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Ornate Gilded Opera Box Portrait Frame -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="relative w-56 h-72 sm:w-64 sm:h-80 rounded-t-[140px] rounded-b-2xl p-2 bg-gradient-to-b from-[#fcf0d2] via-[#deb65c] to-[#8f681d] shadow-2xl">
+            <div class="w-full h-full rounded-t-[132px] rounded-b-xl overflow-hidden bg-stone-950 relative">
+              <img id="heroCouplePhoto" alt="Selin & Kağan Portresi" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <label class="cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 hover:bg-black/90 border border-amber-300/45 text-[11px] font-medium text-amber-100 backdrop-blur-md whitespace-nowrap transition">
+                Fotoğraf Yükle
+                <input id="heroPhotoFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opera Premiere Editorial Typography -->
+        <div class="md:col-span-7 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-amber-300/35 bg-amber-400/10 text-[10px] sm:text-[11px] font-cinzel uppercase tracking-[0.22em] text-amber-200">
+            <span>BİR ÖMÜR BOYU SÜRECEK AŞK OPERASININ PRÖMİYERİ</span>
+          </div>
+
+          <h1 id="heroCoupleTitle" class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-amber-50 leading-tight">
+            Selin &amp; Kağan
+          </h1>
+
+          <p id="heroEditorialQuote" class="font-cormorant italic text-xl sm:text-2xl text-amber-100/90 leading-relaxed">
+            “Kadife perdeler açılırken ve sahne spotları aşkımızı aydınlatırken, hayatımızın en görkemli eserinin ilk perdesinde Kraliyet Locamızda sizleri ağırlamaktan onur duyarız.”
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center md:items-start gap-3 text-xs sm:text-sm text-amber-100/90">
+            <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/40 border border-amber-300/25">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span id="heroDateTimeDisplay">18 Eylül 2027 • 19:30</span>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/40 border border-amber-300/25">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span id="heroVenueDisplay">Süreyya Operası &amp; Boğaz Sarayı, İstanbul</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE THEATRE COUNTDOWN (BRASS OPERA HOUSE PLAQUES) -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="font-cinzel uppercase tracking-[0.26em] text-[11px] text-amber-300/85 mb-1">Perde Açılışına Kalan Süre</p>
+      <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50 mb-6">Büyük Prömiyere Geri Sayım</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="opera-gold-panel rounded-2xl py-4 px-2 border-2 border-amber-300/35 shadow-inner">
+          <div id="cdDays" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Gün</div>
+        </div>
+        <div class="opera-gold-panel rounded-2xl py-4 px-2 border-2 border-amber-300/35 shadow-inner">
+          <div id="cdHours" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Saat</div>
+        </div>
+        <div class="opera-gold-panel rounded-2xl py-4 px-2 border-2 border-amber-300/35 shadow-inner">
+          <div id="cdMinutes" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Dakika</div>
+        </div>
+        <div class="opera-gold-panel rounded-2xl py-4 px-2 border-2 border-amber-300/35 shadow-inner">
+          <div id="cdSeconds" class="font-cinzel text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/75 mt-1">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KİŞİYE ÖZEL KRALİYET LOCA BİLETİ (INTERACTIVE VIP OPERA BOX TICKET) -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">VIP Davetli Protokolü</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Kişiye Özel Kraliyet Loca Bileti</h2>
+        </div>
+        <span class="text-xs text-amber-200/75">Adınızı yazarak özel loca koltuğunuzu mühürleyin</span>
+      </div>
+
+      <!-- Guest Name Input & Seal Action -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="vipTicketGuestInput" type="text" placeholder="Davetli Adı Soyadı (Örn: Melis & Kerem Aydın)" class="flex-1 px-4 py-3 rounded-xl bg-black/45 border border-amber-300/30 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300" />
+        <button id="stampOperaTicketBtn" type="button" class="gold-foil-btn px-6 py-3 rounded-xl text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>Bileti Mühürle</span>
+        </button>
+      </div>
+
+      <!-- Gilded Embossed Opera House Ticket Stub -->
+      <div class="relative rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#2c0912] via-[#1c050b] to-[#2c0912] border-2 border-amber-300/50 shadow-2xl overflow-hidden">
+        <!-- Perforated Ticket Cutouts -->
+        <div class="hidden md:block absolute top-1/2 -left-3 -translate-y-1/2 w-6 h-6 rounded-full bg-[#130408] border border-amber-300/40"></div>
+        <div class="hidden md:block absolute top-1/2 -right-3 -translate-y-1/2 w-6 h-6 rounded-full bg-[#130408] border border-amber-300/40"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-8 space-y-2 border-b md:border-b-0 md:border-r border-dashed border-amber-300/35 pb-4 md:pb-0 md:pr-5">
+            <div class="flex items-center justify-between text-[10px] font-cinzel tracking-[0.24em] text-amber-300">
+              <span>TEATRO REALE • VIP LOGE PASS</span>
+              <span id="ticketSerialCode">NO: 04-A12</span>
+            </div>
+            <div id="ticketGuestDisplay" class="font-cormorant italic text-2xl sm:text-3xl font-bold text-amber-50">
+              Sayın Değerli Misafirimiz
+            </div>
+            <div id="ticketSeatAssignment" class="font-cinzel text-xs sm:text-sm font-bold text-amber-300 tracking-wider">
+              Kraliyet Locası No: 04 • Koltuk A-12
+            </div>
+            <p class="text-xs text-amber-100/75">
+              Bu bilet, <span id="ticketCoupleNamesInline" class="text-amber-200 font-semibold">Selin &amp; Kağan</span> düğün galasının tüm perdelerinde özel loca giriş hakkı sağlar.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col items-center justify-center text-center relative min-h-[96px]">
+            <div id="ticketGoldSeal" class="hidden w-24 h-24 rounded-full bg-gradient-to-br from-[#fcf0d2] via-[#deb65c] to-[#8f681d] p-1 shadow-[0_0_25px_rgba(222,182,92,0.65)] flex items-center justify-center">
+              <div class="w-full h-full rounded-full border border-amber-950/60 flex flex-col items-center justify-center text-[#1d1003]">
+                <span class="font-cinzel text-[8px] font-black tracking-widest">ONAYLI</span>
+                <span id="sealMonogram" class="font-cinzel text-sm font-black">S &amp; K</span>
+                <span class="text-[7px] font-bold tracking-wider uppercase">VIP LOCA</span>
+              </div>
+            </div>
+            <div id="ticketUnsealedHint" class="text-[11px] text-amber-200/60 italic font-cormorant text-base">
+              Altın mühür bekleniyor...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERDELER & HİKÂYEMİZ (ACT I, II, III PHOTO GALLERY) -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-amber-300/20 pb-4">
+        <div>
+          <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Üç Perdelik Aşk Eseri</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Perdeler &amp; Hikâyemiz</h2>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition self-start sm:self-auto">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Sahne Fotoğrafı Ekle</span>
+          <input id="actGalleryUploadInput" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <p id="operaStoryText" class="font-cormorant text-xl sm:text-2xl text-amber-100/90 leading-relaxed">
+        Bir sonbahar akşamı opera fuayesinde kesişen bakışlarımız, yıllar içinde notaları birbirine kenetlenen bir senfoniye dönüştü. Şimdi üçüncü ve en görkemli perdede, ömür boyu sürecek mutluluğumuzu sizlerle kutluyoruz.
+      </p>
+
+      <!-- Caption Bar for Uploaded Photo -->
+      <div id="actPhotoCaptionBar" class="hidden p-4 rounded-2xl bg-black/40 border border-amber-300/30 flex flex-col sm:flex-row gap-3 items-center">
+        <input id="actPhotoCaptionInput" type="text" placeholder="Bu sahne fotoğrafı için başlık / not yazın..." class="flex-1 w-full px-3.5 py-2 rounded-xl bg-black/55 border border-amber-300/25 text-xs text-amber-50 focus:outline-none focus:border-amber-300" />
+        <button id="saveActPhotoBtn" type="button" class="gold-foil-btn px-4 py-2 rounded-xl text-xs shrink-0 w-full sm:w-auto">
+          Galeriye Ekle
+        </button>
+      </div>
+
+      <!-- Act I, II, III Gallery Grid -->
+      <div id="actsGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. GALA AKIŞI & KONUM (4-ACT TIMELINE + GOOGLE MAPS + .ICS) -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-8 space-y-8">
+      <div>
+        <div class="text-center mb-6">
+          <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Sahne Programı</p>
+          <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">Gala Akışı &amp; Perde Saatleri</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="opera-gold-panel rounded-2xl p-4 text-center space-y-2">
+            <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">19:30</div>
+            <div class="font-cormorant text-xl font-bold text-amber-50">Kokteyl Uvertürü</div>
+            <p class="text-xs text-amber-100/75 leading-relaxed">Fuaye salonunda yaylı kuartet eşliğinde karşılama.</p>
+          </div>
+
+          <div class="opera-gold-panel rounded-2xl p-4 text-center space-y-2">
+            <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">20:30</div>
+            <div class="font-cormorant text-xl font-bold text-amber-50">Nikâh Töreni</div>
+            <p class="text-xs text-amber-100/75 leading-relaxed">Büyük sahne spotları altında ömür boyu “Evet”.</p>
+          </div>
+
+          <div class="opera-gold-panel rounded-2xl p-4 text-center space-y-2">
+            <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">21:30</div>
+            <div class="font-cormorant text-xl font-bold text-amber-50">Gala Yemeği</div>
+            <p class="text-xs text-amber-100/75 leading-relaxed">Kraliyet salonunda özel tadım menüsü ve kutlama.</p>
+          </div>
+
+          <div class="opera-gold-panel rounded-2xl p-4 text-center space-y-2">
+            <div class="font-cinzel text-xs font-bold tracking-widest text-amber-300">23:00</div>
+            <div class="font-cormorant text-xl font-bold text-amber-50">İlk Dans &amp; Vals</div>
+            <p class="text-xs text-amber-100/75 leading-relaxed">Altın konfetiler eşliğinde gece yarısı vals balosu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location & Embedded Map -->
+      <div class="pt-4 border-t border-amber-300/20 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Sahne &amp; Saray Konumu</p>
+            <h3 id="venueTitleHeading" class="font-cormorant text-3xl font-semibold text-amber-50">Süreyya Operası &amp; Boğaz Sarayı, İstanbul</h3>
+            <p id="venueAddressText" class="text-sm text-amber-100/80 mt-1">Bahariye Cad. No:29, Kadıköy / İstanbul</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="googleMapsDirLink" href="https://maps.google.com/?q=Sureyya+Operasi+Kadikoy+Istanbul" target="_blank" rel="noopener noreferrer" class="gold-foil-btn px-4 py-2.5 rounded-full text-xs inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span>Yol Tarifi Al</span>
+            </a>
+
+            <button id="downloadIcsBtn" type="button" class="px-4 py-2.5 rounded-full text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20 transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span>Takvime Ekle (.ics)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-amber-300/30 bg-stone-950">
+          <iframe
+            id="venueMapIframe"
+            title="Opera Sarayı Haritası"
+            src="https://maps.google.com/maps?q=Sureyya%20Operasi%20Kadikoy%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TAKI & HEDİYE (ONE-CLICK IBAN COPY) -->
+    <section class="opera-gold-panel rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 text-xs font-cinzel uppercase tracking-[0.22em] text-amber-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" />
+            <path d="M2 10h20" />
+          </svg>
+          <span>Takı &amp; Hediye Kesesi</span>
+        </div>
+        <h2 class="font-cormorant text-3xl font-semibold text-amber-50">Kraliyet Takı &amp; Tebrik Hesabı</h2>
+        <p class="text-xs sm:text-sm text-amber-100/75">Varlığınız en büyük armağanımızdır; arzu eden sevdiklerimiz için resmi banka bilgilerimiz:</p>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-black/45 border border-amber-300/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="ibanHolderText" class="font-semibold text-amber-200">Selin Yılmaz &amp; Kağan Arslan</span>
+            <span class="text-amber-300/50">•</span>
+            <span id="ibanBankText" class="text-amber-300/90 font-medium">Garanti BBVA • Özel Bankacılık</span>
+          </div>
+          <div id="ibanNumberText" class="font-mono text-sm sm:text-base font-bold tracking-wider text-amber-50 select-all">
+            TR64 0006 2000 5190 0006 7248 15
+          </div>
+        </div>
+
+        <button id="copyIbanBtn" type="button" class="gold-foil-btn px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyIbanBtnText">IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. LCV & SAHNE ALKIŞI (RSVP & WISHBOOK WITH CONFETTI APPLAUSE) -->
+    <section class="opera-box-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div>
+        <p class="font-cinzel uppercase tracking-[0.25em] text-[11px] text-amber-300/85">Katılım Bildirimi &amp; Anı Defteri</p>
+        <h2 class="font-cormorant text-3xl sm:text-4xl font-semibold text-amber-50">LCV &amp; Sahne Alkışı</h2>
+        <p class="text-xs sm:text-sm text-amber-100/75 mt-1">Katılım durumunuzu ve tebrik mesajınızı gönderdiğinizde sahnemizde altın konfeti ve gül yaprağı alkışı yükselir.</p>
+      </div>
+
+      <form id="operaRsvpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpNameInput" type="text" required placeholder="Örn: Melis & Kerem Aydın" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Katılım Durumu</label>
+            <select id="rsvpStatusSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-300/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Kişi Sayısı</label>
+            <select id="rsvpGuestsSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/55 border border-amber-300/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Çiftimize Tebrik Mesajınız *</label>
+          <textarea id="rsvpNoteInput" rows="2" required placeholder="Aşk operanız bir ömür boyu ayakta alkışlansın..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="gold-foil-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" />
+            </svg>
+            <span>LCV Gönder &amp; Sahneyi Alkışla</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Guestbook List -->
+      <div id="operaWishbookList" class="space-y-3 pt-3 border-t border-amber-300/20"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       STUDIO CUSTOMIZER DRAWER ("+ Özelleştir")
+  ========================================================== -->
+  <div id="customizerDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-[#16050a] border-l border-amber-300/35 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-amber-300/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-cinzel text-base font-bold text-amber-100">Kraliyet Opera Özelleştirme</h3>
+          <p class="text-[11px] text-amber-200/70">Değişiklikler kadife perdeye ve davetiyeye anında yansır</p>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- 3 Opera Themes -->
+        <div>
+          <label class="block font-semibold text-amber-200 mb-2">Opera Salonu Teması</label>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-opera-theme="crimson" class="opera-theme-choice px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-400/20 text-amber-100 font-semibold text-left flex items-center justify-between">
+              <span>Kraliyet Bordosu (Crimson &amp; Gold)</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#5c0b1e] border border-amber-300"></span>
+            </button>
+            <button type="button" data-opera-theme="emerald" class="opera-theme-choice px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left flex items-center justify-between">
+              <span>Zümrüt Saray (Emerald &amp; Gold)</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#0b4737] border border-amber-300"></span>
+            </button>
+            <button type="button" data-opera-theme="midnight" class="opera-theme-choice px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left flex items-center justify-between">
+              <span>Gece Operası (Midnight Sapphire &amp; Gold)</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#132857] border border-amber-300"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Gelin Adı</label>
+            <input id="custBrideInput" type="text" value="Selin" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Damat Adı</label>
+            <input id="custGroomInput" type="text" value="Kağan" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Arma Monogram</label>
+            <input id="custMonogramInput" type="text" value="S & K" maxlength="10" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Düğün Tarihi</label>
+            <input id="custDateInput" type="date" value="2027-09-18" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Saat</label>
+            <input id="custTimeInput" type="time" value="19:30" class="w-full px-2.5 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Çift Kapak Fotoğrafı Yükle</label>
+          <input id="drawerHeroPhotoInput" type="file" accept="image/*" class="w-full text-amber-100 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-300 file:text-stone-950" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Mekan Adı</label>
+          <input id="custVenueInput" type="text" value="Süreyya Operası & Boğaz Sarayı, İstanbul" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Açık Adres</label>
+          <input id="custAddressInput" type="text" value="Bahariye Cad. No:29, Kadıköy / İstanbul" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Alıcı Adı Soyadı</label>
+          <input id="custIbanHolderInput" type="text" value="Selin Yılmaz & Kağan Arslan" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Numarası</label>
+          <input id="custIbanNumberInput" type="text" value="TR64 0006 2000 5190 0006 7248 15" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50 font-mono" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Hikâyemiz Metni</label>
+          <textarea id="custStoryInput" rows="3" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-300/25 text-amber-50">Bir sonbahar akşamı opera fuayesinde kesişen bakışlarımız, yıllar içinde notaları birbirine kenetlenen bir senfoniye dönüştü. Şimdi üçüncü ve en görkemli perdede, ömür boyu sürecek mutluluğumuzu sizlerle kutluyoruz.</textarea>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-300/20">
+        <button id="applyCustomizerBtn" type="button" class="gold-foil-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
+          Özelleştirmeleri Kaydet
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3-STEP COMMERCIAL PUBLISHING & CHECKOUT MODAL ("Yayınla")
+  ========================================================== -->
+  <div id="publishModalOverlay" class="hidden fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-[#16050a] border border-amber-300/40 shadow-2xl overflow-hidden my-auto">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-amber-300/20 flex items-center justify-between bg-black/35">
+        <div>
+          <span id="checkoutStepSub" class="font-cinzel text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">Adım 1 / 3 • Üye Girişi</span>
+          <h3 id="checkoutStepHeading" class="font-cormorant text-2xl font-bold text-amber-50">Kraliyet Davetiyesini Yayına Al</h3>
+        </div>
+        <button id="closePublishModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step Progress Pills -->
+      <div class="px-6 pt-3 grid grid-cols-3 gap-2 text-[11px] font-semibold">
+        <div id="stepPill1" class="py-1.5 text-center rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/40">1. Üye Girişi</div>
+        <div id="stepPill2" class="py-1.5 text-center rounded-lg bg-white/5 text-stone-400 border border-white/10">2. Paket &amp; Kupon</div>
+        <div id="stepPill3" class="py-1.5 text-center rounded-lg bg-white/5 text-stone-400 border border-white/10">3. Kart Ödemesi</div>
+      </div>
+
+      <!-- STEP 1: Üye Girişi / Yeni Üyelik -->
+      <div id="publishStep1Panel" class="p-6 space-y-4">
+        <div class="flex gap-2 p-1 rounded-xl bg-black/45 border border-amber-300/20 text-xs">
+          <button type="button" id="authTabLogin" class="flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold">Üye Girişi</button>
+          <button type="button" id="authTabRegister" class="flex-1 py-2 rounded-lg text-stone-300 hover:text-amber-100 font-semibold">Yeni Üyelik</button>
+        </div>
+
+        <form id="authStepForm" class="space-y-3.5 text-xs">
+          <div id="registerNameWrapper" class="hidden">
+            <label class="block text-amber-200 mb-1">Ad Soyad / Çift Adı</label>
+            <input id="authFullNameInput" type="text" placeholder="Selin Yılmaz & Kağan Arslan" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">E-Posta Adresi *</label>
+            <input id="authEmailInput" type="email" required placeholder="selin@ornek.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">Şifre *</label>
+            <input id="authPassInput" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+
+          <button type="submit" class="gold-foil-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider mt-1">
+            Devam Et • Paket Seçimine Geç
+          </button>
+        </form>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-amber-300/20"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-amber-200/60">veya</span>
+          <div class="flex-grow border-t border-amber-300/20"></div>
+        </div>
+
+        <button id="googleQuickSignInBtn" type="button" class="w-full py-2.5 rounded-xl border border-amber-300/35 bg-white/5 hover:bg-white/10 text-xs font-semibold text-amber-100 flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 24 12 24z"/>
+          </svg>
+          <span>Google ile Hızlı Giriş Yap</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: Paket Seçimi & Kupon -->
+      <div id="publishStep2Panel" class="hidden p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pkg-title="Gümüş Loca Paketi" data-pkg-price="790" class="opera-pkg-card p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition">
+            <div class="font-bold text-amber-100">Gümüş Loca</div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺790</div>
+            <p class="text-[11px] text-amber-100/70 mt-1">Filigransız canlı link &amp; LCV defteri.</p>
+          </button>
+
+          <button type="button" data-pkg-title="Altın Kraliyet Locası" data-pkg-price="1290" class="opera-pkg-card p-3 rounded-2xl border-2 border-amber-300 bg-amber-400/15 text-left transition">
+            <div class="font-bold text-amber-100">Altın Kraliyet Locası</div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺1.290</div>
+            <p class="text-[11px] text-amber-100/85 mt-1">VIP Loca Bileti + Sınırsız galeri &amp; müzik.</p>
+          </button>
+
+          <button type="button" data-pkg-title="İmparatorluk Galası" data-pkg-price="1790" class="opera-pkg-card p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition">
+            <div class="font-bold text-amber-100">İmparatorluk Galası</div>
+            <div class="font-cinzel text-lg font-bold text-amber-300 mt-1">₺1.790</div>
+            <p class="text-[11px] text-amber-100/70 mt-1">Ömür boyu arşiv + Özel alan adı.</p>
+          </button>
+        </div>
+
+        <!-- Discount Coupon -->
+        <div class="p-3.5 rounded-2xl bg-black/40 border border-amber-300/20 space-y-2">
+          <label class="block text-amber-200 font-semibold">İndirim Kuponu (₺100 indirim için: <span class="text-amber-300">YENI100</span>)</label>
+          <div class="flex gap-2">
+            <input id="operaCouponInput" type="text" placeholder="YENI100" class="flex-1 px-3.5 py-2 rounded-xl bg-black/55 border border-amber-300/25 text-amber-50 uppercase focus:outline-none focus:border-amber-300" />
+            <button id="applyOperaCouponBtn" type="button" class="px-4 py-2 rounded-xl border border-amber-300/45 bg-amber-400/15 text-amber-100 font-semibold hover:bg-amber-400/25 transition">
+              Uygula
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-400/10 border border-amber-300/30">
+          <div>
+            <div id="chosenPkgTitleDisplay" class="font-semibold text-amber-100">Altın Kraliyet Locası</div>
+            <div id="couponAppliedBadge" class="text-[11px] text-emerald-300 hidden">YENI100 kuponu uygulandı (-₺100)</div>
+          </div>
+          <div id="step2NetPriceDisplay" class="font-cinzel text-xl font-bold text-amber-300">₺1.290</div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="backStep1Btn" class="px-4 py-3 rounded-xl border border-white/15 text-stone-300 hover:bg-white/5">
+            Geri
+          </button>
+          <button type="button" id="nextStep3Btn" class="gold-foil-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+            Güvenli Ödemeye Geç
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Güvenli Kart Ödemesi -->
+      <div id="publishStep3Panel" class="hidden p-6 space-y-4 text-xs">
+        <form id="cardPaymentSubmitForm" class="space-y-3">
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Üzerindeki İsim *</label>
+            <input type="text" required placeholder="SELİN YILMAZ" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 uppercase focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Numarası *</label>
+            <input id="operaCardNumberInput" type="text" required maxlength="19" placeholder="4543 •••• •••• 1923" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-amber-200 mb-1">Son Kullanma (AA/YY) *</label>
+              <input id="operaCardExpiryInput" type="text" required maxlength="5" placeholder="09/29" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+            <div>
+              <label class="block text-amber-200 mb-1">CVV / Güvenlik Kodu *</label>
+              <input id="operaCardCvvInput" type="text" required maxlength="3" placeholder="742" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-300/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black/45 border border-amber-300/25 flex items-center justify-between">
+            <span class="text-amber-100/80">Ödenecek Toplam Tutar:</span>
+            <span id="step3NetPriceDisplay" class="font-cinzel text-xl font-bold text-amber-300">₺1.290</span>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="backStep2Btn" class="px-4 py-3 rounded-xl border border-white/15 text-stone-300 hover:bg-white/5">
+              Geri
+            </button>
+            <button type="submit" class="gold-foil-btn flex-1 py-3 rounded-xl uppercase tracking-wider">
+              Ödemeyi Tamamla &amp; Yayına Al
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Gallery Lightbox Modal -->
+  <div id="operaLightboxModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button id="closeOperaLightboxBtn" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="operaLightboxImg" src="" alt="Sahne Fotoğrafı" class="max-w-full max-h-[76vh] rounded-2xl border border-amber-300/40 shadow-2xl" />
+    <p id="operaLightboxCaption" class="font-cormorant italic text-xl text-amber-100 mt-3 text-center max-w-lg"></p>
+  </div>
+
+  <script>
+    // Application State
+    const operaState = {
+      isPublished: false,
+      isLoggedIn: false,
+      userEmail: '',
+      selectedPackageTitle: 'Altın Kraliyet Locası',
+      selectedPackagePrice: 1290,
+      couponDiscount: 0,
+      isAudioPlaying: false,
+      bride: 'Selin',
+      groom: 'Kağan',
+      monogram: 'S & K',
+      date: '2027-09-18',
+      time: '19:30',
+      venue: 'Süreyya Operası & Boğaz Sarayı, İstanbul',
+      address: 'Bahariye Cad. No:29, Kadıköy / İstanbul',
+      ibanHolder: 'Selin Yılmaz & Kağan Arslan',
+      ibanNumber: 'TR64 0006 2000 5190 0006 7248 15',
+      story: 'Bir sonbahar akşamı opera fuayesinde kesişen bakışlarımız, yıllar içinde notaları birbirine kenetlenen bir senfoniye dönüştü. Şimdi üçüncü ve en görkemli perdede, ömür boyu sürecek mutluluğumuzu sizlerle kutluyoruz.',
+      pendingUploadData: null
+    };
+
+    // Embedded SVG Opera Illustrations (Zero broken external images)
+    function createOperaActIllustration(actLabel, title, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+          <defs>
+            <linearGradient id="stageBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+            <radialGradient id="spotGlow" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#fcf0d2" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="600" height="720" fill="url(#stageBg)" />
+          <rect width="600" height="720" fill="url(#spotGlow)" />
+          <path d="M110 640 V280 C110 165 190 105 300 105 C410 105 490 165 490 280 V640" fill="none" stroke="#deb65c" stroke-opacity="0.45" stroke-width="2" />
+          <path d="M145 640 V290 C145 195 210 140 300 140 C390 140 455 195 455 290 V640" fill="none" stroke="#fcf0d2" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 6" />
+          <circle cx="300" cy="275" r="64" fill="#fcf0d2" fill-opacity="0.14" stroke="#deb65c" stroke-width="1.6" />
+          <path d="M265 295 C265 262, 300 245, 300 245 C300 245, 335 262, 335 295" fill="none" stroke="#fcf0d2" stroke-width="2" />
+          <text x="300" y="535" text-anchor="middle" fill="#deb65c" font-family="sans-serif" font-size="14" letter-spacing="5">${actLabel}</text>
+          <text x="300" y="585" text-anchor="middle" fill="#fbf6ed" font-family="Georgia, serif" font-size="34" font-style="italic">${title}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultHeroPortrait = createOperaActIllustration('OPERA REALE • 2027', 'Selin & Kağan', '#4a0919', '#120307');
+
+    const operaGalleryItems = [
+      {
+        src: createOperaActIllustration('PERDE I • UVERTÜR', 'İlk Karşılaşma', '#540a1c', '#140308'),
+        caption: 'Perde I: Opera fuayesinde başlayan ilk sohbetimiz'
+      },
+      {
+        src: createOperaActIllustration('PERDE II • ARYA', 'Sonsuzluğa Söz', '#3f0816', '#100206'),
+        caption: 'Perde II: Yıldızların altında verilen ömürlük söz'
+      },
+      {
+        src: createOperaActIllustration('PERDE III • FİNAL', 'Kraliyet Galası', '#5c0b1e', '#170409'),
+        caption: 'Perde III: Sevdiklerimizle kutlayacağımız düğün galası'
+      }
+    ];
+
+    const operaWishbookEntries = [
+      {
+        name: 'Melis & Kerem Aydın',
+        status: 'Katılıyorum',
+        guests: 2,
+        note: 'Kraliyet Locası’nda bu eşsiz aşk operasını en ön sıradan alkışlamak için sabırsızlanıyoruz!'
+      },
+      {
+        name: 'Ece & Barış Demir',
+        status: 'Katılıyorum',
+        guests: 2,
+        note: 'Perdeleriniz hep mutluluğa, sevgiye ve huzura açılsın. Sonsuz mutluluklar!'
+      }
+    ];
+
+    // Toast Helper
+    function showToast(message) {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-[#1a050b]/95 border border-amber-300/55 text-amber-100 text-xs font-medium shadow-2xl transition-all duration-300 text-center';
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2900);
+    }
+
+    // Diagonal Draft Watermark
+    function renderDraftWatermark() {
+      const overlay = document.getElementById('draftWatermarkOverlay');
+      overlay.innerHTML = '';
+      if (operaState.isPublished) {
+        overlay.classList.add('hidden');
+        return;
+      }
+      overlay.classList.remove('hidden');
+      const textUnit = 'ÖRNEKTİR • TASLAK ÖNİZLEME   ';
+      for (let i = 0; i < 15; i++) {
+        const row = document.createElement('div');
+        row.className = 'draft-watermark-row';
+        row.textContent = textUnit.repeat(10);
+        overlay.appendChild(row);
+      }
+    }
+
+    // Disable right-click in draft mode
+    document.addEventListener('contextmenu', (e) => {
+      if (!operaState.isPublished) {
+        e.preventDefault();
+        showToast('Taslak önizlemede sağ tık koruması aktiftir. Yayınlayarak kilidi kaldırabilirsiniz.');
+      }
+    });
+
+    // =========================================================
+    // WEB AUDIO API: OPERA HARP & STRING OVERTURE CHORDS
+    // =========================================================
+    let operaAudioCtx = null;
+    let overtureInterval = null;
+    const overtureSequence = [
+      261.63, 329.63, 392.00, 523.25, // C major harp
+      293.66, 349.23, 440.00, 587.33, // D minor harp
+      329.63, 392.00, 493.88, 659.25, // E minor harp
+      349.23, 440.00, 523.25, 698.46  // F major harp
+    ];
+    let chordIndex = 0;
+
+    function playTheatreOvertureFanfare() {
+      try {
+        if (!operaAudioCtx) {
+          operaAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (operaAudioCtx.state === 'suspended') {
+          operaAudioCtx.resume();
+        }
+        const now = operaAudioCtx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25];
+        notes.forEach((freq, i) => {
+          const osc = operaAudioCtx.createOscillator();
+          const gain = operaAudioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.001, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.085, now + i * 0.07 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.07 + 2.4);
+          osc.connect(gain);
+          gain.connect(operaAudioCtx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 2.5);
+        });
+      } catch (err) {}
+    }
+
+    function startOperaAmbientMusic() {
+      if (operaState.isAudioPlaying) return;
+      try {
+        if (!operaAudioCtx) {
+          operaAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (operaAudioCtx.state === 'suspended') {
+          operaAudioCtx.resume();
+        }
+        operaState.isAudioPlaying = true;
+        updateTopAudioIcon();
+
+        const playNextArp = () => {
+          if (!operaState.isAudioPlaying || !operaAudioCtx) return;
+          const now = operaAudioCtx.currentTime;
+          const osc = operaAudioCtx.createOscillator();
+          const gain = operaAudioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(overtureSequence[chordIndex % overtureSequence.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+          osc.connect(gain);
+          gain.connect(operaAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.2);
+          chordIndex++;
+        };
+
+        playNextArp();
+        overtureInterval = setInterval(playNextArp, 640);
+      } catch (err) {
+        operaState.isAudioPlaying = true;
+        updateTopAudioIcon();
+      }
+    }
+
+    function stopOperaAmbientMusic() {
+      operaState.isAudioPlaying = false;
+      if (overtureInterval) {
+        clearInterval(overtureInterval);
+        overtureInterval = null;
+      }
+      updateTopAudioIcon();
+    }
+
+    function updateTopAudioIcon() {
+      document.getElementById('audioIconOn').classList.toggle('hidden', !operaState.isAudioPlaying);
+      document.getElementById('audioIconOff').classList.toggle('hidden', operaState.isAudioPlaying);
+    }
+
+    document.getElementById('topAudioToggleBtn').addEventListener('click', () => {
+      if (operaState.isAudioPlaying) {
+        stopOperaAmbientMusic();
+        showToast('Opera müziği sessize alındı.');
+      } else {
+        startOperaAmbientMusic();
+        showToast('Opera uvertürü çalıyor.');
+      }
+    });
+
+    // =========================================================
+    // HTML5 CANVAS: STAGE SPOTLIGHT BEAMS, GOLD DUST & PETALS
+    // =========================================================
+    const mainStageCanvas = document.getElementById('stageAtmosphereCanvas');
+    const mainCtx = mainStageCanvas.getContext('2d');
+    const curtainCanvas = document.getElementById('curtainSpotlightCanvas');
+    const curtainCtx = curtainCanvas.getContext('2d');
+
+    let goldDustMotes = [];
+    let rosePetals = [];
+    let applauseConfetti = [];
+
+    function resizeStageCanvases() {
+      mainStageCanvas.width = window.innerWidth;
+      mainStageCanvas.height = window.innerHeight;
+      curtainCanvas.width = window.innerWidth;
+      curtainCanvas.height = window.innerHeight;
+    }
+
+    function initStageParticles() {
+      goldDustMotes = Array.from({ length: 44 }, () => ({
+        x: Math.random() * mainStageCanvas.width,
+        y: Math.random() * mainStageCanvas.height,
+        r: Math.random() * 2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+
+      rosePetals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * mainStageCanvas.width,
+        y: Math.random() * mainStageCanvas.height,
+        w: Math.random() * 6 + 5,
+        h: Math.random() * 4 + 3,
+        vy: Math.random() * 0.7 + 0.35,
+        sway: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI
+      }));
+    }
+
+    function triggerStageApplauseBurst() {
+      const w = mainStageCanvas.width;
+      const h = mainStageCanvas.height;
+      for (let i = 0; i < 65; i++) {
+        applauseConfetti.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * 0.78,
+          vx: (Math.random() - 0.5) * 5.2,
+          vy: -Math.random() * 6.5 - 2.5,
+          size: Math.random() * 6 + 4,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          isGold: Math.random() > 0.35,
+          alpha: 1
+        });
+      }
+    }
+
+    let spotClock = 0;
+    function drawSpotlightBeam(ctx, originX, originY, targetX, targetY, spread, opacity) {
+      const grad = ctx.createLinearGradient(originX, originY, targetX, targetY);
+      grad.addColorStop(0, `rgba(252, 240, 210, ${opacity})`);
+      grad.addColorStop(1, 'rgba(222, 182, 92, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(originX - 18, originY);
+      ctx.lineTo(originX + 18, originY);
+      ctx.lineTo(targetX + spread, targetY);
+      ctx.lineTo(targetX - spread, targetY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderStageAtmosphere() {
+      spotClock += 0.015;
+      const w = mainStageCanvas.width;
+      const h = mainStageCanvas.height;
+
+      // 1. Main Background Canvas
+      mainCtx.clearRect(0, 0, w, h);
+
+      // Sweeping Twin Theatrical Spotlights
+      const leftTargetX = w * 0.35 + Math.sin(spotClock) * (w * 0.16);
+      const rightTargetX = w * 0.65 - Math.sin(spotClock) * (w * 0.16);
+      drawSpotlightBeam(mainCtx, w * 0.12, 0, leftTargetX, h * 0.92, 170, 0.09);
+      drawSpotlightBeam(mainCtx, w * 0.88, 0, rightTargetX, h * 0.92, 170, 0.09);
+
+      // Floating Golden Dust Motes
+      for (const m of goldDustMotes) {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.y < -10) m.y = h + 10;
+        if (m.x < -10) m.x = w + 10;
+        if (m.x > w + 10) m.x = -10;
+
+        mainCtx.beginPath();
+        mainCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        mainCtx.fillStyle = `rgba(245, 216, 145, ${m.alpha})`;
+        mainCtx.fill();
+      }
+
+      // Falling Crimson & Gold Rose Petals
+      for (const p of rosePetals) {
+        p.y += p.vy;
+        p.sway += 0.025;
+        p.x += Math.sin(p.sway) * 0.55;
+        p.rot += 0.015;
+        if (p.y > h + 15) {
+          p.y = -15;
+          p.x = Math.random() * w;
+        }
+        mainCtx.save();
+        mainCtx.translate(p.x, p.y);
+        mainCtx.rotate(p.rot);
+        mainCtx.fillStyle = 'rgba(185, 35, 68, 0.42)';
+        mainCtx.beginPath();
+        mainCtx.ellipse(0, 0, p.w, p.h, 0, 0, Math.PI * 2);
+        mainCtx.fill();
+        mainCtx.restore();
+      }
+
+      // Applause Confetti & Petals Burst
+      for (let i = applauseConfetti.length - 1; i >= 0; i--) {
+        const c = applauseConfetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.11;
+        c.rot += c.vRot;
+        c.alpha -= 0.009;
+        mainCtx.save();
+        mainCtx.translate(c.x, c.y);
+        mainCtx.rotate(c.rot);
+        mainCtx.fillStyle = c.isGold
+          ? `rgba(248, 224, 155, ${Math.max(0, c.alpha)})`
+          : `rgba(210, 48, 82, ${Math.max(0, c.alpha)})`;
+        mainCtx.fillRect(-c.size / 2, -c.size / 3, c.size, c.size * 0.65);
+        mainCtx.restore();
+        if (c.alpha <= 0) applauseConfetti.splice(i, 1);
+      }
+
+      // 2. Opening Curtain Spotlights & Dust (While Curtain Overlay Visible)
+      const overlay = document.getElementById('theatreCurtainOverlay');
+      if (!overlay.classList.contains('hidden')) {
+        curtainCtx.clearRect(0, 0, w, h);
+        const s1X = w * 0.42 + Math.sin(spotClock * 1.4) * (w * 0.14);
+        const s2X = w * 0.58 - Math.sin(spotClock * 1.4) * (w * 0.14);
+        drawSpotlightBeam(curtainCtx, w * 0.15, 0, s1X, h, 190, 0.22);
+        drawSpotlightBeam(curtainCtx, w * 0.85, 0, s2X, h, 190, 0.22);
+
+        for (const m of goldDustMotes) {
+          curtainCtx.beginPath();
+          curtainCtx.arc(m.x, m.y, m.r * 1.15, 0, Math.PI * 2);
+          curtainCtx.fillStyle = `rgba(252, 240, 210, ${Math.min(0.85, m.alpha + 0.2)})`;
+          curtainCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(renderStageAtmosphere);
+    }
+
+    // =========================================================
+    // VELVET CURTAIN LIFT & REPLAY SEQUENCE
+    // =========================================================
+    const curtainOverlay = document.getElementById('theatreCurtainOverlay');
+    const curtainCrest = document.getElementById('curtainCenterCrest');
+
+    function liftRoyalTheatreCurtains() {
+      playTheatreOvertureFanfare();
+      startOperaAmbientMusic();
+
+      curtainCrest.style.opacity = '0';
+      curtainCrest.style.transform = 'scale(1.1) translateY(-20px)';
+      curtainOverlay.classList.add('curtains-raised');
+
+      setTimeout(() => {
+        curtainOverlay.style.opacity = '0';
+        curtainOverlay.style.transition = 'opacity 0.85s ease';
+        setTimeout(() => {
+          curtainOverlay.classList.add('hidden');
+        }, 850);
+      }, 1550);
+    }
+
+    function skipTheatreCurtains() {
+      curtainOverlay.classList.add('hidden');
+      curtainOverlay.style.opacity = '0';
+    }
+
+    function replayTheatreCurtains() {
+      curtainOverlay.classList.remove('hidden', 'curtains-raised');
+      curtainOverlay.style.opacity = '1';
+      curtainCrest.style.opacity = '1';
+      curtainCrest.style.transform = 'scale(1) translateY(0)';
+    }
+
+    document.getElementById('raiseCurtainBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      liftRoyalTheatreCurtains();
+    });
+    document.getElementById('curtainClickSurface').addEventListener('click', liftRoyalTheatreCurtains);
+    document.getElementById('skipCurtainBtn').addEventListener('click', skipTheatreCurtains);
+    document.getElementById('replayCurtainBtn').addEventListener('click', replayTheatreCurtains);
+
+    // =========================================================
+    // DATE FORMATTING, SYNC & COUNTDOWN
+    // =========================================================
+    function formatTurkishLongDate(iso) {
+      if (!iso) return '18 Eylül 2027';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${months[(m || 1) - 1]} ${y}`;
+    }
+
+    function formatDotDate(iso) {
+      if (!iso) return '18.09.2027';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function slugifyTurkish(text) {
+      return text
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function syncAllOperaContent() {
+      const coupleFull = `${operaState.bride} & ${operaState.groom}`;
+      const longDate = formatTurkishLongDate(operaState.date);
+
+      document.getElementById('curtainMonogramText').textContent = operaState.monogram;
+      document.getElementById('curtainCoupleSub').textContent = coupleFull;
+      document.getElementById('curtainDatePill').textContent = formatDotDate(operaState.date);
+
+      document.getElementById('heroCoupleTitle').textContent = coupleFull;
+      document.getElementById('heroDateTimeDisplay').textContent = `${longDate} • ${operaState.time}`;
+      document.getElementById('heroVenueDisplay').textContent = operaState.venue;
+
+      document.getElementById('ticketCoupleNamesInline').textContent = coupleFull;
+      document.getElementById('sealMonogram').textContent = operaState.monogram;
+
+      document.getElementById('operaStoryText').textContent = operaState.story;
+
+      document.getElementById('venueTitleHeading').textContent = operaState.venue;
+      document.getElementById('venueAddressText').textContent = operaState.address;
+
+      const query = encodeURIComponent(`${operaState.venue} ${operaState.address}`);
+      document.getElementById('venueMapIframe').src = `https://maps.google.com/maps?q=${query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('googleMapsDirLink').href = `https://maps.google.com/?q=${query}`;
+
+      document.getElementById('ibanHolderText').textContent = operaState.ibanHolder;
+      document.getElementById('ibanNumberText').textContent = operaState.ibanNumber;
+
+      const slug = `${slugifyTurkish(operaState.bride)}-${slugifyTurkish(operaState.groom)}`;
+      document.getElementById('liveShareUrlCode').textContent = `davetiyem.studio/kraliyet-opera-${slug}`;
+    }
+
+    function updateCountdownClock() {
+      const targetTime = new Date(`${operaState.date}T${operaState.time || '19:30'}:00`).getTime();
+      const diff = Math.max(0, targetTime - Date.now());
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(s).padStart(2, '0');
+    }
+
+    // =========================================================
+    // KİŞİYE ÖZEL KRALİYET LOCA BİLETİ (VIP TICKET STAMP)
+    // =========================================================
+    function generateSeatAssignment(guestName) {
+      let hash = 0;
+      for (let i = 0; i < guestName.length; i++) {
+        hash = (hash * 31 + guestName.charCodeAt(i)) % 997;
+      }
+      const logeNum = String((hash % 12) + 1).padStart(2, '0');
+      const rowLetter = ['A', 'B', 'C', 'D'][hash % 4];
+      const seatNum = (hash % 18) + 1;
+      return {
+        serial: `NO: ${logeNum}-${rowLetter}${seatNum}`,
+        label: `Kraliyet Locası No: ${logeNum} • Koltuk ${rowLetter}-${seatNum}`
+      };
+    }
+
+    document.getElementById('vipTicketGuestInput').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      const displayEl = document.getElementById('ticketGuestDisplay');
+      if (!val) {
+        displayEl.textContent = 'Sayın Değerli Misafirimiz';
+        document.getElementById('ticketSeatAssignment').textContent = 'Kraliyet Locası No: 04 • Koltuk A-12';
+        document.getElementById('ticketSerialCode').textContent = 'NO: 04-A12';
+        return;
+      }
+      displayEl.textContent = `Sayın ${val}`;
+      const seat = generateSeatAssignment(val);
+      document.getElementById('ticketSeatAssignment').textContent = seat.label;
+      document.getElementById('ticketSerialCode').textContent = seat.serial;
+    });
+
+    document.getElementById('stampOperaTicketBtn').addEventListener('click', () => {
+      const inputVal = document.getElementById('vipTicketGuestInput').value.trim();
+      if (!inputVal) {
+        showToast('Lütfen önce davetli adınızı yazın.');
+        document.getElementById('vipTicketGuestInput').focus();
+        return;
+      }
+      const seat = generateSeatAssignment(inputVal);
+      document.getElementById('ticketGuestDisplay').textContent = `Sayın ${inputVal}`;
+      document.getElementById('ticketSeatAssignment').textContent = seat.label;
+      document.getElementById('ticketSerialCode').textContent = seat.serial;
+
+      const seal = document.getElementById('ticketGoldSeal');
+      const hint = document.getElementById('ticketUnsealedHint');
+      hint.classList.add('hidden');
+      seal.classList.remove('hidden', 'seal-stamped');
+      void seal.offsetWidth; // trigger reflow
+      seal.classList.add('seal-stamped');
+
+      triggerStageApplauseBurst();
+      showToast(`${inputVal} için Kraliyet Loca Biletiniz altın mühürle onaylandı!`);
+    });
+
+    // =========================================================
+    // PERDELER & HİKÂYEMİZ GALLERY + LIGHTBOX
+    // =========================================================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderActsGallery() {
+      const grid = document.getElementById('actsGalleryGrid');
+      grid.innerHTML = '';
+      operaGalleryItems.forEach((item) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group relative rounded-2xl overflow-hidden border border-amber-300/30 bg-black/45 text-left focus:outline-none';
+        card.innerHTML = `
+          <div class="aspect-[4/5] w-full overflow-hidden">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-3 bg-gradient-to-t from-black/85 to-black/35">
+            <p class="font-cormorant italic text-base text-amber-100 leading-snug line-clamp-2">${escapeHtml(item.caption)}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('operaLightboxImg').src = item.src;
+          document.getElementById('operaLightboxCaption').textContent = item.caption;
+          document.getElementById('operaLightboxModal').classList.remove('hidden');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('actGalleryUploadInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        operaState.pendingUploadData = ev.target.result;
+        document.getElementById('actPhotoCaptionBar').classList.remove('hidden');
+        document.getElementById('actPhotoCaptionInput').focus();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('saveActPhotoBtn').addEventListener('click', () => {
+      if (!operaState.pendingUploadData) return;
+      const caption = document.getElementById('actPhotoCaptionInput').value.trim() || 'Kraliyet Opera Galasından Özel Kare';
+      operaGalleryItems.unshift({ src: operaState.pendingUploadData, caption });
+      operaState.pendingUploadData = null;
+      document.getElementById('actPhotoCaptionInput').value = '';
+      document.getElementById('actPhotoCaptionBar').classList.add('hidden');
+      renderActsGallery();
+      showToast('Sahne fotoğrafınız galeriye eklendi!');
+    });
+
+    document.getElementById('closeOperaLightboxBtn').addEventListener('click', () => {
+      document.getElementById('operaLightboxModal').classList.add('hidden');
+    });
+
+    // Cover Portrait Upload (Hero & Customizer)
+    function updateHeroPortraitFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('heroCouplePhoto').src = ev.target.result;
+        showToast('Kapak fotoğrafı güncellendi.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('heroPhotoFileInput').addEventListener('change', (e) => {
+      updateHeroPortraitFile(e.target.files && e.target.files[0]);
+    });
+    document.getElementById('drawerHeroPhotoInput').addEventListener('change', (e) => {
+      updateHeroPortraitFile(e.target.files && e.target.files[0]);
+    });
+
+    // =========================================================
+    // LCV & SAHNE ALKIŞI WISHBOOK
+    // =========================================================
+    function renderOperaWishbook() {
+      const list = document.getElementById('operaWishbookList');
+      list.innerHTML = '';
+      operaWishbookEntries.forEach((entry) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-black/35 border border-amber-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-cinzel font-bold text-sm text-amber-100">${escapeHtml(entry.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${entry.status === 'Katılıyorum' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${escapeHtml(entry.status)}${entry.status==='Tebrik notu'?'':' • '+entry.guests+' Kişi'}
+              </span>
+            </div>
+            <p class="font-cormorant italic text-lg text-amber-100/90">${escapeHtml(entry.note)}</p>
+          </div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300/85 shrink-0">Ayakta Alkışlandı</span>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('operaRsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpNameInput').value.trim();
+      const status = document.getElementById('rsvpStatusSelect').value;
+      const guests = parseInt(document.getElementById('rsvpGuestsSelect').value, 10) || 1;
+      const note = document.getElementById('rsvpNoteInput').value.trim();
+      if (!name || !note) return;
+
+      operaWishbookEntries.unshift({ name, status, guests, note });
+      renderOperaWishbook();
+      triggerStageApplauseBurst();
+      e.target.reset();
+      showToast('LCV kaydınız alındı! Sahne konfetileriyle kutlandı.');
+    });
+
+    // =========================================================
+    // IBAN CLIPBOARD & .ICS CALENDAR
+    // =========================================================
+    function copyTextToClipboard(text, message) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(message);
+    }
+
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      copyTextToClipboard(operaState.ibanNumber, 'IBAN numarası panoya kopyalandı!');
+      const btnText = document.getElementById('copyIbanBtnText');
+      btnText.textContent = 'Kopyalandı!';
+      setTimeout(() => { btnText.textContent = 'IBAN Kopyala'; }, 2200);
+    });
+
+    document.getElementById('copyLiveShareUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('liveShareUrlCode').textContent;
+      copyTextToClipboard(url, 'Canlı davetiye linki panoya kopyalandı!');
+    });
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const dCompact = operaState.date.replace(/-/g, '');
+      const tCompact = operaState.time.replace(':', '') + '00';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//KraliyetOperaLocasi//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${dCompact}T${tCompact}`,
+        `SUMMARY:${operaState.bride} & ${operaState.groom} Kraliyet Opera Locası Düğün Galası`,
+        `LOCATION:${operaState.venue} - ${operaState.address}`,
+        `DESCRIPTION:${operaState.story}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slugifyTurkish(operaState.bride)}-${slugifyTurkish(operaState.groom)}-opera-galasi.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Takvim hatırlatıcısı (.ics) indirildi.');
+    });
+
+    // =========================================================
+    // STUDIO CUSTOMIZER DRAWER ("+ Özelleştir")
+    // =========================================================
+    const customizerOverlay = document.getElementById('customizerDrawerOverlay');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.remove('hidden');
+    });
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.add('hidden');
+    });
+    document.getElementById('applyCustomizerBtn').addEventListener('click', () => {
+      customizerOverlay.classList.add('hidden');
+      showToast('Kraliyet Opera özelleştirmeleri kaydedildi.');
+    });
+
+    // 3 Opera Themes Switcher
+    document.querySelectorAll('.opera-theme-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.opera-theme-choice').forEach((b) => {
+          b.className = 'opera-theme-choice px-3.5 py-2.5 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left flex items-center justify-between';
+        });
+        btn.className = 'opera-theme-choice px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-400/20 text-amber-100 font-semibold text-left flex items-center justify-between';
+
+        document.body.classList.remove('theme-emerald', 'theme-midnight');
+        const theme = btn.dataset.operaTheme;
+        if (theme !== 'crimson') {
+          document.body.classList.add(`theme-${theme}`);
+        }
+      });
+    });
+
+    // Live Customizer Input Bindings
+    const bindInputField = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        operaState[key] = e.target.value;
+        syncAllOperaContent();
+        updateCountdownClock();
+      });
+    };
+
+    bindInputField('custBrideInput', 'bride');
+    bindInputField('custGroomInput', 'groom');
+    bindInputField('custMonogramInput', 'monogram');
+    bindInputField('custDateInput', 'date');
+    bindInputField('custTimeInput', 'time');
+    bindInputField('custVenueInput', 'venue');
+    bindInputField('custAddressInput', 'address');
+    bindInputField('custIbanHolderInput', 'ibanHolder');
+    bindInputField('custIbanNumberInput', 'ibanNumber');
+    bindInputField('custStoryInput', 'story');
+
+    // =========================================================
+    // 3-STEP COMMERCIAL PUBLISHING & CHECKOUT MODAL ("Yayınla")
+    // =========================================================
+    const publishOverlay = document.getElementById('publishModalOverlay');
+    const step1Panel = document.getElementById('publishStep1Panel');
+    const step2Panel = document.getElementById('publishStep2Panel');
+    const step3Panel = document.getElementById('publishStep3Panel');
+
+    function goToCheckoutStep(step) {
+      step1Panel.classList.toggle('hidden', step !== 1);
+      step2Panel.classList.toggle('hidden', step !== 2);
+      step3Panel.classList.toggle('hidden', step !== 3);
+
+      const pills = [
+        document.getElementById('stepPill1'),
+        document.getElementById('stepPill2'),
+        document.getElementById('stepPill3')
+      ];
+      pills.forEach((pill, i) => {
+        if (i + 1 === step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-amber-400/20 text-amber-200 border border-amber-300/40';
+        } else if (i + 1 < step) {
+          pill.className = 'py-1.5 text-center rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        } else {
+          pill.className = 'py-1.5 text-center rounded-lg bg-white/5 text-stone-400 border border-white/10';
+        }
+      });
+
+      const headers = {
+        1: ['Adım 1 / 3 • Üye Girişi', 'Kraliyet Davetiyesini Yayına Al'],
+        2: ['Adım 2 / 3 • Paket & Kupon', 'Loca Paketi ve İndirim Kuponu'],
+        3: ['Adım 3 / 3 • Kart Ödemesi', 'Güvenli Kart Ödemesi']
+      };
+      document.getElementById('checkoutStepSub').textContent = headers[step][0];
+      document.getElementById('checkoutStepHeading').textContent = headers[step][1];
+    }
+
+    function updateCheckoutTotals() {
+      const finalAmt = Math.max(0, operaState.selectedPackagePrice - operaState.couponDiscount);
+      const formatted = `₺${finalAmt.toLocaleString('tr-TR')}`;
+      document.getElementById('chosenPkgTitleDisplay').textContent = operaState.selectedPackageTitle;
+      document.getElementById('step2NetPriceDisplay').textContent = formatted;
+      document.getElementById('step3NetPriceDisplay').textContent = formatted;
+      document.getElementById('couponAppliedBadge').classList.toggle('hidden', operaState.couponDiscount === 0);
+    }
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      publishOverlay.classList.remove('hidden');
+      goToCheckoutStep(operaState.isLoggedIn ? 2 : 1);
+      updateCheckoutTotals();
+    });
+
+    document.getElementById('closePublishModalBtn').addEventListener('click', () => {
+      publishOverlay.classList.add('hidden');
+    });
+
+    // Step 1 Tabs & Forms
+    document.getElementById('authTabLogin').addEventListener('click', () => {
+      document.getElementById('authTabLogin').className = 'flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold';
+      document.getElementById('authTabRegister').className = 'flex-1 py-2 rounded-lg text-stone-300 hover:text-amber-100 font-semibold';
+      document.getElementById('registerNameWrapper').classList.add('hidden');
+    });
+
+    document.getElementById('authTabRegister').addEventListener('click', () => {
+      document.getElementById('authTabRegister').className = 'flex-1 py-2 rounded-lg bg-amber-400/20 text-amber-100 font-semibold';
+      document.getElementById('authTabLogin').className = 'flex-1 py-2 rounded-lg text-stone-300 hover:text-amber-100 font-semibold';
+      document.getElementById('registerNameWrapper').classList.remove('hidden');
+    });
+
+    document.getElementById('authStepForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      if (!email) return;
+      operaState.isLoggedIn = true;
+      operaState.userEmail = email;
+      goToCheckoutStep(2);
+      showToast('Hesabınıza giriş yapıldı.');
+    });
+
+    document.getElementById('googleQuickSignInBtn').addEventListener('click', () => {
+      operaState.isLoggedIn = true;
+      operaState.userEmail = 'google-hesabi@gmail.com';
+      goToCheckoutStep(2);
+      showToast('Google hesabı ile hızlı giriş yapıldı.');
+    });
+
+    // Step 2 Packages & YENI100 Coupon
+    document.querySelectorAll('.opera-pkg-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.opera-pkg-card').forEach((c) => {
+          c.className = 'opera-pkg-card p-3 rounded-2xl border border-white/15 bg-black/35 text-left transition';
+        });
+        card.className = 'opera-pkg-card p-3 rounded-2xl border-2 border-amber-300 bg-amber-400/15 text-left transition';
+        operaState.selectedPackageTitle = card.dataset.pkgTitle;
+        operaState.selectedPackagePrice = Number(card.dataset.pkgPrice);
+        updateCheckoutTotals();
+      });
+    });
+
+    document.getElementById('applyOperaCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('operaCouponInput').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        operaState.couponDiscount = 100;
+        updateCheckoutTotals();
+        showToast('YENI100 kuponu uygulandı: ₺100 indirim!');
+      } else {
+        operaState.couponDiscount = 0;
+        updateCheckoutTotals();
+        showToast('Geçersiz kupon kodu. Denemek için: YENI100');
+      }
+    });
+
+    document.getElementById('backStep1Btn').addEventListener('click', () => goToCheckoutStep(1));
+    document.getElementById('nextStep3Btn').addEventListener('click', () => goToCheckoutStep(3));
+    document.getElementById('backStep2Btn').addEventListener('click', () => goToCheckoutStep(2));
+
+    // Step 3 Card Payment Formatting & Validation
+    document.getElementById('operaCardNumberInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('operaCardExpiryInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    });
+
+    document.getElementById('cardPaymentSubmitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cardDigits = document.getElementById('operaCardNumberInput').value.replace(/\D/g, '');
+      const expiryVal = document.getElementById('operaCardExpiryInput').value.trim();
+      const cvvVal = document.getElementById('operaCardCvvInput').value.replace(/\D/g, '');
+
+      if (cardDigits.length < 16 || expiryVal.length < 5 || cvvVal.length < 3) {
+        showToast('Lütfen geçerli kart numarası, son kullanma tarihi ve CVV girin.');
+        return;
+      }
+
+      operaState.isPublished = true;
+      publishOverlay.classList.add('hidden');
+      renderDraftWatermark();
+      document.getElementById('studioTopBar').classList.add('hidden');
+      document.getElementById('publishedLiveBar').classList.remove('hidden');
+      triggerStageApplauseBurst();
+      showToast('Ödeme onaylandı! Davetiyeniz filigransız olarak yayına alındı.');
+    });
+
+    document.getElementById('backToDraftTestBtn').addEventListener('click', () => {
+      operaState.isPublished = false;
+      renderDraftWatermark();
+      document.getElementById('publishedLiveBar').classList.add('hidden');
+      document.getElementById('studioTopBar').classList.remove('hidden');
+      showToast('Taslak önizleme moduna dönüldü.');
+    });
+
+    // =========================================================
+    // INITIALIZE APPLICATION ON LOAD
+    // =========================================================
+    window.addEventListener('resize', resizeStageCanvases);
+    window.addEventListener('load', () => {
+      resizeStageCanvases();
+      initStageParticles();
+      renderStageAtmosphere();
+      renderDraftWatermark();
+      document.getElementById('heroCouplePhoto').src = defaultHeroPortrait;
+      syncAllOperaContent();
+      renderActsGallery();
+      renderOperaWishbook();
+      updateCountdownClock();
+      setInterval(updateCountdownClock, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=3"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerOverlay", "openBtn": "openCustomizerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttr": "data-opera-theme", "files": {"cover": "drawerHeroPhotoInput"}, "rsvp": {"form": "operaRsvpForm", "name": "rsvpNameInput", "status": "rsvpStatusSelect", "count": "rsvpGuestsSelect", "note": "rsvpNoteInput", "wall": "operaWishbookList"}, "stateWishes": {"arr": "operaWishbookEntries", "render": "renderOperaWishbook"}, "hide": ["studioTopBar", "publishedLiveBar", "draftWatermarkOverlay", "publishModalOverlay", "customizerDrawerOverlay", "openCustomizerBtn", "openPublishModalBtn"], "titleIds": ["custBrideInput", "custGroomInput"], "metaIds": ["custDateInput", "custVenueInput"], "id": "kraliyet-opera-locasi"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipCurtainBtn');if(b)b.click();},400)})})();window.DAVET_HOOKS={gallery:{max:8,get:function(){return operaGalleryItems.map(function(g){return{src:g.src,caption:g.caption}})},set:function(a){operaGalleryItems.splice(0,operaGalleryItems.length);a.forEach(function(x){operaGalleryItems.push({src:x.src,caption:x.caption})});renderActsGallery();}},wishes:function(w){operaWishbookEntries.splice(0,operaWishbookEntries.length);w.forEach(function(x){operaWishbookEntries.push({name:x.name,status:'Tebrik notu',guests:'',note:x.wish})});renderOperaWishbook();},view:function(){operaState.isPublished=true;renderDraftWatermark();var ab=document.getElementById('topAudioToggleBtn');if(ab){ab.style.cssText+=';position:fixed;top:12px;right:12px;z-index:60';document.body.appendChild(ab);}}};</script>
+<script src="../davet-core.js?v=34"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinyl Gala — Gramofon & Plak Gecesi Dijital Davetiye Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #140d09;
+      --bg-secondary: #1f140e;
+      --bg-card: rgba(34, 22, 16, 0.84);
+      --border-accent: rgba(212, 175, 55, 0.34);
+      --gold-main: #e2be6b;
+      --gold-soft: #f5e6c4;
+      --gold-deep: #9c7426;
+      --text-main: #faf3e6;
+      --text-muted: #cdbca4;
+      --wood-grad: linear-gradient(145deg, #3c2315 0%, #24140c 52%, #170c07 100%);
+    }
+
+    body.theme-midnight {
+      --bg-primary: #090c16;
+      --bg-secondary: #111729;
+      --bg-card: rgba(18, 24, 43, 0.86);
+      --border-accent: rgba(217, 181, 90, 0.35);
+      --gold-main: #e6c46e;
+      --gold-soft: #f8edd1;
+      --gold-deep: #9e7828;
+      --text-main: #f6f3eb;
+      --text-muted: #b6bfd4;
+      --wood-grad: linear-gradient(145deg, #1b243d 0%, #101629 55%, #090d1a 100%);
+    }
+
+    body.theme-burgundy {
+      --bg-primary: #17080c;
+      --bg-secondary: #260d14;
+      --bg-card: rgba(42, 15, 22, 0.86);
+      --border-accent: rgba(232, 194, 130, 0.35);
+      --gold-main: #eac47c;
+      --gold-soft: #fbf0db;
+      --gold-deep: #a67a32;
+      --text-main: #fdf6f0;
+      --text-muted: #d4b8be;
+      --wood-grad: linear-gradient(145deg, #421622 0%, #260c13 55%, #16060a 100%);
+    }
+
+    body.theme-emerald {
+      --bg-primary: #081411;
+      --bg-secondary: #0f241f;
+      --bg-card: rgba(16, 38, 33, 0.86);
+      --border-accent: rgba(226, 195, 118, 0.35);
+      --gold-main: #e3c26f;
+      --gold-soft: #f8f1df;
+      --gold-deep: #9c792b;
+      --text-main: #f7f5ee;
+      --text-muted: #b4c9c2;
+      --wood-grad: linear-gradient(145deg, #183a32 0%, #0e241f 55%, #071411 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Repeating Diagonal Draft Watermark */
+    .watermark-overlay {
+      position: fixed;
+      inset: -40%;
+      width: 180%;
+      height: 180%;
+      pointer-events: none;
+      z-index: 45;
+      transform: rotate(-26deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.14;
+      user-select: none;
+    }
+
+    .watermark-row {
+      white-space: nowrap;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: var(--gold-soft);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* Turntable & Vinyl Animations */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 4.2s linear infinite;
+    }
+
+    .vinyl-grooves {
+      background:
+        radial-gradient(circle at center, transparent 27%, rgba(255,255,255,0.04) 27.5%, transparent 28.2%, rgba(255,255,255,0.035) 33%, transparent 33.8%, rgba(255,255,255,0.04) 39%, transparent 39.8%, rgba(255,255,255,0.03) 45%, transparent 45.8%, rgba(255,255,255,0.045) 52%, transparent 52.8%, rgba(255,255,255,0.035) 59%, transparent 59.8%, rgba(255,255,255,0.04) 66%, transparent 66.8%),
+        conic-gradient(from 35deg, #141414 0deg, #2b2b2b 38deg, #111111 85deg, #262626 140deg, #121212 215deg, #2e2e2e 265deg, #131313 320deg, #141414 360deg);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        inset 0 0 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .tonearm-assembly {
+      transform-origin: 78% 18%;
+      transform: rotate(-28deg);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tonearm-assembly.engaged {
+      transform: rotate(3deg);
+    }
+
+    .gold-foil-card {
+      background: linear-gradient(135deg, rgba(226, 190, 107, 0.16) 0%, rgba(156, 116, 38, 0.08) 50%, rgba(245, 230, 196, 0.14) 100%);
+      border: 1px solid var(--border-accent);
+      backdrop-filter: blur(14px);
+    }
+
+    .lux-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      backdrop-filter: blur(16px);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d999 0%, #cfa144 52%, #a87b24 100%);
+      color: #160e07;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(207, 161, 68, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(207, 161, 68, 0.38);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(226, 190, 107, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Ambient Atmospheric Canvas (Warm Dust & Musical Wave Rings) -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Draft Watermark Overlay -->
+  <div id="watermarkOverlay" class="watermark-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- Top Studio Navigation Bar (Draft Mode) -->
+  <header id="studioTopBar" class="sticky top-0 z-40 border-b border-amber-500/20 bg-[#120b07]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center border border-amber-400/40 bg-amber-500/10 shrink-0">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M12 3a9 9 0 0 1 9 9" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100 truncate">
+            Vinyl Gala <span class="text-amber-400/80 font-normal hidden sm:inline">• Gramofon &amp; Plak Davetiye Stüdyosu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="draftStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-300 border border-amber-400/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          Taslak Önizleme
+        </span>
+
+        <button id="openCustomizerBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-400/35 bg-amber-500/10 text-amber-100 hover:bg-amber-500/20 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Özelleştir</span>
+        </button>
+
+        <button id="openPublishBtn" type="button" class="gold-btn px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+          <span>Yayınla</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Published Live Share Bar (Shown after payment completion) -->
+  <div id="publishedTopBar" class="hidden sticky top-0 z-40 border-b border-emerald-400/30 bg-[#0d1914]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs text-emerald-200">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Yayında (Filigransız)
+        </span>
+        <span class="hidden sm:inline text-emerald-100/80">Canlı Davetiye Linki:</span>
+        <code id="liveShareUrlText" class="px-2 py-0.5 rounded bg-black/40 text-amber-200 text-[11px] border border-emerald-400/20">https://davetiyem.vip/vinyl/selin-kerem</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLiveLinkBtn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400 text-stone-950 hover:bg-emerald-300 transition">
+          Linki Kopyala
+        </button>
+        <button id="backToDraftBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/20 text-stone-300 hover:bg-white/10 transition">
+          Taslağa Dön (Test)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CINEMATIC TURNTABLE & VINYL OPENING SCENE
+  ========================================================== -->
+  <section id="openingTurntableScene" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-[#0d0704]/95 backdrop-blur-md transition-all duration-1000">
+    <!-- Skip Button -->
+    <button id="skipOpeningBtn" type="button" class="fixed top-16 right-4 sm:right-6 z-40 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-amber-300/35 bg-black/50 text-amber-200 hover:bg-amber-400/20 transition">
+      GEÇ
+    </button>
+
+    <div class="max-w-xl w-full flex flex-col items-center text-center">
+      <p class="uppercase tracking-[0.3em] text-[11px] text-amber-300/80 mb-2">Özel Gala Plak Kaydı • 33⅓ RPM</p>
+      <h1 id="openingCoupleHeading" class="font-display text-3xl sm:text-5xl font-semibold text-amber-50 mb-1">Selin &amp; Kerem</h1>
+      <p id="openingSubDate" class="font-serif-editorial italic text-lg sm:text-xl text-amber-200/85 mb-6">20 Eylül 2027 • Pera Palas Büyük Balo Salonu</p>
+
+      <!-- Vintage Walnut & Brushed Brass Turntable Plinth -->
+      <div class="relative w-[300px] h-[270px] sm:w-[370px] sm:h-[320px] rounded-3xl p-4 sm:p-5 shadow-[0_30px_80px_rgba(0,0,0,0.9)] border border-amber-400/30 flex items-center justify-between" style="background: var(--wood-grad);">
+        <!-- Inner Brass Trim -->
+        <div class="absolute inset-2 rounded-2xl border border-amber-300/15 pointer-events-none"></div>
+
+        <!-- Turntable Platter & Spinning Vinyl Record -->
+        <div class="relative w-[210px] h-[210px] sm:w-[250px] sm:h-[250px] rounded-full flex items-center justify-center bg-gradient-to-br from-amber-200/30 via-amber-700/20 to-black p-1.5 shadow-2xl">
+          <div id="vinylDisc" class="w-full h-full rounded-full vinyl-grooves relative flex items-center justify-center">
+            <!-- Light Sheen Reflection -->
+            <div class="absolute inset-0 rounded-full pointer-events-none" style="background: conic-gradient(from 120deg, transparent 0deg, rgba(255,244,214,0.16) 28deg, transparent 62deg, transparent 180deg, rgba(255,244,214,0.14) 210deg, transparent 245deg);"></div>
+
+            <!-- Custom Gold Center Record Label -->
+            <div class="w-[88px] h-[88px] sm:w-[104px] sm:h-[104px] rounded-full bg-gradient-to-br from-[#f6df9e] via-[#d5a848] to-[#9b7222] border-2 border-[#fff3cf]/70 shadow-inner flex flex-col items-center justify-center px-2 text-[#1d1208] relative">
+              <span class="text-[7px] sm:text-[8px] font-bold tracking-[0.2em] uppercase opacity-80">SIDE A • LOVE</span>
+              <span id="recordLabelMonogram" class="font-display font-bold text-sm sm:text-base leading-tight mt-0.5">S &amp; K</span>
+              <span id="recordLabelSong" class="font-serif-editorial italic text-[9px] sm:text-[10px] font-semibold truncate max-w-[78px] sm:max-w-[90px]">Bizim Valsimiz</span>
+              <span id="recordLabelDate" class="text-[7px] font-semibold tracking-wider opacity-85 mt-0.5">20.09.2027</span>
+              <!-- Center Spindle Hole -->
+              <div class="w-2.5 h-2.5 rounded-full bg-[#1a110b] border border-amber-100/60 mt-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Articulated Brushed Brass Tonearm (Pikap Kolu) -->
+        <div class="relative h-full w-16 sm:w-20 flex flex-col items-center justify-between py-2">
+          <!-- Tonearm Pivot Base -->
+          <div id="tonearmAssembly" class="tonearm-assembly absolute top-3 right-2 w-28 h-52 pointer-events-none z-20">
+            <svg viewBox="0 0 120 220" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7e4ad" />
+                  <stop offset="50%" stop-color="#c99b3b" />
+                  <stop offset="100%" stop-color="#7c5918" />
+                </linearGradient>
+              </defs>
+              <!-- Pivot Gimbal -->
+              <circle cx="92" cy="36" r="18" fill="url(#brassGrad)" stroke="#3d2908" stroke-width="2" />
+              <circle cx="92" cy="36" r="8" fill="#2a1b0e" />
+              <!-- Counterweight -->
+              <rect x="85" y="6" width="14" height="14" rx="3" fill="url(#brassGrad)" />
+              <!-- S-Curved Brass Arm -->
+              <path d="M92 46 C92 95, 76 125, 58 164" fill="none" stroke="url(#brassGrad)" stroke-width="5" stroke-linecap="round" />
+              <!-- Cartridge Headshell -->
+              <g transform="translate(47, 160) rotate(26)">
+                <rect x="0" y="0" width="13" height="22" rx="2.5" fill="#1c140f" stroke="#e4bf68" stroke-width="1.3" />
+                <circle cx="6.5" cy="18" r="2" fill="#f7e4ad" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Speed & Power Indicator -->
+          <div class="mt-auto flex flex-col items-center gap-1.5 z-10">
+            <div class="flex items-center gap-1">
+              <span id="turntableLed" class="w-2 h-2 rounded-full bg-amber-500/40 transition-colors"></span>
+              <span class="text-[9px] font-semibold tracking-widest text-amber-200/70">33⅓</span>
+            </div>
+            <div class="w-8 h-8 rounded-full border border-amber-300/35 bg-gradient-to-b from-amber-200/20 to-black/60 flex items-center justify-center">
+              <div class="w-3 h-0.5 bg-amber-300/70 rotate-45"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Play Trigger -->
+      <button id="playVinylBtn" type="button" class="gold-btn mt-7 px-7 py-3.5 rounded-full text-xs sm:text-sm tracking-[0.16em] uppercase flex items-center gap-2.5">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <polygon points="6,4 20,12 6,20" />
+        </svg>
+        <span>PLAĞI ÇAL VE DAVETİ AÇ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Mini Vinyl Player & Replay Control (Inside Invitation) -->
+  <div id="floatingMusicDock" class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+    <button id="replayOpeningBtn" type="button" class="px-3 py-2 rounded-full text-xs font-medium lux-panel text-amber-200 hover:border-amber-300/60 transition flex items-center gap-1.5 shadow-lg">
+      <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span class="hidden sm:inline">Açılışı Tekrar İzle</span>
+    </button>
+
+    <button id="toggleAudioBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-semibold lux-panel text-amber-100 hover:border-amber-300/60 transition flex items-center gap-2 shadow-lg">
+      <span id="miniVinylIcon" class="w-4 h-4 rounded-full border border-amber-300 flex items-center justify-center">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+      </span>
+      <span id="audioStatusText">Plak Çalıyor</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN EDITORIAL WEDDING INVITATION CONTENT
+  ========================================================== -->
+  <main id="mainInvitationContent" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-12">
+
+    <!-- 1. HERO GATEFOLD VINYL SLEEVE -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-2xl">
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Left Sleeve: Couple Photo & Peeking Vinyl -->
+        <div class="md:col-span-5 flex justify-center">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+            <!-- Peeking Vinyl Disc -->
+            <div class="absolute top-3 -right-7 w-48 h-48 sm:w-56 sm:h-56 rounded-full vinyl-grooves vinyl-spinning opacity-95 flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#f3d999] to-[#9c7426] flex items-center justify-center text-[10px] font-bold text-stone-950">
+                LP • 33
+              </div>
+            </div>
+            <!-- Album Cover Frame -->
+            <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden border-2 border-amber-300/45 shadow-2xl bg-stone-900">
+              <img id="heroCoupleImg" alt="Çift Fotoğrafı" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] uppercase tracking-widest text-amber-200/90">
+                <span>STEREO • HI-FI</span>
+                <span id="sleeveYearTag">2027</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sleeve: Editorial Typography -->
+        <div class="md:col-span-7 text-center md:text-left space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-400/30 bg-amber-400/10 text-[11px] uppercase tracking-[0.22em] text-amber-200">
+            <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>Düğün Galası Davetiyesi</span>
+          </div>
+
+          <h2 id="heroCoupleTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-amber-50 leading-tight">
+            Selin &amp; Kerem
+          </h2>
+
+          <p id="heroQuoteText" class="font-serif-editorial italic text-xl sm:text-2xl text-amber-100/90 leading-relaxed">
+            “Aynı melodide buluşan iki kalbin en özel plağı dönmeye başlıyor; bu büyülü gecede bizimle olmanızdan onur duyarız.”
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center md:items-start gap-3 text-xs sm:text-sm text-amber-200/90">
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/30 border border-amber-400/20">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              <span id="heroDateTimeDisplay">20 Eylül 2027 • 19:30</span>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/30 border border-amber-400/20">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <span id="heroVenueDisplay">Pera Palas Büyük Balo Salonu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE COUNTDOWN CHRONOMETER -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.26em] text-[11px] text-amber-300/80 mb-1">İlk Dansa Kalan Süre</p>
+      <h3 class="font-display text-2xl sm:text-3xl font-semibold text-amber-50 mb-6">Büyük Galaya Geri Sayım</h3>
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="gold-foil-card rounded-2xl py-4 px-2">
+          <div id="cdDays" class="font-display text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/70 mt-1">Gün</div>
+        </div>
+        <div class="gold-foil-card rounded-2xl py-4 px-2">
+          <div id="cdHours" class="font-display text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/70 mt-1">Saat</div>
+        </div>
+        <div class="gold-foil-card rounded-2xl py-4 px-2">
+          <div id="cdMinutes" class="font-display text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/70 mt-1">Dakika</div>
+        </div>
+        <div class="gold-foil-card rounded-2xl py-4 px-2">
+          <div id="cdSeconds" class="font-display text-2xl sm:text-4xl font-bold text-amber-200 tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-100/70 mt-1">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR SONG & STORY + PHOTO GALLERY -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-amber-400/20 pb-4">
+        <div>
+          <p class="uppercase tracking-[0.25em] text-[11px] text-amber-300/80">Long Play • Tracklist</p>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold text-amber-50">Bizim Şarkımız &amp; Hikâyemiz</h3>
+        </div>
+        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border border-amber-400/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 transition self-start sm:self-auto">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Anı Fotoğrafı Ekle</span>
+          <input id="galleryUploadInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <p id="storyNarrativeText" class="font-serif-editorial text-xl text-amber-100/90 leading-relaxed">
+        Kadıköy’de eski bir plakçıda aynı albüme uzandığımız o yağmurlu akşamdan bugüne, hayatımızın her anı ortak bir şarkıya dönüştü. Şimdi bu plağın en güzel bölümünü sevdiklerimizle birlikte dinleme zamanı.
+      </p>
+
+      <!-- Tracklist Chapters -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="p-4 rounded-2xl bg-black/30 border border-amber-400/20">
+          <div class="flex items-center justify-between text-xs text-amber-300 font-semibold mb-1">
+            <span>TRACK 01</span>
+            <span>03:42</span>
+          </div>
+          <div class="font-display text-base font-semibold text-amber-50">İlk Karşılaşma</div>
+          <p class="text-xs text-amber-100/70 mt-1">Moda sahilinde kahve eşliğinde başlayan ilk sohbetimiz.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/30 border border-amber-400/20">
+          <div class="flex items-center justify-between text-xs text-amber-300 font-semibold mb-1">
+            <span>TRACK 02</span>
+            <span>04:15</span>
+          </div>
+          <div class="font-display text-base font-semibold text-amber-50">Sonsuzluğa “Evet”</div>
+          <p class="text-xs text-amber-100/70 mt-1">Yıldızların altında en sevdiğimiz plak dönerken verilen söz.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/30 border border-amber-400/20">
+          <div class="flex items-center justify-between text-xs text-amber-300 font-semibold mb-1">
+            <span>TRACK 03</span>
+            <span>05:08</span>
+          </div>
+          <div class="font-display text-base font-semibold text-amber-50">Düğün Galası</div>
+          <p class="text-xs text-amber-100/70 mt-1">Siz değerli dostlarımızla kutlayacağımız unutulmaz gece.</p>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="memoryGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 pt-2"></div>
+    </section>
+
+    <!-- 4. EVENING TIMELINE -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-8">
+      <div class="text-center mb-7">
+        <p class="uppercase tracking-[0.25em] text-[11px] text-amber-300/80">Gala Programı</p>
+        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-amber-50">Gece Akışı &amp; Program</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="gold-foil-card rounded-2xl p-4 text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-amber-300">19:30</div>
+          <div class="font-display text-lg font-semibold text-amber-50">Karşılama Kokteyli</div>
+          <p class="text-xs text-amber-100/75">Caz &amp; plak dinletisi eşliğinde hoş geldiniz ikramları.</p>
+        </div>
+        <div class="gold-foil-card rounded-2xl p-4 text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-amber-300">20:30</div>
+          <div class="font-display text-lg font-semibold text-amber-50">Nikah Töreni</div>
+          <p class="text-xs text-amber-100/75">Sevdiklerimizin şahitliğinde ömür boyu “Evet”.</p>
+        </div>
+        <div class="gold-foil-card rounded-2xl p-4 text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-amber-300">21:30</div>
+          <div class="font-display text-lg font-semibold text-amber-50">İlk Dans &amp; Gala Yemeği</div>
+          <p class="text-xs text-amber-100/75">Özel plağımız eşliğinde ilk dans ve akşam yemeği.</p>
+        </div>
+        <div class="gold-foil-card rounded-2xl p-4 text-center space-y-2">
+          <div class="text-xs font-bold tracking-widest text-amber-300">23:30</div>
+          <div class="font-display text-lg font-semibold text-amber-50">Vinyl After Party</div>
+          <p class="text-xs text-amber-100/75">Misafirlerimizin şarkı istekleriyle gece boyu eğlence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VENUE & DIRECTIONS + CALENDAR -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="uppercase tracking-[0.25em] text-[11px] text-amber-300/80">Konum &amp; Ulaşım</p>
+          <h3 id="venueTitleText" class="font-display text-2xl sm:text-3xl font-semibold text-amber-50">Pera Palas Büyük Balo Salonu</h3>
+          <p id="venueAddressText" class="text-sm text-amber-100/80 mt-1">Meşrutiyet Cad. No:52, Tepebaşı, Beyoğlu / İstanbul</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="openMapExternalBtn" href="https://maps.google.com/?q=Pera+Palas+Hotel+Istanbul" target="_blank" rel="noopener noreferrer" class="gold-btn px-4 py-2.5 rounded-full text-xs inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2" />
+            </svg>
+            <span>Haritada Aç</span>
+          </a>
+          <button id="addCalendarBtn" type="button" class="px-4 py-2.5 rounded-full text-xs font-semibold border border-amber-400/35 bg-amber-500/10 text-amber-100 hover:bg-amber-500/20 transition inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            <span>Takvime Ekle (.ics)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-amber-400/25 bg-stone-900">
+        <iframe
+          id="venueMapIframe"
+          title="Düğün Mekanı Haritası"
+          src="https://maps.google.com/maps?q=Pera%20Palas%20Hotel%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 6. GIFT & IBAN GOLD FOIL CARD -->
+    <section class="gold-foil-card rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-amber-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="M2 10h20" />
+            </svg>
+            <span>Takı &amp; Hediye Kesesi</span>
+          </div>
+          <h3 class="font-display text-2xl font-semibold text-amber-50">Dijital Takı &amp; Tebrik Hesabı</h3>
+          <p class="text-xs text-amber-100/75">Varlığınız en kıymetli armağanımızdır; arzu eden sevdiklerimiz için IBAN bilgimiz:</p>
+        </div>
+      </div>
+
+      <div class="mt-5 p-4 rounded-2xl bg-black/40 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div id="ibanRecipientDisplay" class="text-xs font-semibold text-amber-200">Selin Yılmaz &amp; Kerem Kaya</div>
+          <div id="ibanNumberDisplay" class="font-mono text-sm sm:text-base font-bold tracking-wider text-amber-50 mt-0.5 select-all">
+            TR48 0006 2000 4120 0006 8934 12
+          </div>
+        </div>
+        <button id="copyIbanBtn" type="button" class="gold-btn px-4 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. RSVP & VINYL SONG REQUEST WISHBOOK -->
+    <section class="lux-panel rounded-3xl p-6 sm:p-8 space-y-6">
+      <div>
+        <p class="uppercase tracking-[0.25em] text-[11px] text-amber-300/80">Katılım Bildirimi &amp; DJ Kabini</p>
+        <h3 class="font-display text-2xl sm:text-3xl font-semibold text-amber-50">LCV &amp; Plak İstek Defteri</h3>
+        <p class="text-xs sm:text-sm text-amber-100/75 mt-1">Katılım durumunuzu bildirin, gecede çalmasını istediğiniz şarkıyı plağa yazdırın.</p>
+      </div>
+
+      <form id="rsvpSongForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpGuestName" type="text" required placeholder="Örn: Zeynep & Caner" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-amber-400/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Katılım</label>
+            <select id="rsvpAttendance" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-amber-400/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-amber-200/90 mb-1">Kişi Sayısı</label>
+            <select id="rsvpGuestCount" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-amber-400/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Gecede Çalsın İstediğiniz Şarkı (DJ / Plak İsteği)</label>
+          <input id="rsvpSongRequest" type="text" placeholder="Örn: Frank Sinatra — Fly Me To The Moon" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-amber-400/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-amber-200/90 mb-1">Çiftimize Tebrik Mesajınız *</label>
+          <textarea id="rsvpWishMessage" rows="2" required placeholder="Mutluluğunuz bir ömür sürsün..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-amber-400/25 text-sm text-amber-50 placeholder:text-amber-100/35 focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="gold-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>LCV Gönder &amp; Şarkıyı Plağa Ekle</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Guestbook Cards -->
+      <div id="guestbookList" class="space-y-3 pt-2 border-t border-amber-400/15"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       STUDIO CUSTOMIZER DRAWER ("+ Özelleştir")
+  ========================================================== -->
+  <div id="customizerDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs">
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-[#160e0a] border-l border-amber-400/30 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-amber-400/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold text-amber-100">Vinyl Gala Özelleştirme</h3>
+          <p class="text-[11px] text-amber-200/70">Değişiklikler plak etiketine ve davetiyeye anında yansır</p>
+        </div>
+        <button id="closeCustomizerBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- Theme Switcher -->
+        <div>
+          <label class="block font-semibold text-amber-200 mb-2">Salon &amp; Plak Teması</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-theme-choice="walnut" class="theme-choice-btn px-3 py-2 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-100 font-semibold text-left">
+              Ceviz &amp; Pirinç
+            </button>
+            <button type="button" data-theme-choice="midnight" class="theme-choice-btn px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left">
+              Gece Kadifesi &amp; Altın
+            </button>
+            <button type="button" data-theme-choice="burgundy" class="theme-choice-btn px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left">
+              Bordo &amp; Şampanya
+            </button>
+            <button type="button" data-theme-choice="emerald" class="theme-choice-btn px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left">
+              Zümrüt Salon &amp; Fildişi
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Gelin Adı</label>
+            <input id="custBrideName" type="text" value="Selin" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Damat Adı</label>
+            <input id="custGroomName" type="text" value="Kerem" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Plak Orta Monogram</label>
+            <input id="custMonogram" type="text" value="S & K" maxlength="12" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Plaktaki Şarkı Adı</label>
+            <input id="custSongTitle" type="text" value="Bizim Valsimiz" maxlength="24" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Düğün Tarihi</label>
+            <input id="custWeddingDate" type="date" value="2027-09-20" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Başlangıç Saati</label>
+            <input id="custWeddingTime" type="time" value="19:30" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Çift Kapak Fotoğrafı Yükle</label>
+          <input id="custCouplePhotoInput" type="file" accept="image/*" class="w-full text-amber-100 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-stone-950" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Mekan Adı</label>
+          <input id="custVenueName" type="text" value="Pera Palas Büyük Balo Salonu" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Açık Adres (Harita Otomatik Güncellenir)</label>
+          <input id="custVenueAddress" type="text" value="Meşrutiyet Cad. No:52, Tepebaşı, Beyoğlu / İstanbul" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Alıcı Adı Soyadı</label>
+          <input id="custIbanRecipient" type="text" value="Selin Yılmaz & Kerem Kaya" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">IBAN Numarası</label>
+          <input id="custIbanNumber" type="text" value="TR48 0006 2000 4120 0006 8934 12" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50 font-mono" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-amber-200 mb-1">Hikâyemiz Metni</label>
+          <textarea id="custStoryText" rows="3" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-amber-400/25 text-amber-50">Kadıköy’de eski bir plakçıda aynı albüme uzandığımız o yağmurlu akşamdan bugüne, hayatımızın her anı ortak bir şarkıya dönüştü. Şimdi bu plağın en güzel bölümünü sevdiklerimizle birlikte dinleme zamanı.</textarea>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-amber-400/20">
+        <button id="applyCustomizerDoneBtn" type="button" class="gold-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
+          Değişiklikleri Tamamla
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       COMMERCIAL PUBLISH & CHECKOUT MODAL ("Yayınla")
+  ========================================================== -->
+  <div id="publishModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-[#18100b] border border-amber-400/35 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-amber-400/20 flex items-center justify-between bg-black/30">
+        <div>
+          <span id="publishStepBadge" class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">Adım 1 / 2 • Üye Hesabı</span>
+          <h3 id="publishModalTitle" class="font-display text-xl font-bold text-amber-50">Davetiyeyi Yayına Al</h3>
+        </div>
+        <button id="closePublishModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-amber-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: Member Login / Registration -->
+      <div id="publishStep1" class="p-6 space-y-4">
+        <p class="text-xs text-amber-100/80 leading-relaxed">
+          Davetiyenizi <strong>“ÖRNEKTİR”</strong> filigranı olmadan, size özel canlı bağlantı ile yayınlamak ve LCV kayıtlarınızı yönetmek için giriş yapın veya saniyeler içinde hesap oluşturun.
+        </p>
+
+        <form id="memberAuthForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-amber-200 mb-1">Ad Soyad / Çift Adı</label>
+            <input id="authFullName" type="text" required value="Selin & Kerem" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-400/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-200 mb-1">E-Posta Adresi</label>
+            <input id="authEmail" type="email" required placeholder="ornek@eposta.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-400/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-amber-200 mb-1">Şifre</label>
+            <input id="authPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-amber-400/25 text-sm text-amber-50 focus:outline-none focus:border-amber-300" />
+          </div>
+          <button type="submit" class="gold-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider mt-2">
+            Giriş Yap / Kayıt Ol &amp; Paket Seçimine Geç
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: Package Selection, Coupon & Payment -->
+      <div id="publishStep2" class="hidden p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-200">
+          <span>Hesap: <strong id="loggedInUserLabel">selin@ornek.com</strong></span>
+          <button id="switchAccountBtn" type="button" class="underline text-amber-300 hover:text-amber-100">Değiştir</button>
+        </div>
+
+        <!-- Package Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-pkg="standard" data-price="499" class="pkg-select-btn p-3.5 rounded-2xl border border-white/15 bg-black/35 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-100">Standart Vinyl Paket</span>
+              <span class="font-display text-base font-bold text-amber-300">499 ₺</span>
+            </div>
+            <p class="text-[11px] text-amber-100/70 mt-1">Filigransız canlı link, sınırsız LCV ve şarkı istek defteri.</p>
+          </button>
+
+          <button type="button" data-pkg="vip" data-price="799" class="pkg-select-btn p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/15 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-100">VIP Özel Domain &amp; Plak</span>
+              <span class="font-display text-base font-bold text-amber-300">799 ₺</span>
+            </div>
+            <p class="text-[11px] text-amber-100/80 mt-1">Özel link + Yüksek çözünürlüklü plak kapağı + Öncelikli destek.</p>
+          </button>
+        </div>
+
+        <!-- Discount Coupon -->
+        <div class="flex gap-2">
+          <input id="couponCodeInput" type="text" placeholder="İndirim Kuponu (Örn: YENI100)" class="flex-1 px-3.5 py-2 rounded-xl bg-black/45 border border-amber-400/25 text-amber-50 uppercase placeholder:normal-case focus:outline-none focus:border-amber-300" />
+          <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-200 font-semibold hover:bg-amber-500/25 transition">
+            Uygula
+          </button>
+        </div>
+
+        <!-- Card Payment Form -->
+        <form id="checkoutPaymentForm" class="space-y-3 pt-1">
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Üzerindeki İsim</label>
+            <input type="text" required placeholder="SELİN YILMAZ" class="w-full px-3.5 py-2 rounded-xl bg-black/45 border border-amber-400/25 text-amber-50 uppercase focus:outline-none focus:border-amber-300" />
+          </div>
+          <div>
+            <label class="block text-amber-200 mb-1">Kart Numarası</label>
+            <input id="cardNumberInput" type="text" required maxlength="19" placeholder="4543 •••• •••• 1923" class="w-full px-3.5 py-2 rounded-xl bg-black/45 border border-amber-400/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-amber-200 mb-1">Son Kullanma (AA/YY)</label>
+              <input type="text" required maxlength="5" placeholder="09/29" class="w-full px-3.5 py-2 rounded-xl bg-black/45 border border-amber-400/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+            <div>
+              <label class="block text-amber-200 mb-1">CVC / Güvenlik</label>
+              <input type="text" required maxlength="3" placeholder="842" class="w-full px-3.5 py-2 rounded-xl bg-black/45 border border-amber-400/25 text-amber-50 font-mono focus:outline-none focus:border-amber-300" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-black/40 border border-amber-400/20 flex items-center justify-between">
+            <span class="text-amber-100/80">Ödenecek Toplam Tutar:</span>
+            <span id="finalTotalPrice" class="font-display text-xl font-bold text-amber-300">799 ₺</span>
+          </div>
+
+          <button type="submit" class="gold-btn w-full py-3 rounded-xl text-xs uppercase tracking-wider">
+            Ödemeyi Tamamla &amp; Filigransız Yayınla
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <button id="closeLightboxBtn" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightboxImage" src="" alt="Büyük Önizleme" class="max-w-full max-h-[85vh] rounded-2xl border border-amber-400/30 shadow-2xl" />
+  </div>
+
+  <script>
+    // Optional external payment gateway redirect URL (leave empty for instant simulated checkout)
+    const PAYMENT_GATEWAY_URL = '';
+
+    // Application State
+    const appState = {
+      isPublished: false,
+      isLoggedIn: false,
+      userEmail: '',
+      selectedPackage: 'vip',
+      basePrice: 799,
+      discountAmount: 0,
+      isPlayingMusic: false,
+      bride: 'Selin',
+      groom: 'Kerem',
+      monogram: 'S & K',
+      songTitle: 'Bizim Valsimiz',
+      date: '2027-09-20',
+      time: '19:30',
+      venue: 'Pera Palas Büyük Balo Salonu',
+      address: 'Meşrutiyet Cad. No:52, Tepebaşı, Beyoğlu / İstanbul',
+      ibanRecipient: 'Selin Yılmaz & Kerem Kaya',
+      ibanNumber: 'TR48 0006 2000 4120 0006 8934 12',
+      story: 'Kadıköy’de eski bir plakçıda aynı albüme uzandığımız o yağmurlu akşamdan bugüne, hayatımızın her anı ortak bir şarkıya dönüştü. Şimdi bu plağın en güzel bölümünü sevdiklerimizle birlikte dinleme zamanı.'
+    };
+
+    // Helper: Generate Embedded Illustrated SVG Data URLs (Zero external broken images)
+    function createRomanticIllustrationSVG(title, subtitle, paletteA, paletteB) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${paletteA}"/>
+              <stop offset="100%" stop-color="${paletteB}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#f5d996" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#bg)"/>
+          <rect width="600" height="600" fill="url(#glow)"/>
+          <circle cx="300" cy="260" r="150" fill="none" stroke="#e2be6b" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <circle cx="300" cy="260" r="118" fill="none" stroke="#f5e6c4" stroke-opacity="0.25" stroke-width="1"/>
+          <path d="M300 322 C230 272 210 218 248 192 C272 176 294 194 300 212 C306 194 328 176 352 192 C390 218 370 272 300 322 Z" fill="#e2be6b" fill-opacity="0.22" stroke="#f5d996" stroke-width="2"/>
+          <text x="300" y="468" text-anchor="middle" fill="#faf3e6" font-family="Georgia, serif" font-size="34" font-style="italic">${title}</text>
+          <text x="300" y="506" text-anchor="middle" fill="#e2be6b" font-family="sans-serif" font-size="14" letter-spacing="4">${subtitle}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const defaultHeroPhoto = createRomanticIllustrationSVG('Selin & Kerem', 'VINYL GALA • 2027', '#3c2315', '#120a06');
+    const galleryImages = [
+      createRomanticIllustrationSVG('İlk Melodi', 'KADIKÖY • 2023', '#2e1a12', '#120906'),
+      createRomanticIllustrationSVG('Altın Sonbahar', 'BEYOĞLU • 2025', '#3d2218', '#140b08'),
+      createRomanticIllustrationSVG('Sonsuz Vals', 'İSTANBUL • 2027', '#2b1b24', '#10090d')
+    ];
+
+    const guestbookEntries = [
+      {
+        name: 'Zeynep & Caner',
+        attendance: 'Katılıyorum',
+        count: 2,
+        song: 'Frank Sinatra — Fly Me To The Moon',
+        message: 'En sevdiğimiz çiftin bu masalsı gecesinde pistten hiç inmeyeceğiz!'
+      },
+      {
+        name: 'Emre & Melis',
+        attendance: 'Katılıyorum',
+        count: 2,
+        song: 'Louis Armstrong — La Vie En Rose',
+        message: 'Aşkınız tıpkı klasik bir plak gibi yıllandıkça güzelleşsin.'
+      }
+    ];
+
+    // Toast Helper
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-[#1f140e]/95 border border-amber-400/50 text-amber-100 text-xs font-medium shadow-2xl transition-all duration-300 text-center';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // Build Repeating Diagonal Watermark
+    function renderWatermark() {
+      const overlay = document.getElementById('watermarkOverlay');
+      overlay.innerHTML = '';
+      if (appState.isPublished) {
+        overlay.classList.add('hidden');
+        return;
+      }
+      overlay.classList.remove('hidden');
+      const unit = 'ÖRNEKTİR • TASLAK ÖNİZLEME   ';
+      for (let i = 0; i < 14; i++) {
+        const row = document.createElement('div');
+        row.className = 'watermark-row';
+        row.textContent = unit.repeat(10);
+        overlay.appendChild(row);
+      }
+    }
+
+    // Block right-click in draft mode
+    document.addEventListener('contextmenu', (e) => {
+      if (!appState.isPublished) {
+        e.preventDefault();
+        showToast('Taslak modunda sağ tık korumalıdır. Filigransız yayınlamak için Yayınla butonunu kullanın.');
+      }
+    });
+
+    // =========================================================
+    // WEB AUDIO API: WARM VINYL CRACKLE & ROMANTIC WALTZ MELODY
+    // =========================================================
+    let audioCtx = null;
+    let waltzInterval = null;
+    let crackleNode = null;
+    let masterGain = null;
+
+    const waltzNotes = [
+      261.63, 329.63, 392.00, // C4 E4 G4
+      329.63, 392.00, 493.88, // E4 G4 B4
+      293.66, 349.23, 440.00, // D4 F4 A4
+      392.00, 493.88, 587.33  // G4 B4 D5
+    ];
+    let noteStep = 0;
+
+    function startTurntableAudio() {
+      if (appState.isPlayingMusic) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Subtle warm vinyl surface crackle
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const r = Math.random();
+          output[i] = r > 0.996 ? (Math.random() * 2 - 1) * 0.35 : (Math.random() * 2 - 1) * 0.012;
+        }
+        crackleNode = audioCtx.createBufferSource();
+        crackleNode.buffer = noiseBuffer;
+        crackleNode.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+
+        const crackleGain = audioCtx.createGain();
+        crackleGain.gain.value = 0.25;
+
+        crackleNode.connect(filter);
+        filter.connect(crackleGain);
+        crackleGain.connect(masterGain);
+        crackleNode.start();
+
+        // Gentle romantic piano/music-box waltz
+        const playNextNote = () => {
+          if (!appState.isPlayingMusic || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(waltzNotes[noteStep % waltzNotes.length], now);
+
+          noteGain.gain.setValueAtTime(0.001, now);
+          noteGain.gain.exponentialRampToValueAtTime(0.24, now + 0.05);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+          osc.connect(noteGain);
+          noteGain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 1.0);
+          noteStep++;
+        };
+
+        appState.isPlayingMusic = true;
+        playNextNote();
+        waltzInterval = setInterval(playNextNote, 560);
+        updateAudioUI();
+      } catch (err) {
+        appState.isPlayingMusic = true;
+        updateAudioUI();
+      }
+    }
+
+    function stopTurntableAudio() {
+      appState.isPlayingMusic = false;
+      if (waltzInterval) {
+        clearInterval(waltzInterval);
+        waltzInterval = null;
+      }
+      if (crackleNode) {
+        try { crackleNode.stop(); } catch (e) {}
+        crackleNode = null;
+      }
+      updateAudioUI();
+    }
+
+    function updateAudioUI() {
+      const text = document.getElementById('audioStatusText');
+      const icon = document.getElementById('miniVinylIcon');
+      if (appState.isPlayingMusic) {
+        text.textContent = 'Plak Çalıyor';
+        icon.classList.add('vinyl-spinning');
+      } else {
+        text.textContent = 'Müziği Aç';
+        icon.classList.remove('vinyl-spinning');
+      }
+    }
+
+    // =========================================================
+    // AMBIENT CANVAS: WARM DUST & GOLDEN SOUNDWAVE RINGS
+    // =========================================================
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let dustParticles = [];
+    let waveRings = [];
+    let noteBursts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      dustParticles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        alpha: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function spawnSoundwaveRing(x, y) {
+      waveRings.push({ x, y, r: 18, maxR: 260, alpha: 0.45 });
+    }
+
+    function spawnCelebrationNotes() {
+      for (let i = 0; i < 24; i++) {
+        noteBursts.push({
+          x: canvas.width * (0.25 + Math.random() * 0.5),
+          y: canvas.height * 0.78,
+          vx: (Math.random() - 0.5) * 2.8,
+          vy: -Math.random() * 3.8 - 1.8,
+          size: Math.random() * 5 + 4,
+          alpha: 1
+        });
+      }
+    }
+
+    let frameTick = 0;
+    function animateAmbientCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      frameTick++;
+
+      if (appState.isPlayingMusic && frameTick % 75 === 0) {
+        spawnSoundwaveRing(canvas.width / 2, canvas.height * 0.44);
+      }
+
+      // Dust motes
+      for (const p of dustParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = canvas.height + 10;
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 198, 115, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      // Soundwave rings
+      for (let i = waveRings.length - 1; i >= 0; i--) {
+        const w = waveRings[i];
+        w.r += 1.6;
+        w.alpha *= 0.982;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(226, 190, 107, ${w.alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        if (w.alpha < 0.015 || w.r > w.maxR) waveRings.splice(i, 1);
+      }
+
+      // Celebratory golden sparks/notes on RSVP
+      for (let i = noteBursts.length - 1; i >= 0; i--) {
+        const n = noteBursts[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        n.vy += 0.04;
+        n.alpha -= 0.012;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(246, 223, 158, ${Math.max(0, n.alpha)})`;
+        ctx.fill();
+        if (n.alpha <= 0) noteBursts.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateAmbientCanvas);
+    }
+
+    // =========================================================
+    // OPENING TURNTABLE SEQUENCE
+    // =========================================================
+    const openingScene = document.getElementById('openingTurntableScene');
+    const vinylDisc = document.getElementById('vinylDisc');
+    const tonearmAssembly = document.getElementById('tonearmAssembly');
+    const turntableLed = document.getElementById('turntableLed');
+
+    function launchTurntableSequence() {
+      tonearmAssembly.classList.add('engaged');
+      turntableLed.classList.remove('bg-amber-500/40');
+      turntableLed.classList.add('bg-amber-300', 'shadow-[0_0_10px_#fcd34d]');
+      startTurntableAudio();
+      spawnSoundwaveRing(canvas.width / 2, canvas.height * 0.45);
+
+      setTimeout(() => {
+        vinylDisc.classList.add('vinyl-spinning');
+      }, 450);
+
+      setTimeout(() => {
+        openingScene.style.opacity = '0';
+        openingScene.style.transform = 'scale(1.04)';
+        openingScene.style.pointerEvents = 'none';
+        setTimeout(() => {
+          openingScene.classList.add('hidden');
+        }, 900);
+      }, 2150);
+    }
+
+    function skipOpeningImmediately() {
+      openingScene.classList.add('hidden');
+      openingScene.style.opacity = '0';
+      openingScene.style.pointerEvents = 'none';
+      updateAudioUI();
+    }
+
+    function replayOpeningScene() {
+      openingScene.classList.remove('hidden');
+      openingScene.style.pointerEvents = 'auto';
+      tonearmAssembly.classList.remove('engaged');
+      vinylDisc.classList.remove('vinyl-spinning');
+      requestAnimationFrame(() => {
+        openingScene.style.opacity = '1';
+        openingScene.style.transform = 'scale(1)';
+      });
+    }
+
+    document.getElementById('playVinylBtn').addEventListener('click', launchTurntableSequence);
+    document.getElementById('skipOpeningBtn').addEventListener('click', skipOpeningImmediately);
+    document.getElementById('replayOpeningBtn').addEventListener('click', replayOpeningScene);
+
+    document.getElementById('toggleAudioBtn').addEventListener('click', () => {
+      if (appState.isPlayingMusic) {
+        stopTurntableAudio();
+        showToast('Müzik duraklatıldı.');
+      } else {
+        startTurntableAudio();
+        showToast('Plak melodisi çalıyor.');
+      }
+    });
+
+    // =========================================================
+    // SYNC UI & LIVE COUNTDOWN
+    // =========================================================
+    function formatTurkishDate(isoDate) {
+      if (!isoDate) return '20 Eylül 2027';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const [y, m, d] = isoDate.split('-').map(Number);
+      return `${d} ${months[(m || 1) - 1]} ${y}`;
+    }
+
+    function formatDotDate(isoDate) {
+      if (!isoDate) return '20.09.2027';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function slugifyTurkish(str) {
+      return str
+        .toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function syncAllInvitationViews() {
+      const coupleFull = `${appState.bride} & ${appState.groom}`;
+      const readableDate = formatTurkishDate(appState.date);
+      const yearPart = (appState.date || '2027-09-20').split('-')[0];
+
+      document.getElementById('openingCoupleHeading').textContent = coupleFull;
+      document.getElementById('openingSubDate').textContent = `${readableDate} • ${appState.venue}`;
+      document.getElementById('recordLabelMonogram').textContent = appState.monogram;
+      document.getElementById('recordLabelSong').textContent = appState.songTitle;
+      document.getElementById('recordLabelDate').textContent = formatDotDate(appState.date);
+
+      document.getElementById('heroCoupleTitle').textContent = coupleFull;
+      document.getElementById('heroDateTimeDisplay').textContent = `${readableDate} • ${appState.time}`;
+      document.getElementById('heroVenueDisplay').textContent = appState.venue;
+      document.getElementById('sleeveYearTag').textContent = yearPart;
+      document.getElementById('storyNarrativeText').textContent = appState.story;
+
+      document.getElementById('venueTitleText').textContent = appState.venue;
+      document.getElementById('venueAddressText').textContent = appState.address;
+
+      const encodedQuery = encodeURIComponent(`${appState.venue} ${appState.address}`);
+      document.getElementById('venueMapIframe').src = `https://maps.google.com/maps?q=${encodedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('openMapExternalBtn').href = `https://maps.google.com/?q=${encodedQuery}`;
+
+      document.getElementById('ibanRecipientDisplay').textContent = appState.ibanRecipient;
+      document.getElementById('ibanNumberDisplay').textContent = appState.ibanNumber;
+
+      const slug = `${slugifyTurkish(appState.bride)}-${slugifyTurkish(appState.groom)}`;
+      document.getElementById('liveShareUrlText').textContent = `https://davetiyem.vip/vinyl/${slug}`;
+    }
+
+    function updateCountdown() {
+      const target = new Date(`${appState.date}T${appState.time || '19:30'}:00`).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+    }
+
+    // =========================================================
+    // GALLERY & LIGHTBOX
+    // =========================================================
+    function renderGallery() {
+      const grid = document.getElementById('memoryGalleryGrid');
+      grid.innerHTML = '';
+      galleryImages.forEach((src, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group relative aspect-square rounded-2xl overflow-hidden border border-amber-400/25 bg-black/40 focus:outline-none';
+        btn.innerHTML = `
+          <img src="${src}" alt="Anı ${index + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-2.5">
+            <span class="text-[10px] uppercase tracking-widest text-amber-200 font-semibold">Büyüt</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          document.getElementById('lightboxImage').src = src;
+          document.getElementById('photoLightboxModal').classList.remove('hidden');
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('galleryUploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          galleryImages.unshift(ev.target.result);
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      showToast(`${files.length} fotoğraf anı galerisine eklendi.`);
+      e.target.value = '';
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      document.getElementById('photoLightboxModal').classList.add('hidden');
+    });
+
+    // =========================================================
+    // GUESTBOOK & SONG REQUEST FORM
+    // =========================================================
+    function renderGuestbook() {
+      const list = document.getElementById('guestbookList');
+      list.innerHTML = '';
+      guestbookEntries.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-black/30 border border-amber-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-display font-bold text-amber-100 text-base">${escapeHtml(item.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.attendance === 'Katılıyorum' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${escapeHtml(item.attendance)}${item.attendance==='Tebrik notu'?'':' • '+item.count+' Kişi'}
+              </span>
+            </div>
+            <p class="text-xs text-amber-100/85 leading-relaxed">${escapeHtml(item.message)}</p>
+          </div>
+          ${item.song ? `
+            <div class="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-amber-200 flex items-center gap-2 shrink-0">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+              <span class="truncate max-w-[200px]">${escapeHtml(item.song)}</span>
+            </div>
+          ` : ''}
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.getElementById('rsvpSongForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpGuestName').value.trim();
+      const attendance = document.getElementById('rsvpAttendance').value;
+      const count = parseInt(document.getElementById('rsvpGuestCount').value, 10) || 1;
+      const song = document.getElementById('rsvpSongRequest').value.trim();
+      const message = document.getElementById('rsvpWishMessage').value.trim();
+
+      if (!name || !message) return;
+
+      guestbookEntries.unshift({ name, attendance, count, song, message });
+      renderGuestbook();
+      spawnCelebrationNotes();
+      spawnSoundwaveRing(canvas.width / 2, canvas.height * 0.7);
+      e.target.reset();
+      showToast('LCV kaydınız ve şarkı isteğiniz plağa işlendi!');
+    });
+
+    // =========================================================
+    // IBAN COPY & .ICS CALENDAR GENERATOR
+    // =========================================================
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      copyTextToClipboard(appState.ibanNumber, 'IBAN numarası panoya kopyalandı!');
+    });
+
+    document.getElementById('copyLiveLinkBtn').addEventListener('click', () => {
+      const url = document.getElementById('liveShareUrlText').textContent;
+      copyTextToClipboard(url, 'Canlı davetiye bağlantısı kopyalandı!');
+    });
+
+    document.getElementById('addCalendarBtn').addEventListener('click', () => {
+      const dateCompact = appState.date.replace(/-/g, '');
+      const timeCompact = appState.time.replace(':', '') + '00';
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//VinylGalaDavetiye//TR',
+        'BEGIN:VEVENT',
+        `DTSTART:${dateCompact}T${timeCompact}`,
+        `SUMMARY:${appState.bride} & ${appState.groom} Düğün Galası`,
+        `LOCATION:${appState.venue} - ${appState.address}`,
+        `DESCRIPTION:${appState.story}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slugifyTurkish(appState.bride)}-${slugifyTurkish(appState.groom)}-dugun.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Takvim etkinliği (.ics) oluşturuldu.');
+    });
+
+    // =========================================================
+    // CUSTOMIZER DRAWER CONTROLS
+    // =========================================================
+    const customizerBackdrop = document.getElementById('customizerDrawerBackdrop');
+    document.getElementById('openCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.remove('hidden');
+    });
+    document.getElementById('closeCustomizerBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+    });
+    document.getElementById('applyCustomizerDoneBtn').addEventListener('click', () => {
+      customizerBackdrop.classList.add('hidden');
+      showToast('Davetiye özelleştirmeleri güncellendi.');
+    });
+
+    // Theme Selection
+    document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-choice-btn').forEach((b) => {
+          b.className = 'theme-choice-btn px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-stone-300 font-semibold text-left';
+        });
+        btn.className = 'theme-choice-btn px-3 py-2 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-100 font-semibold text-left';
+
+        document.body.classList.remove('theme-midnight', 'theme-burgundy', 'theme-emerald');
+        const choice = btn.dataset.themeChoice;
+        if (choice !== 'walnut') {
+          document.body.classList.add(`theme-${choice}`);
+        }
+      });
+    });
+
+    // Live Form Inputs Binding
+    const bindInput = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        appState[key] = e.target.value;
+        syncAllInvitationViews();
+        updateCountdown();
+      });
+    };
+
+    bindInput('custBrideName', 'bride');
+    bindInput('custGroomName', 'groom');
+    bindInput('custMonogram', 'monogram');
+    bindInput('custSongTitle', 'songTitle');
+    bindInput('custWeddingDate', 'date');
+    bindInput('custWeddingTime', 'time');
+    bindInput('custVenueName', 'venue');
+    bindInput('custVenueAddress', 'address');
+    bindInput('custIbanRecipient', 'ibanRecipient');
+    bindInput('custIbanNumber', 'ibanNumber');
+    bindInput('custStoryText', 'story');
+
+    document.getElementById('custCouplePhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('heroCoupleImg').src = ev.target.result;
+        showToast('Kapak fotoğrafı güncellendi.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================
+    // COMMERCIAL MONETIZATION & PUBLISH FLOW ("Yayınla")
+    // =========================================================
+    const publishBackdrop = document.getElementById('publishModalBackdrop');
+    const step1El = document.getElementById('publishStep1');
+    const step2El = document.getElementById('publishStep2');
+
+    function openPublishFlow() {
+      publishBackdrop.classList.remove('hidden');
+      if (appState.isLoggedIn) {
+        showCheckoutStep2();
+      } else {
+        document.getElementById('publishStepBadge').textContent = 'Adım 1 / 2 • Üye Hesabı';
+        document.getElementById('publishModalTitle').textContent = 'Davetiyeyi Yayına Al';
+        step1El.classList.remove('hidden');
+        step2El.classList.add('hidden');
+      }
+    }
+
+    function showCheckoutStep2() {
+      document.getElementById('publishStepBadge').textContent = 'Adım 2 / 2 • Paket & Ödeme';
+      document.getElementById('publishModalTitle').textContent = 'Paket Seçimi & Filigran Kaldırma';
+      document.getElementById('loggedInUserLabel').textContent = appState.userEmail;
+      step1El.classList.add('hidden');
+      step2El.classList.remove('hidden');
+      updateCheckoutPrice();
+    }
+
+    function updateCheckoutPrice() {
+      const total = Math.max(0, appState.basePrice - appState.discountAmount);
+      document.getElementById('finalTotalPrice').textContent = `${total} ₺`;
+    }
+
+    document.getElementById('openPublishBtn').addEventListener('click', openPublishFlow);
+    document.getElementById('closePublishModalBtn').addEventListener('click', () => {
+      publishBackdrop.classList.add('hidden');
+    });
+
+    document.getElementById('memberAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      if (!email) return;
+      appState.isLoggedIn = true;
+      appState.userEmail = email;
+      showCheckoutStep2();
+      showToast('Hesabınıza giriş yapıldı.');
+    });
+
+    document.getElementById('switchAccountBtn').addEventListener('click', () => {
+      appState.isLoggedIn = false;
+      openPublishFlow();
+    });
+
+    document.querySelectorAll('.pkg-select-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-select-btn').forEach((b) => {
+          b.className = 'pkg-select-btn p-3.5 rounded-2xl border border-white/15 bg-black/35 text-left transition';
+        });
+        btn.className = 'pkg-select-btn p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-500/15 text-left transition';
+        appState.selectedPackage = btn.dataset.pkg;
+        appState.basePrice = Number(btn.dataset.price);
+        updateCheckoutPrice();
+      });
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        appState.discountAmount = 100;
+        updateCheckoutPrice();
+        showToast('YENI100 kuponu uygulandı: 100 ₺ indirim!');
+      } else {
+        appState.discountAmount = 0;
+        updateCheckoutPrice();
+        showToast('Geçersiz kupon kodu. Denemek için: YENI100');
+      }
+    });
+
+    document.getElementById('cardNumberInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+
+    document.getElementById('checkoutPaymentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (PAYMENT_GATEWAY_URL) {
+        window.location.href = PAYMENT_GATEWAY_URL;
+        return;
+      }
+
+      appState.isPublished = true;
+      publishBackdrop.classList.add('hidden');
+      renderWatermark();
+      document.getElementById('studioTopBar').classList.add('hidden');
+      document.getElementById('publishedTopBar').classList.remove('hidden');
+      spawnCelebrationNotes();
+      showToast('Ödeme onaylandı! Davetiyeniz filigransız olarak yayına alındı.');
+    });
+
+    document.getElementById('backToDraftBtn').addEventListener('click', () => {
+      appState.isPublished = false;
+      renderWatermark();
+      document.getElementById('publishedTopBar').classList.add('hidden');
+      document.getElementById('studioTopBar').classList.remove('hidden');
+      showToast('Taslak önizleme moduna dönüldü.');
+    });
+
+    // =========================================================
+    // INITIALIZE APPLICATION
+    // =========================================================
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initParticles();
+      animateAmbientCanvas();
+      renderWatermark();
+      document.getElementById('heroCoupleImg').src = defaultHeroPhoto;
+      syncAllInvitationViews();
+      renderGallery();
+      renderGuestbook();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=3"></script>
+<script src="../auth.js"></script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerBackdrop", "openBtn": "openCustomizerBtn", "publishBtn": "openPublishBtn", "coverSlot": "cover", "themeAttr": "data-theme-choice", "files": {"cover": "custCouplePhotoInput"}, "rsvp": {"form": "rsvpSongForm", "name": "rsvpGuestName", "status": "rsvpAttendance", "count": "rsvpGuestCount", "note": "rsvpWishMessage", "wall": "guestbookList"}, "stateWishes": {"arr": "guestbookEntries", "render": "renderGuestbook"}, "hide": ["studioTopBar", "publishedTopBar", "watermarkOverlay", "publishModalBackdrop", "customizerDrawerBackdrop", "openCustomizerBtn", "openPublishBtn"], "titleIds": ["custBrideName", "custGroomName"], "metaIds": ["custWeddingDate", "custVenueName"], "id": "vinyl-gala"};</script>
+<script>(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipOpeningBtn');if(b)b.click();},400)})})();(function(){if(!/[?&]d=/.test(location.search))return;document.addEventListener('submit',function(e){if(e.target.id!=='rsvpSongForm')return;var s=document.getElementById('rsvpSongRequest'),w=document.getElementById('rsvpWishMessage');if(s&&w&&s.value.trim())w.value=(w.value.trim()+' ♪ '+s.value.trim()).trim();},true);})();window.DAVET_HOOKS={gallery:{max:8,get:function(){return galleryImages.map(function(s){return{src:s,caption:''}})},set:function(a){galleryImages.splice(0,galleryImages.length);a.forEach(function(x){galleryImages.push(x.src)});renderGallery();}},wishes:function(w){guestbookEntries.splice(0,guestbookEntries.length);w.forEach(function(x){guestbookEntries.push({name:x.name,attendance:'Tebrik notu',count:'',song:'',message:x.wish})});renderGuestbook();},view:function(){appState.isPublished=true;renderWatermark();}};</script>
+<script src="../davet-core.js?v=34"></script>
+<!-- /DAVET-PLATFORM -->
+</html>
