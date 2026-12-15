@@ -6,7 +6,7 @@ window.SITE = {
   whatsapp: "",
   yayinSuresi: "6 ay",
   teslimSuresi: "[TESLİM SÜRESİ]",
-  odemeYontemi: "[ÖDEME YÖNTEMİ]",
+  odemeYontemi: "Havale/EFT veya kredi kartı/banka kartı",
   saticiAd: "linkdavet.com",
   saticiAdres: "Antalya / Türkiye",
   vergi: "[VERGİ DAİRESİ / VERGİ NO]",
