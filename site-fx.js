@@ -130,7 +130,7 @@
   var sec = document.getElementById('temalar');
   if (sec && cards.length) {
     var grid = cards[0].parentNode, bar = document.createElement('div'), cur = 'all', ev = 'dugun';
-    var tabs = document.createElement('div'); tabs.style.cssText = 'display:flex;gap:8px;margin:0 0 10px';
+    var tabs = document.createElement('div'); tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px';
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px';
     grid.parentNode.insertBefore(tabs, grid); grid.parentNode.insertBefore(bar, grid);
     var EV = [{ id: 'dugun', tr: 'Düğün', en: 'Wedding', de: 'Hochzeit' }, { id: 'nisan', tr: 'Nişan', en: 'Engagement', de: 'Verlobung' }, { id: 'dogum', tr: 'Doğum günü', en: 'Birthday', de: 'Geburtstag' }];
@@ -143,7 +143,7 @@
       EV.forEach(function (f) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = f[lg()];
         var on = f.id === ev;
-        b.style.cssText = 'height:42px;padding:0 24px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:2px solid ' + (on ? '#2B1B14' : '#EAD3B8') + ';background:' + (on ? '#2B1B14' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2B1B14');
+        b.style.cssText = 'height:42px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:2px solid ' + (on ? '#2B1B14' : '#EAD3B8') + ';background:' + (on ? '#2B1B14' : '#FFFFFF') + ';color:' + (on ? '#FFFFFF' : '#2B1B14');
         b.addEventListener('click', function () { ev = f.id; cur = 'all'; paintTabs(); paint(); apply(); });
         tabs.appendChild(b);
       });

@@ -968,6 +968,29 @@ document.getElementById('fDiff').textContent=isFinite(p)?(p>=d?f(p-d)+' tasarruf
 </div>
 </section>
 
+<!-- Müşteri yorumları -->
+<section id="yorumlar" hidden style="background:#FFF8EE;border-top:1px solid #F3DFC8">
+<style>
+#yorumlar .yk-wrap{overflow:hidden;direction:ltr}
+#yorumlar .yk-marquee{display:flex;width:max-content;animation:ykmove var(--ykd,40s) linear infinite}
+#yorumlar .yk-marquee:hover,#yorumlar .yk-marquee:active{animation-play-state:paused}
+#yorumlar .yk-half{display:flex;gap:16px;padding-right:16px}
+#yorumlar .yk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+#yorumlar .yk{flex:0 0 300px;min-width:0;background:#fff;border:1px solid #F3DFC8;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+#yorumlar .yk-grid .yk{flex:initial}
+#yorumlar .yk-s{color:#D4AF37;letter-spacing:2px;font-size:16px}
+#yorumlar .yk-t{margin:0;color:#2B1B14;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#yorumlar .yk-a{color:#6B5B52;font-size:13px;font-weight:600}
+@keyframes ykmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#yorumlar .yk-marquee{animation:none}#yorumlar .yk-wrap{overflow-x:auto}}
+</style>
+<div style="max-width:1120px;margin:0 auto;padding:72px 24px 24px">
+<h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:40px;line-height:1.1;text-wrap:balance">Müşterilerimiz ne diyor?</h2>
+<p style="margin:10px 0 0;color:#6B5B52">Davetiyesini yayınlayan müşterilerimizin gerçek yorumları.</p>
+</div>
+<div class="yk-wrap" style="padding:8px 0 72px"><div style="max-width:1120px;margin:0 auto;padding:0 24px"><div id="ykTrack"></div></div></div>
+</section>
+
 <!-- Alt bilgi -->
 <footer style="border-top: 1px solid #F3DFC8">
 <div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: #6B5B52; font-size: 14px">
@@ -979,10 +1002,11 @@ document.getElementById('fDiff').textContent=isFinite(p)?(p>=d?f(p-d)+' tasarruf
 </footer>
 
 </div>
-<script src="site.js?v=3"></script>
+<script src="config.js?v=4"></script><script src="site.js?v=3"></script>
 <script src="i18n.js"></script>
 <script src="site-logic.js"></script>
 <script>window.I18N.apply();</script>
-<script src="site-fx.js?v=2" defer></script>
+<script src="yorumlar.js?v=1" defer></script>
+<script src="site-fx.js?v=3" defer></script>
 </body>
 </html>

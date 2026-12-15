@@ -15,6 +15,7 @@ input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inher
 <a href="index.html" style="display:inline-block;margin:0 0 10px;font-size:14px;color:#C93E16;text-decoration:none">← Ana sayfaya dön</a><h1>Yönetim</h1><div class="m" id="who"></div>
 <div id="login" class="c" style="max-width:420px;margin-top:16px"></div>
 <div id="app" hidden>
+<h2>Müşteri yorumları <span class="b" id="ny">0</span></h2><div id="yrm"></div>
 <h2>Bekleyen ödeme bildirimleri <span class="b" id="nb">0</span></h2>
 <div class="m" style="margin:-4px 0 10px"><button id="snd" type="button" class="g">🔔 Sesli uyarıyı aç</button> <span id="sndm">Bu sayfa açıkken yeni ödeme bildirimi gelince ses çalar.</span></div><div id="talep"></div>
 <h2>Üyeler</h2><input id="q" placeholder="Ara: ad veya e-posta"><div class="t c" style="margin-top:10px"><table><thead><tr><th>Ad</th><th>E-posta</th><th>Kalan hak</th><th>Davetiye</th><th>Kayıt</th><th></th></tr></thead><tbody id="uy"></tbody></table></div>
@@ -32,8 +33,21 @@ async function rpc(fn,a){var r=await fetch(Auth.url+'/rest/v1/rpc/'+fn,{method:'
 async function load(){ /*poll*/
  $('err').textContent='';
  try{data=await rpc('admin_liste')}catch(e){ $('app').hidden=true; $('err').textContent=/not_admin/.test(e.message)?'Bu hesap yönetici değil.':('Hata: '+e.message); return}
- $('app').hidden=false;draw();check();
+ $('app').hidden=false;draw();check();loadY();
 }
+
+async function loadY(){var y=[];try{y=await rpc('admin_yorumlar')||[]}catch(e){}
+ var bx=$('yrm');bx.textContent='';$('ny').textContent=y.filter(function(t){return t.durum==='beklemede'}).length;
+ if(!y.length){bx.appendChild(mk('div','Henüz yorum yok (SQL kurulu değilse supabase-yorumlar.sql dosyasını çalıştırın).','m'));return}
+ var dt={beklemede:'Onay bekliyor',onaylandi:'Yayında',gizli:'Gizli'};
+ y.forEach(function(t){var c=mk('div',null,'c r'),l=mk('div');l.style.maxWidth='560px';
+  l.appendChild(mk('b','★'.repeat(t.puan)+'☆'.repeat(5-t.puan)+'  '+t.ad));l.appendChild(mk('div',t.metin));l.appendChild(mk('div',(dt[t.durum]||t.durum)+' · '+fmt(t.created_at),'m'));c.appendChild(l);
+  var a=mk('div');a.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  function act(txt,fn,cl){var b=mk('button',txt,cl);b.onclick=async function(){b.disabled=true;try{await fn();await loadY()}catch(e){$('err').textContent=e.message;b.disabled=false}};a.appendChild(b)}
+  if(t.durum!=='onaylandi')act('Yayınla',function(){return rpc('admin_yorum_durum',{p_id:t.id,p_durum:'onaylandi'})});
+  if(t.durum!=='gizli')act('Gizle',function(){return rpc('admin_yorum_durum',{p_id:t.id,p_durum:'gizli'})},'g');
+  act('Sil',function(){return rpc('admin_yorum_sil',{p_id:t.id})},'g');
+  c.appendChild(a);bx.appendChild(c)})}
 function draw(){
  var pend=data.talepler.filter(function(t){return t.durum==='beklemede'});$('nb').textContent=pend.length;
  var bx=$('talep');bx.textContent='';

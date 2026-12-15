@@ -58,6 +58,7 @@
       <a class="btn" href="sablonlar.html">Yeni davetiye hazırla</a>
     </div>
     <div id="list"></div>
+    <div id="yorumCard" class="card hidden"></div>
     <div id="account" class="card hidden"></div>
   </section>
 
@@ -226,6 +227,41 @@
     });
   }
 
+
+  async function renderYorum(s, invs) {
+    const box = $('yorumCard');
+    if (!invs || !invs.length) { box.classList.add('hidden'); return; }
+    const call = async (fn, args) => {
+      const r = await fetch(A.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: await A.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(args || {}) });
+      if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} throw new Error(m || ('rpc:' + r.status)); }
+      const t = await r.text(); return t ? JSON.parse(t) : null;
+    };
+    let mine = null;
+    try { mine = await call('yorumum'); } catch (e) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden'); box.textContent = '';
+    box.appendChild(el('h2', { text: 'Deneyimini paylaş', style: 'font-size:22px' }));
+    const durumTxt = { beklemede: 'Yorumun onay bekliyor.', onaylandi: 'Yorumun ana sayfada yayında, teşekkürler!', gizli: 'Yorumun şu an yayında değil.' };
+    box.appendChild(el('div', { class: 'meta', text: mine ? (durumTxt[mine.durum] || '') + ' İstersen aşağıdan güncelleyebilirsin (yeniden onaya düşer).' : 'Linkdavet hakkındaki düşüncelerin diğer çiftlere yardımcı olur. Yorumun onaylandıktan sonra ana sayfada görünür.' }));
+    let puan = mine ? mine.puan : 5;
+    const stars = el('div', { style: 'display:flex;gap:6px;margin:12px 0;font-size:28px;cursor:pointer;color:#D4AF37;user-select:none' });
+    const paint = () => { [...stars.children].forEach((x, i) => { x.textContent = i < puan ? '★' : '☆'; }); };
+    for (let i = 1; i <= 5; i++) { const x = el('span', { role: 'button', 'aria-label': i + ' yıldız' }); x.addEventListener('click', () => { puan = i; paint(); }); stars.appendChild(x); }
+    paint();
+    const ad = el('input', { type: 'text', maxlength: '40', placeholder: 'Adın (ör. Ayşe K.)', style: 'width:100%;max-width:340px;padding:10px 12px;border:1px solid #EAD3B8;border-radius:10px;font:inherit;margin-bottom:10px;display:block' });
+    ad.value = mine ? mine.ad : (s.name || '');
+    const tx = el('textarea', { maxlength: '400', rows: '4', placeholder: 'Deneyimini yaz (en az 10 karakter)', style: 'width:100%;max-width:560px;padding:10px 12px;border:1px solid #EAD3B8;border-radius:10px;font:inherit;display:block' });
+    tx.value = mine ? mine.metin : '';
+    const msg = el('div', { class: 'meta', style: 'margin-top:8px' });
+    const btn = el('button', { type: 'button', class: 'btn', text: mine ? 'Yorumu güncelle' : 'Yorumu gönder', style: 'margin-top:12px' });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; msg.textContent = '';
+      try { await call('yorum_gonder', { p_ad: ad.value, p_puan: puan, p_metin: tx.value }); msg.textContent = 'Teşekkürler! Yorumun onaya gönderildi.'; }
+      catch (e) { msg.textContent = /bad_name/.test(e.message) ? 'Lütfen adını yaz.' : /bad_text/.test(e.message) ? 'Yorum en az 10 karakter olmalı.' : /no_invite/.test(e.message) ? 'Yorum yazmak için bir davetiye yayınlamış olmalısın.' : 'Gönderilemedi, tekrar dene.'; }
+      btn.disabled = false;
+    });
+    box.appendChild(stars); box.appendChild(ad); box.appendChild(tx); box.appendChild(btn); box.appendChild(msg);
+  }
+
   async function init() {
     const s = await A.session();
     if (!s) { showLogin(); return; }
@@ -249,6 +285,7 @@
         invs.forEach((inv) => list.appendChild(inviteCard(inv, rsvps)));
       }
       renderAccount(s, invs);
+      renderYorum(s, invs);
     } catch (e) {
       list.textContent = 'Yüklenemedi, lütfen sayfayı yenileyin. (' + (e && e.message || e) + ')';
     }
