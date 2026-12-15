@@ -2,7 +2,7 @@
 // Görev: ?d=KOD linkinde davetiyeye özel başlık + açıklama + görsel (Open Graph) üretir, kişiyi gerçek davetiyeye yönlendirir.
 const SUPABASE_URL = "https://gcfygdulcxfzxvnyqlvf.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA"; // herkese açık anahtar (service_role DEĞİL)
-const SITE = "https://ramo1507.github.io/davet/"; // alan adı bağlanınca https://linkdavet.com/
+const SITE = "https://linkdavet.com/"; 
 const DEFAULT_IMG = SITE + "og-image.png";
 
 const TURLER = { dugun: "Düğün Davetiyesi", nisan: "Nişan Davetiyesi", kina: "Kına Davetiyesi", nikah: "Nikâh Davetiyesi" };
