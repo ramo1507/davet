@@ -9,5 +9,8 @@ jobs:
     steps:
       - name: Supabase'e istek at
         run: |
-          curl -fsS "https://gcfygdulcxfzxvnyqlvf.supabase.co/rest/v1/codes?select=code&limit=1" \
-            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA" -o /dev/null -w "HTTP %{http_code}\n"
+          code=$(curl -sS -m 30 "https://gcfygdulcxfzxvnyqlvf.supabase.co/rest/v1/codes?select=code&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjZnlnZHVsY3hmenh2bnlxbHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3OTMyMDQsImV4cCI6MjExMjM2OTIwNH0.pYRb3sOIUZ7eVA4-2ujmSyCh-sa6tLADQcyydGbmhrA" -o /dev/null -w "%{http_code}")
+          echo "HTTP $code"
+          # 401/404 de olsa sunucu uyandı demektir; yalnızca bağlantı yok (000) ya da sunucu hatası (5xx) başarısız sayılır
+          if [ "$code" = "000" ] || [ "$code" -ge 500 ]; then exit 1; fi
