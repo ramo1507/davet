@@ -9,6 +9,5 @@ window.SITE = {
   odemeYontemi: "Havale/EFT veya kredi kartı/banka kartı",
   saticiAd: "linkdavet.com",
   saticiAdres: "Antalya / Türkiye",
-  vergi: "[VERGİ DAİRESİ / VERGİ NO]",
   eposta: "destek@linkdavet.com"
 };
