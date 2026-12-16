@@ -19,7 +19,7 @@ input{padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inher
 <h2>Bekleyen ödeme bildirimleri <span class="b" id="nb">0</span></h2>
 <div class="m" style="margin:-4px 0 10px"><button id="snd" type="button" class="g">🔔 Sesli uyarıyı aç</button> <span id="sndm">Bu sayfa açıkken yeni ödeme bildirimi gelince ses çalar.</span></div><div id="talep"></div>
 <h2>Üyeler</h2><input id="q" placeholder="Ara: ad veya e-posta"><div class="t c" style="margin-top:10px"><table><thead><tr><th>Ad</th><th>E-posta</th><th>Kalan hak</th><th>Davetiye</th><th>Kayıt</th><th></th></tr></thead><tbody id="uy"></tbody></table></div>
-<h2>Yayınlanan davetiyeler</h2><div class="t c"><table><thead><tr><th>Başlık</th><th>Üye</th><th>Tarih</th><th>Link</th></tr></thead><tbody id="dv"></tbody></table></div>
+<h2>Yayınlanan davetiyeler</h2><div class="t c"><table><thead><tr><th>Başlık</th><th>Üye</th><th>Tarih</th><th>Link</th><th></th></tr></thead><tbody id="dv"></tbody></table></div>
 <h2>Geçmiş ödeme bildirimleri</h2><div class="t c"><table><thead><tr><th>Üye</th><th>Durum</th><th>Bildirim</th><th>İşlem</th></tr></thead><tbody id="gc"></tbody></table></div>
 </div><p id="err" class="m" style="color:#b00020"></p>
 <script src="config.js?v=5"></script><script src="auth.js?v=2"></script>
@@ -67,7 +67,12 @@ function draw(){
  var em={};data.uyeler.forEach(function(u){em[u.id]=u.email});
  var dv=$('dv');dv.textContent='';
  data.davetiyeler.forEach(function(d){var tr=mk('tr');[d.baslik||'(başlıksız)',em[d.owner]||'—',fmt(d.created_at)].forEach(function(x){tr.appendChild(mk('td',x))});
-  var td=mk('td');if(d.sayfa&&/^[a-z0-9-]+$/.test(d.sayfa)&&/^[a-z0-9]+$/.test(d.id)){var a=mk('a','Aç');a.href=(d.sayfa==='davetiye'?'davetiye.html':'ornek/'+d.sayfa+'.html')+'?d='+d.id;a.target='_blank';a.rel='noopener';td.appendChild(a)}else td.textContent='—';tr.appendChild(td);dv.appendChild(tr)});
+  var td=mk('td');if(d.sayfa&&/^[a-z0-9-]+$/.test(d.sayfa)&&/^[a-z0-9]+$/.test(d.id)){var a=mk('a','Aç');a.href=(d.sayfa==='davetiye'?'davetiye.html':'ornek/'+d.sayfa+'.html')+'?d='+d.id;a.target='_blank';a.rel='noopener';td.appendChild(a)}else td.textContent='—';tr.appendChild(td);
+  var td2=mk('td'),sb=mk('button','Yayından kaldır','g'),armed=false;
+  sb.onclick=async function(){
+   if(!armed){armed=true;sb.textContent='Emin misin? Tekrar dokun';sb.style.color='#b3261e';setTimeout(function(){armed=false;sb.textContent='Yayından kaldır';sb.style.color=''},4000);return}
+   sb.disabled=true;try{await rpc('admin_davet_sil',{p_id:d.id});await load()}catch(e){$('err').textContent=/admin_davet_sil|function/.test(e.message)?'Önce supabase-davet-sil.sql dosyasını çalıştırın.':e.message;sb.disabled=false}};
+  td2.appendChild(sb);tr.appendChild(td2);dv.appendChild(tr)});
  var gc=$('gc');gc.textContent='';
  data.talepler.filter(function(t){return t.durum!=='beklemede'}).forEach(function(t){var tr=mk('tr');[(t.ad||'')+' '+t.email,t.durum==='onaylandi'?'Onaylandı':'Reddedildi',fmt(t.created_at),fmt(t.islem_at)].forEach(function(x){tr.appendChild(mk('td',x))});gc.appendChild(tr)});
 }
