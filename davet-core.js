@@ -529,6 +529,17 @@
     var want = QS.get('tur'); if (want && EVT[want]) { sel.value = want; setTimeout(function () { applyEvent(want); }, 300); }
   }
 
+  function dvBadge() {
+    function put() {
+      if (document.getElementById('dvBrandBadge') || !document.body) return;
+      var bs = document.createElement('a'); bs.id = 'dvBrandBadge'; bs.href = 'https://linkdavet.com/'; bs.target = '_blank'; bs.rel = 'noopener';
+      bs.textContent = 'linkdavet.com ile hazırlandı';
+      bs.style.cssText = 'position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;display:block;visibility:visible;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,14,12,.6);padding:5px 10px;border-radius:99px;text-decoration:none;opacity:.8;white-space:nowrap;backdrop-filter:blur(4px)';
+      document.body.appendChild(bs);
+    }
+    put(); setInterval(put, 1500);
+  }
+
   // ---------- başlat ----------
   async function init() {
     if (MODE === 'view') {
@@ -548,12 +559,7 @@
         if (!cfg) { toast('Davetiye bulunamadı'); return; }
         await applyConfig(VIEW_ID, cfg);
         if (HK.view) { try { HK.view(); } catch (e) {} }
-        if (!embedded) {
-          var bs = document.createElement('a'); bs.href = '../index.html'; bs.target = '_blank'; bs.rel = 'noopener';
-          bs.textContent = 'linkdavet.com ile hazırlandı';
-          bs.style.cssText = 'position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:30;font:500 10px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,14,12,.55);padding:5px 10px;border-radius:99px;text-decoration:none;opacity:.7;white-space:nowrap;backdrop-filter:blur(4px)';
-          document.body.appendChild(bs);
-        }
+        if (!embedded) dvBadge();
         if (cfg.fields && cfg.fields.dvEventType) applyEvent(cfg.fields.dvEventType);
         loadWishes(VIEW_ID);
       } catch (e) { toast('Davetiye yüklenemedi'); }
