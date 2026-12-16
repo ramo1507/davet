@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script>if(self===top&&innerWidth>=820&&!/[?&](fr|nofr|d)=/.test(location.search))location.replace('../frame.html?u='+encodeURIComponent('ornek/'+location.pathname.split('/').pop()+location.search));</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>linkdavet.com — Mimari Davet Kartı &amp; Bilet Dijital Davetiye</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-surface: #EFECE6;
+      --bg-card: #FAF8F5;
+      --text-primary: #1B1D20;
+      --text-muted: #5A5F66;
+      --accent-color: #24272B;
+      --accent-contrast: #F8F6F2;
+      --brass-accent: #9E7B42;
+      --border-subtle: rgba(27, 29, 32, 0.16);
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --heading-size: 52px;
+      --frame-width: 215px;
+      --backdrop-dim: 0.18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ekran dışı güvenli dosya seçiciler */
+    .offscreen-file-input {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .arch-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, var(--heading-size), 88px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .arch-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .arch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.06);
+    }
+
+    .arch-btn {
+      background-color: var(--accent-color);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .arch-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       ORTA FOTOĞRAF ÇERÇEVESİ (ARKA PLAN KATMANINDAN BAĞIMSIZ)
+    ========================================================== */
+    .pass-frame-outer {
+      position: relative;
+      padding: 6px;
+      background: linear-gradient(145deg, #D5BC8A 0%, var(--brass-accent) 55%, #6A4F23 100%);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+      transition: border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease;
+    }
+
+    .pass-frame-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #E5E0D6;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      transition: border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .frame-shape-kemer .pass-frame-outer { border-radius: 9999px 9999px 14px 14px; }
+    .frame-shape-kemer .pass-frame-inner { border-radius: 9999px 9999px 10px 10px; }
+
+    .frame-shape-oval .pass-frame-outer { border-radius: 9999px; }
+    .frame-shape-oval .pass-frame-inner { border-radius: 9999px; }
+
+    .frame-shape-dikdortgen .pass-frame-outer { border-radius: 10px; }
+    .frame-shape-dikdortgen .pass-frame-inner { border-radius: 6px; }
+
+    /* =========================================================
+       MİMARİ BİLET / GALA GİRİŞ KARTI SÜRGÜLÜ AÇILIM MEKANİZMASI
+    ========================================================== */
+    .boarding-gate-overlay {
+      transition: opacity 0.65s ease 0.45s;
+    }
+
+    .boarding-gate-backdrop {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .boarding-pass-card {
+      position: relative;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .boarding-stub-tear {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .boarding-gate-overlay.is-unlocked .boarding-stub-tear {
+      transform: translateX(36px) rotate(5deg);
+      opacity: 0;
+    }
+
+    .boarding-gate-overlay.is-unlocked .boarding-pass-card {
+      transform: translateY(-28px) scale(0.96);
+      opacity: 0;
+    }
+
+    .boarding-gate-overlay.is-unlocked {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       ÇAPRAZ TASLAK FİLİGRAN ("ÖRNEKTİR • TASLAK ÖNİZLEME")
+    ========================================================== */
+    .draft-watermark-layer {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      pointer-events: none;
+      z-index: 48;
+      transform: rotate(-24deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      opacity: 0.11;
+      user-select: none;
+    }
+
+    .draft-watermark-line {
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: #1B1D20;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(158, 123, 66, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Çapraz Tekrarlayan Taslak Filigran -->
+  <div id="draftWatermarkLayer" class="draft-watermark-layer" aria-hidden="true"></div>
+
+  <!-- Bildirim Yığını -->
+  <div id="toastContainer" class="fixed bottom-6 right-4 sm:right-6 z-[130] pointer-events-none flex flex-col items-end gap-2 max-w-sm"></div>
+
+  <!-- Ekran Dışı Güvenli Fotoğraf & Arka Plan Dosya Girdileri (Sadece Fotoğraf, Müzik Yok) -->
+  <input id="framePhotoInput" type="file" accept="image/*" class="offscreen-file-input" />
+  <input id="backdropPhotoInput" type="file" accept="image/*" class="offscreen-file-input" />
+
+  <!-- =========================================================
+       ÜST STÜDYO ÇUBUĞU (MÜZİKSİZ & HTML İNDİRME BUTONSUZ)
+  ========================================================== -->
+  <header id="studioTopHeader" class="sticky top-0 z-50 w-full bg-[#181A1D]/95 backdrop-blur-md border-b border-white/15 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 text-white shadow-lg">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-md bg-[#EFECE6] text-[#181A1D] font-serif font-extrabold text-sm flex items-center justify-center shrink-0">
+        ld
+      </div>
+      <div class="truncate">
+        <span class="font-bold tracking-tight text-sm sm:text-base text-white">linkdavet.com</span>
+        <span class="hidden md:inline text-[11px] text-stone-400 ml-2 uppercase tracking-widest">Mimari Bilet &amp; Davet Stüdyosu</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <span id="draftStatusPill" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-300/15 text-amber-200 border border-amber-300/35">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+        ÖRNEKTİR • TASLAK ÖNİZLEME
+      </span>
+
+      <button id="topReplayOpeningBtn" type="button" class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-1.5 transition">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span class="hidden sm:inline">Açılışı Tekrar Yap</span>
+      </button>
+
+      <button id="openStudioDrawerBtn" type="button" class="px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/25 flex items-center gap-1.5 transition">
+        <span>+ Özelleştir</span>
+      </button>
+
+      <button id="openPublishModalBtn" type="button" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-[#EFECE6] text-[#181A1D] shadow hover:bg-white flex items-center gap-1.5 transition">
+        <span>Yayınla</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Canlı Yayın Paylaşım Çubuğu -->
+  <div id="publishedLiveBanner" class="hidden bg-emerald-950 border-b border-emerald-500/40 px-4 py-2.5 z-40 text-white">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">YAYINDA • CANLI LİNK</span>
+        <code id="liveShareUrlCode" class="px-2.5 py-0.5 rounded bg-black/45 text-amber-200 border border-emerald-500/30">https://linkdavet.com/derya-ve-kerem</code>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLiveUrlBtn" type="button" class="px-3.5 py-1 rounded-full bg-white text-neutral-950 font-bold hover:brightness-95 transition">
+          Linki Kopyala
+        </button>
+        <button id="whatsappShareBtn" type="button" class="px-3.5 py-1 rounded-full bg-emerald-500 text-neutral-950 font-bold hover:brightness-105 transition">
+          WhatsApp ile Gönder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. MİMARİ BİLET / GALA GİRİŞ KARTI AÇILIŞ KATMANI
+  ========================================================== -->
+  <div id="boardingGateOverlay" class="boarding-gate-overlay fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 pt-16 overflow-y-auto bg-[#1B1D20]">
+    <!-- Bağımsız Mimari Arka Plan Katmanı -->
+    <div id="gateBackdropLayer" class="boarding-gate-backdrop"></div>
+    <div id="gateBackdropDim" class="fixed inset-0 pointer-events-none" style="background: rgba(24, 26, 29, 0.18);"></div>
+
+    <!-- Üst Sağ GEÇ Butonu -->
+    <button id="skipGateBtn" type="button" class="fixed top-16 right-4 sm:right-7 z-50 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-black/75 hover:bg-black text-white border border-white/25 backdrop-blur-md transition">
+      GEÇ
+    </button>
+
+    <!-- Perforeli Mimari Bilet Kartı -->
+    <div class="boarding-pass-card relative z-10 max-w-3xl w-full rounded-3xl bg-[#FAF8F5]/95 text-[#1B1D20] border border-[#1B1D20]/20 shadow-[0_30px_85px_rgba(0,0,0,0.48)] overflow-hidden grid grid-cols-1 md:grid-cols-12 my-auto">
+
+      <!-- Ana Bilet Bölümü (Sol / Üst 8 Kolon) -->
+      <div class="md:col-span-8 p-5 sm:p-8 flex flex-col justify-between space-y-5 border-b md:border-b-0 md:border-r-2 border-dashed border-[#1B1D20]/25">
+        <div class="flex items-center justify-between gap-2 border-b border-[#1B1D20]/15 pb-3">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-[0.26em] uppercase block text-[#9E7B42]">GALA GİRİŞ KARTI • PASS NO. 001</span>
+            <span id="gateSubtitleDisplay" class="text-[11px] font-bold tracking-[0.2em] uppercase opacity-75">MİMARİ GALA DAVETİYESİ</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-[#1B1D20] text-[#FAF8F5] font-mono text-[10px] font-bold tracking-widest">
+            VIP GİRİŞ
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+          <!-- Orta Fotoğraf Çerçevesi (Sadece Fotoğraf) -->
+          <div class="sm:col-span-5 flex flex-col items-center space-y-2.5">
+            <div id="gateCenterFrame" class="frame-shape-kemer mx-auto aspect-[3/4]" style="width: var(--frame-width);">
+              <div class="pass-frame-outer w-full h-full">
+                <div class="pass-frame-inner">
+                  <canvas id="defaultGateArtCanvas" class="w-full h-full block"></canvas>
+                  <img id="gateFramePhoto" alt="Çerçeve Fotoğrafı" class="hidden w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <button type="button" class="trigger-frame-photo-btn px-3 py-1.5 rounded-full text-[10px] font-bold bg-[#1B1D20] text-[#FAF8F5] hover:opacity-90 transition">
+                Çerçeveye Foto Ekle
+              </button>
+              <button type="button" class="trigger-backdrop-photo-btn px-3 py-1.5 rounded-full text-[10px] font-bold bg-white hover:bg-stone-100 text-[#1B1D20] border border-[#1B1D20]/25 transition">
+                Arka Plan Yükle
+              </button>
+            </div>
+          </div>
+
+          <!-- Bilet Üzerindeki Çift İsimleri & Mekân Künyesi -->
+          <div class="sm:col-span-7 text-center sm:text-left space-y-3">
+            <h2 id="gateNamesDisplay" class="arch-heading font-normal text-[#1B1D20]">
+              Derya &amp; Kerem
+            </h2>
+            <p id="gateStoryDisplay" class="arch-serif italic text-lg sm:text-xl leading-snug opacity-85">
+              “Mimari çizgilerin ve zarafetin buluştuğu bu özel gecede, aramızda olmanızdan mutluluk duyarız.”
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#1B1D20]/15 text-xs">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-55 block">TARİH &amp; SAAT</span>
+                <span id="gateDateTimeDisplay" class="font-bold">14 Kasım 2026 • 19:30</span>
+              </div>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-55 block">KAPSAM</span>
+                <span class="font-bold">Gala &amp; Nikâh</span>
+              </div>
+              <div class="col-span-2 pt-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-55 block">MEKÂN</span>
+                <span id="gateVenueDisplay" class="font-bold">Karaköy Palas • İstanbul</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Koparılabilir / Kaydırılabilir Bilet Koçanı (Sağ / Alt 4 Kolon) -->
+      <div class="boarding-stub-tear md:col-span-4 p-5 sm:p-6 bg-[#F2EDE4] flex flex-col justify-between space-y-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-mono font-bold tracking-widest opacity-65">
+            <span>GATE 01</span>
+            <span>ADMIT ONE</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 border border-[#1B1D20]/15 space-y-1 text-xs">
+            <div class="text-[10px] uppercase tracking-widest opacity-60 font-bold">DAVETLİ KARTI</div>
+            <div id="stubCoupleText" class="font-bold text-sm">Derya &amp; Kerem</div>
+            <div id="stubDateText" class="text-[11px] opacity-75">14 Kasım 2026 • Cumartesi</div>
+          </div>
+        </div>
+
+        <!-- Geometrik Barkod Görseli (SVG) -->
+        <div class="py-2 flex flex-col items-center justify-center">
+          <svg class="w-full h-11 text-[#1B1D20]" viewBox="0 0 200 44" fill="currentColor" aria-hidden="true">
+            <rect x="4" y="2" width="3" height="40" />
+            <rect x="11" y="2" width="6" height="40" />
+            <rect x="22" y="2" width="2" height="40" />
+            <rect x="28" y="2" width="5" height="40" />
+            <rect x="38" y="2" width="3" height="40" />
+            <rect x="45" y="2" width="7" height="40" />
+            <rect x="57" y="2" width="2" height="40" />
+            <rect x="64" y="2" width="4" height="40" />
+            <rect x="74" y="2" width="6" height="40" />
+            <rect x="85" y="2" width="2" height="40" />
+            <rect x="92" y="2" width="5" height="40" />
+            <rect x="103" y="2" width="3" height="40" />
+            <rect x="111" y="2" width="7" height="40" />
+            <rect x="123" y="2" width="2" height="40" />
+            <rect x="130" y="2" width="5" height="40" />
+            <rect x="140" y="2" width="3" height="40" />
+            <rect x="148" y="2" width="6" height="40" />
+            <rect x="160" y="2" width="2" height="40" />
+            <rect x="167" y="2" width="4" height="40" />
+            <rect x="176" y="2" width="6" height="40" />
+            <rect x="187" y="2" width="3" height="40" />
+            <rect x="194" y="2" width="3" height="40" />
+          </svg>
+          <span class="font-mono text-[10px] tracking-[0.26em] opacity-65 mt-1">LD • 2026 • 1114</span>
+        </div>
+
+        <button id="unlockBoardingPassBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#1B1D20] hover:bg-neutral-800 text-[#FAF8F5] text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 shadow-lg transition">
+          <span>BİLETİ AÇ &amp; GİRİŞ YAP</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. ANA MİMARİ DAVETİYE BÖLÜMÜ
+  ========================================================== -->
+  <section class="relative py-10 sm:py-16 px-4 sm:px-6 overflow-hidden">
+    <div id="heroBackdropLayer" class="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none transition-all duration-500"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto arch-card rounded-3xl p-6 sm:p-12 space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-[11px] font-bold tracking-[0.22em] uppercase opacity-75" style="border-color: var(--border-subtle);">
+        <span>GALA GİRİŞ KARTI • MİMARİ SERİ</span>
+        <span id="heroTopDateTag">14 KASIM 2026 • CUMARTESİ</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Senkronize Orta Fotoğraf Çerçevesi -->
+        <div class="md:col-span-5 flex flex-col items-center space-y-3">
+          <div id="heroCenterFrame" class="frame-shape-kemer mx-auto aspect-[3/4]" style="width: calc(var(--frame-width) * 1.12);">
+            <div class="pass-frame-outer w-full h-full">
+              <div class="pass-frame-inner">
+                <canvas id="defaultHeroArtCanvas" class="w-full h-full block"></canvas>
+                <img id="heroFramePhoto" alt="Çerçeve Fotoğrafı" class="hidden w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" class="trigger-frame-photo-btn arch-btn px-4 py-2 rounded-full text-[11px] uppercase">
+              Çerçeveye Foto Ekle
+            </button>
+            <button type="button" class="trigger-backdrop-photo-btn px-3.5 py-2 rounded-full text-[11px] font-bold border hover:bg-black/5 transition" style="border-color: var(--border-subtle);">
+              Arka Plan Yükle
+            </button>
+          </div>
+        </div>
+
+        <!-- Çift Başlığı & Davet Metni -->
+        <div class="md:col-span-7 text-center md:text-left space-y-5">
+          <p id="heroSubtitleDisplay" class="text-xs font-extrabold tracking-[0.28em] uppercase" style="color: var(--brass-accent);">
+            MİMARİ GALA DAVETİYESİ
+          </p>
+
+          <h1 id="heroCoupleNamesDisplay" class="arch-heading font-normal">
+            Derya &amp; Kerem
+          </h1>
+
+          <p id="heroStoryDisplay" class="arch-serif italic text-2xl sm:text-[26px] leading-relaxed opacity-90">
+            “Mimari çizgilerin ve zarafetin buluştuğu bu özel gecede, Karaköy Palas’ın taş kemerleri altında bir araya gelirken siz değerli sevdiklerimizi de aramızda görmekten mutluluk duyarız.”
+          </p>
+
+          <div class="pt-2 space-y-2 text-xs sm:text-sm font-semibold border-t" style="border-color: var(--border-subtle);">
+            <div class="flex items-center justify-center md:justify-start gap-2 pt-2">
+              <span class="uppercase tracking-widest text-[11px] opacity-60">Tarih &amp; Saat:</span>
+              <span id="heroDateTimeDisplay">14 Kasım 2026 • Cumartesi • 19:30</span>
+            </div>
+            <div class="flex items-center justify-center md:justify-start gap-2">
+              <span class="uppercase tracking-widest text-[11px] opacity-60">Mekân:</span>
+              <span id="heroVenueDisplay">Karaköy Palas • İstanbul</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button id="downloadIcsBtn" type="button" class="arch-btn px-6 py-3 rounded-full text-xs uppercase inline-flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+              </svg>
+              <span>Takvime Ekle (.ics)</span>
+            </button>
+
+            <button id="sectionReplayOpeningBtn" type="button" class="px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wider border hover:bg-black/5 transition" style="border-color: var(--border-subtle);">
+              Bilet Açılışını Tekrar Yap
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 pb-16 space-y-12">
+
+    <!-- Canlı Geri Sayım Sayacı -->
+    <section class="arch-card rounded-3xl p-6 sm:p-8 text-center">
+      <p class="uppercase tracking-[0.28em] text-[11px] font-bold mb-1" style="color: var(--brass-accent);">Gala Gecesine Kalan Süre</p>
+      <h2 class="arch-serif text-3xl sm:text-4xl font-bold mb-6">Geri Sayım</h2>
+
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+        <div class="rounded-2xl py-4 px-2 border" style="border-color: var(--border-subtle);">
+          <div id="cdDays" class="arch-serif text-3xl sm:text-5xl font-bold tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-70 mt-1 font-semibold">Gün</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border" style="border-color: var(--border-subtle);">
+          <div id="cdHours" class="arch-serif text-3xl sm:text-5xl font-bold tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-70 mt-1 font-semibold">Saat</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border" style="border-color: var(--border-subtle);">
+          <div id="cdMinutes" class="arch-serif text-3xl sm:text-5xl font-bold tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-70 mt-1 font-semibold">Dakika</div>
+        </div>
+        <div class="rounded-2xl py-4 px-2 border" style="border-color: var(--border-subtle);">
+          <div id="cdSeconds" class="arch-serif text-3xl sm:text-5xl font-bold tabular-nums">00</div>
+          <div class="text-[11px] uppercase tracking-widest opacity-70 mt-1 font-semibold">Saniye</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mimari Galeri & Anı Kartları -->
+    <section class="arch-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b pb-4" style="border-color: var(--border-subtle);">
+        <div>
+          <p class="uppercase tracking-[0.28em] text-[11px] font-bold" style="color: var(--brass-accent);">Mimari Galeri</p>
+          <h2 class="arch-serif text-3xl sm:text-4xl font-bold">Hikâyemizden Kareler</h2>
+        </div>
+
+        <label class="cursor-pointer arch-btn px-4 py-2.5 rounded-full text-xs uppercase inline-flex items-center gap-1.5 self-start sm:self-auto">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>Galeriye Foto Ekle</span>
+          <input id="inlineGalleryPhotoInput" type="file" accept="image/*" multiple class="offscreen-file-input" />
+        </label>
+      </div>
+
+      <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Mekân Kartı + Gömülü Google Harita & Yol Tarifi -->
+    <section class="arch-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="uppercase tracking-[0.28em] text-[11px] font-bold" style="color: var(--brass-accent);">Mekân &amp; Konum</p>
+          <h2 id="venueHeadingDisplay" class="arch-serif text-3xl font-bold">Karaköy Palas • İstanbul</h2>
+          <p id="venueAddressDisplay" class="text-sm opacity-80 mt-1">Kemankeş Karamustafa Paşa Mah. Kemeraltı Cad. No:46, Beyoğlu — İstanbul</p>
+        </div>
+
+        <a id="venueMapsLink" href="https://maps.google.com/?q=Karakoy+Istanbul" target="_blank" rel="noopener noreferrer" class="arch-btn px-5 py-3 rounded-full text-xs uppercase inline-flex items-center justify-center gap-2 shrink-0 self-start md:self-auto">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <span>Yol Tarifi Al</span>
+        </a>
+      </div>
+
+      <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
+        <iframe
+          id="venueGoogleMapFrame"
+          title="Düğün Mekânı Haritası"
+          src="https://maps.google.com/maps?q=Karakoy%20Istanbul&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Tek Tıkla Kopyalanabilir IBAN Kartı -->
+    <section class="arch-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="space-y-1">
+        <p class="uppercase tracking-[0.28em] text-[11px] font-bold" style="color: var(--brass-accent);">Hediye &amp; Takı</p>
+        <h2 class="arch-serif text-3xl font-bold">Tebrik &amp; Takı Hesabı</h2>
+        <p class="text-xs sm:text-sm opacity-80">Bu mutlu günümüzde yanımızda olmanız bizim için en değerli armağandır; arzu eden sevdiklerimiz için:</p>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border-subtle); background: rgba(158, 123, 66, 0.07);">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span id="ibanHolderDisplay">Derya Aksoy &amp; Kerem Demir</span>
+            <span>•</span>
+            <span id="ibanBankDisplay" class="opacity-75">Türkiye İş Bankası</span>
+          </div>
+          <div id="ibanNumberDisplay" class="font-mono text-sm sm:text-base font-bold tracking-wider select-all">
+            TR84 0006 4000 0011 2849 0051 12
+          </div>
+        </div>
+
+        <button id="copyIbanBtn" type="button" class="arch-btn px-5 py-2.5 rounded-xl text-xs uppercase inline-flex items-center justify-center gap-1.5 shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyIbanLabel">IBAN Kopyala</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LCV & Dilek Defteri -->
+    <section class="arch-card rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="uppercase tracking-[0.28em] text-[11px] font-bold" style="color: var(--brass-accent);">Katılım Bildirimi</p>
+          <h2 class="arch-serif text-3xl sm:text-4xl font-bold">LCV &amp; Dilek Defteri</h2>
+        </div>
+        <span id="confirmedGuestCountBadge" class="px-3 py-1 rounded-full text-xs font-bold border" style="border-color: var(--border-subtle);">
+          Toplam 4 Davetli Onaylı
+        </span>
+      </div>
+
+      <form id="rsvpForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Adınız Soyadınız *</label>
+          <input id="rsvpNameInput" type="text" required placeholder="Örn: İpek & Hakan Karahan" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-neutral-900 border border-stone-300 text-sm focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">Katılım Durumu</label>
+            <select id="rsvpStatusSelect" class="w-full px-3 py-2.5 rounded-xl bg-white text-neutral-900 border border-stone-300 text-sm focus:outline-none">
+              <option value="Katılıyorum">Katılıyorum</option>
+              <option value="Katılamıyorum">Katılamıyorum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Kişi Sayısı</label>
+            <select id="rsvpGuestsSelect" class="w-full px-3 py-2.5 rounded-xl bg-white text-neutral-900 border border-stone-300 text-sm focus:outline-none">
+              <option value="1">1 Kişi</option>
+              <option value="2" selected>2 Kişi</option>
+              <option value="3">3 Kişi</option>
+              <option value="4">4 Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold mb-1">Tebrik &amp; Dilek Mesajınız *</label>
+          <textarea id="rsvpMessageInput" rows="2" required placeholder="Ömür boyu sevgi ve mutluluk dileriz..." class="w-full px-3.5 py-2.5 rounded-xl bg-white text-neutral-900 border border-stone-300 text-sm focus:outline-none"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="arch-btn w-full sm:w-auto px-6 py-3 rounded-xl text-xs uppercase">
+            LCV Gönder &amp; Kaydet
+          </button>
+        </div>
+      </form>
+
+      <div id="guestConfirmationList" class="space-y-3 pt-4 border-t" style="border-color: var(--border-subtle);"></div>
+    </section>
+
+    <footer class="text-center text-xs opacity-65">
+      <span>linkdavet.com • Mimari Bilet &amp; Gala Koleksiyonu</span>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       "+ ÖZELLEŞTİR" STÜDYO ÇEKMECESİ (MÜZİKSİZ)
+  ========================================================== -->
+  <div id="studioDrawerBackdrop" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-xs flex justify-end">
+    <aside class="w-full max-w-md bg-[#181A1D] text-white h-full border-l border-white/15 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 bg-black border-b border-white/15 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">Mimari Tasarım Stüdyosu</span>
+          <h3 class="arch-serif text-2xl font-bold text-white">Davetiyeni Özelleştir</h3>
+        </div>
+        <button id="closeStudioDrawerBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 border-b border-white/15 bg-neutral-950 text-xs font-bold">
+        <button type="button" data-drawer-tab="media" class="drawer-tab-btn py-3 text-center border-b-2 border-amber-300 text-amber-200 bg-white/5">
+          Foto &amp; Arka Plan
+        </button>
+        <button type="button" data-drawer-tab="fonts" class="drawer-tab-btn py-3 text-center border-b-2 border-transparent text-stone-400 hover:text-white">
+          Tipografi &amp; Tema
+        </button>
+        <button type="button" data-drawer-tab="info" class="drawer-tab-btn py-3 text-center border-b-2 border-transparent text-stone-400 hover:text-white">
+          Davet Bilgileri
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-5 text-xs">
+        <!-- SEKME 1: FOTOĞRAF ÇERÇEVESİ & 20 MİMARİ ARKA PLAN (01–20) -->
+        <div id="drawerTab-media" class="drawer-tab-panel space-y-5">
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/15 space-y-3">
+            <span class="block font-bold text-amber-200">1. Orta Çerçeve Fotoğrafı (Sadece Fotoğraf)</span>
+            <button type="button" class="trigger-frame-photo-btn w-full py-2.5 rounded-xl bg-[#EFECE6] text-[#181A1D] font-bold hover:bg-white transition">
+              Çerçeveye Foto Ekle
+            </button>
+            <div class="px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-[11px] text-stone-300 truncate">
+              <span id="drawerFrameStatusText">Aktif: Mimari Çerçeve Sanatı (D &amp; K)</span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-stone-300 mb-1.5">Çerçeve Şekli</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-frame-shape="kemer" class="drawer-shape-btn py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 font-bold text-white">Kemer</button>
+                <button type="button" data-frame-shape="oval" class="drawer-shape-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300">Oval</button>
+                <button type="button" data-frame-shape="dikdortgen" class="drawer-shape-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300">Dikdörtgen</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-stone-300 mb-1.5">Çerçeve Boyutu</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-frame-size="180" class="drawer-size-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300">Küçük</button>
+                <button type="button" data-frame-size="215" class="drawer-size-btn py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 font-bold text-white">Orta</button>
+                <button type="button" data-frame-size="255" class="drawer-size-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300">Büyük</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/15 space-y-3">
+            <span class="block font-bold text-amber-200">2. Arka Plan Fotoğrafı &amp; 20 Mimari Doku (01–20)</span>
+            <button type="button" class="trigger-backdrop-photo-btn w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold transition">
+              Arka Plan Fotoğrafı Yükle
+            </button>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-stone-300">Arka Plan Karartma / Opaklık</span>
+                <span id="backdropDimValueText" class="text-amber-300 font-bold">%18</span>
+              </div>
+              <input id="backdropDimSlider" type="range" min="0" max="75" value="18" class="w-full accent-amber-300" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-stone-300 mb-2">20 Hazır Mimari Arka Plan Kataloğu (01–20)</label>
+              <div id="backdropCatalogGrid" class="grid grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: 6 GOOGLE FONT, BOYUT ÖLÇEĞİ & 4 MİMARİ RENK TEMASI -->
+        <div id="drawerTab-fonts" class="drawer-tab-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/15 space-y-3">
+            <span class="block font-bold text-amber-200">1. Başlık Yazı Tipi (6 Google Font)</span>
+            <div class="space-y-2">
+              <button type="button" data-hfont="'Playfair Display', serif" class="hfont-btn w-full px-3.5 py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 text-white flex items-center justify-between">
+                <span>Playfair Display</span>
+                <span style="font-family: 'Playfair Display', serif; font-size: 16px;">Derya &amp; Kerem</span>
+              </button>
+              <button type="button" data-hfont="'Cormorant Garamond', serif" class="hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between">
+                <span>Cormorant Garamond</span>
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 17px;">Derya &amp; Kerem</span>
+              </button>
+              <button type="button" data-hfont="'Cinzel', serif" class="hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between">
+                <span>Cinzel</span>
+                <span style="font-family: 'Cinzel', serif; font-size: 14px;">DERYA &amp; KEREM</span>
+              </button>
+              <button type="button" data-hfont="'Great Vibes', cursive" class="hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between">
+                <span>Great Vibes</span>
+                <span style="font-family: 'Great Vibes', cursive; font-size: 20px;">Derya &amp; Kerem</span>
+              </button>
+              <button type="button" data-hfont="'Plus Jakarta Sans', sans-serif" class="hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between">
+                <span>Plus Jakarta Sans</span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700;">DERYA &amp; KEREM</span>
+              </button>
+              <button type="button" data-hfont="'Bodoni Moda', serif" class="hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between">
+                <span>Bodoni Moda</span>
+                <span style="font-family: 'Bodoni Moda', serif; font-size: 16px;">Derya &amp; Kerem</span>
+              </button>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-stone-300">Başlık Yazı Boyutu Ölçeği</span>
+                <span id="hSizeText" class="text-amber-300 font-bold">52px</span>
+              </div>
+              <input id="hSizeSlider" type="range" min="36" max="86" value="52" class="w-full accent-amber-300" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/15 space-y-3">
+            <span class="block font-bold text-amber-200">2. Mimari Renk Teması (4 Seçenek)</span>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" data-theme="traverten-komur" class="theme-preset-btn p-2.5 rounded-xl border-2 border-amber-300 bg-white/10 text-left font-semibold text-white flex items-center justify-between">
+                <span>1. Traverten &amp; Kömür</span>
+                <span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#EFECE6] border border-stone-400"></span><span class="w-4 h-4 rounded-full bg-[#24272B] border border-white/30"></span></span>
+              </button>
+              <button type="button" data-theme="arduvaz-pirinc" class="theme-preset-btn p-2.5 rounded-xl border border-white/15 bg-white/5 text-left font-semibold text-stone-300 flex items-center justify-between">
+                <span>2. Arduvaz Mavisi &amp; Pirinç</span>
+                <span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#192838] border border-white/30"></span><span class="w-4 h-4 rounded-full bg-[#C8A66B]"></span></span>
+              </button>
+              <button type="button" data-theme="zeytin-krem" class="theme-preset-btn p-2.5 rounded-xl border border-white/15 bg-white/5 text-left font-semibold text-stone-300 flex items-center justify-between">
+                <span>3. Zeytin Taşı &amp; Krem</span>
+                <span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#232B22] border border-white/30"></span><span class="w-4 h-4 rounded-full bg-[#E8DFC8]"></span></span>
+              </button>
+              <button type="button" data-theme="espresso-altin" class="theme-preset-btn p-2.5 rounded-xl border border-white/15 bg-white/5 text-left font-semibold text-stone-300 flex items-center justify-between">
+                <span>4. Espresso &amp; Altın</span>
+                <span class="flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#241914] border border-white/30"></span><span class="w-4 h-4 rounded-full bg-[#DFB86E]"></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: DAVET BİLGİLERİ & GALERİ -->
+        <div id="drawerTab-info" class="drawer-tab-panel hidden space-y-3.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-semibold text-amber-200 mb-1">Gelin Adı</label>
+              <input id="editBrideInput" type="text" value="Derya" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            </div>
+            <div>
+              <label class="block font-semibold text-amber-200 mb-1">Damat Adı</label>
+              <input id="editGroomInput" type="text" value="Kerem" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Bilet Üst Sloganı</label>
+            <input id="editSubtitleInput" type="text" value="MİMARİ GALA DAVETİYESİ" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-semibold text-amber-200 mb-1">Etkinlik Tarihi</label>
+              <input id="editDateInput" type="date" value="2026-11-14" class="w-full px-2.5 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            </div>
+            <div>
+              <label class="block font-semibold text-amber-200 mb-1">Saat</label>
+              <input id="editTimeInput" type="time" value="19:30" class="w-full px-2.5 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Mekân Adı</label>
+            <input id="editVenueInput" type="text" value="Karaköy Palas • İstanbul" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Mekân Adresi</label>
+            <input id="editAddressInput" type="text" value="Kemankeş Karamustafa Paşa Mah. Kemeraltı Cad. No:46, Beyoğlu — İstanbul" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+          </div>
+
+          <div>
+            <label class="block font-semibold text-amber-200 mb-1">Davetiye Mesajı</label>
+            <textarea id="editStoryInput" rows="3" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white">“Mimari çizgilerin ve zarafetin buluştuğu bu özel gecede, Karaköy Palas’ın taş kemerleri altında bir araya gelirken siz değerli sevdiklerimizi de aramızda görmekten mutluluk duyarız.”</textarea>
+          </div>
+
+          <div class="pt-2 border-t border-white/15 space-y-2">
+            <label class="block font-bold text-amber-200">IBAN Bilgileri</label>
+            <input id="editIbanHolderInput" type="text" value="Derya Aksoy & Kerem Demir" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            <input id="editIbanBankInput" type="text" value="Türkiye İş Bankası" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white" />
+            <input id="editIbanNumberInput" type="text" value="TR84 0006 4000 0011 2849 0051 12" class="w-full px-3 py-2 rounded-lg bg-black border border-white/20 text-white font-mono" />
+          </div>
+
+          <div class="pt-2 border-t border-white/15 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="font-bold text-amber-200">Galeri Fotoğrafları</label>
+              <label class="cursor-pointer px-2.5 py-1 rounded-full bg-[#EFECE6] text-black font-bold text-[10px]">
+                + Foto Ekle
+                <input id="drawerGalleryPhotoInput" type="file" accept="image/*" multiple class="offscreen-file-input" />
+              </label>
+            </div>
+            <div id="drawerGalleryList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       3 ADIMLI "YAYINLA" MODALI (GİRİŞ -> PAKET & YENI100 -> KART)
+  ========================================================== -->
+  <div id="publishModalOverlay" class="hidden fixed inset-0 z-[75] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-[#181A1D] text-white border border-white/20 shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-black border-b border-white/15 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">linkdavet.com • Yayınlama Sihirbazı</span>
+          <h3 class="arch-serif text-2xl font-bold text-white">Davetiyeni Canlı Yayına Al</h3>
+        </div>
+        <button id="closePublishModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-3 grid grid-cols-3 gap-2 text-[11px] font-bold">
+        <div id="stepBadge1" class="py-1.5 text-center rounded-lg bg-[#EFECE6] text-black">1. Üye Girişi</div>
+        <div id="stepBadge2" class="py-1.5 text-center rounded-lg bg-white/10 text-stone-400">2. Paket &amp; YENI100</div>
+        <div id="stepBadge3" class="py-1.5 text-center rounded-lg bg-white/10 text-stone-400">3. Kartla Ödeme</div>
+      </div>
+
+      <!-- Adım 1 -->
+      <div id="publishStep1" class="p-6 space-y-4 text-xs">
+        <form id="authStepForm" class="space-y-3">
+          <div>
+            <label class="block font-semibold text-stone-300 mb-1">E-Posta Adresi *</label>
+            <input type="email" required placeholder="derya@linkdavet.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-300 mb-1">Şifre *</label>
+            <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#EFECE6] text-black font-bold uppercase tracking-wider hover:bg-white transition">
+            Giriş Yap ve Devam Et
+          </button>
+        </form>
+
+        <button id="demoCustomerLoginBtn" type="button" class="w-full py-2.5 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white font-bold transition">
+          Hızlı Demo Giriş
+        </button>
+      </div>
+
+      <!-- Adım 2 -->
+      <div id="publishStep2" class="hidden p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pkg-title="Klasik" data-pkg-price="790" class="pkg-select-card p-3 rounded-2xl border border-white/15 bg-white/5 text-left transition">
+            <div class="font-bold text-white">Klasik</div>
+            <div class="arch-serif text-2xl font-bold text-amber-300 mt-0.5">₺790</div>
+            <p class="text-[11px] text-stone-400 mt-1">Filigransız canlı link &amp; LCV.</p>
+          </button>
+
+          <button type="button" data-pkg-title="Mimari Prestij" data-pkg-price="1290" class="pkg-select-card p-3 rounded-2xl border-2 border-amber-300 bg-amber-300/15 text-left transition relative">
+            <span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-amber-300 text-black text-[9px] font-extrabold uppercase">Popüler</span>
+            <div class="font-bold text-white">Mimari Prestij</div>
+            <div class="arch-serif text-2xl font-bold text-amber-300 mt-0.5">₺1.290</div>
+            <p class="text-[11px] text-stone-200 mt-1">20 mimari doku + bilet açılışı.</p>
+          </button>
+
+          <button type="button" data-pkg-title="VIP" data-pkg-price="1790" class="pkg-select-card p-3 rounded-2xl border border-white/15 bg-white/5 text-left transition">
+            <div class="font-bold text-white">VIP</div>
+            <div class="arch-serif text-2xl font-bold text-amber-300 mt-0.5">₺1.790</div>
+            <p class="text-[11px] text-stone-400 mt-1">Özel alan adı &amp; öncelikli destek.</p>
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/15 space-y-2">
+          <label class="block font-bold text-stone-200">İndirim Kuponu (Kupon Kodu: <span class="text-amber-300">YENI100</span>)</label>
+          <div class="flex gap-2">
+            <input id="couponInput" type="text" placeholder="YENI100" class="flex-1 px-3.5 py-2 rounded-xl bg-black border border-white/20 text-white uppercase" />
+            <button id="applyCouponBtn" type="button" class="px-4 py-2 rounded-xl bg-[#EFECE6] text-black font-bold">Uygula</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-black border border-white/20">
+          <div>
+            <div id="chosenPkgName" class="font-bold text-white">Mimari Prestij</div>
+            <div id="couponSuccessNote" class="text-[11px] text-emerald-400 hidden">YENI100 kuponu uygulandı (-₺100)</div>
+          </div>
+          <div id="step2PriceText" class="arch-serif text-2xl font-bold text-amber-300">₺1.290</div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="backToStep1Btn" class="px-4 py-3 rounded-xl border border-white/20 text-stone-300 font-semibold">Geri</button>
+          <button type="button" id="goToStep3Btn" class="flex-1 py-3 rounded-xl bg-[#EFECE6] text-black font-bold uppercase tracking-wider">
+            Kart Ödemesine Geç
+          </button>
+        </div>
+      </div>
+
+      <!-- Adım 3 -->
+      <div id="publishStep3" class="hidden p-6 space-y-4 text-xs">
+        <div class="flex justify-end">
+          <button id="fillSampleCardBtn" type="button" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 text-[11px] font-semibold">
+            Örnek Kart Bilgilerini Doldur
+          </button>
+        </div>
+
+        <form id="paymentSubmitForm" class="space-y-3">
+          <div>
+            <label class="block font-semibold text-stone-300 mb-1">Kart Sahibi *</label>
+            <input id="cardOwnerInput" type="text" required placeholder="DERYA AKSOY" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white uppercase" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-300 mb-1">Kart Numarası (16 Hane) *</label>
+            <input id="cardNumInput" type="text" required maxlength="19" placeholder="5406 6712 3456 7890" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white font-mono" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-stone-300 mb-1">SKT (AA/YY) *</label>
+              <input id="cardExpInput" type="text" required maxlength="5" placeholder="11/29" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white font-mono" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-300 mb-1">CVV *</label>
+              <input id="cardCvvInput" type="text" required maxlength="3" placeholder="419" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-white font-mono" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black border border-white/20 flex items-center justify-between">
+            <span class="text-stone-300">Ödenecek Tutar:</span>
+            <span id="step3PriceText" class="arch-serif text-2xl font-bold text-amber-300">₺1.290</span>
+          </div>
+
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" id="backToStep2Btn" class="px-4 py-3 rounded-xl border border-white/20 text-stone-300 font-semibold">Geri</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[#EFECE6] text-black font-bold uppercase tracking-wider">
+              Güvenli Ödemeyi Tamamla
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Galeri Fotoğraf Lightbox Modalı -->
+  <div id="photoLightboxModal" class="hidden fixed inset-0 z-[85] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4">
+    <button id="closeLightboxBtn" type="button" class="fixed top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightboxPhoto" src="" alt="Galeri Fotoğrafı" class="max-w-full max-h-[75vh] rounded-2xl border border-white/25 shadow-2xl object-contain" />
+    <p id="lightboxCaption" class="arch-serif italic text-xl text-amber-200 mt-3 text-center max-w-lg"></p>
+  </div>
+
+  <script>
+    // =========================================================
+    // TARAYICIDA YEREL OFF-SCREEN CANVAS İLE 20 MİMARİ ARKA PLAN (01–20)
+    // =========================================================
+    function generateArchitecturalBackdrop(indexNum, c1, c2, strokeHex, motif) {
+      const c = document.createElement('canvas');
+      c.width = 720;
+      c.height = 1080;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 720, 1080);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 1080);
+
+      // Mimari plan çizgileri ve kot çizgileri
+      ctx.strokeStyle = strokeHex;
+      ctx.globalAlpha = 0.16;
+      ctx.lineWidth = 1.5;
+
+      if (motif === 'colonnes') {
+        for (let x = 80; x <= 640; x += 140) {
+          ctx.beginPath();
+          ctx.moveTo(x, 60);
+          ctx.lineTo(x, 1020);
+          ctx.stroke();
+        }
+      } else if (motif === 'arches') {
+        for (let y = 260; y <= 820; y += 280) {
+          ctx.beginPath();
+          ctx.arc(360, y, 220, Math.PI, 0);
+          ctx.stroke();
+        }
+      } else if (motif === 'grid') {
+        for (let x = 60; x < 720; x += 90) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 1080);
+          ctx.stroke();
+        }
+        for (let y = 60; y < 1080; y += 90) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(720, y);
+          ctx.stroke();
+        }
+      } else {
+        ctx.strokeRect(48, 48, 624, 984);
+        ctx.beginPath();
+        ctx.moveTo(48, 540);
+        ctx.lineTo(672, 540);
+        ctx.stroke();
+      }
+
+      ctx.globalAlpha = 0.5;
+      ctx.fillStyle = strokeHex;
+      ctx.font = '700 20px "Playfair Display", serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`ARCH • ${String(indexNum).padStart(2, '0')}`, 670, 76);
+      ctx.globalAlpha = 1;
+
+      return c.toDataURL('image/jpeg', 0.86);
+    }
+
+    const ARCHITECTURAL_BACKDROPS_20 = [
+      { code: '01', name: 'Traverten Plan', c1: '#EFECE6', c2: '#DED8CC', stroke: '#1B1D20', motif: 'grid' },
+      { code: '02', name: 'Kireçtaşı Kemer', c1: '#F4EFE6', c2: '#E4DAC8', stroke: '#7A5D2E', motif: 'arches' },
+      { code: '03', name: 'Sütun Aksı', c1: '#E8E4DC', c2: '#D4CEC2', stroke: '#24272B', motif: 'colonnes' },
+      { code: '04', name: 'Kömür Taslak', c1: '#23262B', c2: '#141619', stroke: '#D5BC8A', motif: 'grid' },
+      { code: '05', name: 'Arduvaz Çizgi', c1: '#1A2A3A', c2: '#0E1722', stroke: '#C8A66B', motif: 'colonnes' },
+      { code: '06', name: 'Zeytin Taşı', c1: '#242C23', c2: '#141913', stroke: '#E8DFC8', motif: 'arches' },
+      { code: '07', name: 'Espresso Aks', c1: '#261B15', c2: '#150E0B', stroke: '#DFB86E', motif: 'grid' },
+      { code: '08', name: 'Kum Taşı', c1: '#F2E7D5', c2: '#E0CFAF', stroke: '#6B5335', motif: 'frame' },
+      { code: '09', name: 'Pirinç Izgara', c1: '#2C2519', c2: '#17130C', stroke: '#E5C16C', motif: 'grid' },
+      { code: '10', name: 'Fildişi Pafta', c1: '#FAF8F4', c2: '#EAE4D7', stroke: '#1B1D20', motif: 'colonnes' },
+      { code: '11', name: 'Grafit Eskiz', c1: '#2E3136', c2: '#1B1D20', stroke: '#C9CFD6', motif: 'arches' },
+      { code: '12', name: 'Adaçayı Taş', c1: '#E3E9E2', c2: '#CBD4CA', stroke: '#2B3E2E', motif: 'grid' },
+      { code: '13', name: 'Bordo Salon', c1: '#350914', c2: '#1D040A', stroke: '#E5C16C', motif: 'arches' },
+      { code: '14', name: 'Mermer Damar', c1: '#F7F6F2', c2: '#E3E0D8', stroke: '#3A3D42', motif: 'frame' },
+      { code: '15', name: 'Bronz Sütun', c1: '#2E2318', c2: '#19120B', stroke: '#D8B46C', motif: 'colonnes' },
+      { code: '16', name: 'Gece Lacivert', c1: '#0D1B32', c2: '#060D1A', stroke: '#E5C16C', motif: 'grid' },
+      { code: '17', name: 'Keten Pafta', c1: '#EFE8DB', c2: '#DDD2BE', stroke: '#5A462D', motif: 'arches' },
+      { code: '18', name: 'Çelik Gri', c1: '#373C42', c2: '#22262A', stroke: '#D6DCE2', motif: 'colonnes' },
+      { code: '19', name: 'Sıcak Terrakota', c1: '#E8D5C8', c2: '#D4B9A7', stroke: '#5E3824', motif: 'frame' },
+      { code: '20', name: 'Altın Köşe', c1: '#1E1A12', c2: '#100E09', stroke: '#F0CF85', motif: 'arches' }
+    ].map((item, idx) => ({
+      ...item,
+      url: generateArchitecturalBackdrop(idx + 1, item.c1, item.c2, item.stroke, item.motif)
+    }));
+
+    function generateGallerySampleDataUrl(labelText, c1, c2) {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 600;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 480, 600);
+      g.addColorStop(0, c1);
+      g.addColorStop(1, c2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 480, 600);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, 432, 552);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'italic 600 28px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(labelText, 240, 300);
+
+      return c.toDataURL('image/jpeg', 0.86);
+    }
+
+    // =========================================================
+    // UYGULAMA DURUMU (MÜZİKSİZ & SADECE FOTOĞRAF ÇERÇEVESİ)
+    // =========================================================
+    const state = {
+      isPublished: false,
+      isLoggedIn: false,
+      pkgTitle: 'Mimari Prestij',
+      pkgPrice: 1290,
+      discount: 0,
+      activeBackdropId: '01',
+      activeBackdropUrl: ARCHITECTURAL_BACKDROPS_20[0].url,
+      backdropDim: 0.18,
+      hasCustomFramePhoto: false,
+      framePhotoUrl: '',
+      frameShape: 'kemer',
+      frameWidth: 215,
+      bride: 'Derya',
+      groom: 'Kerem',
+      subtitle: 'MİMARİ GALA DAVETİYESİ',
+      date: '2026-11-14',
+      time: '19:30',
+      venue: 'Karaköy Palas • İstanbul',
+      address: 'Kemankeş Karamustafa Paşa Mah. Kemeraltı Cad. No:46, Beyoğlu — İstanbul',
+      story: '“Mimari çizgilerin ve zarafetin buluştuğu bu özel gecede, Karaköy Palas’ın taş kemerleri altında bir araya gelirken siz değerli sevdiklerimizi de aramızda görmekten mutluluk duyarız.”',
+      ibanHolder: 'Derya Aksoy & Kerem Demir',
+      ibanBank: 'Türkiye İş Bankası',
+      ibanNumber: 'TR84 0006 4000 0011 2849 0051 12'
+    };
+
+    const galleryItems = [
+      { src: generateGallerySampleDataUrl('Karaköy & Boğaz', '#2A2D34', '#16181C'), caption: 'Tarihi dokunun içinde ilk buluşma anımız' },
+      { src: generateGallerySampleDataUrl('Ortak Çizgiler', '#332C23', '#1B1712'), caption: 'Birlikte kurduğumuz mimari hayaller' },
+      { src: generateGallerySampleDataUrl('Yeni Başlangıç', '#222A32', '#11161B'), caption: 'Ömür boyu sürecek ortak yolculuğumuz' }
+    ];
+
+    const guestRecords = [
+      { name: 'İpek & Hakan Karahan', status: 'Katılıyorum', guests: 2, message: 'Derya & Kerem, ömür boyu mutluluklar dileriz!' },
+      { name: 'Bora & Nazlı Yalçın', status: 'Katılıyorum', guests: 2, message: 'Bu zarif gala gecesinde yanınızda olacağız.' }
+    ];
+
+    function notify(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-xl bg-neutral-950/95 border border-white/20 text-white text-xs font-medium shadow-2xl transition-all duration-300';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function updateDraftWatermark() {
+      const layer = document.getElementById('draftWatermarkLayer');
+      if (state.isPublished) {
+        layer.classList.add('hidden');
+        layer.innerHTML = '';
+        return;
+      }
+      layer.classList.remove('hidden');
+      const lineText = 'ÖRNEKTİR • TASLAK ÖNİZLEME   •   '.repeat(10);
+      layer.innerHTML = Array.from({ length: 14 }, () => `<div class="draft-watermark-line">${lineText}</div>`).join('');
+    }
+
+    document.addEventListener('contextmenu', (e) => {
+      if (!state.isPublished) e.preventDefault();
+    });
+
+    // =========================================================
+    // ORTA ÇERÇEVE FOTOĞRAF SİSTEMİ (SADECE FOTOĞRAF)
+    // =========================================================
+    const framePhotoInput = document.getElementById('framePhotoInput');
+    const gateFramePhoto = document.getElementById('gateFramePhoto');
+    const heroFramePhoto = document.getElementById('heroFramePhoto');
+    const defaultGateArtCanvas = document.getElementById('defaultGateArtCanvas');
+    const defaultHeroArtCanvas = document.getElementById('defaultHeroArtCanvas');
+
+    function drawArchitecturalFrameArt(canvasEl) {
+      if (!canvasEl) return;
+      const w = canvasEl.width = 360;
+      const h = canvasEl.height = 480;
+      const ctx = canvasEl.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#F3EFE6');
+      bg.addColorStop(1, '#DFD5C3');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(27, 29, 32, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(20, 20, w - 40, h - 40);
+
+      // Kemer çizgisi
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 - 20, 82, Math.PI, 0);
+      ctx.stroke();
+
+      const initials = `${(state.bride[0] || 'D').toUpperCase()} & ${(state.groom[0] || 'K').toUpperCase()}`;
+      ctx.fillStyle = '#1B1D20';
+      ctx.font = '600 40px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initials, w / 2, h / 2 - 8);
+
+      ctx.fillStyle = '#7A5D2E';
+      ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+      if(!/[?&]d=/.test(location.search)||/[?&]edit=/.test(location.search))ctx.fillText('FOTOĞRAF EKLEMEK İÇİN DOKUNUN', w / 2, h / 2 + 44);
+    }
+
+    document.querySelectorAll('.trigger-frame-photo-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        framePhotoInput.value = '';
+        framePhotoInput.click();
+      });
+    });
+
+    framePhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (state.framePhotoUrl) {
+        URL.revokeObjectURL(state.framePhotoUrl);
+      }
+      const objectUrl = URL.createObjectURL(file);
+      state.framePhotoUrl = objectUrl;
+      state.hasCustomFramePhoto = true;
+
+      defaultGateArtCanvas.classList.add('hidden');
+      defaultHeroArtCanvas.classList.add('hidden');
+
+      gateFramePhoto.src = objectUrl;
+      heroFramePhoto.src = objectUrl;
+      gateFramePhoto.classList.remove('hidden');
+      heroFramePhoto.classList.remove('hidden');
+
+      document.getElementById('drawerFrameStatusText').textContent = `Çerçeve Fotoğrafı: ${file.name}`;
+      notify('Fotoğraf orta çerçeveye eklendi!');
+    });
+
+    document.querySelectorAll('.drawer-shape-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const shape = btn.dataset.frameShape;
+        state.frameShape = shape;
+        const gFrame = document.getElementById('gateCenterFrame');
+        const hFrame = document.getElementById('heroCenterFrame');
+        ['frame-shape-kemer', 'frame-shape-oval', 'frame-shape-dikdortgen'].forEach((cls) => {
+          gFrame.classList.remove(cls);
+          hFrame.classList.remove(cls);
+        });
+        gFrame.classList.add(`frame-shape-${shape}`);
+        hFrame.classList.add(`frame-shape-${shape}`);
+
+        document.querySelectorAll('.drawer-shape-btn').forEach((b) => {
+          const active = b.dataset.frameShape === shape;
+          b.className = active
+            ? 'drawer-shape-btn py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 font-bold text-white'
+            : 'drawer-shape-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300';
+        });
+      });
+    });
+
+    document.querySelectorAll('.drawer-size-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const px = Number(btn.dataset.frameSize);
+        state.frameWidth = px;
+        document.documentElement.style.setProperty('--frame-width', `${px}px`);
+        document.querySelectorAll('.drawer-size-btn').forEach((b) => {
+          const active = Number(b.dataset.frameSize) === px;
+          b.className = active
+            ? 'drawer-size-btn py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 font-bold text-white'
+            : 'drawer-size-btn py-2 rounded-xl border border-white/15 bg-white/5 font-semibold text-stone-300';
+        });
+      });
+    });
+
+    // =========================================================
+    // BAĞIMSIZ ARKA PLAN KATMANI & 20 MİMARİ DOKU (01–20)
+    // =========================================================
+    const gateOverlay = document.getElementById('boardingGateOverlay');
+    const gateBackdropLayer = document.getElementById('gateBackdropLayer');
+    const backdropPhotoInput = document.getElementById('backdropPhotoInput');
+
+    function applyBackdropImage(url, toastMsg = '') {
+      state.activeBackdropUrl = url;
+      gateBackdropLayer.style.backgroundImage = `url("${url}")`;
+      document.getElementById('heroBackdropLayer').style.backgroundImage = `url("${url}")`;
+      if (toastMsg) notify(toastMsg);
+    }
+
+    function renderBackdropCatalog20() {
+      const grid = document.getElementById('backdropCatalogGrid');
+      grid.innerHTML = '';
+      ARCHITECTURAL_BACKDROPS_20.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const selected = state.activeBackdropId === item.code;
+        btn.className = `rounded-xl overflow-hidden border-2 text-left transition ${selected ? 'border-amber-300 scale-[1.03]' : 'border-white/15 opacity-80 hover:opacity-100'}`;
+        btn.innerHTML = `
+          <div class="h-9 w-full bg-cover bg-center" style="background-image: url('${item.url}')"></div>
+          <div class="px-1 py-0.5 bg-black text-[9px] font-semibold text-white truncate">${item.code} • ${item.name}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.activeBackdropId = item.code;
+          applyBackdropImage(item.url, `Mimari doku #${item.code} (${item.name}) uygulandı.`);
+          renderBackdropCatalog20();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll('.trigger-backdrop-photo-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        backdropPhotoInput.value = '';
+        backdropPhotoInput.click();
+      });
+    });
+
+    backdropPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      state.activeBackdropId = 'custom';
+      applyBackdropImage(url, `Özel arka plan fotoğrafı yüklendi: ${file.name}`);
+      gateOverlay.classList.remove('hidden', 'is-unlocked');
+      renderBackdropCatalog20();
+    });
+
+    document.getElementById('backdropDimSlider').addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      state.backdropDim = pct / 100;
+      document.getElementById('backdropDimValueText').textContent = `%${pct}`;
+      document.getElementById('gateBackdropDim').style.background = `rgba(24, 26, 29, ${state.backdropDim})`;
+    });
+
+    // =========================================================
+    // MİMARİ BİLET AÇILIŞI & TEKRARLAMA
+    // =========================================================
+    function unlockBoardingGate() {
+      gateOverlay.classList.add('is-unlocked');
+      setTimeout(() => {
+        gateOverlay.classList.add('hidden');
+      }, 1100);
+    }
+
+    function replayBoardingGate() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      gateOverlay.classList.remove('hidden', 'is-unlocked');
+      notify('Mimari bilet açılışı yeniden başlatıldı.');
+    }
+
+    document.getElementById('unlockBoardingPassBtn').addEventListener('click', unlockBoardingGate);
+    document.getElementById('skipGateBtn').addEventListener('click', () => gateOverlay.classList.add('hidden'));
+    document.getElementById('topReplayOpeningBtn').addEventListener('click', replayBoardingGate);
+    document.getElementById('sectionReplayOpeningBtn').addEventListener('click', replayBoardingGate);
+
+    // =========================================================
+    // "+ ÖZELLEŞTİR" ÇEKMECESİ, 6 FONT & 4 MİMARİ TEMA
+    // =========================================================
+    const drawerBackdrop = document.getElementById('studioDrawerBackdrop');
+    document.getElementById('openStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('hidden'));
+    document.getElementById('closeStudioDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.add('hidden'));
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.drawer-tab-btn').forEach((b) => {
+          b.className = 'drawer-tab-btn py-3 text-center border-b-2 border-transparent text-stone-400 hover:text-white';
+        });
+        btn.className = 'drawer-tab-btn py-3 text-center border-b-2 border-amber-300 text-amber-200 bg-white/5';
+        const tab = btn.dataset.drawerTab;
+        document.querySelectorAll('.drawer-tab-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `drawerTab-${tab}`);
+        });
+      });
+    });
+
+    document.querySelectorAll('.hfont-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hfont-btn').forEach((b) => {
+          b.className = 'hfont-btn w-full px-3.5 py-2 rounded-xl border border-white/15 bg-white/5 text-white flex items-center justify-between';
+        });
+        btn.className = 'hfont-btn w-full px-3.5 py-2 rounded-xl border-2 border-amber-300 bg-amber-300/15 text-white flex items-center justify-between';
+        document.documentElement.style.setProperty('--font-heading', btn.dataset.hfont);
+      });
+    });
+
+    document.getElementById('hSizeSlider').addEventListener('input', (e) => {
+      document.getElementById('hSizeText').textContent = `${e.target.value}px`;
+      document.documentElement.style.setProperty('--heading-size', `${e.target.value}px`);
+    });
+
+    const architecturalThemes = {
+      'traverten-komur': { bg: '#EFECE6', card: '#FAF8F5', text: '#1B1D20', accent: '#24272B', contrast: '#F8F6F2', brass: '#9E7B42', border: 'rgba(27,29,32,0.16)' },
+      'arduvaz-pirinc': { bg: '#192838', card: '#22354A', text: '#F4F7FA', accent: '#C8A66B', contrast: '#14202D', brass: '#C8A66B', border: 'rgba(200,166,107,0.32)' },
+      'zeytin-krem': { bg: '#232B22', card: '#2E392D', text: '#F4F1EA', accent: '#E8DFC8', contrast: '#1B221A', brass: '#D6B87C', border: 'rgba(232,223,200,0.28)' },
+      'espresso-altin': { bg: '#241914', card: '#32231C', text: '#F9F3EC', accent: '#DFB86E', contrast: '#1B120E', brass: '#DFB86E', border: 'rgba(223,184,110,0.34)' }
+    };
+
+    document.querySelectorAll('.theme-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-preset-btn').forEach((b) => {
+          b.className = 'theme-preset-btn p-2.5 rounded-xl border border-white/15 bg-white/5 text-left font-semibold text-stone-300 flex items-center justify-between';
+        });
+        btn.className = 'theme-preset-btn p-2.5 rounded-xl border-2 border-amber-300 bg-white/10 text-left font-semibold text-white flex items-center justify-between';
+        const p = architecturalThemes[btn.dataset.theme];
+        if (!p) return;
+        const r = document.documentElement.style;
+        r.setProperty('--bg-surface', p.bg);
+        r.setProperty('--bg-card', p.card);
+        r.setProperty('--text-primary', p.text);
+        r.setProperty('--accent-color', p.accent);
+        r.setProperty('--accent-contrast', p.contrast);
+        r.setProperty('--brass-accent', p.brass);
+        r.setProperty('--border-subtle', p.border);
+      });
+    });
+
+    // =========================================================
+    // CANLI İÇERİK SENKRONİZASYONU, GALERİ, SAYAC, IBAN & LCV
+    // =========================================================
+    function formatDateTr(iso) {
+      if (!iso) return '14 Kasım 2026 • Cumartesi';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      const days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return `${d} ${months[(m || 1) - 1]} ${y} • ${days[dt.getDay()]}`;
+    }
+
+    function slugify(str) {
+      return str.toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function syncContent() {
+      const couple = `${state.bride} & ${state.groom}`;
+      const fDate = formatDateTr(state.date);
+
+      document.getElementById('gateSubtitleDisplay').textContent = state.subtitle;
+      document.getElementById('heroSubtitleDisplay').textContent = state.subtitle;
+      document.getElementById('gateNamesDisplay').textContent = couple;
+      document.getElementById('heroCoupleNamesDisplay').textContent = couple;
+      document.getElementById('gateStoryDisplay').textContent = state.story;
+      document.getElementById('heroStoryDisplay').textContent = state.story;
+      document.getElementById('gateDateTimeDisplay').textContent = `${fDate.split('•')[0].trim()} • ${state.time}`;
+      document.getElementById('gateVenueDisplay').textContent = state.venue;
+      document.getElementById('stubCoupleText').textContent = couple;
+      document.getElementById('stubDateText').textContent = fDate;
+
+      document.getElementById('heroTopDateTag').textContent = fDate.toUpperCase();
+      document.getElementById('heroDateTimeDisplay').textContent = `${fDate} • ${state.time}`;
+      document.getElementById('heroVenueDisplay').textContent = state.venue;
+
+      document.getElementById('venueHeadingDisplay').textContent = state.venue;
+      document.getElementById('venueAddressDisplay').textContent = state.address;
+      const q = encodeURIComponent(`${state.venue} ${state.address}`);
+      document.getElementById('venueGoogleMapFrame').src = `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      document.getElementById('venueMapsLink').href = `https://maps.google.com/?q=${q}`;
+
+      document.getElementById('ibanHolderDisplay').textContent = state.ibanHolder;
+      document.getElementById('ibanBankDisplay').textContent = state.ibanBank;
+      document.getElementById('ibanNumberDisplay').textContent = state.ibanNumber;
+      document.getElementById('liveShareUrlCode').textContent = `https://linkdavet.com/${slugify(state.bride)}-ve-${slugify(state.groom)}`;
+
+      if (!state.hasCustomFramePhoto) {
+        drawArchitecturalFrameArt(defaultGateArtCanvas);
+        drawArchitecturalFrameArt(defaultHeroArtCanvas);
+      }
+    }
+
+    const bindField = (id, key) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[key] = e.target.value;
+        syncContent();
+        updateCountdown();
+      });
+    };
+
+    bindField('editBrideInput', 'bride');
+    bindField('editGroomInput', 'groom');
+    bindField('editSubtitleInput', 'subtitle');
+    bindField('editDateInput', 'date');
+    bindField('editTimeInput', 'time');
+    bindField('editVenueInput', 'venue');
+    bindField('editAddressInput', 'address');
+    bindField('editStoryInput', 'story');
+    bindField('editIbanHolderInput', 'ibanHolder');
+    bindField('editIbanBankInput', 'ibanBank');
+    bindField('editIbanNumberInput', 'ibanNumber');
+
+    function renderPhotoGallery() {
+      const grid = document.getElementById('photoGalleryGrid');
+      const dList = document.getElementById('drawerGalleryList');
+      grid.innerHTML = '';
+      dList.innerHTML = '';
+
+      galleryItems.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'group rounded-2xl overflow-hidden border text-left shadow-md flex flex-col focus:outline-none';
+        card.style.borderColor = 'var(--border-subtle)';
+        card.innerHTML = `
+          <div class="aspect-[4/5] w-full bg-neutral-900 overflow-hidden">
+            <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-3.5 flex-1 flex items-center" style="background: var(--bg-card);">
+            <p class="arch-serif italic text-lg leading-snug">${escapeHtml(item.caption)}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('lightboxPhoto').src = item.src;
+          document.getElementById('lightboxCaption').textContent = item.caption;
+          document.getElementById('photoLightboxModal').classList.remove('hidden');
+        });
+        grid.appendChild(card);
+
+        const row = document.createElement('div');
+        row.className = 'p-2 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2';
+        row.innerHTML = `
+          <img src="${item.src}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-black" />
+          <input type="text" value="${escapeHtml(item.caption)}" class="gal-cap-edit flex-1 min-w-0 px-2.5 py-1.5 rounded bg-black border border-white/15 text-[11px] text-white" />
+          <button type="button" class="gal-del-btn px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-[10px]">Sil</button>
+        `;
+        row.querySelector('.gal-cap-edit').addEventListener('input', (e) => {
+          galleryItems[idx].caption = e.target.value;
+          const pTags = grid.querySelectorAll('p');
+          if (pTags[idx]) pTags[idx].textContent = e.target.value;
+        });
+        row.querySelector('.gal-del-btn').addEventListener('click', () => {
+          galleryItems.splice(idx, 1);
+          renderPhotoGallery();
+        });
+        dList.appendChild(row);
+      });
+    }
+
+    function addGalleryPhotos(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach((file) => {
+        if (!file.type.startsWith('image/')) return;
+        const url = URL.createObjectURL(file);
+        galleryItems.unshift({
+          src: url,
+          caption: `Anı Karesi • ${file.name}`
+        });
+      });
+      renderPhotoGallery();
+      notify(`${files.length} fotoğraf galeriye eklendi!`);
+    }
+
+    document.getElementById('inlineGalleryPhotoInput').addEventListener('change', (e) => {
+      addGalleryPhotos(e.target.files);
+      e.target.value = '';
+    });
+    document.getElementById('drawerGalleryPhotoInput').addEventListener('change', (e) => {
+      addGalleryPhotos(e.target.files);
+      e.target.value = '';
+    });
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      document.getElementById('photoLightboxModal').classList.add('hidden');
+    });
+
+    function updateCountdown() {
+      const target = new Date(`${state.date}T${state.time || '19:30'}:00`).getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const d = state.date.replace(/-/g, '');
+      const t = state.time.replace(':', '') + '00';
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//linkdavet.com//TR', 'BEGIN:VEVENT',
+        `DTSTART:${d}T${t}`,
+        `SUMMARY:${state.bride} & ${state.groom} Düğün Davetiyesi`,
+        `LOCATION:${state.venue} - ${state.address}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = `${slugify(state.bride)}-${slugify(state.groom)}-davet.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(u);
+      notify('Takvim dosyası (.ics) indirildi.');
+    });
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notify(msg);
+    }
+
+    document.getElementById('copyIbanBtn').addEventListener('click', () => {
+      copyText(state.ibanNumber, 'IBAN panoya kopyalandı!');
+      document.getElementById('copyIbanLabel').textContent = 'Kopyalandı!';
+      setTimeout(() => { document.getElementById('copyIbanLabel').textContent = 'IBAN Kopyala'; }, 2000);
+    });
+
+    function renderGuestRecords() {
+      const list = document.getElementById('guestConfirmationList');
+      list.innerHTML = '';
+      let confirmedCount = 0;
+
+      guestRecords.forEach((item) => {
+        if (item.status === 'Katılıyorum') confirmedCount += item.guests;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        card.style.borderColor = 'var(--border-subtle)';
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm">${escapeHtml(item.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'Katılıyorum' ? 'bg-emerald-700 text-white' : 'bg-stone-700 text-white'}">
+                ${escapeHtml(item.status)}${item.status==='Tebrik notu'?'':' • '+item.guests+' Kişi'}
+              </span>
+            </div>
+            <p class="arch-serif italic text-lg opacity-85">${escapeHtml(item.message)}</p>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-widest opacity-60 shrink-0">KAYITLI</span>
+        `;
+        list.appendChild(card);
+      });
+
+      document.getElementById('confirmedGuestCountBadge').textContent = `Toplam ${confirmedCount} Davetli Onaylı`;
+    }
+
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvpNameInput').value.trim();
+      const status = document.getElementById('rsvpStatusSelect').value;
+      const guests = parseInt(document.getElementById('rsvpGuestsSelect').value, 10) || 1;
+      const message = document.getElementById('rsvpMessageInput').value.trim();
+      if (!name || !message) return;
+
+      guestRecords.unshift({ name, status, guests, message });
+      renderGuestRecords();
+      e.target.reset();
+      notify('Katılım bildiriminiz ve dileğiniz kaydedildi!');
+    });
+
+    // =========================================================
+    // 3 ADIMLI YAYINLAMA & ÖDEME AKIŞI
+    // =========================================================
+    const publishModal = document.getElementById('publishModalOverlay');
+
+    function setCheckoutStep(step) {
+      document.getElementById('publishStep1').classList.toggle('hidden', step !== 1);
+      document.getElementById('publishStep2').classList.toggle('hidden', step !== 2);
+      document.getElementById('publishStep3').classList.toggle('hidden', step !== 3);
+
+      [1, 2, 3].forEach((n) => {
+        const badge = document.getElementById(`stepBadge${n}`);
+        if (n === step) badge.className = 'py-1.5 text-center rounded-lg bg-[#EFECE6] text-black';
+        else if (n < step) badge.className = 'py-1.5 text-center rounded-lg bg-emerald-600 text-white';
+        else badge.className = 'py-1.5 text-center rounded-lg bg-white/10 text-stone-400';
+      });
+    }
+
+    function refreshCheckoutPricing() {
+      const total = Math.max(0, state.pkgPrice - state.discount);
+      const formatted = `₺${total.toLocaleString('tr-TR')}`;
+      document.getElementById('chosenPkgName').textContent = state.pkgTitle;
+      document.getElementById('step2PriceText').textContent = formatted;
+      document.getElementById('step3PriceText').textContent = formatted;
+      document.getElementById('couponSuccessNote').classList.toggle('hidden', state.discount === 0);
+    }
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      publishModal.classList.remove('hidden');
+      setCheckoutStep(state.isLoggedIn ? 2 : 1);
+      refreshCheckoutPricing();
+    });
+    document.getElementById('closePublishModalBtn').addEventListener('click', () => publishModal.classList.add('hidden'));
+
+    document.getElementById('authStepForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.isLoggedIn = true;
+      setCheckoutStep(2);
+      notify('Üye girişi tamamlandı!');
+    });
+
+    document.getElementById('demoCustomerLoginBtn').addEventListener('click', () => {
+      state.isLoggedIn = true;
+      setCheckoutStep(2);
+      notify('Hızlı demo girişi yapıldı.');
+    });
+
+    document.querySelectorAll('.pkg-select-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-select-card').forEach((c) => {
+          c.className = 'pkg-select-card p-3 rounded-2xl border border-white/15 bg-white/5 text-left transition relative';
+        });
+        card.className = 'pkg-select-card p-3 rounded-2xl border-2 border-amber-300 bg-amber-300/15 text-left transition relative';
+        state.pkgTitle = card.dataset.pkgTitle;
+        state.pkgPrice = Number(card.dataset.pkgPrice);
+        refreshCheckoutPricing();
+      });
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'YENI100') {
+        state.discount = 100;
+        refreshCheckoutPricing();
+        notify('YENI100 kuponu uygulandı (-₺100)!');
+      } else {
+        state.discount = 0;
+        refreshCheckoutPricing();
+        notify('Geçersiz kupon kodu (Örnek: YENI100).');
+      }
+    });
+
+    document.getElementById('backToStep1Btn').addEventListener('click', () => setCheckoutStep(1));
+    document.getElementById('goToStep3Btn').addEventListener('click', () => setCheckoutStep(3));
+    document.getElementById('backToStep2Btn').addEventListener('click', () => setCheckoutStep(2));
+
+    document.getElementById('fillSampleCardBtn').addEventListener('click', () => {
+      document.getElementById('cardOwnerInput').value = `${state.bride} ${state.groom}`.toUpperCase();
+      document.getElementById('cardNumInput').value = '5406 6712 3456 7890';
+      document.getElementById('cardExpInput').value = '11/29';
+      document.getElementById('cardCvvInput').value = '419';
+    });
+
+    document.getElementById('cardNumInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+    });
+    document.getElementById('cardExpInput').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    });
+
+    document.getElementById('paymentSubmitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.isPublished = true;
+      publishModal.classList.add('hidden');
+      updateDraftWatermark();
+
+      const pill = document.getElementById('draftStatusPill');
+      pill.className = 'hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>YAYINDA • CANLI LİNK';
+
+      document.getElementById('publishedLiveBanner').classList.remove('hidden');
+      notify('Ödeme tamamlandı! Taslak filigranı kaldırıldı ve canlı linkiniz aktif edildi.');
+    });
+
+    document.getElementById('copyLiveUrlBtn').addEventListener('click', () => {
+      copyText(document.getElementById('liveShareUrlCode').textContent, 'Canlı davetiye linki kopyalandı!');
+    });
+
+    document.getElementById('whatsappShareBtn').addEventListener('click', () => {
+      const url = document.getElementById('liveShareUrlCode').textContent;
+      const text = encodeURIComponent(`${state.bride} & ${state.groom} Düğün Davetiyemiz: ${url}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    });
+
+    // =========================================================
+    // SAYFA YÜKLENDİĞİNDE BAŞLATMA
+    // =========================================================
+    window.addEventListener('load', () => {
+      updateDraftWatermark();
+      applyBackdropImage(ARCHITECTURAL_BACKDROPS_20[0].url);
+      renderBackdropCatalog20();
+      syncContent();
+      renderPhotoGallery();
+      renderGuestRecords();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+
+<!-- DAVET-PLATFORM -->
+<script src="../config.js?v=5"></script>
+<script src="../auth.js?v=2"></script>
+<script>window.DAVET_ADAPTER={"drawer": "studioDrawerBackdrop", "openBtn": "openStudioDrawerBtn", "publishBtn": "openPublishModalBtn", "coverSlot": "cover", "themeAttrs": ["data-frame-shape", "data-hfont", "data-theme"], "eventType": false, "files": {"cover": "framePhotoInput", "bg": "backdropPhotoInput"}, "rsvp": {"form": "rsvpForm", "name": "rsvpNameInput", "status": "rsvpStatusSelect", "count": "rsvpGuestsSelect", "note": "rsvpMessageInput", "wall": "guestConfirmationList"}, "hide": ["studioTopHeader", "publishedLiveBanner", "draftWatermarkLayer", "publishModalOverlay", "studioDrawerBackdrop", "openStudioDrawerBtn", "openPublishModalBtn", "topReplayOpeningBtn", "sectionReplayOpeningBtn"], "hideSel": [".trigger-frame-photo-btn", ".trigger-curtain-photo-btn", ".trigger-backdrop-photo-btn", "label:has(#inlineGalleryPhotoInput)"], "titleIds": ["editBrideInput", "editGroomInput"], "metaIds": ["editDateInput", "editVenueInput"], "id": "mimari-bilet"};</script>
+<script>
+(function(){
+function g(i){return document.getElementById(i)}
+var SAMPLE=galleryItems.map(function(p){return p.src});
+var VIEW=/[?&]d=/.test(location.search)&&!/[?&]edit=/.test(location.search);
+if(VIEW){['framePhotoInput','backdropPhotoInput','curtainPhotoInput'].forEach(function(i){var e=g(i);if(e)e.click=function(){}});}
+window.DAVET_HOOKS={
+ snapshot:function(){return {bg:state.activeBackdropId};},
+ restore:function(o){
+  try{if(o&&o.bg&&o.bg!=='custom'){var p=ARCHITECTURAL_BACKDROPS_20.find(function(x){return x.code===o.bg});if(p){state.activeBackdropId=o.bg;applyBackdropImage(p.url);renderBackdropCatalog20();}}}catch(e){}
+ },
+ gallery:{max:8,
+  get:function(){return galleryItems.filter(function(p){return SAMPLE.indexOf(p.src)<0}).map(function(p){return{src:p.src,caption:p.caption}})},
+  set:function(a){galleryItems.splice(0,galleryItems.length);a.forEach(function(x){galleryItems.push({src:x.src,caption:x.caption})});renderPhotoGallery();var gr=g('photoGalleryGrid'),sec=gr&&gr.closest('section');if(sec)sec.style.display=galleryItems.length?'':'none';}},
+ wishes:function(w){guestRecords.splice(0,guestRecords.length);w.forEach(function(x){guestRecords.push({name:x.name,status:'Tebrik notu',guests:0,message:x.wish})});renderGuestRecords();var b=g('confirmedGuestCountBadge');if(b)b.style.display='none';},
+ view:function(){state.isPublished=true;updateDraftWatermark();}
+};})();
+(function(){if(/[?&]d=/.test(location.search)||!(self===top||/fr=1/.test(location.search)))return;window.addEventListener('load',function(){setTimeout(function(){var b=document.getElementById('skipGateBtn');if(b)b.click();},500)})})();</script>
+<script src="../davet-core.js?v=40"></script>
+<!-- /DAVET-PLATFORM -->
+</html>

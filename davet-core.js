@@ -529,6 +529,102 @@
     var want = QS.get('tur'); if (want && EVT[want]) { sel.value = want; setTimeout(function () { applyEvent(want); }, 300); }
   }
 
+  // ---------- isteğe bağlı IBAN / hediye hesabı ----------
+  var IB = null;
+  function ibanInit() {
+    if (IB) return IB;
+    var d = $(A.drawer); if (!d) return null;
+    var ins = [], chk = null;
+    d.querySelectorAll('input,textarea').forEach(function (el) {
+      if (!el.id || !/iban/i.test(el.id) || el.id === 'dvIbanOn') return;
+      if (el.type === 'checkbox') { chk = el; return; }
+      if (el.type === 'file' || el.type === 'button' || el.type === 'hidden') return;
+      ins.push(el);
+    });
+    if (!ins.length) return null;
+    var num = ins.filter(function (e) { return /number|code/i.test(e.id); })[0] || ins[ins.length - 1];
+    function rowOf(el) {
+      var p = el.closest('label');
+      if (p && p !== d && p.querySelectorAll('input,textarea,select').length === 1) return p;
+      p = el.parentElement;
+      if (p && p !== d && p.querySelectorAll('input,textarea,select').length === 1) return p;
+      return el;
+    }
+    var rows = ins.map(rowOf), chkRow = chk ? rowOf(chk) : null;
+    // davetiyede görünen IBAN bloğu
+    var blocks = [], KNOWN = ['ibanCardContainer', 'ibanCardSection', 'giftIbanCard', 'ibanOptionalSection', 'invIbanContainer', 'viewIbanCard'];
+    KNOWN.forEach(function (id) { var e = $(id); if (e && !d.contains(e)) blocks.push(e); });
+    if (!blocks.length) {
+      var starts = [];
+      function okUp(pe) { return !(pe.querySelector('form,iframe,textarea,select,canvas,img,input,video') || pe.querySelectorAll('button,a').length > 2 || (pe.textContent || '').length > 500); }
+      function climb(c) {
+        while (c.parentElement && c.parentElement !== document.body && c.parentElement !== document.documentElement && okUp(c.parentElement)) c = c.parentElement;
+        return c;
+      }
+      document.querySelectorAll('[id]').forEach(function (e) {
+        if (d.contains(e) || e.closest('#dvModal,#dvActions,#dvIbanRow')) return;
+        if (/copy.*iban|iban.*copy/i.test(e.id) && /^(BUTTON|A)$/.test(e.tagName)) starts.push(e);
+        else if (/iban/i.test(e.id) && !/^(BUTTON|A|INPUT|SECTION)$/.test(e.tagName) && (/TR\s?\d{2}/.test(e.textContent || '') || /code|number/i.test(e.id)) && e.children.length < 3) starts.push(e);
+      });
+      starts = starts.slice(0, 4);
+      if (starts.length) {
+        var cm = starts[0];
+        while (cm && !starts.every(function (x) { return cm.contains(x); })) cm = cm.parentElement;
+        if (cm && cm !== document.body && cm !== document.documentElement && okUp(cm)) blocks.push(climb(cm));
+        else starts.forEach(function (x) { var c = climb(x); if (blocks.indexOf(c) < 0) blocks.push(c); });
+      }
+    }
+    var hid = document.createElement('input'); hid.type = 'hidden'; hid.id = 'dvIbanOn'; hid.value = '';
+    var box = document.createElement('div');
+    box.id = 'dvIbanRow';
+    box.style.cssText = 'margin:12px 0;padding:12px;border:1px dashed rgba(128,128,128,.7);border-radius:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:500 12px/1.4 system-ui,sans-serif;color:inherit';
+    var note = document.createElement('div'); note.style.cssText = 'flex:1 1 180px;min-width:0;opacity:.85';
+    note.textContent = 'IBAN / hediye hesabı bilgisi isteğe bağlıdır. İstemezsen eklemene gerek yok, davetiyede gösterilmez.';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'dvIbanBtn';
+    btn.style.cssText = 'padding:9px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:700 12px system-ui,sans-serif;cursor:pointer';
+    box.appendChild(note); box.appendChild(btn); box.appendChild(hid);
+    var all = rows.concat(chkRow ? [chkRow] : []);
+    all.sort(function (a, b) { return (a.compareDocumentPosition(b) & 4) ? -1 : 1; });
+    all[0].parentNode.insertBefore(box, all[0]);
+    IB = { d: d, ins: ins, num: num, rows: rows, chk: chk, chkRow: chkRow, blocks: blocks, hid: hid, btn: btn, def: ins.map(function (e) { return e.value; }), touched: false, typed: false };
+    ins.forEach(function (e) { e.addEventListener('input', function (ev) { if (ev.isTrusted) IB.typed = true; }); });
+    btn.addEventListener('click', function () {
+      var on = !hid.value;
+      if (on && !IB.touched && !IB.typed) {
+        ins.forEach(function (e) { e.value = ''; fire(e, 'input'); fire(e, 'change'); });
+      }
+      IB.touched = true; ibanApply(on);
+      if (on) { try { ins[0].focus(); } catch (e) {} }
+    });
+    ['input', 'change'].forEach(function (ev) { hid.addEventListener(ev, function () { IB.touched = true; ibanApply(!!hid.value); }); });
+    return IB;
+  }
+  function ibanHide(el, hide) {
+    if (hide) { el.style.setProperty('display', 'none', 'important'); el.__dvIb = 1; }
+    else if (el.__dvIb) { el.style.removeProperty('display'); el.__dvIb = 0; }
+  }
+  function ibanApply(on, quiet) {
+    if (!IB) return;
+    IB.hid.value = on ? '1' : '';
+    IB.rows.forEach(function (r) { ibanHide(r, !on); });
+    if (IB.chkRow) ibanHide(IB.chkRow, true);
+    if (IB.chk && IB.chk.checked !== on) { try { IB.chk.click(); } catch (e) { IB.chk.checked = on; fire(IB.chk, 'change'); } }
+    IB.blocks.forEach(function (b) { ibanHide(b, !on); });
+    IB.btn.textContent = on ? '− IBAN bilgisini kaldır' : '+ IBAN / hediye hesabı ekle';
+  }
+  function ibanSetup() { if (ibanInit()) ibanApply(false); }
+  function ibanView(cfg) {
+    if (!cfg || !cfg.fields || cfg.fields.dvIbanOn === undefined) return;
+    if (!ibanInit()) return;
+    var n = String(cfg.fields[IB.num.id] || '').replace(/\s/g, '');
+    ibanApply(cfg.fields.dvIbanOn === '1' && n.length >= 10);
+  }
+  function ibanLegacy(cfg) {
+    if (!cfg || !cfg.fields || cfg.fields.dvIbanOn !== undefined || !IB) return;
+    var n = String(cfg.fields[IB.num.id] || '').replace(/\s/g, '');
+    if (n.length >= 10 && String(cfg.fields[IB.num.id]) !== IB.def[IB.ins.indexOf(IB.num)]) { IB.touched = true; ibanApply(true); }
+  }
+
   function dvBadge() {
     function put() {
       if (document.getElementById('dvBrandBadge') || !document.body) return;
@@ -558,6 +654,7 @@
         var cfg = await rpc('get_invite', { p_id: VIEW_ID }, true);
         if (!cfg) { toast('Davetiye bulunamadı'); return; }
         await applyConfig(VIEW_ID, cfg);
+        try { ibanView(cfg); } catch (e) {}
         if (HK.view) { try { HK.view(); } catch (e) {} }
         if (!embedded) dvBadge();
         if (cfg.fields && cfg.fields.dvEventType) applyEvent(cfg.fields.dvEventType);
@@ -565,13 +662,15 @@
       } catch (e) { toast('Davetiye yüklenemedi'); }
     } else if (embedded) {
       if (A.publishBtn && $(A.publishBtn)) $(A.publishBtn).style.display = 'none';
+      try { ibanSetup(); } catch (e) {}
     } else if (!embedded) {
       buildEventSelect();
       buildPublishUI();
+      try { ibanSetup(); } catch (e) {}
       if (MODE === 'edit' && sbReady) {
         try {
           var c2 = await rpc('get_invite', { p_id: EDIT_ID }, true);
-          if (c2) { existing = await applyConfig(EDIT_ID, c2); if (A.openBtn && $(A.openBtn)) $(A.openBtn).click(); }
+          if (c2) { existing = await applyConfig(EDIT_ID, c2); try { ibanLegacy(c2); } catch (e) {} if (A.openBtn && $(A.openBtn)) $(A.openBtn).click(); }
           else toast('Davetiye bulunamadı');
         } catch (e) { toast('Davetiye yüklenemedi'); }
       }
