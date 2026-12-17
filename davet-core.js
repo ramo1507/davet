@@ -114,6 +114,47 @@
   }
   function fire(el, name) { el.dispatchEvent(new Event(name, { bubbles: true })); }
 
+  // ---------- kapak arka planı (açılış ekranının altına resim) ----------
+  var CBG = {'altin-kintsugi':'#kintsugiGate','atelier-noir':'#introCurtain','aydinger-zarf':'#envelopeWaxOverlay','celestial-yildiz-haritasi':'#openingCurtain','denizde-tekne':'#voyageOpeningOverlay','ege-kiyisi':'#aegeanSailOpeningOverlay','istanbul-bogazi':'#yaliGateStage','kintsugi-mermer':'#kintsugiMonolithOverlay','kraliyet-opera-locasi':'#theatreCurtainOverlay','muhur-istanbul-bogazi':'#gateOverlay','muhurlu-zarf':'#envelopeStage','nisan':'#handsOpeningStage','osmanli-sarayi':'#casketOpeningStage','polaroid-film':'#cinemaOpeningCurtain','sonsuz-iplik':'#vellumVeil','venedik-sarayi':'#palaceDoorsOverlay','vintage-sinema':'#curtainStage','vinyl-gala':'#openingTurntableScene','yaprak':'#openingVeil','yildiz-yagmuru':'#celestialOpeningVeil','zumrut-kis-bahcesi':'#glasshouseDoorStage'};
+  var CBG_HIDE = {
+    'ege-kiyisi': '.dv-cbg #openingOceanCanvas,.dv-cbg #sailCurtainsClickArea>*{opacity:0!important}',
+    'kraliyet-opera-locasi': '.dv-cbg #curtainSpotlightCanvas,.dv-cbg .valance-pelmet,.dv-cbg #curtainClickSurface>*{opacity:0!important}',
+    'venedik-sarayi': '.dv-cbg #openingMirrorCanvas,.dv-cbg #doorsGridContainer>*{opacity:0!important}',
+    'zumrut-kis-bahcesi': '.dv-cbg #doorOpeningCanvas,.dv-cbg #glassDoorsClickSurface>*{opacity:0!important}',
+    'kintsugi-mermer': '.dv-cbg #marbleLeftSlab,.dv-cbg #marbleRightSlab{opacity:0!important}',
+    'vintage-sinema': '.dv-cbg .velvet-panel,.dv-cbg .curtain-valance,.dv-cbg .opening-spotlight{opacity:0!important}',
+    'altin-kintsugi': '.dv-cbg .porcelain-wing{opacity:0!important}',
+    'istanbul-bogazi': '.dv-cbg .gate-door-left,.dv-cbg .gate-door-right{opacity:0!important}',
+    'muhur-istanbul-bogazi': '.dv-cbg .gate-door,.dv-cbg .gate-filigree{opacity:0!important}',
+    'yildiz-yagmuru': '.dv-cbg [class*=veil-panel]{opacity:0!important}'
+  };
+  var CBG_SEL = A.id && CBG[A.id];
+  var cbgUrl = null;
+  if (CBG_SEL) {
+    A.files = A.files || {};
+    var cbgIn = document.createElement('input'); cbgIn.type = 'file'; cbgIn.accept = 'image/*'; cbgIn.id = 'dvCoverBgInput'; cbgIn.style.display = 'none';
+    document.body.appendChild(cbgIn); A.files.cbg = 'dvCoverBgInput';
+    var cbgCss = document.createElement('style');
+    cbgCss.textContent = '#dvCoverBgLayer{position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none;box-shadow:inset 0 0 0 200vmax rgba(0,0,0,.2)}' + (CBG_HIDE[A.id] || '');
+    document.head.appendChild(cbgCss);
+    cbgIn.addEventListener('change', function () {
+      var f = cbgIn.files && cbgIn.files[0]; if (!f) return;
+      var el = document.querySelector(CBG_SEL); if (!el) return;
+      if (cbgUrl) { try { URL.revokeObjectURL(cbgUrl); } catch (e) {} }
+      cbgUrl = URL.createObjectURL(f);
+      var ly = document.getElementById('dvCoverBgLayer');
+      if (!ly) { ly = document.createElement('div'); ly.id = 'dvCoverBgLayer'; el.insertBefore(ly, el.firstChild); }
+      el.style.isolation = 'isolate';
+      ly.style.backgroundImage = 'url("' + cbgUrl + '")';
+      el.classList.add('dv-cbg');
+    });
+  }
+  function cbgReset() {
+    var ly = document.getElementById('dvCoverBgLayer'); if (ly) ly.remove();
+    var el = CBG_SEL && document.querySelector(CBG_SEL); if (el) el.classList.remove('dv-cbg');
+    delete files.cbg; var i = $('dvCoverBgInput'); if (i) i.value = '';
+  }
+
   // ---------- seçilen dosyaları ve temayı kaydet ----------
   var slotByInput = {};
   Object.keys(A.files || {}).forEach(function (s) { slotByInput[A.files[s]] = s; });
@@ -636,13 +677,13 @@
   function kapakSetup() {
     if (document.getElementById('dvKapak')) return;
     var d = $(A.drawer); if (!d) return;
-    var ps = A.presetSlot || ((A.files && A.files.bg) ? 'bg' : A.coverSlot);
+    var ps = A.presetSlot || ((A.files && A.files.cbg) ? 'cbg' : ((A.files && A.files.bg) ? 'bg' : A.coverSlot));
     var inpId = A.files && ps && A.files[ps]; if (!inpId) return;
     var inp = $(inpId); if (!inp) return;
     var base = new URL('../kapaklar/', location.href).href;
     var box = document.createElement('div'); box.id = 'dvKapak';
     box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.14);font:600 12px system-ui,sans-serif;color:inherit';
-    var t = document.createElement('div'); t.textContent = 'Hazır kapaklar (dokun, kapak olsun)'; t.style.cssText = 'margin-bottom:8px;opacity:.85';
+    var t = document.createElement('div'); t.textContent = ps === 'cbg' ? 'Kapak resmi (açılmadan önceki ekran)' : 'Hazır kapaklar (dokun, kapak olsun)'; t.style.cssText = 'margin-bottom:8px;opacity:.85';
     var strip = document.createElement('div');
     strip.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch';
     var cur = null;
@@ -663,8 +704,19 @@
       strip.appendChild(b);
     });
     box.appendChild(t); box.appendChild(strip);
-    var host = inp.closest('label') || inp.parentElement;
-    if (host && host !== d && d.contains(host) && host.parentElement) host.parentElement.insertBefore(box, host.nextSibling);
+    if (ps === 'cbg') {
+      var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;margin-top:8px';
+      var up = document.createElement('button'); up.type = 'button'; up.textContent = 'Kendi resmini yükle';
+      var rs = document.createElement('button'); rs.type = 'button'; rs.textContent = 'Kaldır';
+      [up, rs].forEach(function (x) { x.style.cssText = 'flex:1;padding:8px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit;font:600 12px system-ui,sans-serif;cursor:pointer'; });
+      up.addEventListener('click', function (e) { e.preventDefault(); inp.click(); });
+      rs.addEventListener('click', function (e) { e.preventDefault(); cbgReset(); if (cur) cur.style.borderColor = 'transparent'; });
+      row.appendChild(up); row.appendChild(rs); box.appendChild(row);
+    }
+    var fi = d.querySelector('input[type=file]');
+    var host = ps === 'cbg' ? (fi && (fi.closest('label') || fi.parentElement)) : (inp.closest('label') || inp.parentElement);
+    if (ps === 'cbg' && host && host.parentElement) host.parentElement.insertBefore(box, host);
+    else if (host && host !== d && d.contains(host) && host.parentElement) host.parentElement.insertBefore(box, host.nextSibling);
     else d.insertBefore(box, d.firstChild);
   }
 
