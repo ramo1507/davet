@@ -636,7 +636,8 @@
   function kapakSetup() {
     if (document.getElementById('dvKapak')) return;
     var d = $(A.drawer); if (!d) return;
-    var inpId = A.files && A.coverSlot && A.files[A.coverSlot]; if (!inpId) return;
+    var ps = A.presetSlot || ((A.files && A.files.bg) ? 'bg' : A.coverSlot);
+    var inpId = A.files && ps && A.files[ps]; if (!inpId) return;
     var inp = $(inpId); if (!inp) return;
     var base = new URL('../kapaklar/', location.href).href;
     var box = document.createElement('div'); box.id = 'dvKapak';

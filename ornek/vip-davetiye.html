@@ -748,6 +748,17 @@ Size özel mühürlü VIP davetiyenizi açmak için tıklayın:
           </div>
         </div>
 
+        <!-- Section 1b: Cover background -->
+        <div class="p-4 rounded-2xl bg-[var(--bg-ivory)] border border-[var(--border-gold)] space-y-3">
+          <span class="block font-bold text-[var(--gold-dark)]">Kapak Arka Planı</span>
+          <div class="flex items-center gap-2">
+            <label for="coverBgUploadInput" class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-[var(--bg-linen)] border border-[var(--border-gold)] font-bold text-center cursor-pointer transition">
+              Kendi Kapak Resmini Yükle
+            </label>
+            <input id="coverBgUploadInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
         <!-- Section 2: Couple Photo Upload & Frame Shape -->
         <div class="p-4 rounded-2xl bg-[var(--bg-ivory)] border border-[var(--border-gold)] space-y-3">
           <span class="block font-bold text-[var(--gold-dark)]">2. Çift Fotoğrafı &amp; Çerçeve Şekli</span>
@@ -1532,6 +1543,19 @@ Size özel mühürlü VIP davetiyenizi açmak için tıklayın:
         syncPreviewUI(false);
       });
 
+      // Cover background (envelope stage)
+      document.getElementById('coverBgUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const st = document.getElementById('envelopeCoverStage');
+          st.style.background = 'url("' + ev.target.result + '") center/cover no-repeat';
+          showToast('Kapak resmi uygulandı!');
+        };
+        reader.readAsDataURL(file);
+      });
+
       // Couple Photo Upload
       document.getElementById('couplePhotoUploadInput').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1693,7 +1717,7 @@ Size özel mühürlü VIP davetiyenizi açmak için tıklayın:
 <!-- DAVET-PLATFORM -->
 <script src="../config.js?v=6"></script>
 <script src="../auth.js?v=2"></script>
-<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerOverlay", "openBtn": "openDrawerBtn", "publishBtn": "publishMainBtn", "coverSlot": "cover", "themeAttrs": ["data-theme", "data-frame-shape", "data-display-font"], "eventType": false, "vip": true, "price": "1.299 TL (KDV dahil)", "files": {"cover": "couplePhotoUploadInput"}, "rsvp": {"form": "vipRsvpForm", "name": "rsvpGuestNameInput", "status": "__yok__", "count": "rsvpGuestCountSelect", "note": "rsvpNoteTextarea", "yesBtn": "rsvpYesRadio", "noBtn": "rsvpNoRadio"}, "hide": ["publishModalOverlay", "openDrawerBtn", "publishMainBtn", "liveStatusBadge", "toggleFullscreenPreviewBtn"], "hideSel": ["#resetCouplePhotoBtn"], "titleIds": ["drawerCoupleNamesInput"], "metaIds": ["drawerDateTextInput", "drawerVenueNameInput"], "id": "vip-davetiye"};</script>
+<script>window.DAVET_ADAPTER={"drawer": "customizerDrawerOverlay", "openBtn": "openDrawerBtn", "publishBtn": "publishMainBtn", "coverSlot": "cover", "themeAttrs": ["data-theme", "data-frame-shape", "data-display-font"], "eventType": false, "vip": true, "price": "1.299 TL (KDV dahil)", "presetSlot": "bg", "files": {"cover": "couplePhotoUploadInput", "bg": "coverBgUploadInput"}, "rsvp": {"form": "vipRsvpForm", "name": "rsvpGuestNameInput", "status": "__yok__", "count": "rsvpGuestCountSelect", "note": "rsvpNoteTextarea", "yesBtn": "rsvpYesRadio", "noBtn": "rsvpNoRadio"}, "hide": ["publishModalOverlay", "openDrawerBtn", "publishMainBtn", "liveStatusBadge", "toggleFullscreenPreviewBtn"], "hideSel": ["#resetCouplePhotoBtn"], "titleIds": ["drawerCoupleNamesInput"], "metaIds": ["drawerDateTextInput", "drawerVenueNameInput"], "id": "vip-davetiye"};</script>
 <script>
 (function(){
 function g(i){return document.getElementById(i)}
@@ -1732,6 +1756,6 @@ window.DAVET_HOOKS={
  }
 };})();
 </script>
-<script src="../davet-core.js?v=42"></script>
+<script src="../davet-core.js?v=43"></script>
 <!-- /DAVET-PLATFORM -->
 </html>
