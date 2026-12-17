@@ -373,13 +373,6 @@
       if (ok) { var cp = mk('button', 'margin-top:8px;background:none;border:1px solid #4a3f37;border-radius:8px;color:#EAD39C;padding:7px 12px;cursor:pointer;font-size:12px', 'IBAN’ı kopyala'); cp.type = 'button';
         cp.onclick = async function () { try { await navigator.clipboard.writeText(String(O.IBAN).replace(/\s+/g, '')); cp.textContent = 'Kopyalandı'; } catch (e) { cp.textContent = 'Kopyalanamadı'; } }; box.appendChild(cp); }
 
-      var KR = (O.KART || {}), kp = String((A.price || O.FIYAT) || '').replace(/[^0-9]/g, ''), klink = KR[kp];
-      if (klink && /^https:\/\/www\.shopier\.com\//.test(klink)) {
-        box.appendChild(mk('div', 'margin-top:12px;color:#bfae9c;font-size:12px;text-align:center', 'veya'));
-        var ka = mk('a', 'display:block;margin-top:8px;text-align:center;padding:12px;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #EAD39C;color:#EAD39C', 'Kredi kartı / banka kartı ile öde'); ka.href = klink; ka.target = '_blank'; ka.rel = 'noopener';
-        box.appendChild(ka);
-        box.appendChild(mk('div', 'margin-top:6px;font-size:11px;line-height:1.5;color:#bfae9c', 'Güvenli ödeme sayfası (Shopier) yeni sekmede açılır. Ödemede sipariş notuna üyelikteki e-posta adresini yaz. Ödemeyi yaptıktan sonra bu sayfaya dönüp “Ödemeyi yaptım” düğmesine bas; kontrol edilip onaylanınca davetiyen yayınlanır.'));
-      }
       AUTH.session().then(function (s) { box.appendChild(mk('div', 'margin-top:8px;color:#d8cbbd', 'Havaleyi üyelik adınla gönder (açıklama yazmana gerek yok). Üyelik adı: ' + ((s && (s.name || s.email)) || ''))); });
       var msg = mk('div', 'margin-top:10px;color:#d8cbbd');
       var btn = mk('button', 'width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:linear-gradient(135deg,#EAD39C,#C5A059);color:#1c1410', 'Ödemeyi yaptım');
