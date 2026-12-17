@@ -638,6 +638,42 @@
     put(); setInterval(put, 1500);
   }
 
+  // ---------- hazır kapak fotoğrafları ----------
+  var KAPAK = [['tas-kemer-bahce','Taş kemer bahçe'],['krem-perde-isiklar','Krem perde ışıklar'],['altin-damask-perde','Altın damask perde'],['kirmizi-kadife','Kırmızı kadife'],['deniz-manzarali-perde','Deniz manzaralı perde'],['beyaz-gul-perde','Beyaz gül perde'],['pudra-perde-isiklar','Pudra perde ışıklar'],['osmanli-kapi','Osmanlı kapı'],['bordo-kadife','Bordo kadife'],['tas-kapi-beyaz-gul','Taş kapı beyaz gül'],['cicekli-pergola','Çiçekli pergola'],['saray-kemeri','Saray kemeri'],['deniz-kemer-balkon','Deniz kemer balkon']];
+  function kapakSetup() {
+    if (document.getElementById('dvKapak')) return;
+    var d = $(A.drawer); if (!d) return;
+    var inpId = A.files && A.coverSlot && A.files[A.coverSlot]; if (!inpId) return;
+    var inp = $(inpId); if (!inp) return;
+    var base = new URL('../kapaklar/', location.href).href;
+    var box = document.createElement('div'); box.id = 'dvKapak';
+    box.style.cssText = 'margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(128,128,128,.14);font:600 12px system-ui,sans-serif;color:inherit';
+    var t = document.createElement('div'); t.textContent = 'Hazır kapaklar (dokun, kapak olsun)'; t.style.cssText = 'margin-bottom:8px;opacity:.85';
+    var strip = document.createElement('div');
+    strip.style.cssText = 'display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch';
+    var cur = null;
+    KAPAK.forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.title = k[1]; b.setAttribute('aria-label', k[1]);
+      b.style.cssText = 'flex:0 0 auto;width:56px;height:100px;padding:0;border-radius:10px;border:2px solid transparent;background:#888 center/cover no-repeat;cursor:pointer;background-image:url(' + base + k[0] + '-k.jpg)';
+      b.addEventListener('click', async function (e) {
+        e.preventDefault(); e.stopPropagation();
+        b.style.opacity = '.5';
+        try {
+          var f = await urlToFile(base + k[0] + '.jpg', k[0] + '.jpg');
+          setFile(inpId, f);
+          if (cur) cur.style.borderColor = 'transparent';
+          b.style.borderColor = '#d4a64a'; cur = b;
+        } catch (er) { toast('Kapak yüklenemedi'); }
+        b.style.opacity = '1';
+      });
+      strip.appendChild(b);
+    });
+    box.appendChild(t); box.appendChild(strip);
+    var host = inp.closest('label') || inp.parentElement;
+    if (host && host !== d && d.contains(host) && host.parentElement) host.parentElement.insertBefore(box, host.nextSibling);
+    else d.insertBefore(box, d.firstChild);
+  }
+
   // ---------- başlat ----------
   async function init() {
     if (MODE === 'view') {
@@ -669,6 +705,7 @@
       buildEventSelect();
       buildPublishUI();
       try { ibanSetup(); } catch (e) {}
+      try { kapakSetup(); } catch (e) {}
       if (MODE === 'edit' && sbReady) {
         try {
           var c2 = await rpc('get_invite', { p_id: EDIT_ID }, true);
