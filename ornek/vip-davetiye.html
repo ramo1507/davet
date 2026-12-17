@@ -84,6 +84,13 @@
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
+    .has-cover-bg .vip-envelope {
+      background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.16) 100%), var(--coverbg) center/cover no-repeat;
+    }
+    .has-cover-bg .envelope-flap {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
     .vip-envelope.is-opening {
       transform: scale(1.03) translateY(-6px);
     }
@@ -1549,8 +1556,8 @@ Size özel mühürlü VIP davetiyenizi açmak için tıklayın:
         if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
-          const st = document.getElementById('envelopeCoverStage');
-          st.style.background = 'url("' + ev.target.result + '") center/cover no-repeat';
+          document.getElementById('vipEnvelopeCard').style.setProperty('--coverbg', 'url("' + ev.target.result + '")');
+          document.getElementById('envelopeCoverStage').classList.add('has-cover-bg');
           showToast('Kapak resmi uygulandı!');
         };
         reader.readAsDataURL(file);
