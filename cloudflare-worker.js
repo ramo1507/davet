@@ -23,10 +23,12 @@ export default {
       if (r.ok) cfg = await r.json();
     } catch (e) {}
     const page = cfg && cfg.page ? String(cfg.page).replace(/[^a-zA-Z0-9_\-\/.]/g, "") : "davetiye.html";
-    const target = SITE + page + "?d=" + id;
+    const davetli = (url.searchParams.get("davetli") || "").slice(0, 120);
+    const target = SITE + page + "?d=" + id + (davetli ? "&davetli=" + encodeURIComponent(davetli) : "");
     const names = (cfg && cfg.title ? String(cfg.title) : "").trim();
     const tur = TURLER[cfg && cfg.fields && cfg.fields.dvEventType] || "Davetiyesi";
-    const title = names ? names + " " + (TURLER[cfg.fields && cfg.fields.dvEventType] || "Davetiyesi") : "Dijital Davetiye";
+    const title0 = names ? names + " " + (TURLER[cfg.fields && cfg.fields.dvEventType] || "Davetiyesi") : "Dijital Davetiye";
+    const title = davetli ? davetli + " — " + title0 : title0;
     const desc = "Sizleri de aramızda görmekten mutlu oluruz. Davetiyeyi görmek için dokunun.";
     let img = DEFAULT_IMG;
     const p = cfg && cfg.photos;

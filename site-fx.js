@@ -9,6 +9,7 @@
     if (!box || box.getAttribute('data-live')) return;
     box.setAttribute('data-live', '1');
     var href = card.getAttribute('href');
+    if (!/^ornek\//.test(href)) return;
     box.style.position = 'relative'; box.style.overflow = 'hidden'; box.style.aspectRatio = W + ' / ' + H;
     var wrap = document.createElement('span');
     wrap.style.cssText = 'position:absolute;inset:0;display:block;background:#1B1210;opacity:0;transition:opacity .5s';

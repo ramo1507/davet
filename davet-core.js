@@ -389,18 +389,18 @@
         msg.textContent = 'Ödeme bildirimin alındı. Kontrol edilip onaylanınca davetiyen bu pencerede otomatik yayınlanır. Pencereyi ve sekmeyi kapatma (fotoğrafların kaybolmasın). Onay genelde kısa sürede yapılır.';
         stopPay();
         payTimer = setInterval(async function () {
-          try { var d = await rpc('hak_durumu', {}); if (d && d.kalan > 0) { stopPay(); box.hidden = true; st('Ödemen onaylandı. Davetiyen yayınlanıyor...'); $('dvGo').click(); } } catch (e) {}
+          try { var d = await rpc('hak_durumu', {}); if (d && (A.vip ? d.vip_kalan > 0 : d.kalan > 0)) { stopPay(); box.hidden = true; st('Ödemen onaylandı. Davetiyen yayınlanıyor...'); $('dvGo').click(); } } catch (e) {}
         }, 8000);
       }
       btn.onclick = async function () {
         btn.disabled = true;
-        try { await rpc('odeme_bildir', {}); waiting(); } catch (e) { msg.textContent = 'Bildirim gönderilemedi: ' + (e.message || e); }
+        try { await rpc('odeme_bildir', A.vip ? { p_tur: 'vip' } : {}); waiting(); } catch (e) { msg.textContent = 'Bildirim gönderilemedi: ' + (e.message || e); }
         btn.disabled = false;
       };
       var cons = mk('p', 'font-size:11px;line-height:1.5;margin:8px 0 0;opacity:.8', '');
       cons.innerHTML = 'Ödemeyi bildirerek <a href="' + (location.pathname.indexOf('/ornek/') >= 0 ? '../' : '') + 'mesafeli-satis.html" target="_blank" style="color:inherit">Mesafeli Satış Sözleşmesi</a> ve <a href="' + (location.pathname.indexOf('/ornek/') >= 0 ? '../' : '') + 'iade-kosullari.html" target="_blank" style="color:inherit">İade ve İptal Koşulları</a>’nı kabul etmiş olursun.';
       box.appendChild(btn); box.appendChild(cons); box.appendChild(msg);
-      if (h && h.bekleyen) waiting();
+      if (h && (A.vip ? h.bekleyen_vip : h.bekleyen)) waiting();
       st('Yayınlamak için önce ödeme yapman gerekiyor.');
     }
     $('dvGo').onclick = async function () {
@@ -413,7 +413,8 @@
         if (!EDIT_ID && !code) {
           var h = null;
           try { h = await rpc('hak_durumu', {}); } catch (e0) { h = null; }
-          if (!h || h.kodsuz === 'evet') code = 'ACIK';
+          if (A.vip) { if (h && h.vip_kalan > 0) code = 'VHAK'; else { showPay(h); return; } }
+          else if (!h || h.kodsuz === 'evet') code = 'ACIK';
           else if (h.kalan > 0) code = 'HAK';
           else { showPay(h); return; }
         }
@@ -466,6 +467,7 @@
         var SBASE = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.SHARE_BASE) || '';
         var link = SBASE ? SBASE.replace(/\/+$/, '') + '/?d=' + publishId : location.href.split('?')[0].split('#')[0] + '?d=' + publishId;
         $('dvLink').value = link; $('dvResult').hidden = false;
+        try { window.dispatchEvent(new CustomEvent('davet-published', { detail: { link: link, id: publishId } })); } catch (e9) {}
         st(EDIT_ID ? 'Değişiklikler kaydedildi.' : 'Davetiyen yayında! Linki kopyalayıp WhatsApp’tan paylaşabilirsin. Yanıtları “Davetiyelerim” sayfasından izlersin.');
       } catch (e) {
         var m = String(e.message || e), t = 'Yayınlanamadı: ' + m;

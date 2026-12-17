@@ -6,7 +6,8 @@ window.PLATFORM_CONFIG = {
   ,SHARE_BASE: "https://davet.linkdavet.com"
   ,ODEME: {
     FIYAT: "699 TL (KDV dahil)",
-    KART: { "199": "https://www.shopier.com/linkdavet/54295100", "699": "https://www.shopier.com/linkdavet/54295092" },
+    KART: { "199": "https://www.shopier.com/linkdavet/54295100", "699": "https://www.shopier.com/linkdavet/54295092",
+    "1299": "" },
     IBAN: "TR52 0015 7000 0000 0111 4181 35",
     SAHIP: "Rahime Karataş (Enpara)"
   }
