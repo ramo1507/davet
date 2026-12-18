@@ -1,3 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /panel.html
+Disallow: /frame.html
+Disallow: /*?d=
+Disallow: /*?edit=
+
 Sitemap: https://linkdavet.com/sitemap.xml

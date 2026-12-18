@@ -45,6 +45,7 @@ export default {
     const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="linkdavet.com">
 <meta property="og:title" content="${esc(title)}">

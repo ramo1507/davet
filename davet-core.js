@@ -3,6 +3,7 @@
    misafir görünümünde kayıtlı bilgileri uygular, yanıtları veritabanına yazar. */
 (function () {
   var A = window.DAVET_ADAPTER;
+  try { if (/[?&](d|edit)=/.test(location.search)) { var rm = document.createElement('meta'); rm.name = 'robots'; rm.content = 'noindex,nofollow'; rm.id = 'dvNoIndex'; document.head.appendChild(rm); } } catch (e) {}
   if (!A) return;
   /* Şablonların kendi sentezlenmiş müzik/ses efektleri kapalı: yalnızca platform müziği (muzik.js)
      ve müşterinin yüklediği şarkı (<audio>) çalar. AudioContext çıkışına bağlanan her şey susturulur. */
